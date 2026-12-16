@@ -1,0 +1,24 @@
+{
+  "name": "3d-vietnamese-monopoly",
+  "version": "1.0.0",
+  "description": "3D Vietnamese Monopoly Game - Authoritative Server & Multi-room Networking",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:v2": "node src/server/index.mjs",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs",
+    "test:engine": "node scripts/test_engine.js",
+    "build:graph": "node scripts/generate_board_graph.mjs",
+    "build:models": "powershell -ExecutionPolicy Bypass -Command \"& 'D:\\Blender\\blender.exe' -b -P scripts/blender/build_sample_landmarks.py\"",
+    "audit:glb": "node scripts/audit_glb.mjs",
+    "sim:gd1": "node scripts/simulate_economy.mjs",
+    "sync:vault": "python tools/sync_vault.py",
+    "check:vault": "python tools/sync_vault.py --check"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

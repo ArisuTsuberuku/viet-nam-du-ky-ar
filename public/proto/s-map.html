@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bản Nháp 2D SVG — Bàn Cờ Chữ S Chuẩn Bản Đồ Việt Nam (RV-018)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #1c1917;
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      background: #0f172a;
+      border-bottom: 1px solid rgba(245, 184, 46, 0.35);
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 10;
+    }
+    .title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #fde68a;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { border-color: #f5b82e; }
+    .btn.active {
+      background: linear-gradient(135deg, #f5b82e, #d97706);
+      color: #111827;
+      border-color: transparent;
+    }
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #292524 0%, #171412 100%);
+    }
+    .device-frame {
+      width: 100%;
+      height: 100%;
+      background: #c7e8f0;
+      border: 3px solid #8a5a34;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      user-select: none;
+    }
+    svg:active { cursor: grabbing; }
+    .prov-shape {
+      transition: fill-opacity 0.14s ease, stroke-width 0.14s ease;
+      cursor: pointer;
+    }
+    .prov-shape:hover,
+    .prov-shape.selected {
+      fill-opacity: 0.65;
+      stroke: #111827;
+      stroke-width: 0.34;
+    }
+    .panel-info {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 280px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      pointer-events: auto;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+    .legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .zoom-controls {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">🗺️ Bản Nháp 2D SVG — Bàn Cờ Chữ S Chuẩn Bản Đồ (34 Tỉnh Sau Sáp Nhập 2025 · 54 Node)</div>
+    <div class="toolbar">
+      <button id="btn-carto" class="btn active">✨ Bản Cartogram (Chuẩn Chơi)</button>
+      <button id="btn-raw" class="btn">🧭 Bản Địa Lý Gốc</button>
+      <button id="btn-toggle-routes" class="btn active">🛣️ Hiện 2 Tuyến</button>
+      <button id="btn-toggle-labels" class="btn active">🏷️ Tên Node</button>
+      <span style="opacity:0.4">|</span>
+      <button class="btn frame-btn active" data-size="full">Toàn khung</button>
+      <button class="btn frame-btn" data-size="1366x768">Laptop 1366×768</button>
+      <button class="btn frame-btn" data-size="1024x768">iPad 1024×768</button>
+      <button class="btn frame-btn" data-size="768x1024">iPad Dọc 768×1024</button>
+      <a class="btn" href="/">🎲 Quay về Game 3D</a>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <div id="device-frame" class="device-frame">
+      <svg id="map-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <div id="panel-info" class="panel-info">
+        <div style="font-weight:800;font-size:14px;color:#fde68a;margin-bottom:4px" id="info-title">Chế độ xem Bản nháp Gate A</div>
+        <div id="info-body" style="color:#cbd5e1">
+          Di chuột / chạm vào bất kỳ tỉnh nào hoặc kéo thả để di chuyển bản đồ.
+          <div id="metrics-box" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.25);font-size:11.5px"></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div><span class="dot" style="background:#0EA5E9"></span>Đường đi chính & nhánh song song (QL1A / Trường Sơn)</div>
+        <div><span class="dot" style="background:#F59E0B"></span>3 Ngã rẽ chiến thuật (Khởi Hành, Ninh Bình, TP.HCM)</div>
+        <div><span class="dot" style="background:#EA580C"></span>4 Điểm Cực Tổ Quốc · <span class="dot" style="background:#0891B2;margin-left:6px"></span>4 Sân Bay · <span class="dot" style="background:#334155;margin-left:6px"></span>12 Ô Chức năng</div>
+        <div><span class="dot" style="background:#E11D48"></span>Quần đảo Hoàng Sa (Đà Nẵng) & Trường Sa (Khánh Hòa)</div>
+      </div>
+
+      <div class="zoom-controls">
+        <button id="btn-zoom-in" class="btn" style="background:#0f172a">＋</button>
+        <button id="btn-zoom-out" class="btn" style="background:#0f172a">－</button>
+        <button id="btn-zoom-reset" class="btn" style="background:#0f172a">⟲ Vừa khung</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const svg = document.getElementById('map-svg');
+    const frame = document.getElementById('device-frame');
+    const infoTitle = document.getElementById('info-title');
+    const infoBody = document.getElementById('info-body');
+    const metricsBox = document.getElementById('metrics-box');
+
+    let data = null;
+    let mode = 'carto';
+    let showRoutes = true;
+    let showLabels = true;
+    let vb = { x: -20, y: -35, w: 60, h: 75 };
+    let defaultVb = { ...vb };
+
+    function ringsToPath(rings) {
+      return rings.map((r) => 'M ' + r.map(([x, y]) => `${x},${y}`).join(' L ') + ' Z').join(' ');
+    }
+
+    function applyViewBox() {
+      svg.setAttribute('viewBox', `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+    }
+
+    function render() {
+      if (!data) return;
+      const isCarto = mode === 'carto';
+      const provById = new Map(data.provinces.map((p) => [p.id, p]));
+      const nodeCoords = new Map();
+
+      data.nodes54.forEach((n) => {
+        if (isCarto) {
+          nodeCoords.set(n.id, [n.x, n.y]);
+        } else if (n.type === 'province' && provById.has(n.id)) {
+          nodeCoords.set(n.id, provById.get(n.id).centerRaw);
+        } else {
+          // Ước lượng vị trí tương ứng khi xem bản gốc
+          const pRaw = [n.x, n.y];
+          nodeCoords.set(n.id, pRaw);
+        }
+      });
+
+      const hs = isCarto ? data.islands.hoangSaCarto : data.islands.hoangSaRaw;
+      const ts = isCarto ? data.islands.truongSaCarto : data.islands.truongSaRaw;
+      const hsA = data.islands.hoangSaAnchorCarto;
+      const tsA = data.islands.truongSaAnchorCarto;
+
+      let html = `<defs>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#DDF2F6"/>
+          <stop offset="100%" stop-color="#9BD3E2"/>
+        </linearGradient>
+        <marker id="arrow" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
+          <polygon points="0 0, 4 2, 0 4" fill="#0369A1"/>
+        </marker>
+      </defs>`;
+
+      html += `<rect x="${defaultVb.x - 40}" y="${defaultVb.y - 40}" width="${defaultVb.w + 80}" height="${defaultVb.h + 80}" fill="url(#seaGrad)" />`;
+
+      // 34 tỉnh thành đường bao thật
+      html += `<g id="layer-provinces">`;
+      for (const p of data.provinces) {
+        const polys = isCarto ? p.cartoPolys : p.rawPolys;
+        const d = polys.map((poly) => ringsToPath(poly)).join(' ');
+        html += `<path class="prov-shape" data-prov="${p.id}" d="${d}" fill="${p.color}" fill-opacity="0.32" stroke="#5C4024" stroke-width="0.2" stroke-linejoin="round" />`;
+      }
+      html += `</g>`;
+
+      // Hoàng Sa & Trường Sa
+      html += `<g id="layer-islands">
+        <path d="${ringsToPath(hs)}" fill="#E11D48" stroke="#881337" stroke-width="0.16" />
+        <text x="${hsA[0]}" y="${hsA[1] - 1.2}" font-size="1.35" font-weight="800" text-anchor="middle" fill="#9F1239">Quần đảo Hoàng Sa (VN)</text>
+        <path d="${ringsToPath(ts)}" fill="#E11D48" stroke="#881337" stroke-width="0.16" />
+        <text x="${tsA[0]}" y="${tsA[1] - 1.4}" font-size="1.35" font-weight="800" text-anchor="middle" fill="#9F1239">Quần đảo Trường Sa (VN)</text>
+      </g>`;
+
+      // Tuyến đi 54 node
+      if (showRoutes && isCarto) {
+        html += `<g id="layer-routes">`;
+        for (const n of data.nodes54) {
+          const a = nodeCoords.get(n.id);
+          for (const tid of n.nextNodes) {
+            const b = nodeCoords.get(tid);
+            if (!b) continue;
+            const mx = (a[0] + b[0]) * 0.5 - (b[1] - a[1]) * 0.08;
+            const my = (a[1] + b[1]) * 0.5 + (b[0] - a[0]) * 0.08;
+            const col = n.isJunction ? '#F59E0B' : '#0EA5E9';
+            html += `<path d="M ${a[0]},${a[1]} Q ${mx.toFixed(2)},${my.toFixed(2)} ${b[0]},${b[1]}" fill="none" stroke="${col}" stroke-width="0.35" opacity="0.88" marker-end="url(#arrow)" />`;
+          }
+        }
+        html += `</g>`;
+      }
+
+      // 54 Node bàn cờ & thuật toán đặt nhãn đa hướng tránh đè chữ ở vùng mật độ cao
+      html += `<g id="layer-nodes">`;
+      const nodesToDraw = isCarto ? data.nodes54 : data.nodes54.filter((x) => x.type === 'province');
+      const placedLabels = [];
+      const labelsSvg = [];
+
+      const sortedForLabels = nodesToDraw.slice().sort((a, b) => {
+        const pa = a.type === 'extreme_point' || a.type === 'go' ? 3 : a.type === 'province' ? 2 : 1;
+        const pb = b.type === 'extreme_point' || b.type === 'go' ? 3 : b.type === 'province' ? 2 : 1;
+        return pb - pa;
+      });
+
+      for (const n of nodesToDraw) {
+        const [cx, cy] = nodeCoords.get(n.id);
+        const fill = n.type === 'province'
+          ? n.color
+          : n.type === 'extreme_point'
+            ? '#EA580C'
+            : n.type === 'airport'
+              ? '#0891B2'
+              : n.type === 'go'
+                ? '#D97706'
+                : '#334155';
+        const stroke = n.isJunction ? '#FDE047' : '#FFFDF7';
+        html += `<circle cx="${cx}" cy="${cy}" r="${n.r}" fill="${fill}" fill-opacity="0.88" stroke="${stroke}" stroke-width="0.24" style="cursor:pointer" data-node="${n.id}" />`;
+      }
+
+      if (showLabels) {
+        for (const n of sortedForLabels) {
+          const [cx, cy] = nodeCoords.get(n.id);
+          const shortName = n.name
+            .replace('Sân Bay Quốc Tế ', 'SB ')
+            .replace('Điểm ', '')
+            .replace('Trạm Dừng Chân ', 'Trạm ')
+            .replace('Chợ Phiên Đặc Sản ', 'Chợ ')
+            .replace('Chợ Nổi Đặc Sản ', 'Chợ ');
+          const wBox = Math.max(2.8, shortName.length * 0.56 + 0.6);
+          const hBox = 1.4;
+          const d1 = n.r + 0.95;
+          const d2 = n.r + 2.35;
+          const candidates = [
+            { x: cx, y: cy - d1, anchor: 'middle' },
+            { x: cx, y: cy + d1 + 0.6, anchor: 'middle' },
+            { x: cx + d1 + wBox * 0.45, y: cy + 0.35, anchor: 'middle' },
+            { x: cx - d1 - wBox * 0.45, y: cy + 0.35, anchor: 'middle' },
+            { x: cx + d1 + wBox * 0.35, y: cy - d1 * 0.75, anchor: 'middle' },
+            { x: cx - d1 - wBox * 0.35, y: cy - d1 * 0.75, anchor: 'middle' },
+            { x: cx + d1 + wBox * 0.35, y: cy + d1 * 0.95, anchor: 'middle' },
+            { x: cx - d1 - wBox * 0.35, y: cy + d1 * 0.95, anchor: 'middle' },
+            { x: cx + d2 + wBox * 0.48, y: cy + 0.35, anchor: 'middle' },
+            { x: cx - d2 - wBox * 0.48, y: cy + 0.35, anchor: 'middle' }
+          ];
+
+          let bestCand = candidates[0];
+          let bestPenalty = Infinity;
+          for (const cand of candidates) {
+            let pen = 0;
+            const bx0 = cand.x - wBox * 0.5;
+            const bx1 = cand.x + wBox * 0.5;
+            const by0 = cand.y - hBox * 0.78;
+            const by1 = cand.y + hBox * 0.25;
+
+            for (const lb of placedLabels) {
+              if (bx0 < lb.x1 && bx1 > lb.x0 && by0 < lb.y1 && by1 > lb.y0) {
+                const ox = Math.min(bx1, lb.x1) - Math.max(bx0, lb.x0);
+                const oy = Math.min(by1, lb.y1) - Math.max(by0, lb.y0);
+                pen += 20 + ox * oy * 8;
+              }
+            }
+            for (const other of nodesToDraw) {
+              if (other.id === n.id) continue;
+              const [ox, oy] = nodeCoords.get(other.id);
+              const closestX = Math.max(bx0, Math.min(ox, bx1));
+              const closestY = Math.max(by0, Math.min(oy, by1));
+              const dist = Math.hypot(ox - closestX, oy - closestY);
+              if (dist < other.r + 0.15) pen += 12;
+            }
+            if (pen < bestPenalty) {
+              bestPenalty = pen;
+              bestCand = cand;
+              if (pen === 0) break;
+            }
+          }
+
+          placedLabels.push({
+            x0: bestCand.x - wBox * 0.5,
+            x1: bestCand.x + wBox * 0.5,
+            y0: bestCand.y - hBox * 0.78,
+            y1: bestCand.y + hBox * 0.25
+          });
+
+          const distToNode = Math.hypot(bestCand.x - cx, bestCand.y - cy);
+          if (distToNode > n.r + 1.5) {
+            labelsSvg.push(`<line x1="${cx}" y1="${cy}" x2="${bestCand.x.toFixed(2)}" y2="${(bestCand.y - 0.35).toFixed(2)}" stroke="#334155" stroke-width="0.14" stroke-dasharray="0.25 0.15" opacity="0.65" />`);
+          }
+          labelsSvg.push(`<text x="${bestCand.x.toFixed(2)}" y="${bestCand.y.toFixed(2)}" font-size="1.05" font-weight="700" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke" style="cursor:pointer" data-node="${n.id}">${shortName}</text>`);
+        }
+        html += labelsSvg.join('');
+      }
+      html += `</g>`;
+
+      svg.innerHTML = html;
+
+      svg.querySelectorAll('[data-prov]').forEach((el) => {
+        el.addEventListener('mouseenter', () => showProvInfo(el.dataset.prov));
+        el.addEventListener('click', () => showProvInfo(el.dataset.prov));
+      });
+      svg.querySelectorAll('[data-node]').forEach((el) => {
+        el.addEventListener('click', () => showProvInfo(el.dataset.node));
+      });
+    }
+
+    function showProvInfo(id) {
+      const p = data.provinces.find((x) => x.id === id);
+      const n = data.nodes54.find((x) => x.id === id);
+      svg.querySelectorAll('.prov-shape.selected').forEach((el) => el.classList.remove('selected'));
+      const shape = svg.querySelector(`[data-prov="${id}"]`);
+      if (shape) shape.classList.add('selected');
+
+      if (p) {
+        infoTitle.textContent = `${p.name} (${p.clusterName})`;
+        infoBody.firstChild.textContent = `Sáp nhập: ${p.sapNhap} · Vùng: ${p.region.toUpperCase()} · Bán kính rộng nhất trong tỉnh (Polylabel): r = ${p.inscribedRadiusCarto} · Diện tích gốc ${p.rawArea} → Cartogram ${p.cartoArea}`;
+      } else if (n) {
+        infoTitle.textContent = n.name;
+        infoBody.firstChild.textContent = `Loại ô: ${n.type} · Bán kính ô: ${n.r} · Tiếp theo: ${n.nextNodes.join(', ')}`;
+      }
+    }
+
+    // Pan & Zoom SVG
+    let dragging = false;
+    let lastPt = null;
+    svg.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastPt = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging || !lastPt) return;
+      const rect = svg.getBoundingClientRect();
+      const dx = (e.clientX - lastPt.x) * (vb.w / rect.width);
+      const dy = (e.clientY - lastPt.y) * (vb.h / rect.height);
+      vb.x -= dx;
+      vb.y -= dy;
+      lastPt = { x: e.clientX, y: e.clientY };
+      applyViewBox();
+    });
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY > 0 ? 1.12 : 0.89;
+      zoomAt(factor);
+    }, { passive: false });
+
+    function zoomAt(factor) {
+      const nw = vb.w * factor;
+      const nh = vb.h * factor;
+      vb.x += (vb.w - nw) * 0.5;
+      vb.y += (vb.h - nh) * 0.5;
+      vb.w = nw;
+      vb.h = nh;
+      applyViewBox();
+    }
+
+    document.getElementById('btn-zoom-in').onclick = () => zoomAt(0.8);
+    document.getElementById('btn-zoom-out').onclick = () => zoomAt(1.25);
+    document.getElementById('btn-zoom-reset').onclick = () => {
+      vb = { ...defaultVb };
+      applyViewBox();
+    };
+
+    document.getElementById('btn-carto').onclick = (e) => {
+      mode = 'carto';
+      e.target.classList.add('active');
+      document.getElementById('btn-raw').classList.remove('active');
+      render();
+    };
+    document.getElementById('btn-raw').onclick = (e) => {
+      mode = 'raw';
+      e.target.classList.add('active');
+      document.getElementById('btn-carto').classList.remove('active');
+      render();
+    };
+    document.getElementById('btn-toggle-routes').onclick = (e) => {
+      showRoutes = !showRoutes;
+      e.target.classList.toggle('active', showRoutes);
+      render();
+    };
+    document.getElementById('btn-toggle-labels').onclick = (e) => {
+      showLabels = !showLabels;
+      e.target.classList.toggle('active', showLabels);
+      render();
+    };
+
+    document.querySelectorAll('.frame-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.frame-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sz = btn.dataset.size;
+        if (sz === 'full') {
+          frame.style.width = '100%';
+          frame.style.height = '100%';
+        } else {
+          const [fw, fh] = sz.split('x');
+          frame.style.width = `min(${fw}px, 100%)`;
+          frame.style.height = `min(${fh}px, 100%)`;
+        }
+      };
+    });
+
+    async function init() {
+      const res = await fetch('/proto/s_map_data.json');
+      data = await res.json();
+      const [vx, vy, vw, vh] = data.meta.viewBox;
+      defaultVb = { x: vx, y: vy, w: vw, h: vh };
+      vb = { ...defaultVb };
+      applyViewBox();
+
+      const areas = data.provinces.map((p) => p.cartoArea);
+      const rawAreas = data.provinces.map((p) => p.rawArea);
+      const minR = Math.min(...data.provinces.map((p) => p.inscribedRadiusCarto));
+      metricsBox.innerHTML =
+        `<div>• Số tỉnh: <b>${data.meta.totalProvinces}</b> · Node: <b>54</b></div>` +
+        `<div>• Chênh diện tích Max/Min: <b>${(Math.max(...rawAreas)/Math.min(...rawAreas)).toFixed(2)}x</b> → <b>${(Math.max(...areas)/Math.min(...areas)).toFixed(2)}x</b></div>` +
+        `<div>• Bán kính Polylabel nhỏ nhất: <b>${minR}</b> · Khoảng hở mép min: <b>${data.meta.minNodeEdgeGap}</b></div>`;
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>

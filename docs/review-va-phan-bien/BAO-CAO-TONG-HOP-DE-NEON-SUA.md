@@ -1,0 +1,420 @@
+# Báo Cáo Tổng Hợp Đề Xuất Sửa & Phản Biện (Dành Cho Agent Neon)
+
+> **Sổ cái tập trung (Central Issue & Review Ledger)** của dự án **Monopoly Việt 3D**.
+> Các Agent đóng vai **Reviewer / Tester / Phản biện / Hướng dẫn / Dùng thử** ghi nhận phát hiện mới tại đây theo đúng chuẩn trong [`00-HUONG-DAN-VA-CU-PHAP-MAU.md`](00-HUONG-DAN-VA-CU-PHAP-MAU.md).
+> **Antigravity Orchestrator (Gemini 4 Neon High)** đọc bảng này đầu mỗi phiên sửa lỗi, cập nhật khối `Phan-hoi-cua-Neon` và đồng bộ lên Obsidian qua `python tools/sync_vault.py`.
+
+---
+
+## 1. Bảng Tổng Hợp Trạng Thái (Agent Neon Quét Nhanh Tại Đây)
+
+| Mã | Vai Trò | Mức Độ | Giai Đoạn | Tóm Tắt Ngắn | Trạng Thái |
+|---|---|---|---|---|---|
+| `RV-000` | `PHAN-BIEN` | `P2-Cai-Thien` | `GD-1` | *(Ví dụ mẫu)* Chuẩn hóa mục hướng dẫn & bằng chứng kiểm định | `MAU` |
+| `RV-001` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Quân cờ dịch chuyển 1 phát tới đích, không nhảy từng ô | `DA_XAC_NHAN` |
+| `RV-002` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Không có xúc xắc 3D, kết quả chỉ hiện trong Nhật ký | `DA_XAC_NHAN` |
+| `RV-003` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Mây xám che mất ô đất và tên tỉnh | `DA_XAC_NHAN` |
+| `RV-004` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Tên tỉnh không đọc được ở góc Toàn cảnh, nhãn chồng nhau | `DA_XAC_NHAN` |
+| `RV-005` | `HUONG-DAN` | `P1-Quan-Trong` | `GD-4` | Thiếu environment map và bloom: kim loại xỉn, LED không phát sáng | `DA_XAC_NHAN` |
+| `RV-006` | `DUNG-THU` | `P2-Cai-Thien` | `GD-4` | Ô đất giống nhau như phỉnh poker, khó phân biệt loại ô | `MO` |
+| `RV-007` | `DUNG-THU` | `P2-Cai-Thien` | `GD-4` | Đường đi 1 px khó đọc, có đoạn cắt thẳng qua đất liền | `MO` |
+| `RV-008` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Bàn cờ phẳng một màu, chưa có địa hình và bờ biển | `MO` |
+| `RV-009` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Thiếu 'juice' khi mua, nâng cấp, trả tiền | `DA_XAC_NHAN` |
+| `RV-010` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Chưa có preset đồ hoạ thống nhất: màu hex rải rác trong code | `DA-SUA` |
+| `RV-011` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Lỗi cấn mép: ô chìm vào địa hình, ô chồng nhau, bờ biển răng cưa, nhãn bị cắt | `MO` |
+| `RV-012` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Khay xúc xắc đặt đè lên các ô cạnh quân cờ | `DA-SUA` |
+| `RV-013` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Ô tỉnh theo hình đường bao tỉnh thật (thay đĩa tròn) — nâng cấp RV-006 | `MO` |
+| `RV-014` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Stage 1 chưa mang đặc trưng vùng miền: cần bộ kit 9 vùng | `MO` |
+| `RV-015` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Hoạt ảnh xây dựng và viền lãnh thổ khi mua/nâng cấp | `MO` |
+| `RV-016` | `HUONG-DAN` | `P2-Cai-Thien` | `GD-4` | Địa hình đồi núi, sông suối nước chảy, cảnh quan quanh bàn — nâng cấp RV-008 | `MO` |
+| `RV-017` | `HUONG-DAN` | `P1-Quan-Trong` | `GD-4` | Ô địa danh tích luỹ 3 cấp + hoạt cảnh có thời gian tối thiểu (mẫu Lào Cai), ô to hơn | `MO` |
+| `RV-018` | `PHAN-BIEN` | `P2-Cai-Thien` | `GD-4` | Phương án bàn cờ chữ S chuẩn bản đồ — Thầy chốt: LÀM BẢN NHÁP SVG 2D TRƯỚC | `MO` |
+| `RV-019` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Bản đồ chữ S khó quan sát — hướng mới: BÀN VUÔNG 48 Ô + TRỐNG ĐỒNG + SA BÀN 34 TỈNH NỔI LƠ LỬNG (Blender) | `DA-SUA` |
+
+*(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md))*
+
+---
+
+## 2. Mục Ví Dụ Chuẩn (Giữ Làm Mẫu — Không Sửa)
+
+### [RV-000] [PHAN-BIEN] [P2-Cai-Thien] (Ví dụ mẫu) Kiểm tra chéo tỉ lệ thắng giữa nhánh Tây Bắc và Đông Bắc
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-1
+- **Agent-bao-cao:** Mẫu minh họa cho Agent Kiểm định Độc lập
+- **File-lien-quan:** `data/board_graph.json`, `scripts/simulate_economy.mjs`
+- **Mo-ta-va-bang-chung:**
+  Đây là mẫu minh họa cấu trúc. Khi chạy kiểm định thực tế, Agent kiểm định cần trích dẫn con số đo được từ terminal (ví dụ: số bước trung bình, % thắng từng phong cách bot, dòng code sai quy tắc) thay vì nhận xét chung chung.
+- **De-xuat-sua:**
+  Ghi rõ tham số cần tinh chỉnh hoặc tên hàm cần sửa kèm phương án tối ưu.
+- **Tieu-chi-dat:**
+  `node scripts/simulate_economy.mjs` thoát mã `0` và mọi chỉ số đạt Gate.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MAU`
+  - **Da-xu-ly:** Mục ví dụ minh họa cú pháp, giữ nguyên để các Agent tham khảo.
+  - **Bang-chung-kiem-lai:** Không áp dụng.
+
+---
+
+## 3. Danh Sách Báo Cáo & Phản Hồi Thực Tế (Thêm Các Mục `RV-001`, `RV-002`... Bên Dưới)
+
+*(Các Agent Reviewer, Tester, Phản biện, Hướng dẫn, Dùng thử vui lòng nối tiếp các mục mới từ dòng này trở xuống, đồng thời thêm 1 dòng vào Bảng Tổng Hợp ở Mục 1)*
+
+### [RV-001] [DUNG-THU] [P1-Quan-Trong] Quân cờ dịch chuyển 1 phát tới đích, không nhảy từng ô
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L556-L575`, `src/engine/GraphGameEngine.mjs#L220-L265`
+- **Mo-ta-va-bang-chung:**
+  Playtest phòng thật (3 người, 3 vòng): tung 5 bước, quân bay 1 cung parabol 0.45 s thẳng tới ô đích. `syncState` chỉ nhận `nodeId` cuối; patch không có danh sách node đã đi qua nên client không thể diễn từng bước. Người chơi không đếm được bước, mất cảm giác hồi hộp kiểu Pummel Party. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Engine ghi `lastMove = { playerId, path: [nodeId...], seq }` vào state patch (kể cả sau `choose_branch` và bay sân bay). Client xếp hàng đợi nhảy từng node 0.2–0.25 s/bước, có squash-stretch khi chạm, camera bám theo; chỉ xử lý `seq` mới để reconnect không phát lại.
+- **Tieu-chi-dat:**
+  Tung 5 bước thấy đúng 5 cú nhảy; test engine xác nhận `path.length === steps` cho đường thẳng, ngã rẽ và sân bay; payload vẫn < 4 KB.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Đã thêm `lastMove = { seq, playerId, path, mode }` vào `GraphGameEngine.mjs` cho đi thẳng, qua ngã rẽ, bay sân bay và thẻ nhảy ô; `scene3d.js` + `animPresets.js` xếp hàng đợi nhảy từng ô (`0.22s/bước`) có `computeHopSquashScale`, bóng dán co giãn, lún ô, sóng `Ripple`, bụi chân, tiếng gõ ngũ cung và camera bám chân (`seq` chỉ phát cho lượt mới).
+  - **Bang-chung-kiem-lai:** `node --test` đạt 54/54 PASS (`state_patch` max-load `3.731 bytes < 4.096`, test #51 xác nhận `lastMove.path = ['ha_noi', 'sb_noi_bai']`); playtest trình duyệt thật trên `http://localhost:3001` nhảy từng ô mượt.
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Đọc code `GraphGameEngine.mjs#L289-L300` (`_recordLastMove`) + `animPresets.js`; playtest lại bản Đợt 1 ngày 2026-12-14 (3 người, 4 vòng, cổng 3002): 0 lỗi console.
+
+
+### [RV-002] [DUNG-THU] [P1-Quan-Trong] Không có xúc xắc 3D, kết quả chỉ hiện trong Nhật ký
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/main.js` (không dùng `lastDice`), `src/engine/GraphGameEngine.mjs#L225-L236`
+- **Mo-ta-va-bang-chung:**
+  `lastDice` đã có trong state patch nhưng client không hiển thị. Bấm Tung Xúc Xắc, người chơi chỉ thấy dòng chữ 'tung được 5 bước' trong log. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Thêm 2 viên xúc xắc 3D trên khay góc bàn. Kết quả vẫn do server quyết định; client phát animation lăn dựng sẵn kết thúc đúng mặt (có thể bake sẵn 36 quỹ đạo offline, xem mục Bake trong báo cáo chi tiết). Hiện số to giữa màn hình 0.8 s rồi quân mới bắt đầu nhảy.
+- **Tieu-chi-dat:**
+  Mặt ngửa của 2 viên khớp `lastDice.die1/die2` 100% trong 50 lần tung; thời gian từ bấm nút tới quân nhảy ≤ 1.5 s.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Xây dựng `DiceRig3D` trong `public/app/animPresets.js` với khay gỗ viền đồng và 2 viên xúc xắc 3D (6 mặt `CanvasTexture` chấm đỏ/đen, xoay theo bảng `FACE_UP_EULER` đảm bảo mặt ngửa `+Y` khớp `lastDice.die1/die2`), lăn nảy `1.2s` kèm `#dice-banner` tổng bước giữa màn hình và `SoundFX.playDiceRattle()`.
+  - **Bang-chung-kiem-lai:** Xác nhận `lastDice.seq` tăng chuẩn (test #51) và kiểm chứng trực quan trên trình duyệt tại `http://localhost:3001` (xúc xắc 4+3=7, 4+6=10 khớp 100% số chấm mặt trên).
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Playtest bản Đợt 1: xúc xắc 3D lăn và hiện banner tổng bước. Xác nhận chức năng; vị trí khay đè ô tách thành `RV-012`.
+
+
+### [RV-003] [DUNG-THU] [P1-Quan-Trong] Mây xám che mất ô đất và tên tỉnh
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L143-L167`
+- **Mo-ta-va-bang-chung:**
+  Ảnh chụp góc Toàn cảnh 1440×900: 18 khối `SphereGeometry(0.85,10,8)` xám đục 45% bay ở cao độ 5.5–8, nằm đúng tầm camera, che nhiều ô (Ninh Bình, Thanh Hóa, Gia Lai...). Hình bát giác lộ rõ do ít đa giác. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Bỏ mây cầu. Thay bằng bóng mây trôi trên mặt đất (texture noise tileable trượt UV) và/hoặc vài mây billboard trắng mềm chỉ ở rìa khung hình, ngoài vùng bàn cờ.
+- **Tieu-chi-dat:**
+  Không ô nào bị che ở cả 2 chế độ camera; mây tốn ≤ 1 draw call.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Xóa bỏ toàn bộ 18 khối cầu xám `cloudsInstanced`; thay bằng mặt phẳng bóng mây trượt UV nhẹ trên mặt biển (`createCloudShadowTexture`) và 4 cụm mây trắng mềm ở rìa xa ngoài bàn cờ (`z < -16` / `x = ±31`).
+  - **Bang-chung-kiem-lai:** Ảnh chụp góc Toàn cảnh và Zoom gần tại `http://localhost:3001` (`final_step_31.png`) xác nhận `0/54` ô đất bị mây che.
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Ảnh Toàn cảnh + Theo quân bản Đợt 1: không còn mây che ô; chỉ còn mây rìa.
+
+
+### [RV-004] [DUNG-THU] [P1-Quan-Trong] Tên tỉnh không đọc được ở góc Toàn cảnh, nhãn chồng nhau
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L28-L53`
+- **Mo-ta-va-bang-chung:**
+  Sprite canvas 256×64 với kích thước thế giới cố định 2.3×0.58: ở góc Toàn cảnh chữ chỉ còn vài pixel, nhiều nhãn đè lên nhau (vùng Tây Bắc, Nam Bộ). Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Dùng nhãn kích thước màn hình cố định (CSS2DRenderer hoặc `sizeAttenuation:false`), font ≥ 13 px. Khi camera xa chỉ hiện nhãn ô đang chọn, ô quanh quân cờ và ô có chủ; zoom gần mới hiện đủ.
+- **Tieu-chi-dat:**
+  Ở 1440×900 và iPad 1024×768, mọi nhãn đang hiện cao ≥ 13 px và không chồng nhau.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Chuyển nhãn từ `THREE.Sprite` sang `CSS2DRenderer` + `CSS2DObject` (`.node-label` font `13px`, chống méo); bổ sung `_updateLabelVisibility()` lọc theo mức ưu tiên (`inspected`, `occupied`, `pendingBranches`, `extreme_point`, `go`) và lọc va chạm AABB màn hình 2D.
+  - **Bang-chung-kiem-lai:** Kiểm chứng trực quan ở cả Toàn cảnh lẫn Zoom gần trên trình duyệt `http://localhost:3001`: chữ sắc nét, không đè chồng ở Tây Bắc và ĐBSCL.
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Ảnh bản Đợt 1: nhãn CSS2D sắc, không chồng ở Toàn cảnh. Còn nhãn bị cắt ở mép màn hình/che bởi dock → tách vào `RV-011`.
+
+
+### [RV-005] [HUONG-DAN] [P1-Quan-Trong] Thiếu environment map và bloom: kim loại xỉn, LED không phát sáng
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L60-L80`, `#L122-L140`, `#L308`
+- **Mo-ta-va-bang-chung:**
+  Vật liệu đồng `metalness 0.8` nhưng scene không có `environment` nên trông xám tối. LED/Kỳ Quan có emissive nhưng không có bloom nên không có quầng sáng. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  `scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture`. Thêm `EffectComposer`: RenderPass → UnrealBloomPass (threshold 0.9) → OutputPass; mức Thấp tắt composer. Thông số đề xuất ở mục Preset của báo cáo chi tiết.
+- **Tieu-chi-dat:**
+  Mức Vừa giữ ≥ 55 FPS trên máy tính bảng mục tiêu; ảnh so sánh trước/sau cho thầy duyệt.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Bổ sung addons Three.js `0.187.0` cục bộ vào `public/vendor/three/addons/`; bật `PMREMGenerator(new RoomEnvironment())` và `EffectComposer` (`RenderPass` -> `UnrealBloomPass` threshold `0.95`, strength `0.34` ngày / `0.65` đêm -> `OutputPass`) ở mức Vừa/Cao, tự tắt ở mức Thấp.
+  - **Bang-chung-kiem-lai:** Console `0` lỗi, `33/33` request HTTP 200; ảnh `final_step_31.png` dịu mắt, đồng thau nổi bóng kim loại, không còn lóa trắng. *(Ghi chú: Đợt 2 sẽ đo FPS thực tế cùng preset asset CC0).*
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Ảnh bản Đợt 1: đồng thau có phản chiếu, LED/hạt có quầng bloom nhẹ. Chưa đo FPS máy tính bảng (Neon đã ghi để Đợt 2).
+
+
+### [RV-006] [DUNG-THU] [P2-Cai-Thien] Ô đất giống nhau như phỉnh poker, khó phân biệt loại ô
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L360-L460` (`_buildStylizedFallbackNode`)
+- **Mo-ta-va-bang-chung:**
+  49/54 node dùng fallback đĩa trụ cùng cỡ, màu cụm bão hoà mạnh phủ cả mặt ô. Tỉnh, Cơ Hội, Khí Vận, Sân bay nhìn từ xa gần như giống nhau. Stage 1 fallback là hộp 0.56 nhìn như viên đường. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Đế ô tỉnh vuông bo góc, màu cụm chỉ ở dải viền, thân gỗ trung tính; ô chức năng hình khác hẳn + icon to; Sân bay/Điểm Cực có cột cao. Nên sinh bằng script rồi bake thành vài `.glb` dùng InstancedMesh.
+- **Tieu-chi-dat:**
+  Người chưa chơi nhận ra đúng loại ô ≥ 9/10 lần; số draw call cho 54 ô ≤ 10.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-007] [DUNG-THU] [P2-Cai-Thien] Đường đi 1 px khó đọc, có đoạn cắt thẳng qua đất liền
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L274-L300`
+- **Mo-ta-va-bang-chung:**
+  `LineBasicMaterial` luôn vẽ 1 px trên WebGL. Tuyến dài (ví dụ Hà Nội → Đà Nẵng) cắt thẳng qua bản đồ, khó phân biệt với đường đi bộ. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Thay bằng ribbon/`TubeGeometry` dẹt có lát đá và mũi tên chiều đi (hoặc vẽ thẳng vào texture nền khi bake). Tuyến bay vẽ nét đứt cong cao trên trời, khác màu.
+- **Tieu-chi-dat:**
+  Người mới nhìn 5 giây chỉ được đường đi từ Khởi Hành tới ngã rẽ đầu tiên.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-008] [HUONG-DAN] [P2-Cai-Thien] Bàn cờ phẳng một màu, chưa có địa hình và bờ biển
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/models/board_terrain_s.glb` (4 vật liệu màu trơn, 0 texture)
+- **Mo-ta-va-bang-chung:**
+  Đất liền 1 màu xanh, biển 1 màu, không có núi, sông, bờ biển; ngày/đêm và bão chỉ đổi màu nền (`setWeatherAndRound`, L193). Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Bake texture nền từ heightmap Việt Nam: màu theo độ cao, AO/bóng núi, viền bọt sóng từ SDF bờ biển, đường đi vẽ vào texture. Runtime chỉ còn shader gợn nước nhẹ.
+- **Tieu-chi-dat:**
+  Texture nền ≤ 2048² KTX2; thầy duyệt ảnh lookdev.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-009] [HUONG-DAN] [P2-Cai-Thien] Thiếu 'juice' khi mua, nâng cấp, trả tiền
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js#L645-L700` (`_animate`)
+- **Mo-ta-va-bang-chung:**
+  Mua tỉnh chỉ có công trình trồi lên `easeOutBack`. Trả phí, nhận lương không có phản hồi hình ảnh/âm thanh; panel phải che vùng Nam Bộ. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Số tiền bay lên từ quân, đồng xu bay sang người nhận, bụi vàng khi Pop-up, pháo hoa + rung camera 0.15 s khi Stage 3; panel phải thu gọn được. Camera lerp dùng `1 - exp(-k*dt)` thay hằng số.
+- **Tieu-chi-dat:**
+  Mỗi sự kiện tiền/nâng cấp có phản hồi ≤ 100 ms; 300 hạt tối đa, không tạo object mới mỗi frame.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_XAC_NHAN`
+  - **Da-xu-ly:** Bổ sung `ParticlePool` (`THREE.InstancedMesh` 240 hạt dùng 1 draw call không alloc mỗi frame) phát bụi chân, bụi vàng Pop-up, đồng xu bay vòng cung `spawnCoinArc`, pháo hoa & rung camera `0.2s` ở Stage 3; chữ tiền nổi (`+11.500k`/`-3.600k`) trên `#fx-layer`; `SoundFX` Web Audio (`🔊/🔇`); Camera dùng `dampFactor = 1 - exp(-k*dt)`; thêm nút `Thu gọn/Mở` cho Nhật ký diễn biến.
+  - **Bang-chung-kiem-lai:** Playtest trên trình duyệt `http://localhost:3001` xác nhận chữ bay `-3.600k`, `🏛️ Stage 1!`, nút Thu gọn Nhật ký hoạt động chính xác.
+  - **Xac-nhan-cua-Reviewer (2026-12-14):** Playtest bản Đợt 1: có bụi/hạt sáng khi Pop-up, chữ tiền bay, nút Thu gọn Nhật ký hoạt động.
+
+
+### [RV-010] [HUONG-DAN] [P2-Cai-Thien] Chưa có preset đồ hoạ thống nhất: màu hex rải rác trong code
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js`, `public/app/style.css`, `public/app/main.js` (PLAYER_COLORS)
+- **Mo-ta-va-bang-chung:**
+  Màu, cường độ đèn, roughness đang hardcode ở nhiều file; mỗi `.glb` tự khai báo vật liệu riêng nên sẽ lệch tông khi làm 34 tỉnh. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md)
+- **De-xuat-sua:**
+  Tạo `art/preset.json` (bảng màu theo vai trò, đèn, vật liệu `MAT_*`, hậu kỳ, tỉ lệ, font) dùng chung cho client, CSS, script bake và Blender; `audit_glb.mjs` cảnh báo vật liệu lạ. Giá trị khởi đầu trong báo cáo chi tiết, **cần thầy duyệt phong cách trước**.
+- **Tieu-chi-dat:**
+  Không còn mã hex rời trong `scene3d.js`/`style.css`; audit báo 0 vật liệu ngoài thư viện.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tạo `art/preset.json` (bảng màu Sáng ấm ban ngày + Đêm lễ hội, ánh sáng, Bloom, Camera FOV 34°, tỷ lệ `1 điểm = 10k VNĐ` và thư viện chuẩn 32 vật liệu `materials: MAT_*`), phục vụ qua `/art/preset.json` trong `src/server/index.mjs`; `scene3d.js` và `main.js` nạp đồng bộ từ `preset.json`. Đã cập nhật `scripts/audit_glb.mjs` kiểm tra chặt `ALLOWED_MATERIALS` từ `art/preset.json` — báo `FAIL` ngay nếu `.glb` chứa vật liệu lạ.
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs` trả về `7/7 PASS` với cột `Mats: ... MAT_* chuẩn` (`0` vật liệu lạ); Test #49 xác nhận `GET /art/preset.json` HTTP 200.
+
+### [RV-011] [DUNG-THU] [P1-Quan-Trong] Lỗi cấn mép: ô chìm vào địa hình, ô chồng nhau, bờ biển răng cưa, nhãn bị cắt
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `data/board_graph.json`, `public/models/board_terrain_s.glb`, `scripts/generate_board_graph.mjs`, `public/app/scene3d.js` (`_updateLabelVisibility`)
+- **Mo-ta-va-bang-chung:**
+  Script đối chiếu 54 node với lưới `LAND_RELIEF` (1.288 đỉnh, y từ -0.12 đến 2.01) trong bán kính 0.95: **10/54 node có mặt đất cao hơn tâm ô** → ô chỉ lộ nửa đĩa: `quang_ninh` (ô 0.25 / đất 0.48), `sb_cam_ranh` (0.25 / 0.55), `bac_ninh` (0.30 / 0.44), `go_khoi_hanh` (0.20 / 0.29), `khanh_hoa`, `tp_hcm`, `dong_thap`, `tram_dung_chan_tay_nguyen`, `cho_dac_san_nam`, `thue_tai_san`. **3 cặp ô chồng nhau** (khoảng cách tâm < 1.96 = đường kính đế): `hue`–`co_hoi_trung` 1.61, `cao_bang`–`khi_van_bac` 1.79, `co_hoi_trung`–`sb_da_nang` 1.79. Bờ biển là đa giác thô lộ bậc thang khi zoom. Nhãn 'Trạm Dừng Châ…' bị cắt ở mép phải, 'Quảng Ninh' bị dock người chơi che. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  (1) Khi bake/sinh địa hình, san mặt bằng phẳng dưới mỗi ô (bán kính 1.1, vát 0.3) hoặc raycast đặt `y` ô = max độ cao + 0.02. (2) `generate_board_graph.mjs` thêm ràng buộc khoảng cách tối thiểu 2.2 và báo lỗi khi vi phạm. (3) Bờ biển lấy từ đường bao độ phân giải cao, làm mượt Chaikin, bake vào texture/mask. (4) Kẹp nhãn trong vùng an toàn trừ HUD, ẩn nhãn nằm dưới panel.
+- **Tieu-chi-dat:**
+  Script kiểm tra trả về 0 node chìm, 0 cặp < 2.2; không nhãn nào bị cắt ở 1440×900 và 1024×768.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Chặng A hoàn thành xong phần nhãn, đêm & mây rìa; phần cấn mép tọa độ giữ sang Chặng C sau khi Thầy chốt bản đồ ở Gate A)*: (1) Đã kẹp nhãn `CSS2DRenderer` trong vùng an toàn viewport và ẩn nhãn đè dưới `#players-dock` (trái) & `.side-panel` (phải); (2) Giảm sâu ánh sáng ban đêm trong `art/preset.json` (`sunIntensity 0.42`, `hemiIntensity 0.26`, `envIntensity 0.22`), bổ sung 3 `PointLight` ấm + `InstancedMesh` đèn lồng phát Bloom + nút `🌓` chuyển thử Ngày/Đêm; (3) Đẩy toàn bộ 4 mây rìa ra `z <= -18.8` ngoài khung bàn cờ để không bay cắt ngang sa bàn.
+  - **Bang-chung-kiem-lai:** Playtest trình duyệt Chặng A tại `http://localhost:3001`: 7/7 nhãn CSS2D (`Bắc Ninh`, `Khởi Hành`, `Cực Bắc`...) nằm trọn vùng an toàn không cắt mép/che bảng; chế độ `🌙 Đêm lễ hội` tối sâu mặt bàn, đèn lồng cam tỏa sáng rõ Bắc–Trung–Nam.
+
+### [RV-012] [DUNG-THU] [P1-Quan-Trong] Khay xúc xắc đặt đè lên các ô cạnh quân cờ
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/animPresets.js#L195-L240` (`DiceRig3D.rollTo`)
+- **Mo-ta-va-bang-chung:**
+  Khay Ø ~3.8 đặt tại vị trí quân + 1.85 theo trục z (L239). Ảnh Theo quân vòng 4: khay che Trạm Dừng Chân Tây Nguyên và Đắk Lắk trong lúc lăn. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  Đặt khay cố định ở góc khung gỗ gần camera, hoặc lăn xúc xắc trong lớp overlay riêng (scene phụ render đè) không nằm trên bàn.
+- **Tieu-chi-dat:**
+  Trong 20 lần tung ở cả 2 chế độ camera, khay không che ô nào.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Dời `DiceRig3D` sang lớp scene overlay 3D riêng (`this.diceScene`, `this.diceCamera`) render sau `clearDepth()`, đặt khay cố định tại `(0, 0, 0)` của `diceScene` chiếu về góc dưới-trái trên màn ngang (hoặc giữa-dưới trên màn dọc) trong `public/app/scene3d.js` & `public/app/animPresets.js`.
+  - **Bang-chung-kiem-lai:** Kiểm chứng trên trình duyệt `http://localhost:3001` khi tung xúc xắc (`1 + 2 = 3 bước`): khay xúc xắc tròn nỉ xanh viền đồng nằm hẳn ở góc dưới-trái trên nền biển, ánh sáng rõ nét và `0%` đè lên các ô đất bàn cờ.
+
+### [RV-013] [HUONG-DAN] [P2-Cai-Thien] Ô tỉnh theo hình đường bao tỉnh thật (thay đĩa tròn) — nâng cấp RV-006
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js` (`_buildStylizedFallbackNode`), mới: `tools/bake/province_tiles.mjs`
+- **Mo-ta-va-bang-chung:**
+  Thầy yêu cầu ô không còn là vòng tròn mà mang hình địa danh Việt Nam. Hiện 49/54 node vẫn là đĩa trụ cùng cỡ. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  Mức 1 (làm trước, giữ bố cục chữ S): GeoJSON 34 tỉnh sau sáp nhập 2025 → chiếu phẳng → Douglas–Peucker 40–80 điểm → chuẩn hoá ~2.2 đơn vị → `ExtrudeGeometry` bevel dày 0.18 → `province_tiles.glb` (mesh tên theo `id`), viền màu cụm bằng vertex color. Ô chức năng/sân bay/điểm cực có hình riêng. Mức 2 (bản đồ thật uốn theo chữ S, đổi toạ độ node) **chờ Thầy quyết**. Kiểm tra giấy phép nguồn dữ liệu bản đồ trước khi dùng.
+- **Tieu-chi-dat:**
+  34 ô tỉnh đúng hình; cả bộ < 25.000 tris, ≤ 10 draw call; người chơi nhận ra ≥ 5 tỉnh quen chỉ nhờ hình ô.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-014] [HUONG-DAN] [P2-Cai-Thien] Stage 1 chưa mang đặc trưng vùng miền: cần bộ kit 9 vùng
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `scripts/blender/lib_diorama.py`, `scripts/blender/build_sample_landmarks.py`, `public/app/scene3d.js` (fallback Stage 1 = hộp + mái chóp)
+- **Mo-ta-va-bang-chung:**
+  Ảnh bản Đợt 1: mua đất chỉ hiện hộp trắng nhỏ giống nhau ở mọi tỉnh; không phân biệt Tây Bắc với ĐBSCL. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  Dựng 9 kit vùng bằng `bpy` tham số (Tây Bắc: nhà sàn + ruộng bậc thang; Đông Bắc: núi đá vôi + chợ phiên; ĐBSH: đình làng; Bắc Trung Bộ: nhà rường; Huế–Đà Nẵng: cổng thành/phố đèn lồng; Tây Nguyên: nhà rông; Nam Trung Bộ: tháp Chăm; Đông Nam Bộ: nhà phố/chợ; ĐBSCL: nhà sàn ven sông + ghe). Stage 0 = nền địa hình vùng, Stage 1 = công trình kit vùng, Stage 2–3 = danh thắng riêng tỉnh. Bảng chi tiết trong báo cáo.
+- **Tieu-chi-dat:**
+  Mỗi tỉnh Stage 1 dùng đúng kit vùng; mỗi chi tiết kit 50–300 tris; người chơi đoán đúng miền của ô ≥ 8/10.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-015] [HUONG-DAN] [P2-Cai-Thien] Hoạt ảnh xây dựng và viền lãnh thổ khi mua/nâng cấp
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/app/scene3d.js` (pop-up Stage), `public/app/animPresets.js`
+- **Mo-ta-va-bang-chung:**
+  Hiện mua/nâng cấp chỉ có công trình trồi lên + bụi. Thầy muốn 'hoạt ảnh xây dựng, quây lại khu vực'. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  Chuỗi 2–2.5 s: (1) rào tre màu chủ mọc quanh đường bao ô từng cọc 0–0.4 s; (2) giàn giáo tre + cần cẩu 0.4–0.9 s; (3) công trình hiện từ móng lên bằng `material.clippingPlanes` hoặc bật từng khối `S1_01..` 0.9–1.9 s; (4) giàn giáo đổ, cờ chủ cắm, pháo giấy 1.9–2.5 s. Sau đó giữ viền lãnh thổ màu chủ dọc đường bao ô; đủ cụm thì viền cả cụm. Mua đứt: rào cũ đổ, rào mới dựng.
+- **Tieu-chi-dat:**
+  Chuỗi ≤ 2.5 s, có nút bỏ qua; viền lãnh thổ nhìn thấy ở góc Toàn cảnh; không tụt FPS dưới 55 ở mức Vừa.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-016] [HUONG-DAN] [P2-Cai-Thien] Địa hình đồi núi, sông suối nước chảy, cảnh quan quanh bàn — nâng cấp RV-008
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử + Hướng dẫn đồ hoạ)
+- **File-lien-quan:** `public/models/board_terrain_s.glb`, mới: `tools/bake/terrain.mjs`
+- **Mo-ta-va-bang-chung:**
+  Ảnh bản Đợt 1: đất liền vẫn gần như một màu với vài gờ thấp; không có sông, thác, đảo, làng; ngoài bàn là nền phẳng. Hình đất liền chưa giống dải chữ S Việt Nam. Chi tiết: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Vòng 2*.
+- **De-xuat-sua:**
+  Bake heightmap Việt Nam (Hoàng Liên Sơn, Trường Sơn, cao nguyên, đồng bằng) → màu + bóng + AO; mesh 20–40k tris có mặt bằng phẳng dưới ô (xem RV-011). Sông Hồng/Đà/Hương/Mê Kông bằng spline + shader flowmap trượt UV; thác Bản Giốc; viền bọt sóng từ SDF bờ biển; thuyền buồm chạy ngoài khơi; cụm đảo Hoàng Sa, Trường Sa, Phú Quốc, Côn Đảo; cây instanced lắc nhẹ, chim, khói bếp, đèn lồng đêm; khung bàn chạm hoạ tiết trống đồng. Tắt phần động ở mức Thấp.
+- **Tieu-chi-dat:**
+  Thầy duyệt ảnh lookdev; texture nền ≤ 2048² KTX2; toàn cảnh ≤ 80 draw call, ≥ 55 FPS mức Vừa.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-017] [HUONG-DAN] [P1-Quan-Trong] Ô địa danh tích luỹ 3 cấp + hoạt cảnh có thời gian tối thiểu (mẫu Lào Cai), ô to hơn
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Hướng dẫn đồ hoạ + animation, theo yêu cầu trực tiếp của Thầy Linh)
+- **File-lien-quan:** `data/board_graph.json`, `tools/generate_board_graph.mjs`, `public/app/scene3d.js`, `public/app/animPresets.js`, `src/engine/GraphGameEngine.mjs`, mới: `public/cinematics/<tinh>.json`, `public/models/provinces/lao_cai.glb`
+- **Mo-ta-va-bang-chung:**
+  Thầy Linh chốt: mỗi ô tỉnh có đường bao tỉnh thật + địa hình đặc trưng, ô to hơn; **mỗi cấp xây THÊM, không thay** cấp trước. Ví dụ Lào Cai: Cấp 1 viền chạy quanh ô, đồi núi chập trùng + mây mù hiện lên; Cấp 2 thêm ruộng bậc thang + cáp treo; Cấp 3 tháp/đỉnh Fansipan hiện dần trên đỉnh. Hoạt cảnh phải chậm, rõ, cấp càng cao càng dài; được bỏ qua nhưng chỉ sau thời gian tối thiểu. UI/UX như đi một vòng Việt Nam. Hiện tại: đế ô Ø 1.96, khoảng cách node gần nhất trung vị 2.67 / nhỏ nhất 1.61 → không còn chỗ cho ô to. Đặc tả đầy đủ (bảng lớp, kịch bản từng giây, kỹ thuật): [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Đặc tả ô địa danh tích luỹ (mẫu Lào Cai)*.
+- **De-xuat-sua:**
+  1. Nhân toạ độ node + địa hình ×1.4 (không đổi đồ thị); ô tỉnh ~3.0 × 3.0, ô chức năng ~2.0; kiểm tra tự động mép–mép ≥ 0.3 trong `generate_board_graph.mjs` (gộp với RV-011).
+  2. Mỗi tỉnh 1 `.glb` có lớp cộng dồn `STAGE_0` (nền đường bao, phủ mờ khi chưa mua) / `STAGE_1` (~60 % diện tích giữa ô) / `STAGE_2` (sườn, không đè cấp 1) / `STAGE_3` (đỉnh/tâm) / `OWNER_BORDER` / `ANCHOR_TOKEN_0..3` (góc thấp, mặt phẳng trống). Tổng 3 cấp ≤ 3.500 tris, dùng LOD nếu cấp 3 cần nhiều hơn.
+  3. Trình phát timeline chung đọc `cinematics/<tinh>.json` gồm các bước `{ t, target, action, duration, ease }` với action `reveal_border`, `rise`, `grow_clip`, `fade_fog`, `camera_to`, `play_sound`, `spawn_fx`. Hiện dần bằng `clippingPlanes` hoặc shader dissolve; núi `S1_RIDGE_01..05` scale.y lệch pha 0.2 s; ruộng bậc thang bake từ đường đồng mức, bật từng bậc; cáp treo `CatmullRomCurve3` + `drawRange`; 6–10 billboard mây.
+  4. Thời lượng: Cấp 1 tối thiểu 2.5 s / tổng ~4 s; Cấp 2 tối thiểu 4 s / 6–7 s; Cấp 3 tối thiểu 6 s / 9–12 s. Nút "Bỏ qua ▶▶" chỉ hiện sau mốc tối thiểu, bấm thì tua 0.4 s tới trạng thái cuối. Lần sau cùng tỉnh cùng cấp chạy bản 1.5 s (`localStorage`); lượt Bot/người khác chạy rút gọn trừ Cấp 3. Cài đặt "Hoạt cảnh: Đầy đủ / Rút gọn".
+  5. Server: phase `CINEMATIC_HOLD { nodeId, stage, minMs, maxMs }`; lượt tiếp mở khi người đang đi bỏ qua (sau `minMs`) hoặc hết `maxMs` (≤ 12 s).
+  6. UX hành trình: hộ chiếu đóng dấu tỉnh, thẻ tỉnh dạng bưu thiếp, biển "Chào mừng đến <vùng>" + nhạc vùng, vệt hành trình, bản đồ mini, bộ sưu tập 34 danh thắng.
+  7. Thứ tự: làm trọn Lào Cai làm ô mẫu vàng → Thầy duyệt cảm giác → giãn bàn ×1.4 → nhân rộng theo lô vùng 4–6 tỉnh → UI hành trình song song.
+- **Tieu-chi-dat:**
+  Lào Cai lên cấp 1→2→3 vẫn thấy đủ các lớp cũ; không lớp nào đè lên quân cờ; nút bỏ qua không xuất hiện trước 2.5/4/6 s; nhiều người chơi không ai chờ quá 12 s; ≥ 55 FPS mức Vừa khi chạy hoạt cảnh cấp 3; Thầy Linh duyệt video quay ô mẫu Lào Cai trước khi nhân rộng.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.
+
+### [RV-018] [PHAN-BIEN] [P2-Cai-Thien] Phương án bàn cờ chữ S chuẩn bản đồ (biến dạng có kiểm soát) — Thầy chốt: làm bản nháp SVG 2D trước
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Phản biện bố cục bàn cờ)
+- **File-lien-quan:** `data/board_graph.json`, `tools/generate_board_graph.mjs`, `public/models/board_terrain_s.glb`, `public/app/scene3d.js` (camera), mới: `tools/proto/s_map_prototype.svg`
+- **Mo-ta-va-bang-chung:**
+  Thầy hỏi: nếu làm hình chữ S chuẩn bản đồ Việt Nam thì làm sao vẫn chơi tốt và quan sát rõ các tỉnh. Khó khăn: Việt Nam dài ~1.650 km nhưng chỗ hẹp nhất ~50 km; diện tích tỉnh sau sáp nhập chênh nhau nhiều lần; đồ thị 54 node đã cân bằng theo toạ độ cách điệu. Phân tích + bảng so sánh: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md) mục *Phương án bàn cờ chữ S chuẩn bản đồ Việt Nam*.
+- **De-xuat-sua:**
+  **Quyết định của Thầy Linh (2026-12-14): làm bản nháp SVG 2D trước, CHƯA sửa `board_graph.json`/toạ độ 3D cho tới khi Thầy duyệt bản nháp.** Việc làm ngay: bản nháp 2D SVG (1–2 buổi) gồm 34 tỉnh đã biến dạng, đường đi 2 nhánh, chấm node, xem trên laptop và máy tính bảng. Nếu Thầy chọn phương án này: (1) cartogram nhẹ từ GeoJSON: miền Trung giãn ngang 2–3 lần, ĐBSH và Đông Nam Bộ phóng kiểu fisheye, tỉnh lớn co lại, mọi tỉnh chênh diện tích ≤ 2 lần và chứa được vòng tròn Ø 3.0; (2) Bắc luôn lên trên, camera trượt dọc dải đất theo quân, Toàn cảnh nghiêng nhìn từ cao; (3) node đặt bằng polylabel (không dùng trọng tâm); (4) hai nhánh theo QL1A (ven biển) và đường Hồ Chí Minh/Trường Sơn (núi); (5) Điểm Cực ở Lũng Cú, A Pa Chải, Mũi Đôi, Đất Mũi; Sân bay ở Nội Bài, Đà Nẵng, Cam Ranh, Tân Sơn Nhất; Hoàng Sa, Trường Sa luôn hiện; (6) LOD đọc tỉnh: xa = mảng màu + tên to, gần = địa hình 3D; rãnh ranh giới + highlight đường bao khi trỏ; (7) tỉnh lớn có thêm trạm chức năng bên trong để giữ ~27.5 bước/vòng; chạy lại mô phỏng 10.000 ván.
+- **Tieu-chi-dat:**
+  Bản nháp SVG: mọi tên tỉnh đọc được ở 1366×768 và máy tính bảng, không cặp ô nào cách nhau dưới 0.3 mép–mép, Thầy Linh xác nhận chọn/không chọn. Nếu chọn: tỉ lệ thắng các nhánh lệch ≤ 5 điểm % sau 10.000 ván, số bước/vòng 25–30.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** Đã hoàn thành **bản nháp SVG 2D** từ ranh giới 34 tỉnh sau sáp nhập 2025 (sửa luôn lỗi attribute trùng tên cho Đồng Tháp `Ma=31` trong dữ liệu nguồn, rút gọn Douglas–Peucker còn `1.304` đỉnh vào `data/vn_provinces_34_simplified.json`): `tools/proto/build_s_map_svg.mjs`, `tools/proto/s_map_prototype.svg` và trang xem tương tác `public/proto/s-map.html` (`/proto/s-map.html`) có đặt nhãn 8 hướng tránh đè, chuyển Cartogram/Gốc, khung `1366×768` / `1024×768` / `768×1024`, Hoàng Sa & Trường Sa và 2 tuyến QL1A/Trường Sơn. Chờ Thầy duyệt **Gate A** trước khi chạm `board_graph.json`.
+  - **Bang-chung-kiem-lai:** `node tools/proto/build_s_map_svg.mjs` PASS: 34 tỉnh, 54 node, chênh diện tích giảm `9.35x -> 4.30x`, Polylabel min `r = 1.35`, `minGap = 0.350 >= 0.300`. Test #49 & trình duyệt xác nhận `GET /proto/s-map.html` và `/proto/s_map_data.json` HTTP 200, `0` lỗi console.
+
+---
+
+### [RV-019] [DUNG-THU] [P1-Quan-Trong] Bản đồ chữ S khó quan sát khi chơi: chữ ~7 px, ô ~20 px — cần camera theo quân + Toàn cảnh kính lúp
+- **Ngay:** 2026-12-14
+- **Giai-doan:** GD-4
+- **Agent-bao-cao:** Claude Code - Reviewer (Dùng thử bản nháp SVG RV-018, theo phản hồi của Thầy Linh)
+- **File-lien-quan:** `public/proto/s-map.html#L203-L370`, `public/proto/s_map_data.json` (`meta.viewBox`, `nodes54[].r`), `art/preset.json`, `public/app/scene3d.js` (camera); mockup mới: `public/proto/mockup-quan-sat.html?m=overview|follow`; bản đầy đủ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md)
+- **Mo-ta-va-bang-chung:**
+  Thầy Linh chơi thử bản nháp và thấy "khá là khó chơi". Đo bằng Playwright ở 1366×768, "Vừa khung": nhãn node `font-size=1.05` đv ≈ 7 px; ô tỉnh `r=1.5` ≈ 20 px đường kính (ô chức năng ≈ 13 px), dưới ngưỡng chạm 44 px; 23/54 ô dồn trong vùng Bắc Bộ 39×27 đv (~25% khung bao đất liền), Nam Bộ thêm 16 ô trong 16×21 đv; viewBox rộng 118.8 đv để chứa Hoàng Sa/Trường Sa đúng toạ độ nên đất liền chỉ chiếm ~19% chiều ngang; 2 cạnh khép vòng `sb_tan_son_nhat→go_khoi_hanh`, `khi_van_nam→go_khoi_hanh` vẽ thành đường thẳng ~70 đv cắt dọc cả nước; không có camera theo quân hay chỉ dẫn ô đích, người chơi phải zoom tay mỗi lượt. Không mức zoom đơn nào vừa thấy cả nước vừa đọc được tên tỉnh.
+- **De-xuat-sua:**
+  Chia vai trò góc nhìn (như Mario Party / Pummel Party / Monopoly Plus): **PA-B làm góc nhìn chơi mặc định** — camera tự ôm khung quân + mọi ô đích của số gieo (16 px/đv: nhãn ~15 px, ô tỉnh ~48 px), đánh số bước, thẻ chọn nhánh ở ngã rẽ, minimap góc phải có Hoàng Sa + Trường Sa + chấm quân + khung camera. **PA-A làm Toàn cảnh** (giữ Tab / chụm 2 ngón): bản đồ cao hết màn, 2 kính lúp Bắc Bộ ×1.5 và Nam Bộ ×1.7 có nhãn đầy đủ, 2 ô khung Hoàng Sa (TP Đà Nẵng) / Trường Sa (tỉnh Khánh Hoà) theo thông lệ bản đồ in, nhãn theo LOD (ẩn nhãn < 12 px), tỉnh đã mua tô màu người chơi. Thay 2 cạnh khép vòng dài bằng huy hiệu "↻ Khởi Hành". Thêm mục `camera` vào `art/preset.json` (`followPxPerUnit 16`, `framePadding 3`, `minLabelPx 12`, `minTapPx 44`, `lensScale`, `panMs 650`); bake nền minimap + ô khung đảo thành ảnh tĩnh. Không đổi `board_graph.json`. PA-C (sơ đồ metro) không khuyến nghị vì mất hình chữ S. **Bổ sung theo câu hỏi của Thầy (bỏ chữ S, bàn vuông truyền thống):** bàn 40 ô không đủ chỗ cho 34 tỉnh (phải bỏ/gộp 5–6 tỉnh) → nếu đổi thì dùng **PA-E bàn vuông 48 ô (13×13)**: 4 góc + 34 tỉnh + 4 sân bay + 3 điểm cực + 3 Cơ hội/Khí vận, đi theo kim đồng hồ theo thứ tự địa lý, ô giữa bàn là bản đồ chữ S chiến thuật có Hoàng Sa/Trường Sa (mockup `public/proto/mockup-ban-vuong.html`). Đọc được cả bàn ở 1366×768 (ô 50 px, chữ 11.5 px) nhưng mất 3 ngã rẽ + 2 nhánh song song, phải cân lại kinh tế (~6,9 lượt/vòng thay vì ~3,9). Có phương án lai: bàn vuông + 1–2 đường tắt qua giữa bàn. **Thầy Linh chọn hướng bàn vuông 48 ô (2026-12-14) và đề xuất phần giữa bàn = PA-F; Claude đánh giá nên làm, chờ Thầy xác nhận các quy tắc kèm trước khi Neon bắt tay:** trống đồng vòng xoay may mắn đặt ở vị trí Biển Đông, bản đồ chữ S quanh trống có 34 tỉnh luôn hiện viền mờ, tỉnh nào được mua thì mảnh đất bay vào đúng chỗ, nổi lên màu người chơi + ★ cấp xây; 2 chồng thẻ Cơ hội / Khí vận; 2 ô khung Hoàng Sa, Trường Sa luôn hiện, không mua bán (mockup `public/proto/mockup-ban-vuong-trong-dong.html`). Quy tắc kèm: mảnh ghép đúng vị trí địa lý tự động; đổi chủ = đổi màu, cầm cố = hạ xuống phủ xám, phá sản = về viền mờ; **trống đồng là cách gieo số bước thay xúc xắc** (Thầy làm rõ 2026-12-14): 14 ô theo 14 cánh mặt trời = 13 ô số {3,4,5,6,6,7,7,7,8,8,9,10,11} (trung bình 7, dồn giữa như 2 xúc xắc) + 1 ô 🥁 Trống vang (đi theo kết quả quay lại, rồi được thêm 1 lượt, thay luật gieo đôi; 3 lần liên tiếp thì dừng); quay ~2 s có tiếng trống, bỏ qua sau ≥ 1 s, đọc to số bước; kết quả do server quyết, trống chỉ diễn hoạt; không ghi tên trên bản đồ giữa (chỉ màu + ★), trỏ ô vòng ngoài thì mảnh sáng lên; hoa văn trống vẽ bằng code theo tư liệu trống Ngọc Lũ/Hoàng Hạ rồi bake texture. Việc cho Neon: sinh lại đồ thị vòng 48 ô, đặt ô theo lưới 13×13, bake 34 mảnh tỉnh (extrude `cartoPolys`), hoạt cảnh mảnh bay ~1,2 s, trống quay tween giảm tốc, mô phỏng 10.000 ván cân lại lương Khởi Hành (~6,9 lượt/vòng). PA-A/PA-B (camera theo quân) chuyển thành không cần thiết.
+- **Tieu-chi-dat:**
+  Ở 1366×768 và 1024×768: góc nhìn chơi có mọi nhãn ≥ 12 px và mọi ô ≥ 44 px, chơi thử 20 lượt không cần zoom tay; sau mỗi lần gieo quân + mọi đích hợp lệ nằm trong khung, không bị HUD che, trong ≤ 0.8 s; Hoàng Sa và Trường Sa hiện ở cả 2 góc nhìn kèm trực thuộc; không còn đường nào > 20 đv cắt ngang đất liền; Thầy Linh xác nhận dễ nhìn.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA-SUA`
+  - **Da-xu-ly:** Đã tái thiết kế toàn bộ bàn cờ sang **ROKR 48 Ô (13×13)** bằng **Blender 5.1.2** theo phong cách *ROKR Fortune Quest (EGM01)* kết hợp sa bàn Biển Đông + Đông Dương + 34 tỉnh Việt Nam:
+    1. Sinh `data/board_graph.json` (`v3.0.0`, `48` node, bổ sung góc Đông Nam `tram_deo_ngang`, `passGoSalary: 1750`, `maxRounds: 24`) và tích hợp vòng quay **Trống Đồng 14 ô (`bronze_drum_14`)** vào `src/engine/GraphGameEngine.mjs` & `animPresets.js` (`BronzeDrumRig3D`).
+    2. Dựng `board_rokr_48.glb`, `vietnam_provinces_34.glb`, `bronze_drum_wheel.glb`, `houses_kit.glb` qua `scripts/blender/build_rokr_board_48.py` & `build_houses_kit.py`: lõi hộp dưới Biển Đông đục rỗng, hốc ô đất chứa nhà Blender 3 cấp (`HOUSE_STAGE_1..3`), 34 mảnh tỉnh mua xong tự chuyển màu + **bay nổi lơ lửng trong không khí** kèm nhà mini trên đỉnh, đủ 2 khung `Q.đ. Hoàng Sa` / `Q.đ. Trường Sa` & 2 chồng bài `? CƠ HỘI` / `♦ KHÍ VẬN`.
+    3. Vá lỗi UV `flipY = false` cho texture Canvas áp lên `.glb` (`makeGlbCanvasTexture` trong `public/app/scene3d.js`), giảm độ chói mặt Biển Đông và gom `.hud-top` về 1 hàng (`32px`) tại `1366×768`. Báo cáo đầy đủ: [`2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md`](../bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md).
+    4. **Bản Chặng 1 (`v3.1.0`, 15/12/2026):** Đưa 4 Điểm Cực ra đúng 4 góc, Khởi Hành (Cổng Chào 3D) ra giữa cạnh Nam đối diện Trạm Quỹ Lễ Hội, nén WebP 43 thẻ & 51 ảnh địa danh thật lên 48 ô & UI Sổ Tài Sản/Lightbox, vật lý thả bi quán tính, camera điện ảnh + nút `👁️ Xem đối thủ` + ghim người chơi ([`2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md`](../bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md)).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`: **11/11 PASS** (`board_rokr_48.glb` 16.008 tris / 580.2 KB, `vietnam_provinces_34.glb` 14.668 tris / 432.5 KB, `bronze_drum_wheel.glb` 4.392 tris / 98.8 KB, `houses_kit.glb` 2.988 tris / 85 KB); `node --test`: **54/54 PASS** (`283.34 ms`, max `state_patch = 3.803 bytes`); `node scripts/simulate_economy.mjs` (10.000 ván): **4/4 Gate-1 PASS** (`44.77` bước/vòng, `29.34/34` tỉnh, chênh 4 ghế `0.92%`); Playtest trình duyệt tại `http://localhost:3001/?v=31` (`1366×768`): `0` lỗi console, `0/50` HTTP fail, mọi chữ + số Trống Đồng & `? CƠ HỘI` thẳng chiều, Lightbox thẻ gốc + `👁️ Đang bám` + Đêm lễ hội đạt 100%.

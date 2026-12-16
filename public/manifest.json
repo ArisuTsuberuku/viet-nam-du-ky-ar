@@ -1,0 +1,10 @@
+{
+  "name": "Monopoly Việt 3D — Sa Bàn Đa Nhánh Chữ S",
+  "short_name": "Monopoly Việt 3D",
+  "description": "Cờ Tỷ Phú 3D Bản Sắc Việt Nam trên Sa Bàn Đa Nhánh Chữ S",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#090d16",
+  "theme_color": "#f59e0b"
+}

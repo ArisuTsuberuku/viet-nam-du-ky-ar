@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: monopoly-viet-3d
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node src/server/index.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,450 @@
+{
+  "project_label": "Monopoly Việt 3D (Sa Bàn Đa Nhánh Chữ S)",
+  "subdir": "30-projects/20-Monopoly-Viet-3D",
+  "common_related": [
+    "00-Home",
+    "MOC-Du-An-EdTech-va-Phan-Mem",
+    "Monopoly-Viet-Tien-Trinh",
+    "Monopoly-Viet-01-Lo-Trinh"
+  ],
+  "notes": [
+    {
+      "src": "TIEN_TRINH.md",
+      "note": "Monopoly-Viet-Tien-Trinh",
+      "title": "Monopoly Việt 3D — Nhật ký tiến trình & Báo cáo liên tục",
+      "aliases": [
+        "Monopoly Việt TIEN_TRINH",
+        "tien trinh monopoly viet 3d"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/tien-do",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-Phan-Cong-AGENTS",
+        "Monopoly-Viet-Bao-Cao-2026-12-14-Khoi-Tao-Harness",
+        "Monopoly-Viet-Bao-Cao-GD1-Do-Thi-Va-Can-Bang",
+        "Monopoly-Viet-Bao-Cao-GD2-Graph-Engine-Va-Socket",
+        "Monopoly-Viet-Bao-Cao-GD3-GD4-Blender-Va-Ban-Choi-Thu-Web",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Tong-Quan-Va-Quy-Tac",
+        "Monopoly-Viet-Bao-Cao-2026-12-15-Chang1-ROKR-48-Va-UI",
+        "Monopoly-Viet-Bao-Cao-2026-12-15-Hieu-Ung-Va-UI-UX-Monopoly",
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4"
+      ]
+    },
+    {
+      "src": "docs/01-lo-trinh-phat-trien-game.md",
+      "note": "Monopoly-Viet-01-Lo-Trinh",
+      "title": "Monopoly Việt 3D — Lộ trình phát triển 8 giai đoạn (GĐ-0 → GĐ-7)",
+      "aliases": [
+        "lo trinh monopoly viet 3d",
+        "01-lo-trinh-phat-trien-game"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/ke-hoach",
+        "linh-vuc/phan-mem",
+        "cong-nghe/react-three-fiber",
+        "cong-nghe/blender"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-04-Cong-Cu-Va-Repo-AI"
+      ]
+    },
+    {
+      "src": "docs/02-dac-ta-gameplay-sa-ban-chu-s.md",
+      "note": "Monopoly-Viet-02-Dac-Ta-Gameplay",
+      "title": "Monopoly Việt 3D — Đặc tả Gameplay Sa bàn Đa nhánh Chữ S (Phương án 1)",
+      "aliases": [
+        "dac ta gameplay monopoly viet",
+        "02-dac-ta-gameplay-sa-ban-chu-s"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/dac-ta",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender"
+      ]
+    },
+    {
+      "src": "docs/03-quy-chuan-3d-blender-webgl.md",
+      "note": "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+      "title": "Monopoly Việt 3D — Quy chuẩn kỹ thuật 3D Blender → WebGL (Smooth Diorama 60 FPS)",
+      "aliases": [
+        "quy chuan blender monopoly viet",
+        "03-quy-chuan-3d-blender-webgl"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/dac-ta",
+        "linh-vuc/phan-mem",
+        "cong-nghe/blender",
+        "cong-nghe/threejs"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-04-Cong-Cu-Va-Repo-AI"
+      ]
+    },
+    {
+      "src": "docs/04-cong-cu-va-repo-ai-game-dev.md",
+      "note": "Monopoly-Viet-04-Cong-Cu-Va-Repo-AI",
+      "title": "Monopoly Việt 3D — Kho công cụ, MCP & Repo AI Agent làm game 3D tối ưu nhất",
+      "aliases": [
+        "repo ai lam game 3d",
+        "04-cong-cu-va-repo-ai-game-dev"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/ai-agent",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-Phan-Cong-AGENTS",
+        "Monopoly-Viet-Quy-Tac-CLAUDE"
+      ]
+    },
+    {
+      "src": "AGENTS.md",
+      "note": "Monopoly-Viet-Phan-Cong-AGENTS",
+      "title": "Monopoly Việt 3D — Điều phối Đa Agent & Markdown Harness (AGENTS.md)",
+      "aliases": [
+        "Monopoly Việt AGENTS.md"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/quy-tac",
+        "linh-vuc/phan-mem",
+        "linh-vuc/ai-agent"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-Quy-Tac-CLAUDE",
+        "monopoly-viet-harness-rules"
+      ]
+    },
+    {
+      "src": "CLAUDE.md",
+      "note": "Monopoly-Viet-Quy-Tac-CLAUDE",
+      "title": "Monopoly Việt 3D — Quy tắc kỹ thuật cốt lõi (CLAUDE.md)",
+      "aliases": [
+        "Monopoly Việt CLAUDE.md"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/quy-tac",
+        "linh-vuc/phan-mem",
+        "cong-nghe/react-three-fiber",
+        "cong-nghe/blender"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-Phan-Cong-AGENTS",
+        "monopoly-viet-harness-rules"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-14-khoi-tao-kien-truc-va-harness.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-14-Khoi-Tao-Harness",
+      "title": "Monopoly Việt 3D — Báo cáo khởi tạo kiến trúc Sa bàn Chữ S & Bộ Harness (14/12/2026)",
+      "aliases": [
+        "2026-12-14-khoi-tao-kien-truc-va-harness"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "linh-vuc/ai-agent",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-04-Cong-Cu-Va-Repo-AI"
+      ]
+    },
+    {
+      "src": "docs/review-va-phan-bien/00-HUONG-DAN-VA-CU-PHAP-MAU.md",
+      "note": "Monopoly-Viet-Huong-Dan-Review-Va-Phan-Bien",
+      "title": "Monopoly Việt 3D — Hướng dẫn & Cú pháp mẫu cho Reviewer / Tester / Phản biện / Dùng thử",
+      "aliases": [
+        "00-HUONG-DAN-VA-CU-PHAP-MAU",
+        "cu phap mau review monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/ai-agent",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-Phan-Cong-AGENTS",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/review-va-phan-bien/BAO-CAO-TONG-HOP-DE-NEON-SUA.md",
+      "note": "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+      "title": "Monopoly Việt 3D — Sổ cái Báo cáo Tổng hợp để Agent Neon sửa",
+      "aliases": [
+        "BAO-CAO-TONG-HOP-DE-NEON-SUA",
+        "bao cao tong hop de neon sua"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/ai-agent",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-Huong-Dan-Review-Va-Phan-Bien",
+        "Monopoly-Viet-Bao-Cao-GD1-Do-Thi-Va-Can-Bang",
+        "Monopoly-Viet-Phan-Cong-AGENTS",
+        "Monopoly-Viet-Review-Do-Hoa-2026-12-14"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-14-gd1-do-thi-va-can-bang-kinh-te.md",
+      "note": "Monopoly-Viet-Bao-Cao-GD1-Do-Thi-Va-Can-Bang",
+      "title": "Monopoly Việt 3D — Báo cáo GĐ-1: Đồ thị 48 Node & Cân bằng Kinh tế 10.000 ván",
+      "aliases": [
+        "2026-12-14-gd1-do-thi-va-can-bang-kinh-te",
+        "bao cao gd1 monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Huong-Dan-Review-Va-Phan-Bien"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-14-gd2-graph-engine-va-socket-server.md",
+      "note": "Monopoly-Viet-Bao-Cao-GD2-Graph-Engine-Va-Socket",
+      "title": "Monopoly Việt 3D — Báo cáo GĐ-2: Sa bàn 54 Node, Graph Engine & Socket Server",
+      "aliases": [
+        "2026-12-14-gd2-graph-engine-va-socket-server",
+        "bao cao gd2 monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-Bao-Cao-GD1-Do-Thi-Va-Can-Bang",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Huong-Dan-Review-Va-Phan-Bien"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-14-gd3-gd4-blender-3d-va-ban-choi-thu-web.md",
+      "note": "Monopoly-Viet-Bao-Cao-GD3-GD4-Blender-Va-Ban-Choi-Thu-Web",
+      "title": "Monopoly Việt 3D — Báo cáo GĐ-3 & GĐ-4: Pipeline Blender 3D & Bản Chơi Thử Web 3D",
+      "aliases": [
+        "2026-12-14-gd3-gd4-blender-3d-va-ban-choi-thu-web",
+        "bao cao gd3 gd4 monopoly viet",
+        "ban choi thu web 3d monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-Bao-Cao-GD2-Graph-Engine-Va-Socket",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/review-va-phan-bien/2026-12-14-claude-review-do-hoa.md",
+      "note": "Monopoly-Viet-Review-Do-Hoa-2026-12-14",
+      "title": "Monopoly Việt 3D — Review đồ hoạ, animation & UI (Claude Code, 2026-12-14)",
+      "aliases": [
+        "review do hoa monopoly viet",
+        "2026-12-14-claude-review-do-hoa"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/ai-agent",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/review-va-phan-bien/2026-12-14-claude-review-quan-sat-ban-do.md",
+      "note": "Monopoly-Viet-Review-Quan-Sat-Ban-Do-2026-12-14",
+      "title": "Monopoly Việt 3D — Review cách quan sát bản đồ chữ S khi chơi (RV-019, Claude Code)",
+      "aliases": [
+        "review quan sat ban do monopoly viet",
+        "2026-12-14-claude-review-quan-sat-ban-do"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Review-Do-Hoa-2026-12-14",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-14-Ban-Co-ROKR-48-O-Blender",
+      "title": "Monopoly Việt 3D — Báo cáo Bàn cờ ROKR 48 ô (Blender 5.1.2), Trống Đồng 14 ô & Sa bàn 34 tỉnh nổi lơ lửng",
+      "aliases": [
+        "2026-12-14-ban-co-rokr-48-o-blender-va-sa-ban-lo-lung",
+        "ban co rokr 48 o blender"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Review-Quan-Sat-Ban-Do-2026-12-14",
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-15-Chang1-ROKR-48-Va-UI",
+      "title": "Monopoly Việt 3D — Báo cáo Chặng 1: Bàn ROKR 48 ô cân đối (4 Cực ở 4 góc), Thẻ bưu thiếp ảnh thật, Bi quán tính & Camera điện ảnh",
+      "aliases": [
+        "2026-12-15-chang1-4-diem-cuc-the-buu-thiep-bi-quan-tinh-camera",
+        "chang 1 monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-14-Ban-Co-ROKR-48-O-Blender",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-15-nghien-cuu-hieu-ung-va-ui-ux-monopoly-chuan.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-15-Hieu-Ung-Va-UI-UX-Monopoly",
+      "title": "Monopoly Việt 3D — Nghiên cứu Hiệu ứng 3D, UI/UX & Đồng bộ Nhịp chơi Monopoly v3.2.0",
+      "aliases": [
+        "2026-12-15-nghien-cuu-hieu-ung-va-ui-ux-monopoly-chuan",
+        "hieu ung va ui ux monopoly chuan"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-15-Chang1-ROKR-48-Va-UI",
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender"
+      ]
+    },
+    {
+      "src": "docs/05-ke-hoach-tai-thiet-ke-v4.md",
+      "note": "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+      "title": "Monopoly Việt 3D — Đặc tả Tái thiết kế Toàn diện v4.0 (Bàn 56 ô · 102 Địa danh · M1→M6)",
+      "aliases": [
+        "05-ke-hoach-tai-thiet-ke-v4",
+        "ke hoach tai thiet ke monopoly v4"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/ke-hoach",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "ap-dung",
+      "related": [
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-01-Lo-Trinh",
+        "Monopoly-Viet-02-Dac-Ta-Gameplay",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-15-chang-m2-ban-co-56-o-tabletop-3-dai-va-nha-tu-con-dao.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-15-Chang-M2-Ban-Co-56-O-Tabletop",
+      "title": "Monopoly Việt 3D — Báo cáo Chặng M2 & v4.1.1: Bàn Tabletop 56 ô, 4 Playmat, 3 dải chống che chữ, Nhà Tù Côn Đảo & Quay chọn lượt đầu",
+      "aliases": [
+        "2026-12-15-chang-m2-ban-co-56-o-tabletop-3-dai-va-nha-tu-con-dao",
+        "chang m2 monopoly viet tabletop 56"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
+        "Monopoly-Viet-02-Dac-Ta-Gameplay"
+      ]
+    }
+  ]
+}
