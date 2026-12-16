@@ -1,0 +1,2960 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import {
+  AirplaneFlightRig3D,
+  BronzeDrumRig3D,
+  CardDrawRig3D,
+  DiceRig3D,
+  ParticlePool,
+  SoundFX,
+  computeHopSquashScale,
+  dampFactor,
+  easeOutBack
+} from './animPresets.js';
+
+const DEFAULT_PRESET = {
+  currency: { multiplier: 1 },
+  palette: {
+    sky_day: '#F3E6CF',
+    fog_day: '#EFE0C4',
+    sky_night: '#182038',
+    fog_night: '#182038',
+    sky_storm: '#4A5B70',
+    fog_storm: '#4A5B70',
+    land_low: '#6FA359',
+    land_high: '#4B7A3E',
+    sea_shallow: '#59B2C4',
+    sea_deep: '#2D6C8F',
+    wood: '#8A5A34',
+    wood_light: '#C99A63',
+    brass: '#D8A23A',
+    players: ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D']
+  },
+  light: {
+    day: { sunColor: '#FFE2B8', sunIntensity: 1.65, hemiSky: '#CFE6FF', hemiGround: '#8A6E4B', hemiIntensity: 0.65, envIntensity: 0.72, exposure: 0.98 },
+    night: { sunColor: '#4E6AA8', sunIntensity: 0.55, hemiSky: '#283A66', hemiGround: '#1B140E', hemiIntensity: 0.36, envIntensity: 0.32, exposure: 0.92 },
+    storm: { sunColor: '#B7CBE0', sunIntensity: 1.0, hemiSky: '#8FA6BC', hemiGround: '#46515C', hemiIntensity: 0.7, envIntensity: 0.65, exposure: 0.95 }
+  },
+  post: { bloomThreshold: 0.95, bloomStrength: 0.34, bloomRadius: 0.32 },
+  camera: {
+    fov: 35,
+    overviewPos: [0, 62, 54],
+    overviewTarget: [0, 0.5, 1.0],
+    followOffset: [0, 14, 16],
+    actionOffset: [0, 9.5, 11.5]
+  }
+};
+
+const TYPE_ACCENT = {
+  go: '#C8102E',
+  chance: '#D92D4B',
+  chest: '#2D6C8F',
+  airport: '#0E7490',
+  extreme_point: '#B45309',
+  parking: '#15803D',
+  jail: '#D97706',
+  go_to_jail: '#991B1B',
+  tax: '#475569'
+};
+
+const TYPE_ICON = {
+  go: '★',
+  chance: '?',
+  chest: '♦',
+  airport: '✈',
+  extreme_point: '⚑',
+  parking: 'P',
+  jail: '⚖',
+  go_to_jail: '!',
+  tax: '$'
+};
+
+const DRUM_CENTER = { x: 8.6, y: 0.62, z: 0.2 };
+const DRUM_SEGMENTS_FALLBACK = [12, 5, 9, 6, 11, 7, 4, 8, 6, 10, 7, 8, 5, 3];
+const FONT_STACK = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
+
+function shortTileName(name) {
+  return String(name || '')
+    .replace('TP. Hồ Chí Minh', 'TP. HCM')
+    .replace('TP. Cần Thơ', 'Cần Thơ')
+    .replace('Sân Bay Quốc Tế ', 'SB ')
+    .replace('Điểm Cực ', 'Cực ')
+    .replace('Trạm Dừng Nghỉ Cao Tốc', 'Trạm Nghỉ')
+    .replace('Trạm Quỹ Lễ Hội', 'Quỹ Lễ Hội')
+    .replace('Trạm Dừng Chân ', 'Trạm ')
+    .replace('Nhà Tù Côn Đảo', 'Tù Côn Đảo')
+    .replace('Vào Tù Côn Đảo', 'Vào Tù')
+    .replace(' — Hello Việt Nam', '')
+    .replace(/^Cơ Hội.*$/, 'Cơ Hội')
+    .replace(/^Khí Vận.*$/, 'Khí Vận')
+    .replace(/ \(.*\)/, '')
+    .trim();
+}
+
+function wrapTextLines(ctx, text, maxW) {
+  const words = text.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function makeCanvasTexture(w, h, drawFn) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  drawFn(ctx, w, h);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function makeGlbCanvasTexture(w, h, drawFn) {
+  const tex = makeCanvasTexture(w, h, drawFn);
+  // glTF 2.0 dung goc UV top-left, CanvasTexture mac dinh flipY=true se bi lat nguoc tren .glb
+  tex.flipY = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createBlobShadowTexture(rgbaInner = 'rgba(15, 23, 42, 0.52)') {
+  return makeCanvasTexture(64, 64, (ctx) => {
+    const g = ctx.createRadialGradient(32, 32, 4, 32, 32, 30);
+    g.addColorStop(0, rgbaInner);
+    g.addColorStop(1, 'rgba(15, 23, 42, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+  });
+}
+
+function createWoodTableTexture() {
+  return makeCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#6D4424';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 65; i++) {
+      ctx.strokeStyle = i % 2 ? '#4D2D15' : '#85552E';
+      ctx.globalAlpha = 0.14;
+      ctx.lineWidth = 1.5 + (i % 4);
+      const y = (i / 65) * h;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= w; x += 32) {
+        ctx.lineTo(x, y + Math.sin(x * 0.02 + i) * 5);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  });
+}
+
+function createSeaWellTexture() {
+  return makeGlbCanvasTexture(1024, 1024, (ctx, w, h) => {
+    // Nền biển Đông xanh lam ấm dần vào bờ Việt Nam
+    const grad = ctx.createRadialGradient(w * 0.42, h * 0.5, 40, w * 0.58, h * 0.52, w * 0.65);
+    grad.addColorStop(0, '#8AD0DF');
+    grad.addColorStop(0.55, '#59B2C4');
+    grad.addColorStop(1, '#2D6C8F');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Vệt nông ven dải chữ S phía Tây
+    const coastGlow = ctx.createRadialGradient(w * 0.34, h * 0.48, 20, w * 0.34, h * 0.48, w * 0.36);
+    coastGlow.addColorStop(0, 'rgba(191, 240, 247, 0.38)');
+    coastGlow.addColorStop(1, 'rgba(191, 240, 247, 0)');
+    ctx.fillStyle = coastGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Sóng nước Đông Sơn mờ thanh lịch
+    ctx.strokeStyle = 'rgba(255, 250, 240, 0.22)';
+    ctx.lineWidth = 2.5;
+    for (let y = 26; y < h; y += 52) {
+      for (let x = ((y / 52) % 2) * 44; x < w; x += 88) {
+        ctx.beginPath();
+        ctx.arc(x, y, 24, Math.PI * 1.08, Math.PI * 1.92);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, 13, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+      }
+    }
+  });
+}
+
+function createDrumRimTexture() {
+  return makeGlbCanvasTexture(1024, 1024, (ctx) => {
+    const c = 512;
+    ctx.translate(c, c);
+    ctx.fillStyle = '#B88040';
+    ctx.fillRect(-c, -c, 1024, 1024);
+
+    ctx.strokeStyle = '#3E240E';
+    ctx.lineWidth = 4;
+    for (const r of [504, 490, 456, 444]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Vành răng cưa
+    for (let i = 0; i < 84; i++) {
+      const a = (i * Math.PI) / 42;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 488, Math.sin(a) * 488);
+      ctx.lineTo(Math.cos(a + Math.PI / 84) * 472, Math.sin(a + Math.PI / 84) * 472);
+      ctx.lineTo(Math.cos(a + Math.PI / 42) * 488, Math.sin(a + Math.PI / 42) * 488);
+      ctx.stroke();
+    }
+
+    // 12 chim Lạc bay quanh vành trống
+    ctx.fillStyle = '#3E240E';
+    for (let i = 0; i < 12; i++) {
+      ctx.save();
+      ctx.rotate((i * Math.PI) / 6);
+      ctx.translate(0, -462);
+      ctx.scale(1.45, 1.45);
+      ctx.beginPath();
+      ctx.moveTo(-20, 0);
+      ctx.quadraticCurveTo(-5, -8, 12, -3);
+      ctx.lineTo(28, -14);
+      ctx.lineTo(20, 0);
+      ctx.lineTo(28, 12);
+      ctx.lineTo(12, 3);
+      ctx.quadraticCurveTo(-5, 8, -20, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+}
+
+function createDrumDialTexture(segments = DRUM_SEGMENTS_FALLBACK, doubleSlots = [0, 3]) {
+  const doubleSet = new Set(Array.isArray(doubleSlots) ? doubleSlots : [0, 3]);
+  return makeGlbCanvasTexture(1024, 1024, (ctx) => {
+    const c = 512;
+    ctx.translate(c, c);
+    const segCount = segments.length;
+    const step = (Math.PI * 2) / segCount;
+
+    segments.forEach((raw, i) => {
+      const isDouble = raw === 'BONUS' || doubleSet.has(i);
+      const a0 = i * step - Math.PI / 2 - step / 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 512, a0, a0 + step);
+      ctx.arc(0, 0, 310, a0 + step, a0, true);
+      ctx.closePath();
+      ctx.fillStyle = isDouble ? '#B8142E' : i % 2 ? '#DF9E38' : '#F4D078';
+      ctx.fill();
+      ctx.strokeStyle = '#5C3A16';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    });
+
+    segments.forEach((raw, i) => {
+      const isDouble = raw === 'BONUS' || doubleSet.has(i);
+      const label = raw === 'BONUS' ? '★12' : String(raw);
+      const am = i * step - Math.PI / 2;
+      ctx.save();
+      ctx.rotate(am + Math.PI / 2);
+      ctx.translate(0, -412);
+      // Xoay 180° để khi hốc trúng dừng ở vị trí 6 giờ (mép trước), con số & gạch chân 6/9 đứng thẳng đúng chiều đọc
+      ctx.rotate(Math.PI);
+      ctx.fillStyle = isDouble ? '#FFFDF5' : '#2B1D10';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 82px ${FONT_STACK}`;
+      ctx.fillText(label, 0, isDouble ? -6 : 0);
+      if (label === '6' || label === '9') {
+        ctx.fillRect(-24, 44, 48, 8);
+      }
+      if (isDouble) {
+        ctx.fillStyle = '#FACC15';
+        ctx.font = `800 28px ${FONT_STACK}`;
+        ctx.fillText('★ ĐÔI', 0, 52);
+      }
+      ctx.restore();
+    });
+  });
+}
+
+function createDrumSunTexture() {
+  return makeGlbCanvasTexture(512, 512, (ctx) => {
+    ctx.translate(256, 256);
+    ctx.fillStyle = '#B88040';
+    ctx.fillRect(-256, -256, 512, 512);
+    ctx.strokeStyle = '#3E240E';
+    ctx.lineWidth = 7;
+    for (const r of [246, 224, 188]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let i = 0; i < 28; i++) {
+      const a = (i * Math.PI) / 14 - Math.PI / 2;
+      const rr = i % 2 ? 52 : 182;
+      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#F2C658';
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 36, 0, Math.PI * 2);
+    ctx.fillStyle = '#4A2C12';
+    ctx.fill();
+  });
+}
+
+function createCardFaceTexture(title, symbol, bgHex) {
+  return makeGlbCanvasTexture(384, 512, (ctx, w, h) => {
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#F2C14E';
+    ctx.lineWidth = 12;
+    drawRoundedRect(ctx, 18, 18, w - 36, h - 36, 18);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 3;
+    drawRoundedRect(ctx, 34, 34, w - 68, h - 68, 12);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFDF5';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 175px ${FONT_STACK}`;
+    ctx.fillText(symbol, w / 2, h * 0.42);
+    ctx.font = `800 48px ${FONT_STACK}`;
+    ctx.fillText(title, w / 2, h * 0.78);
+  });
+}
+
+function createArchipelagoChartTexture(title, subtitle) {
+  return makeGlbCanvasTexture(512, 384, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#E3F4F8');
+    grad.addColorStop(1, '#C5E6EF');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(45, 108, 143, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 14, w - 28, h - 28);
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 18);
+    ctx.lineTo(w / 2, h - 18);
+    ctx.moveTo(18, h / 2);
+    ctx.lineTo(w - 18, h / 2);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#9F1239';
+    ctx.font = `800 38px ${FONT_STACK}`;
+    ctx.fillText(title, w / 2, 42);
+    ctx.fillStyle = '#4A2C12';
+    ctx.font = `700 26px ${FONT_STACK}`;
+    ctx.fillText(subtitle, w / 2, h - 30);
+  });
+}
+
+function fitFontSize(ctx, text, maxW, startPx, minPx = 22) {
+  let px = startPx;
+  while (px > minPx) {
+    ctx.font = `800 ${px}px ${FONT_STACK}`;
+    if (ctx.measureText(text).width <= maxW) break;
+    px -= 2;
+  }
+  return px;
+}
+
+function createOakTableTexture() {
+  return makeGlbCanvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#8B5A32';
+    ctx.fillRect(0, 0, w, h);
+    const plankH = h / 4;
+    for (let p = 0; p < 4; p++) {
+      const y0 = p * plankH;
+      ctx.fillStyle = p % 2 === 0 ? 'rgba(120, 74, 38, 0.32)' : 'rgba(165, 112, 65, 0.22)';
+      ctx.fillRect(0, y0, w, plankH);
+      ctx.strokeStyle = 'rgba(62, 34, 14, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, y0);
+      ctx.lineTo(w, y0);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 90; i++) {
+      ctx.strokeStyle = i % 2 ? 'rgba(72, 39, 16, 0.16)' : 'rgba(196, 144, 88, 0.13)';
+      ctx.lineWidth = 1.2 + (i % 3);
+      const y = (i / 90) * h;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= w; x += 24) {
+        ctx.lineTo(x, y + Math.sin(x * 0.025 + i * 0.7) * 4);
+      }
+      ctx.stroke();
+    }
+  });
+}
+
+function createPlaymatTexture() {
+  return makeGlbCanvasTexture(512, 256, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#1E2C36');
+    grad.addColorStop(1, '#141F27');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(216, 162, 58, 0.55)';
+    ctx.lineWidth = 4;
+    drawRoundedRect(ctx, 10, 10, w - 20, h - 20, 14);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(216, 162, 58, 0.22)';
+    ctx.setLineDash([8, 6]);
+    ctx.lineWidth = 2;
+    drawRoundedRect(ctx, 24, 24, w * 0.44, h - 48, 10);
+    ctx.stroke();
+    drawRoundedRect(ctx, w * 0.52, 24, w * 0.43, h - 48, 10);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(245, 224, 179, 0.28)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 18px ${FONT_STACK}`;
+    ctx.fillText('SỔ BẤT ĐỘNG SẢN', w * 0.27, h * 0.5);
+    ctx.fillText('TIỀN MẶT (k VNĐ)', w * 0.735, h * 0.5);
+  });
+}
+
+function drawTileVectorEmblem(ctx, type, cx, cy, r, accentHex) {
+  ctx.save();
+  ctx.fillStyle = accentHex;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#FACC15';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFFDF5';
+  ctx.strokeStyle = '#FFFDF5';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (type === 'airport') {
+    // Biểu tượng máy bay vector rõ nét
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.62);
+    ctx.lineTo(r * 0.14, -r * 0.12);
+    ctx.lineTo(r * 0.62, r * 0.18);
+    ctx.lineTo(r * 0.62, r * 0.34);
+    ctx.lineTo(r * 0.12, r * 0.18);
+    ctx.lineTo(r * 0.10, r * 0.48);
+    ctx.lineTo(r * 0.30, r * 0.62);
+    ctx.lineTo(0, r * 0.54);
+    ctx.lineTo(-r * 0.30, r * 0.62);
+    ctx.lineTo(-r * 0.10, r * 0.48);
+    ctx.lineTo(-r * 0.12, r * 0.18);
+    ctx.lineTo(-r * 0.62, r * 0.34);
+    ctx.lineTo(-r * 0.62, r * 0.18);
+    ctx.lineTo(-r * 0.14, -r * 0.12);
+    ctx.closePath();
+    ctx.fill();
+  } else if (type === 'extreme_point') {
+    // Ngôi sao 5 cánh Tổ quốc
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++) {
+      const a = k * (Math.PI / 5) - Math.PI / 2;
+      const rr = k % 2 === 0 ? r * 0.62 : r * 0.27;
+      if (k === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+      else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    ctx.fill();
+  } else if (type === 'chest') {
+    // Kim cương / Rương Khí Vận
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.58);
+    ctx.lineTo(r * 0.48, 0);
+    ctx.lineTo(0, r * 0.58);
+    ctx.lineTo(-r * 0.48, 0);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    const ch = TYPE_ICON[type] || '?';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `900 ${Math.round(r * 1.25)}px ${FONT_STACK}`;
+    ctx.fillText(ch, cx, cy + 2);
+  }
+  ctx.restore();
+}
+
+function createTrackLaneTexture(node, accentHex) {
+  return makeCanvasTexture(320, 260, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#F5ECD8');
+    g.addColorStop(1, '#EADBC0');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Đường chỉ đồng mảnh phân tách gọn với hốc Dải Trong (không lặp màu cụm gây rối mắt)
+    ctx.fillStyle = '#9A7B52';
+    ctx.fillRect(0, 0, w, 5);
+
+    // Vạch kẻ làn đường giữa Dải Giữa (không chữ để quân cờ đứng thoáng)
+    ctx.strokeStyle = 'rgba(138, 90, 52, 0.30)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([16, 14]);
+    ctx.beginPath();
+    ctx.moveTo(16, h * 0.52);
+    ctx.lineTo(w - 16, h * 0.52);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = 'rgba(138, 90, 52, 0.24)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(4, 8, w - 8, h - 12);
+
+    // Biểu tượng mờ chìm cho ô đặc biệt trên làn đường
+    if (node.type !== 'province') {
+      ctx.save();
+      ctx.globalAlpha = 0.20;
+      drawTileVectorEmblem(ctx, node.type, w * 0.5, h * 0.54, 42, accentHex);
+      ctx.restore();
+    }
+  });
+}
+
+function createOuterTextStripTexture(node, accentHex, priceLabel) {
+  return makeCanvasTexture(420, 310, (ctx, w, h) => {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#FEF8E8');
+    bg.addColorStop(1, '#EFE0BE');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Dải màu cụm Monopoly đơn duy nhất, đậm nét phía trên Dải Ngoài
+    const barH = 56;
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(0, 0, w, barH);
+    ctx.fillStyle = '#EAB308';
+    ctx.fillRect(0, barH, w, 4);
+
+    // Khung viền ngoài rõ nét
+    ctx.strokeStyle = '#5C3A16';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, w - 6, h - 6);
+
+    const isSpecial = node.type !== 'province';
+    if (isSpecial) {
+      drawTileVectorEmblem(ctx, node.type, w * 0.5, 29, 21, '#23150A');
+    }
+
+    const shortName = shortTileName(node.name);
+    const maxW = w - 28;
+    let fontPx = shortName.length > 11 ? 45 : 54;
+    ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
+    let lines = wrapTextLines(ctx, shortName, maxW);
+    if (lines.length > 2) {
+      fontPx = 38;
+      ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
+      lines = wrapTextLines(ctx, shortName, maxW).slice(0, 2);
+    }
+    for (const ln of lines) {
+      fontPx = Math.min(fontPx, fitFontSize(ctx, ln, maxW, fontPx, 30));
+    }
+
+    const lh = fontPx * 1.12;
+    const textMidY = 152;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
+    ctx.fillStyle = '#1E1207';
+    lines.forEach((ln, idx) => {
+      const ly = textMidY + (idx - (lines.length - 1) * 0.5) * lh;
+      ctx.fillText(ln, w * 0.5, ly);
+    });
+
+    const bottomTag = priceLabel
+      || (node.type === 'chance'
+        ? 'RÚT THẺ'
+        : node.type === 'chest'
+          ? 'RÚT THẺ'
+          : node.type === 'tax'
+            ? (node.taxAmount ? `-${node.taxAmount}k` : '-100k')
+            : 'AN TOÀN');
+
+    const pillW = w - 44;
+    const pillH = 50;
+    const pillY = h - 14 - pillH;
+    ctx.fillStyle = node.type === 'province' ? '#23150A' : accentHex;
+    drawRoundedRect(ctx, 22, pillY, pillW, pillH, 12);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(253, 246, 227, 0.85)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 32px ${FONT_STACK}`;
+    ctx.fillText(bottomTag, w * 0.5, pillY + pillH * 0.5 + 1);
+  });
+}
+
+function createOwnerChipTexture(tag, accentHex, mortgaged = false) {
+  return makeCanvasTexture(256, 84, (ctx, w, h) => {
+    ctx.fillStyle = mortgaged ? '#475569' : accentHex;
+    drawRoundedRect(ctx, 2, 2, w - 4, h - 4, 14);
+    ctx.fill();
+
+    if (mortgaged) {
+      ctx.strokeStyle = 'rgba(248, 250, 252, 0.28)';
+      ctx.lineWidth = 8;
+      for (let x = -h; x < w + h; x += 26) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + h, h);
+        ctx.stroke();
+      }
+    }
+
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.lineWidth = 4;
+    drawRoundedRect(ctx, 5, 5, w - 10, h - 10, 11);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 34px ${FONT_STACK}`;
+    ctx.fillText(tag, w * 0.5, h * 0.5 + 1);
+  });
+}
+
+function createCornerFaceTexture56(node, accentHex) {
+  return makeCanvasTexture(512, 512, (ctx, w, h) => {
+    const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.56);
+    grad.addColorStop(0, '#FEF8E6');
+    grad.addColorStop(1, '#E6CAA0');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth = 14;
+    drawRoundedRect(ctx, 12, 12, w - 24, h - 24, 18);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#7A4E24';
+    ctx.lineWidth = 3;
+    drawRoundedRect(ctx, 24, 24, w - 48, h - 48, 12);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (node.type === 'jail') {
+      // Khu Giam Côn Đảo nằm ở góc phần tư Trên-Phải (khớp JAIL_CELL_PAD & JAIL_BARS_MESH trong Blender)
+      const cx0 = 205;
+      const cy1 = 305;
+      ctx.fillStyle = '#D97724';
+      ctx.fillRect(cx0, 26, w - cx0 - 26, cy1 - 26);
+      ctx.strokeStyle = '#23150A';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(cx0, 26, w - cx0 - 26, cy1 - 26);
+
+      // Làn chữ L Thăm Di Tích bên Trái & Dưới (chữ nằm hoàn toàn ngoài khu song sắt, không bị che)
+      ctx.save();
+      ctx.translate(108, 200);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#23150A';
+      ctx.font = `800 42px ${FONT_STACK}`;
+      ctx.fillText('THĂM', 0, 0);
+      ctx.restore();
+
+      ctx.fillStyle = '#9A3412';
+      ctx.font = `800 24px ${FONT_STACK}`;
+      ctx.fillText('KHU GIAM CÔN ĐẢO', 340, 336);
+
+      ctx.fillStyle = '#23150A';
+      ctx.font = `800 38px ${FONT_STACK}`;
+      ctx.fillText('DI TÍCH CÔN ĐẢO', 298, 384);
+
+      drawRoundedRect(ctx, 178, 424, 240, 48, 12);
+      ctx.fillStyle = '#15803D';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 26px ${FONT_STACK}`;
+      ctx.fillText('AN TOÀN (0 PHÍ)', 298, 449);
+      return;
+    }
+
+    if (node.type === 'go') {
+      // Góc Khởi Hành: chừa góc Trên-Trái cho Cổng Chào 3D, vẽ mũi tên đỏ ← tách rời hoàn toàn khỏi pill
+      drawTileVectorEmblem(ctx, 'go', 370, 114, 44, '#C8102E');
+
+      ctx.fillStyle = '#C8102E';
+      ctx.font = `800 52px ${FONT_STACK}`;
+      ctx.fillText('KHỞI HÀNH', 310, 214);
+
+      ctx.fillStyle = '#5C3A16';
+      ctx.font = `800 26px ${FONT_STACK}`;
+      ctx.fillText('HELLO VIỆT NAM', 310, 260);
+
+      // Mũi tên đỏ lớn chỉ sang Trái (hướng về Cà Mau trên cạnh Nam) nằm cao thoáng y=316..388
+      ctx.fillStyle = '#C8102E';
+      ctx.beginPath();
+      ctx.moveTo(78, 352);
+      ctx.lineTo(164, 314);
+      ctx.lineTo(164, 336);
+      ctx.lineTo(430, 336);
+      ctx.lineTo(430, 368);
+      ctx.lineTo(164, 368);
+      ctx.lineTo(164, 390);
+      ctx.closePath();
+      ctx.fill();
+
+      drawRoundedRect(ctx, 148, 424, 290, 46, 12);
+      ctx.fillStyle = '#23150A';
+      ctx.fill();
+      ctx.fillStyle = '#FACC15';
+      ctx.font = `800 24px ${FONT_STACK}`;
+      ctx.fillText('LƯƠNG +200k • NÂNG S1', 293, 448);
+      return;
+    }
+
+    if (node.type === 'parking') {
+      drawTileVectorEmblem(ctx, 'parking', w * 0.5, 146, 62, accentHex);
+      ctx.fillStyle = '#14532D';
+      ctx.font = `800 46px ${FONT_STACK}`;
+      ctx.fillText('TRẠM DỪNG NGHỈ', w * 0.5, 276);
+      ctx.fillStyle = '#5C3A16';
+      ctx.font = `800 28px ${FONT_STACK}`;
+      ctx.fillText('CAO TỐC BẮC - NAM', w * 0.5, 330);
+      drawRoundedRect(ctx, 116, 388, 280, 54, 14);
+      ctx.fillStyle = accentHex;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 30px ${FONT_STACK}`;
+      ctx.fillText('NHẬN QUỸ LỄ HỘI', w * 0.5, 416);
+      return;
+    }
+
+    // go_to_jail
+    drawTileVectorEmblem(ctx, 'go_to_jail', w * 0.5, 146, 62, accentHex);
+    ctx.fillStyle = '#7F1D1D';
+    ctx.font = `800 52px ${FONT_STACK}`;
+    ctx.fillText('VÀO TÙ!', w * 0.5, 276);
+    ctx.fillStyle = '#5C3A16';
+    ctx.font = `800 28px ${FONT_STACK}`;
+    ctx.fillText('ĐẾN NHÀ TÙ CÔN ĐẢO', w * 0.5, 330);
+    drawRoundedRect(ctx, 126, 388, 260, 54, 14);
+    ctx.fillStyle = accentHex;
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 28px ${FONT_STACK}`;
+    ctx.fillText('ÁP GIẢI (KHÔNG LƯƠNG)', w * 0.5, 416);
+  });
+}
+
+/**
+ * Cảnh 3D Bàn Cờ 48 Ô Phong Cách ROKR Fortune Quest + Sa Bàn Việt Nam 34 Tỉnh Lơ Lửng + Trống Đồng 14 Ô.
+ */
+export class MonopolyLivingScene {
+  constructor(container, callbacks = {}) {
+    this.container = container;
+    this.callbacks = callbacks;
+    this.preset = callbacks.preset || DEFAULT_PRESET;
+    this.currencyMult = this.preset.currency?.multiplier ?? 1;
+    this.playerHex = (this.preset.palette?.players || DEFAULT_PRESET.palette.players).map(
+      (hex) => new THREE.Color(hex).getHex()
+    );
+
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(this.preset.palette.sky_day);
+    this.scene.fog = new THREE.FogExp2(this.preset.palette.fog_day, 0.0042);
+
+    this.camera = new THREE.PerspectiveCamera(camCfg.fov || 35, w / h, 0.5, 320);
+    this.camera.position.set(...(camCfg.overviewPos || [0, 62, 54]));
+
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      logarithmicDepthBuffer: true,
+      powerPreference: 'high-performance'
+    });
+    this.renderer.setSize(w, h);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 0.98;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    container.innerHTML = '';
+    container.appendChild(this.renderer.domElement);
+
+    // Nhãn CSS2DRenderer gọn cho ô đang chọn/hover (không che bàn)
+    this.labelRenderer = new CSS2DRenderer();
+    this.labelRenderer.setSize(w, h);
+    this.labelRenderer.domElement.style.position = 'absolute';
+    this.labelRenderer.domElement.style.top = '0';
+    this.labelRenderer.domElement.style.left = '0';
+    this.labelRenderer.domElement.style.pointerEvents = 'none';
+    this.labelRenderer.domElement.style.zIndex = '5';
+    container.appendChild(this.labelRenderer.domElement);
+
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.07;
+    this.controls.maxPolarAngle = Math.PI / 2.15;
+    this.controls.minPolarAngle = 0.04;
+    this.controls.minDistance = 4.2;
+    this.controls.maxDistance = 115;
+    this.controls.target.set(...(camCfg.overviewTarget || [0, 0.5, 1.0]));
+
+    this.gltfLoader = new GLTFLoader();
+    this.raycaster = new THREE.Raycaster();
+    this.pointer = new THREE.Vector2();
+
+    this.nodeVisuals = new Map();
+    this.provinceDiorama = new Map();
+    this.provinceGroup = null;
+    this.kitTemplates = {};
+    this.tokenVisuals = new Map();
+    this.tokenTemplates = [];
+    this.popAnimations = [];
+    this.ripples = [];
+    this.cabinetLedMats = [];
+    this.houseLedMats = [];
+    this._chipTexCache = new Map();
+    this.drumDialMesh = null;
+    this.drumRoot = null;
+    this.cloudShadowTex = null;
+
+    this.boardMeta = null;
+    this.boardNodes = [];
+    this.inspectedNodeId = 'go_khoi_hanh';
+    this.cardManifest = {};
+
+    this.cameraMode = 'cinematic';
+    this._userCameraMode = 'cinematic';
+    this.spectateOthers = true;
+    this.pinnedPlayerId = null;
+    this._activePlayerId = null;
+    this._rollingPlayerId = null;
+    this._flyingPlayerId = null;
+    this._speedMultiplier = 1.0;
+    this._desiredStaticCam = false;
+    this._staticCamTarget = new THREE.Vector3(0, 1.5, 1.0);
+    this._staticCamPos = new THREE.Vector3(0, 62, 54);
+    this._povForwardDir = new THREE.Vector3(-1, 0, 0);
+    this._provinceFocusTarget = new THREE.Vector3();
+    this._provinceFocusUntil = 0;
+    this._drumCamTarget = new THREE.Vector3(DRUM_CENTER.x, 1.75, DRUM_CENTER.z + 1.35);
+    this._drumCamPos = new THREE.Vector3(DRUM_CENTER.x - 0.85, 11.8, DRUM_CENTER.z + 11.8);
+    this._userCameraHoldUntil = 0;
+    this._actionHoldUntil = 0;
+    this.followTargetPos = new THREE.Vector3(0, 2.0, 21.1);
+    this._shakeTime = 0;
+
+    this.quality = 'medium';
+    this.useComposer = true;
+    this.timeOverride = 'auto';
+    this._lastWeather = 'sunny';
+    this._lastRound = 1;
+    this._hasInitialSynced = false;
+    this._lastDiceSeq = 0;
+    this._lastMoveSeq = 0;
+    this._pendingDicePlayerId = null;
+
+    this._blobShadowTex = createBlobShadowTexture();
+    this._haloTex = createBlobShadowTexture('rgba(255, 255, 255, 0.82)');
+    this.soundFx = new SoundFX();
+
+    this._setupEnvironmentAndPost(w, h);
+    this._setupLighting();
+    this._setupTabletop();
+    this._setupDiceOverlayScene(w, h);
+
+    this.diceRig = new DiceRig3D(this.diceScene, this.preset.palette);
+    this.drumRig = new BronzeDrumRig3D(this.soundFx);
+    this.particlePool = new ParticlePool(this.scene);
+    this.airplaneRig = new AirplaneFlightRig3D(this.scene, this.particlePool, this.soundFx);
+    this.cardDrawRig = new CardDrawRig3D(this.scene, this.particlePool, this.soundFx);
+
+    this._bindInteractions();
+    this.setQuality('medium');
+    this.setWeatherAndRound('sunny', 1);
+
+    this._clock = new THREE.Clock();
+    this._projVec = new THREE.Vector3();
+    this._desiredCam = new THREE.Vector3();
+    this._animate = this._animate.bind(this);
+    this._animate();
+  }
+
+  _setupEnvironmentAndPost(w, h) {
+    try {
+      const pmrem = new THREE.PMREMGenerator(this.renderer);
+      this._envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      this.scene.environment = this._envTarget.texture;
+      this.scene.environmentIntensity = this.preset.light?.day?.envIntensity ?? 0.72;
+      pmrem.dispose();
+    } catch {
+      this._envTarget = null;
+    }
+
+    try {
+      const post = this.preset.post || DEFAULT_PRESET.post;
+      this.composer = new EffectComposer(this.renderer);
+      this.renderPass = new RenderPass(this.scene, this.camera);
+      this.bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(w, h),
+        post.bloomStrength ?? 0.34,
+        post.bloomRadius ?? 0.32,
+        post.bloomThreshold ?? 0.95
+      );
+      this.outputPass = new OutputPass();
+      this.composer.addPass(this.renderPass);
+      this.composer.addPass(this.bloomPass);
+      this.composer.addPass(this.outputPass);
+    } catch {
+      this.composer = null;
+    }
+  }
+
+  _setupLighting() {
+    const day = this.preset.light?.day || DEFAULT_PRESET.light.day;
+    this.hemiLight = new THREE.HemisphereLight(
+      new THREE.Color(day.hemiSky),
+      new THREE.Color(day.hemiGround),
+      day.hemiIntensity
+    );
+    this.scene.add(this.hemiLight);
+
+    this.dirLight = new THREE.DirectionalLight(new THREE.Color(day.sunColor), day.sunIntensity);
+    this.dirLight.position.set(-28, 56, 30);
+    this.dirLight.castShadow = true;
+    this.dirLight.shadow.mapSize.set(2048, 2048);
+    this.dirLight.shadow.bias = -0.00045;
+    this.dirLight.shadow.normalBias = 0.025;
+    this.dirLight.shadow.camera.near = 6;
+    this.dirLight.shadow.camera.far = 140;
+    const d = 46;
+    this.dirLight.shadow.camera.left = -d;
+    this.dirLight.shadow.camera.right = d;
+    this.dirLight.shadow.camera.top = d;
+    this.dirLight.shadow.camera.bottom = -d;
+    this.scene.add(this.dirLight);
+
+    // Đèn vàng ấm rọi Sa bàn Việt Nam & Trống đồng vào ban đêm
+    this.nightLights = [
+      [-6.5, 6.2, -5.0],
+      [-5.5, 6.2, 8.5],
+      [8.6, 6.5, 0.2]
+    ].map(([x, y, z]) => {
+      const pl = new THREE.PointLight(0xffb454, 0, 26, 1.0);
+      pl.position.set(x, y, z);
+      this.scene.add(pl);
+      return pl;
+    });
+  }
+
+  _setupTabletop() {
+    const woodTex = createWoodTableTexture();
+    woodTex.wrapS = THREE.RepeatWrapping;
+    woodTex.wrapT = THREE.RepeatWrapping;
+    woodTex.repeat.set(5, 5);
+    const table = new THREE.Mesh(
+      new THREE.PlaneGeometry(240, 240),
+      new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.56, metalness: 0.04 })
+    );
+    table.rotation.x = -Math.PI / 2;
+    table.position.y = -4.50;
+    table.receiveShadow = true;
+    this.scene.add(table);
+  }
+
+  _setupDiceOverlayScene(w, h) {
+    this.diceScene = new THREE.Scene();
+    this.diceCamera = new THREE.PerspectiveCamera(32, w / Math.max(1, h), 0.1, 45);
+    if (this._envTarget) {
+      this.diceScene.environment = this._envTarget.texture;
+      this.diceScene.environmentIntensity = 0.85;
+    }
+    const dHemi = new THREE.HemisphereLight(0xfff4e0, 0x3b2f24, 0.9);
+    const dDir = new THREE.DirectionalLight(0xffe8c2, 1.8);
+    dDir.position.set(4, 9, 6);
+    this.diceScene.add(dHemi, dDir);
+    this._updateDiceCameraLayout(w, h);
+  }
+
+  _updateDiceCameraLayout(w, h) {
+    if (!this.diceCamera) return;
+    const aspect = w / Math.max(1, h);
+    const tx = aspect > 1.1 ? 4.4 : 0.0;
+    const ty = aspect > 1.1 ? 1.85 : 2.3;
+    this.diceCamera.aspect = aspect;
+    this.diceCamera.position.set(tx, 9.6, 10.4);
+    this.diceCamera.lookAt(tx, ty, 0);
+    this.diceCamera.updateProjectionMatrix();
+  }
+
+  setQuality(level) {
+    this.quality = level;
+    if (level === 'low') {
+      this.renderer.setPixelRatio(1);
+      this.renderer.shadowMap.enabled = false;
+      this.dirLight.castShadow = false;
+      this.useComposer = false;
+    } else if (level === 'medium') {
+      this.renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+      this.renderer.shadowMap.enabled = true;
+      this.dirLight.castShadow = true;
+      this.useComposer = Boolean(this.composer);
+    } else {
+      this.renderer.setPixelRatio(Math.min(2.0, window.devicePixelRatio || 1));
+      this.renderer.shadowMap.enabled = true;
+      this.dirLight.castShadow = true;
+      this.useComposer = Boolean(this.composer);
+    }
+    this.onResize();
+  }
+
+  _getLayoutHeights() {
+    const ls = this.boardMeta?.layoutSpec || {};
+    return {
+      seaWellY: ls.seaWellY ?? 0.55,
+      provinceRestY: ls.provinceRestY ?? 0.72,
+      drumCenterY: ls.drumCenterY ?? 0.62,
+      ringRaise: ls.ringRaise ?? 1.95,
+      tileTopY: ls.tileTopY ?? 2.45,
+      socketFloorY: ls.socketFloorY ?? 2.34
+    };
+  }
+
+  _applyLayoutHeightsToLoadedModels() {
+    const h = this._getLayoutHeights();
+    this._drumCamTarget.set(DRUM_CENTER.x, h.drumCenterY + 1.15, DRUM_CENTER.z + 1.35);
+    this._drumCamPos.set(DRUM_CENTER.x - 0.85, h.drumCenterY + 11.2, DRUM_CENTER.z + 11.6);
+
+    if (this.drumRoot) {
+      this.drumRoot.position.y = h.drumCenterY;
+      this.drumRig?.attach(this.drumRoot, { ...DRUM_CENTER, y: h.drumCenterY });
+    }
+
+    for (const d of this.provinceDiorama.values()) {
+      d.restY = h.provinceRestY;
+      if (!d.owned) {
+        d.currentY = h.provinceRestY;
+        d.targetY = h.provinceRestY;
+        d.mesh.position.y = h.provinceRestY;
+      } else {
+        const lift = d.stage >= 3 ? 1.38 : d.stage === 2 ? 1.08 : d.stage === 1 ? 0.80 : 0.48;
+        d.targetY = h.provinceRestY + lift;
+      }
+      if (d.shadowPlane) d.shadowPlane.position.y = h.seaWellY + 0.03;
+      if (d.haloPlane) d.haloPlane.position.y = h.seaWellY + 0.055;
+    }
+  }
+
+  _getFocusTokenForPov(movingPlayerId = null) {
+    if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
+      return this.tokenVisuals.get(this.pinnedPlayerId);
+    }
+    if (movingPlayerId && this.tokenVisuals.has(movingPlayerId)) {
+      return this.tokenVisuals.get(movingPlayerId);
+    }
+    if (this._activePlayerId && this.tokenVisuals.has(this._activePlayerId)) {
+      return this.tokenVisuals.get(this._activePlayerId);
+    }
+    const localId = this.callbacks.getLocalPlayerId?.();
+    if (localId && this.tokenVisuals.has(localId)) {
+      return this.tokenVisuals.get(localId);
+    }
+    return this.tokenVisuals.values().next().value || null;
+  }
+
+  _computeBoardForwardDir(nodeId) {
+    const vis = this.nodeVisuals.get(nodeId);
+    const nextId = vis?.node?.nextNodes?.[0];
+    const nextVis = nextId ? this.nodeVisuals.get(nextId) : null;
+    if (vis && nextVis) {
+      const dx = nextVis.node.coords.x - vis.node.coords.x;
+      const dz = nextVis.node.coords.z - vis.node.coords.z;
+      const len = Math.hypot(dx, dz);
+      if (len > 0.01) {
+        return new THREE.Vector3(dx / len, 0, dz / len);
+      }
+    }
+    return new THREE.Vector3(-1, 0, 0);
+  }
+
+  setCameraMode(mode, isUserClick = true) {
+    this.cameraMode = mode;
+    if (isUserClick) {
+      this._userCameraMode = mode;
+      this._userCameraHoldUntil = 0;
+    }
+    const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
+    if (mode === 'topdown') {
+      this._desiredStaticCam = true;
+      this._staticCamTarget.set(0, 1.5, 0);
+      this._staticCamPos.set(0, 86, 4);
+    } else if (mode === 'overview') {
+      this._desiredStaticCam = true;
+      this._staticCamTarget.set(...(camCfg.overviewTarget || [0, 1.5, 1.0]));
+      this._staticCamPos.set(...(camCfg.overviewPos || [0, 62, 54]));
+    } else {
+      this._desiredStaticCam = false;
+      if (mode === 'pov') {
+        const focusTv = this._getFocusTokenForPov();
+        if (focusTv) {
+          this._povForwardDir.copy(this._computeBoardForwardDir(focusTv.nodeId));
+        }
+      }
+    }
+  }
+
+  /**
+   * Đặt nhanh góc camera chuẩn để kiểm thử trực quan bàn 56 ô từ nhiều góc.
+   */
+  setDebugCameraView(view = 'topdown') {
+    const views = {
+      topdown: { pos: [0, 86, 4], target: [0, 1.5, 0] },
+      overview: { pos: [0, 62, 54], target: [0, 1.5, 1.0] },
+      south: { pos: [0, 21, 41], target: [0, 1.8, 22] },
+      west: { pos: [-41, 21, 0], target: [-22, 1.8, 0] },
+      north: { pos: [0, 21, -41], target: [0, 1.8, -22] },
+      east: { pos: [41, 21, 0], target: [22, 1.8, 0] },
+      jail: { pos: [-29, 13, 29], target: [-22.2, 2.4, 22.2] }
+    };
+    const v = views[view] || views.topdown;
+    this.cameraMode = 'overview';
+    this._desiredStaticCam = false;
+    this._actionHoldUntil = 0;
+    this._provinceFocusUntil = 0;
+    this._userCameraHoldUntil = performance.now() + 60000;
+    this.camera.position.set(...v.pos);
+    this.controls.target.set(...v.target);
+    this.controls.update();
+    return { view, pos: v.pos, target: v.target };
+  }
+
+  setSpectateOthers(enabled) {
+    this.spectateOthers = Boolean(enabled);
+  }
+
+  setPinnedPlayer(playerId) {
+    this.pinnedPlayerId = playerId || null;
+    if (this.pinnedPlayerId) {
+      const keepPov = this._userCameraMode === 'pov';
+      this.cameraMode = keepPov ? 'pov' : 'cinematic';
+      this._userCameraMode = this.cameraMode;
+      this._desiredStaticCam = false;
+      this._userCameraHoldUntil = 0;
+      const tv = this.tokenVisuals.get(this.pinnedPlayerId);
+      if (tv) {
+        this.followTargetPos.copy(tv.mesh.position);
+        if (keepPov) this._povForwardDir.copy(this._computeBoardForwardDir(tv.nodeId));
+      }
+    }
+  }
+
+  focusNode(nodeId) {
+    const d = this.provinceDiorama.get(nodeId);
+    const vis = this.nodeVisuals.get(nodeId);
+    if (d && d.owned) {
+      this._provinceFocusTarget.copy(d.mesh.position).setY(d.currentY + 0.3);
+      this._provinceFocusUntil = performance.now() + 1200;
+    } else if (vis) {
+      this._provinceFocusTarget.set(vis.node.coords.x, 2.2, vis.node.coords.z);
+      this._provinceFocusUntil = performance.now() + 1200;
+    }
+  }
+
+  _shouldFollowPlayer(playerId) {
+    if (!playerId) return false;
+    if (this.pinnedPlayerId) return playerId === this.pinnedPlayerId;
+    const localId = this.callbacks.getLocalPlayerId?.();
+    if (localId && playerId === localId) return true;
+    return Boolean(this.spectateOthers);
+  }
+
+  setInspectedNode(nodeId) {
+    this.inspectedNodeId = nodeId;
+    for (const [id, vis] of this.nodeVisuals.entries()) {
+      const active = id === nodeId;
+      vis.labelDiv.classList.toggle('is-active', active);
+      vis.labelDiv.style.opacity = active ? '1' : '0';
+      vis.labelDiv.style.visibility = active ? 'visible' : 'hidden';
+      if (vis.selectRing) vis.selectRing.visible = active;
+    }
+    for (const [pid, d] of this.provinceDiorama.entries()) {
+      d.isHoveredOrSelected = pid === nodeId;
+    }
+  }
+
+  setTimeOverride(mode) {
+    this.timeOverride = mode;
+    this.setWeatherAndRound(this._lastWeather, this._lastRound);
+  }
+
+  setWeatherAndRound(weather, round) {
+    this._lastWeather = weather || 'sunny';
+    this._lastRound = round || 1;
+    const isNight =
+      this.timeOverride === 'night' ||
+      (this.timeOverride === 'auto' && this._lastRound % 4 === 0);
+    const pal = this.preset.palette;
+    const lights = this.preset.light || DEFAULT_PRESET.light;
+
+    let lCfg = lights.day;
+    let skyHex = pal.sky_day;
+    let fogHex = pal.fog_day;
+
+    if (this.timeOverride !== 'night' && weather === 'storm' && this.timeOverride !== 'day') {
+      lCfg = lights.storm;
+      skyHex = pal.sky_storm;
+      fogHex = pal.fog_storm;
+    } else if (isNight) {
+      lCfg = lights.night;
+      skyHex = pal.sky_night;
+      fogHex = pal.fog_night;
+    }
+
+    this.scene.background.set(skyHex);
+    this.scene.fog.color.set(fogHex);
+    this.dirLight.color.set(lCfg.sunColor);
+    this.dirLight.intensity = lCfg.sunIntensity;
+    this.hemiLight.color.set(lCfg.hemiSky);
+    this.hemiLight.groundColor.set(lCfg.hemiGround);
+    this.hemiLight.intensity = lCfg.hemiIntensity;
+    this.scene.environmentIntensity = lCfg.envIntensity;
+    this.renderer.toneMappingExposure = lCfg.exposure;
+
+    if (this.nightLights) {
+      this.nightLights.forEach((pl) => {
+        pl.intensity = isNight ? 13.5 : 0;
+      });
+    }
+    this.cabinetLedMats.forEach((mat) => {
+      mat.emissiveIntensity = isNight ? 1.65 : 0.45;
+    });
+    this.houseLedMats.forEach((mat) => {
+      mat.emissiveIntensity = isNight ? 1.9 : 0.95;
+    });
+    if (this.bloomPass) {
+      this.bloomPass.strength = isNight ? 0.56 : (this.preset.post?.bloomStrength ?? 0.34);
+    }
+  }
+
+  async _loadCardManifest() {
+    if (Object.keys(this.cardManifest).length > 0) return;
+    try {
+      const res = await fetch('./assets/card_manifest.json?v=45');
+      if (res.ok) {
+        const raw = await res.json();
+        const norm = (u) => (typeof u === 'string' && u.startsWith('/') ? `.${u}` : u);
+        const normalized = {};
+        for (const [k, v] of Object.entries(raw || {})) {
+          normalized[k] = {
+            ...v,
+            cardUrl: norm(v?.cardUrl),
+            tileUrl: norm(v?.tileUrl)
+          };
+        }
+        this.cardManifest = normalized;
+      }
+    } catch {
+      this.cardManifest = {};
+    }
+  }
+
+  async loadBoard(boardGraph) {
+    this.boardMeta = boardGraph.meta;
+    this.boardNodes = boardGraph.nodes;
+
+    await Promise.all([
+      this._loadCardManifest(),
+      this._loadTerrainGlb(),
+      this._loadHousesKitGlb(),
+      this._loadTokenTemplatesGlb()
+    ]);
+
+    this._applyLayoutHeightsToLoadedModels();
+
+    if (this.drumDialMesh && this.boardMeta?.dice?.segments) {
+      const updatedDial = createDrumDialTexture(
+        this.boardMeta.dice.segments,
+        this.boardMeta.dice.doubleSlots || [0, 3]
+      );
+      this.drumDialMesh.material.map?.dispose();
+      this.drumDialMesh.material.map = updatedDial;
+      this.drumDialMesh.material.needsUpdate = true;
+    }
+
+    this._buildBoardTiles56();
+    this.setInspectedNode(this.inspectedNodeId);
+    this.setWeatherAndRound(this._lastWeather, this._lastRound);
+  }
+
+  _loadGlb(url) {
+    return new Promise((resolve, reject) => {
+      this.gltfLoader.load(url, (gltf) => resolve(gltf), undefined, (err) => reject(err));
+    });
+  }
+
+  async _loadTerrainGlb() {
+    if (this._terrainPromise) return this._terrainPromise;
+    this._terrainLoaded = true;
+    this._terrainPromise = Promise.all([
+      this._loadRokrBoardBase(),
+      this._loadVietnamDioramaGlb(),
+      this._loadBronzeDrumGlb()
+    ]);
+    return this._terrainPromise;
+  }
+
+  async _loadRokrBoardBase() {
+    const seaTex = createSeaWellTexture();
+    const oakTex = createOakTableTexture();
+    oakTex.wrapS = THREE.RepeatWrapping;
+    oakTex.wrapT = THREE.RepeatWrapping;
+    oakTex.repeat.set(4, 4);
+    const playmatTex = createPlaymatTexture();
+    const chanceTex = createCardFaceTexture('CƠ HỘI', '?', '#C8102E');
+    const chestTex = createCardFaceTexture('KHÍ VẬN', '♦', '#2D6C8F');
+    const hoangSaTex = createArchipelagoChartTexture('Q.đ. Hoàng Sa', '(TP. Đà Nẵng)');
+    const truongSaTex = createArchipelagoChartTexture('Q.đ. Trường Sa', '(tỉnh Khánh Hòa)');
+
+    try {
+      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=46');
+      gltf.scene.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+
+        if (obj.name === 'TABLETOP_SLAB') {
+          obj.castShadow = false;
+          obj.material = new THREE.MeshStandardMaterial({
+            map: oakTex,
+            roughness: 0.56,
+            metalness: 0.03
+          });
+        } else if (obj.name === 'PLAYMATS_FELT_PAD') {
+          obj.castShadow = false;
+          obj.material = new THREE.MeshStandardMaterial({
+            map: playmatTex,
+            roughness: 0.82,
+            metalness: 0.02
+          });
+        } else if (obj.name === 'CENTER_SEA_WELL') {
+          obj.castShadow = false;
+          obj.material = new THREE.MeshPhysicalMaterial({
+            map: seaTex,
+            color: 0xffffff,
+            roughness: 0.44,
+            metalness: 0.04,
+            clearcoat: 0.22,
+            clearcoatRoughness: 0.45,
+            side: THREE.DoubleSide
+          });
+        } else if (obj.name === 'CARD_CHANCE_TOP') {
+          obj.material = new THREE.MeshStandardMaterial({ map: chanceTex, roughness: 0.48, side: THREE.DoubleSide });
+        } else if (obj.name === 'CARD_CHEST_TOP') {
+          obj.material = new THREE.MeshStandardMaterial({ map: chestTex, roughness: 0.48, side: THREE.DoubleSide });
+        } else if (obj.name === 'HOANG_SA_CHART') {
+          obj.material = new THREE.MeshStandardMaterial({ map: hoangSaTex, roughness: 0.45, side: THREE.DoubleSide });
+        } else if (obj.name === 'TRUONG_SA_CHART') {
+          obj.material = new THREE.MeshStandardMaterial({ map: truongSaTex, roughness: 0.45, side: THREE.DoubleSide });
+        } else if (obj.material?.name === 'MAT_LED_WARM') {
+          obj.material = obj.material.clone();
+          obj.castShadow = false;
+          this.cabinetLedMats.push(obj.material);
+        } else if (obj.material?.name === 'MAT_INDOCHINA_LAND' || obj.name === 'JAIL_CELL_PAD') {
+          obj.castShadow = false;
+        }
+      });
+      this.scene.add(gltf.scene);
+    } catch {
+      // Fallback an toàn giữ cấu trúc hộp bàn 52.8 x 52.8
+      const fallback = new THREE.Mesh(
+        new THREE.BoxGeometry(52.8, 1.55, 52.8),
+        new THREE.MeshStandardMaterial({ color: this.preset.palette.wood, roughness: 0.65 })
+      );
+      fallback.position.y = 0.775;
+      fallback.receiveShadow = true;
+      this.scene.add(fallback);
+    }
+  }
+
+  async _loadVietnamDioramaGlb() {
+    if (this.provinceGroup) return;
+    try {
+      const gltf = await this._loadGlb('./models/vietnam_provinces_34.glb?v=32');
+      const root = gltf.scene;
+      this.provinceGroup = root;
+
+      let phaseIdx = 0;
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.name.startsWith('PROV_')) return;
+        const pid = obj.name.slice(5);
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0xd9ceb8,
+          roughness: 0.64,
+          metalness: 0.04,
+          emissive: 0x000000,
+          emissiveIntensity: 0
+        });
+        obj.material = mat;
+        obj.userData.nodeId = pid;
+
+        // Viền ranh giới 34 tỉnh sắc nét kể cả khi chưa mở khóa
+        const edgesGeo = new THREE.EdgesGeometry(obj.geometry, 28);
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x5c4024, transparent: true, opacity: 0.75 });
+        const edges = new THREE.LineSegments(edgesGeo, edgeMat);
+        obj.add(edges);
+
+        obj.geometry.computeBoundingBox();
+        const bb = obj.geometry.boundingBox;
+        const topY = bb ? bb.max.y : 0.38;
+        const spanW = bb ? Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) : 1.0;
+
+        // Bóng đổ mềm + Vòng hào quang sáng đặt trên mặt nền dưới mảnh tỉnh khi lơ lửng
+        const baseX = obj.position.x;
+        const baseZ = obj.position.z;
+        const ringSize = Math.max(1.25, Math.min(2.6, spanW * 1.15));
+
+        const hSpec = this._getLayoutHeights();
+        const shadowMat = new THREE.MeshBasicMaterial({
+          map: this._blobShadowTex,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1
+        });
+        const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(ringSize * 1.25, ringSize * 1.25), shadowMat);
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.set(baseX, hSpec.seaWellY + 0.03, baseZ);
+        shadowPlane.visible = false;
+        this.scene.add(shadowPlane);
+
+        const haloMat = new THREE.MeshBasicMaterial({
+          map: this._haloTex,
+          color: 0xf5b82e,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2
+        });
+        const haloPlane = new THREE.Mesh(new THREE.PlaneGeometry(ringSize, ringSize), haloMat);
+        haloPlane.rotation.x = -Math.PI / 2;
+        haloPlane.position.set(baseX, hSpec.seaWellY + 0.055, baseZ);
+        haloPlane.visible = false;
+        this.scene.add(haloPlane);
+
+        // Chiều cao nghỉ trên mặt biển / Đông Dương (theo layoutSpec)
+        const restY = hSpec.provinceRestY;
+        obj.position.y = restY;
+
+        this.provinceDiorama.set(pid, {
+          id: pid,
+          mesh: obj,
+          mat,
+          edgeMat,
+          shadowPlane,
+          shadowMat,
+          haloPlane,
+          haloMat,
+          restY,
+          currentY: restY,
+          targetY: restY,
+          topY,
+          spanW,
+          phase: phaseIdx++ * 0.65,
+          owned: false,
+          ownerIdx: -1,
+          stage: 0,
+          miniHouse: null,
+          isHoveredOrSelected: false
+        });
+      });
+
+      this.scene.add(root);
+    } catch {
+      this.provinceGroup = null;
+    }
+  }
+
+  async _loadBronzeDrumGlb() {
+    try {
+      const gltf = await this._loadGlb('./models/bronze_drum_wheel.glb?v=32');
+      const drumRoot = gltf.scene;
+      this.drumRoot = drumRoot;
+      const drumY = this._getLayoutHeights().drumCenterY;
+      drumRoot.position.set(DRUM_CENTER.x, drumY, DRUM_CENTER.z);
+
+      const rimTex = createDrumRimTexture();
+      const dialTex = createDrumDialTexture(
+        this.boardMeta?.dice?.segments || DRUM_SEGMENTS_FALLBACK,
+        this.boardMeta?.dice?.doubleSlots || [0, 3]
+      );
+      const sunTex = createDrumSunTexture();
+
+      drumRoot.traverse((obj) => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        if (obj.name === 'DRUM_RIM_TOP') {
+          obj.material = new THREE.MeshStandardMaterial({ map: rimTex, roughness: 0.34, metalness: 0.72, side: THREE.DoubleSide });
+        } else if (obj.name === 'DRUM_DIAL_PLATE') {
+          obj.material = new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.42, metalness: 0.25, side: THREE.DoubleSide });
+          this.drumDialMesh = obj;
+        } else if (obj.name === 'DRUM_SUN_FACE') {
+          obj.material = new THREE.MeshStandardMaterial({ map: sunTex, roughness: 0.36, metalness: 0.72, side: THREE.DoubleSide });
+        } else if (obj.name === 'DRUM_CENTER_CONE' || obj.material?.name === 'MAT_BRONZE_DRUM') {
+          obj.material = obj.material.clone();
+          obj.material.roughness = 0.46;
+        }
+      });
+
+      this.scene.add(drumRoot);
+      this.drumRig.attach(drumRoot, { ...DRUM_CENTER, y: drumY });
+    } catch {
+      // Fallback sẽ dùng DiceRig3D ở góc
+    }
+  }
+
+  async _loadHousesKitGlb() {
+    if (this._housesPromise) return this._housesPromise;
+    if (Object.keys(this.kitTemplates).length > 0) return;
+    this._housesPromise = (async () => {
+      try {
+        const gltf = await this._loadGlb('./models/houses_kit.glb?v=32');
+        const names = [
+          'HOUSE_STAGE_1',
+          'HOUSE_STAGE_2',
+          'HOUSE_STAGE_3',
+          'FUNC_AIRPORT',
+          'FUNC_EXTREME',
+          'FUNC_CHANCE',
+          'FUNC_CHEST'
+        ];
+        for (const n of names) {
+          const found = gltf.scene.getObjectByName(n);
+          if (found) {
+            found.traverse((c) => {
+              if (c.isMesh) {
+                c.castShadow = true;
+                c.receiveShadow = true;
+                if (c.material?.name === 'MAT_LED_WARM') {
+                  c.material = c.material.clone();
+                  this.houseLedMats.push(c.material);
+                }
+              }
+            });
+            this.kitTemplates[n] = found;
+          }
+        }
+      } catch {
+        this.kitTemplates = {};
+      }
+    })();
+    return this._housesPromise;
+  }
+
+  _cloneKit(key) {
+    const tpl = this.kitTemplates[key];
+    if (tpl) return tpl.clone(true);
+    // Fallback hình khối tinh gọn nếu thiếu kit
+    const grp = new THREE.Group();
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(0.9, 0.7, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.55 })
+    );
+    box.position.y = 0.35;
+    box.castShadow = true;
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(0.8, 0.45, 4),
+      new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.5 })
+    );
+    roof.position.y = 0.92;
+    roof.rotation.y = Math.PI / 4;
+    grp.add(box, roof);
+    return grp;
+  }
+
+  async _loadTokenTemplatesGlb() {
+    if (this._tokensPromise) return this._tokensPromise;
+    this._tokensPromise = (async () => {
+      try {
+        const gltf = await this._loadGlb('./models/tokens.glb?v=32');
+        for (let i = 0; i < 4; i++) {
+          const obj = gltf.scene.getObjectByName(`TOKEN_${i}`);
+          if (obj) {
+            obj.traverse((c) => {
+              if (c.isMesh) {
+                c.castShadow = true;
+                if (c.material) {
+                  c.material.color.setHex(this.playerHex[i % 4]);
+                }
+              }
+            });
+            this.tokenTemplates[i] = obj;
+          }
+        }
+      } catch {
+        this.tokenTemplates = [];
+      }
+    })();
+    return this._tokensPromise;
+  }
+
+  _createGlassDomeShowcase(boxW = 1.84, boxD = 1.54, boxH = 1.58, nodeId = '') {
+    const grp = new THREE.Group();
+    const rimMat = new THREE.MeshStandardMaterial({
+      color: 0xd8a23a,
+      roughness: 0.28,
+      metalness: 0.84
+    });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe0f2fe,
+      transparent: true,
+      opacity: 0.22,
+      roughness: 0.08,
+      metalness: 0.05,
+      depthWrite: false
+    });
+
+    const glass = new THREE.Mesh(
+      new THREE.BoxGeometry(boxW - 0.05, boxH - 0.06, boxD - 0.05),
+      glassMat
+    );
+    glass.position.y = boxH * 0.5 + 0.02;
+    glass.castShadow = false;
+    glass.userData.nodeId = nodeId;
+    grp.add(glass);
+
+    const hw = boxW * 0.5;
+    const hd = boxD * 0.5;
+    for (const [px, pz] of [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]]) {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.06, boxH, 0.06), rimMat);
+      col.position.set(px, boxH * 0.5, pz);
+      col.userData.nodeId = nodeId;
+      grp.add(col);
+    }
+
+    const capFrame = new THREE.Mesh(new THREE.BoxGeometry(boxW + 0.08, 0.06, boxD + 0.08), rimMat);
+    capFrame.position.y = boxH + 0.02;
+    const finial = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), rimMat);
+    finial.position.y = boxH + 0.14;
+    grp.add(capFrame, finial);
+
+    grp.userData.rimMat = rimMat;
+    return grp;
+  }
+
+  _buildBoardTiles56() {
+    for (const vis of this.nodeVisuals.values()) {
+      this.scene.remove(vis.group);
+    }
+    this.nodeVisuals.clear();
+
+    const sideMatTemplate = new THREE.MeshStandardMaterial({ color: 0xeadac0, roughness: 0.6 });
+    const hSpec = this._getLayoutHeights();
+    const { ringRaise, tileTopY, socketFloorY } = hSpec;
+
+    for (const node of this.boardNodes) {
+      const group = new THREE.Group();
+      group.position.set(node.coords.x, 0, node.coords.z);
+      group.userData.nodeId = node.id;
+
+      const lay = node.layout || { isCorner: false, width: 2.923, depth: 6.4, side: 2, textRotY: 0 };
+      const nodeRotY = lay.textRotY ?? node.coords.rotationY ?? 0;
+      const clusterCol = node.cluster && this.boardMeta?.clusters?.[node.cluster]
+        ? this.boardMeta.clusters[node.cluster].color
+        : TYPE_ACCENT[node.type] || '#8A5A34';
+      const priceLabel = node.price ? `${(node.price * this.currencyMult).toLocaleString('vi-VN')}k` : '';
+
+      let ledMat = null;
+      let selectRing = null;
+      let ownerChip = null;
+      let ownerChipSideMat = null;
+
+      if (lay.isCorner) {
+        // Ô góc vuông 6.4 x 6.4 chuẩn Monopoly (tách cao độ sạch khỏi khay gỗ 2.27 và JAIL_CELL_PAD 2.40)
+        const plateSize = (lay.width || 6.4) - 0.34;
+        const tex = createCornerFaceTexture56(node, clusterCol);
+        const plate = new THREE.Mesh(
+          new THREE.BoxGeometry(plateSize, 0.06, plateSize),
+          [
+            sideMatTemplate,
+            sideMatTemplate,
+            new THREE.MeshStandardMaterial({
+              map: tex,
+              roughness: 0.78,
+              metalness: 0.02,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+              polygonOffsetUnits: -1
+            }),
+            sideMatTemplate,
+            sideMatTemplate,
+            sideMatTemplate
+          ]
+        );
+        plate.position.y = ringRaise + 0.355;
+        plate.rotation.y = nodeRotY;
+        plate.receiveShadow = true;
+        plate.userData.nodeId = node.id;
+        group.add(plate);
+
+        selectRing = new THREE.Mesh(
+          new THREE.BoxGeometry(plateSize + 0.14, 0.05, plateSize + 0.14),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+        );
+        selectRing.position.y = tileTopY - 0.02;
+        selectRing.visible = false;
+        group.add(selectRing);
+      } else {
+        // 52 Ô cạnh chia 3 dải chống chồng chéo + Chip Chủ Sở Hữu trên gờ ngoài (cao độ chuẩn tileTopY=2.45):
+        const spanW = Math.min(lay.width, lay.depth) - 0.14;
+        const faceGroup = new THREE.Group();
+        faceGroup.rotation.y = nodeRotY;
+        group.add(faceGroup);
+
+        // 1. Dải Giữa (Track Lane - 38%) dành riêng cho quân cờ di chuyển
+        const trackTex = createTrackLaneTexture(node, clusterCol);
+        const trackMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(spanW, 0.06, 2.26),
+          [
+            sideMatTemplate,
+            sideMatTemplate,
+            new THREE.MeshStandardMaterial({
+              map: trackTex,
+              roughness: 0.76,
+              metalness: 0.02,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+              polygonOffsetUnits: -1
+            }),
+            sideMatTemplate,
+            sideMatTemplate,
+            sideMatTemplate
+          ]
+        );
+        trackMesh.position.set(0, tileTopY - 0.03, -0.20);
+        trackMesh.receiveShadow = true;
+        trackMesh.userData.nodeId = node.id;
+        faceGroup.add(trackMesh);
+
+        // 2. Dải LED phân cách giữa Track & Nhãn chữ
+        ledMat = new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          emissive: 0x1e293b,
+          emissiveIntensity: 0.14,
+          roughness: 0.3
+        });
+        const ledBar = new THREE.Mesh(new THREE.BoxGeometry(spanW - 0.06, 0.07, 0.12), ledMat);
+        ledBar.position.set(0, tileTopY - 0.02, 1.00);
+        ledBar.userData.nodeId = node.id;
+        faceGroup.add(ledBar);
+
+        // 3. Dải Ngoài (Text & Price Strip - 34%) luôn quay mặt ra ngoài bàn để đọc rõ
+        const textTex = createOuterTextStripTexture(node, clusterCol, priceLabel);
+        const textMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(spanW, 0.07, 2.06),
+          [
+            sideMatTemplate,
+            sideMatTemplate,
+            new THREE.MeshStandardMaterial({
+              map: textTex,
+              roughness: 0.78,
+              metalness: 0.02,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+              polygonOffsetUnits: -1
+            }),
+            sideMatTemplate,
+            sideMatTemplate,
+            sideMatTemplate
+          ]
+        );
+        textMesh.position.set(0, tileTopY - 0.025, 2.10);
+        textMesh.receiveShadow = true;
+        textMesh.userData.nodeId = node.id;
+        faceGroup.add(textMesh);
+
+        // 4. Chip Chủ Sở Hữu đặt gọn trên mép tủ ngoài (chipPos.y = 2.35 > gờ đồng tủ 2.24)
+        ownerChipSideMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4 });
+        const initChipTex = createOwnerChipTexture('P1', '#F5B82E', false);
+        ownerChip = new THREE.Mesh(
+          new THREE.BoxGeometry(2.26, 0.14, 0.68),
+          [
+            ownerChipSideMat,
+            ownerChipSideMat,
+            new THREE.MeshStandardMaterial({ map: initChipTex, roughness: 0.45 }),
+            ownerChipSideMat,
+            ownerChipSideMat,
+            ownerChipSideMat
+          ]
+        );
+        ownerChip.position.set(0, node.chipPos?.y ?? (ringRaise + 0.40), 3.65);
+        ownerChip.castShadow = true;
+        ownerChip.receiveShadow = true;
+        ownerChip.visible = false;
+        ownerChip.userData.nodeId = node.id;
+        faceGroup.add(ownerChip);
+
+        selectRing = new THREE.Mesh(
+          new THREE.BoxGeometry(lay.width - 0.06, 0.05, lay.depth - 0.06),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+        );
+        selectRing.position.y = tileTopY + 0.04;
+        selectRing.visible = false;
+        group.add(selectRing);
+      }
+
+      // Khung chứa nhà / công trình trong hốc Dải Trong (socketPos)
+      const sockX = (node.socketPos?.x ?? node.coords.x) - node.coords.x;
+      const sockZ = (node.socketPos?.z ?? node.coords.z) - node.coords.z;
+      const sockY = node.socketPos?.y ?? socketFloorY;
+
+      const houseAnchor = new THREE.Group();
+      houseAnchor.position.set(sockX, sockY, sockZ);
+      houseAnchor.rotation.y = nodeRotY;
+      group.add(houseAnchor);
+
+      const stageMeshes = [null, null, null];
+      let glassDome = null;
+
+      if (node.type === 'province') {
+        [1, 2, 3].forEach((lv, idx) => {
+          const m = this._cloneKit(`HOUSE_STAGE_${lv}`);
+          m.scale.setScalar(lv === 3 ? 0.96 : 0.94);
+          m.visible = false;
+          m.userData.nodeId = node.id;
+          houseAnchor.add(m);
+          stageMeshes[idx] = m;
+        });
+        glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.62, node.id);
+        glassDome.visible = false;
+        houseAnchor.add(glassDome);
+      } else if (node.type === 'go') {
+        const gate = this._createGoGateMesh();
+        gate.userData.nodeId = node.id;
+        houseAnchor.add(gate);
+      } else if (['airport', 'extreme_point', 'chance', 'chest'].includes(node.type)) {
+        const keyMap = {
+          airport: 'FUNC_AIRPORT',
+          extreme_point: 'FUNC_EXTREME',
+          chance: 'FUNC_CHANCE',
+          chest: 'FUNC_CHEST'
+        };
+        const m = this._cloneKit(keyMap[node.type]);
+        m.scale.setScalar(node.type === 'extreme_point' ? 1.25 : 0.95);
+        m.userData.nodeId = node.id;
+        houseAnchor.add(m);
+        if (node.type === 'airport' || node.type === 'extreme_point') {
+          glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.66, node.id);
+          glassDome.visible = node.type === 'airport';
+          houseAnchor.add(glassDome);
+        }
+      }
+
+      // Nhãn CSS2D gọn chỉ hiện khi chọn/hover ô
+      const labelDiv = document.createElement('div');
+      labelDiv.className = `node-label${node.type === 'extreme_point' ? ' is-extreme' : ''}`;
+      labelDiv.textContent = node.name;
+      labelDiv.style.opacity = '0';
+      labelDiv.style.visibility = 'hidden';
+      const labelObj = new CSS2DObject(labelDiv);
+      labelObj.position.set(0, 3.2, 0);
+      group.add(labelObj);
+
+      this.scene.add(group);
+      this.nodeVisuals.set(node.id, {
+        node,
+        group,
+        baseY: 0,
+        bounceTimer: 0,
+        ledMat,
+        selectRing,
+        ownerChip,
+        ownerChipSideMat,
+        chipKey: '',
+        glassDome,
+        labelDiv,
+        labelObj,
+        houseAnchor,
+        stages: stageMeshes,
+        stageLevel: 0
+      });
+    }
+  }
+
+  _createGoGateMesh() {
+    const grp = new THREE.Group();
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd8a23a, roughness: 0.28, metalness: 0.85 });
+    const redMat = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.42 });
+    const ledMat = new THREE.MeshStandardMaterial({
+      color: 0xffd166,
+      emissive: 0xffb703,
+      emissiveIntensity: 1.25,
+      roughness: 0.25
+    });
+    this.houseLedMats.push(ledMat);
+
+    // Hai trụ cổng chào ROKR + bệ đá + mái vòm đồng-đỏ
+    for (const px of [-0.72, 0.72]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 1.32, 8), brassMat);
+      col.position.set(px, 0.66, 0);
+      col.castShadow = true;
+      grp.add(col);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), ledMat);
+      cap.position.set(px, 1.38, 0);
+      grp.add(cap);
+    }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.22, 0.34), redMat);
+    beam.position.set(0, 1.26, 0);
+    beam.castShadow = true;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.42, 4), redMat);
+    roof.position.set(0, 1.62, 0);
+    roof.rotation.y = Math.PI / 4;
+    roof.scale.set(1.25, 1, 0.55);
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), ledMat);
+    star.position.set(0, 1.88, 0);
+    grp.add(beam, roof, star);
+    return grp;
+  }
+
+  _spawnRipple(pos, colorHex = 0xf5b82e) {
+    const geo = new THREE.RingGeometry(0.45, 0.66, 24);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: 0.88,
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(pos.x, pos.y + 0.08, pos.z);
+    this.scene.add(mesh);
+    this.ripples.push({ mesh, mat, geo, t: 0, duration: 0.55 });
+  }
+
+  /**
+   * Đồng bộ tức thời (không animation) cho lần vào phòng / khôi phục kết nối.
+   */
+  syncStateImmediate(statePatch) {
+    if (!statePatch) return;
+    this._activePlayerId = statePatch.currentPlayerId || null;
+    this.setWeatherAndRound(statePatch.weather, statePatch.round || 1);
+    const players = statePatch.players || [];
+    this._ensurePlayerTokens(players);
+    this.syncOwnership(statePatch.ownership || {}, players, { animateNew: false });
+
+    players.forEach((p, idx) => {
+      const tv = this.tokenVisuals.get(p.id);
+      if (!tv) return;
+      tv.hopQueue.length = 0;
+      tv.activeHop = null;
+      tv.inJail = Boolean(p.inJail);
+      const target = this._getTokenWorldPos(p.nodeId, idx, p);
+      tv.mesh.position.copy(target);
+      tv.shadow.position.set(target.x, target.y + 0.025, target.z);
+      tv.nodeId = p.nodeId;
+    });
+
+    this._hasInitialSynced = true;
+    this._lastDiceSeq = statePatch.lastDice?.seq || 0;
+    this._lastMoveSeq = statePatch.lastMove?.seq || 0;
+    const active = players.find((p) => p.id === statePatch.currentPlayerId);
+    if (active) {
+      this.followTargetPos.copy(this._getTokenWorldPos(active.nodeId, players.indexOf(active), active));
+    }
+  }
+
+  syncState(statePatch) {
+    this.syncStateImmediate(statePatch);
+  }
+
+  _ensurePlayerTokens(players = []) {
+    players.forEach((p, idx) => {
+      if (!this.tokenVisuals.has(p.id)) {
+        const mesh = this._createPlayerTokenMesh(idx);
+        const startPos = this._getTokenWorldPos(p.nodeId, idx, p);
+        mesh.position.copy(startPos);
+        this.scene.add(mesh);
+
+        const shadow = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.84, 0.84),
+          new THREE.MeshBasicMaterial({
+            map: this._blobShadowTex,
+            transparent: true,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -2,
+            polygonOffsetUnits: -2
+          })
+        );
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.set(startPos.x, startPos.y + 0.025, startPos.z);
+        this.scene.add(shadow);
+
+        this.tokenVisuals.set(p.id, {
+          mesh,
+          shadow,
+          baseScale: this.tokenTemplates[idx] ? 1.25 : 1.0,
+          nodeId: p.nodeId,
+          inJail: Boolean(p.inJail),
+          idx,
+          hopQueue: [],
+          activeHop: null,
+          onStepLand: null,
+          onWalkDone: null
+        });
+      }
+      const tv = this.tokenVisuals.get(p.id);
+      tv.inJail = Boolean(p.inJail);
+      tv.mesh.visible = !p.bankrupt && this._flyingPlayerId !== p.id;
+      tv.shadow.visible = !p.bankrupt && this._flyingPlayerId !== p.id;
+    });
+  }
+
+  /**
+   * Đồng bộ sở hữu nhà 3 cấp & 34 mảnh tỉnh nổi lơ lửng trên Sa bàn Việt Nam.
+   */
+  syncOwnership(ownership = {}, players = [], { animateNew = true, focusPlayerId = null } = {}) {
+    this._ensurePlayerTokens(players);
+
+    for (const [nodeId, vis] of this.nodeVisuals.entries()) {
+      const own = ownership[nodeId];
+      const d = this.provinceDiorama.get(nodeId);
+
+      if (!own) {
+        if (vis.stageLevel !== 0) {
+          vis.stageLevel = 0;
+          if (vis.node.type === 'province') {
+            vis.stages.forEach((st) => {
+              if (st) st.visible = false;
+            });
+          }
+        }
+        if (vis.ledMat) {
+          vis.ledMat.color.setHex(0x334155);
+          vis.ledMat.emissive.setHex(0x1e293b);
+          vis.ledMat.emissiveIntensity = 0.14;
+        }
+        if (vis.ownerChip) {
+          vis.ownerChip.visible = false;
+          vis.chipKey = '';
+        }
+        if (vis.glassDome) {
+          vis.glassDome.visible = vis.node.type === 'airport';
+          vis.glassDome.userData.rimMat?.color.setHex(0xd8a23a);
+        }
+        if (d && d.owned) {
+          d.owned = false;
+          d.ownerIdx = -1;
+          d.stage = 0;
+          d.targetY = d.restY;
+          d.shadowPlane.visible = false;
+          d.haloPlane.visible = false;
+          if (d.miniHouse) d.miniHouse.visible = false;
+        }
+        continue;
+      }
+
+      const pIdx = Math.max(0, players.findIndex((p) => p.id === own.o));
+      const colorHex = this.playerHex[pIdx % this.playerHex.length];
+      const playerStyleHex = this.preset.palette?.players?.[pIdx % 4] || '#F5B82E';
+
+      if (vis.ledMat) {
+        vis.ledMat.color.setHex(colorHex);
+        vis.ledMat.emissive.setHex(colorHex);
+        vis.ledMat.emissiveIntensity = own.s >= 3 ? 2.2 : 1.35;
+      }
+
+      if (vis.ownerChip) {
+        const pCode = `P${pIdx + 1}`;
+        const tag = own.m
+          ? 'CẦM CỐ'
+          : vis.node.type === 'province'
+            ? own.s === 0
+              ? `${pCode}•ĐẤT`
+              : `${pCode}•S${own.s}`
+            : pCode;
+        const cKey = `${pIdx}|${tag}|${own.m ? 1 : 0}`;
+        if (vis.chipKey !== cKey) {
+          let chipTex = this._chipTexCache.get(cKey);
+          if (!chipTex) {
+            chipTex = createOwnerChipTexture(tag, playerStyleHex, Boolean(own.m));
+            this._chipTexCache.set(cKey, chipTex);
+          }
+          vis.ownerChip.material[2].map = chipTex;
+          vis.ownerChip.material[2].needsUpdate = true;
+          vis.ownerChipSideMat?.color.setHex(own.m ? 0x475569 : colorHex);
+          vis.chipKey = cKey;
+        }
+        vis.ownerChip.visible = true;
+      }
+
+      if (vis.glassDome) {
+        const showDome = vis.node.type === 'province' ? own.s >= 3 : true;
+        vis.glassDome.visible = showDome;
+        vis.glassDome.userData.rimMat?.color.setHex(own.m ? 0x64748b : colorHex);
+      }
+
+      // Đồng bộ mảnh tỉnh nổi lơ lửng trên Sa bàn Việt Nam (Stage 0 = Chỉ có đất, Stage 1..3 = Có Địa danh)
+      if (d) {
+        const hSpec = this._getLayoutHeights();
+        const justUnlockedOrUpgraded = !d.owned || d.ownerIdx !== pIdx || own.s > d.stage;
+        const targetLift = d.restY + (own.s >= 3 ? 1.38 : own.s === 2 ? 1.08 : own.s === 1 ? 0.80 : 0.48);
+        d.owned = true;
+        d.ownerIdx = pIdx;
+        d.stage = own.s;
+        d.targetY = targetLift;
+        d.shadowPlane.visible = true;
+        d.haloPlane.visible = true;
+        d.haloMat.color.setHex(colorHex);
+
+        // Chỉ gắn mô hình địa danh khi đã nâng cấp từ Stage 1 trở lên (Stage 0 là đất trống)
+        if (own.s >= 1) {
+          const houseKey = `HOUSE_STAGE_${Math.min(3, own.s)}`;
+          if (!d.miniHouse || d.miniHouse.userData.kitKey !== houseKey) {
+            if (d.miniHouse) d.mesh.remove(d.miniHouse);
+            const mini = this._cloneKit(houseKey);
+            const miniScale = Math.max(0.28, Math.min(0.46, d.spanW * 0.44));
+            mini.scale.setScalar(miniScale);
+            mini.position.set(0, d.topY, 0);
+            mini.userData.kitKey = houseKey;
+            d.mesh.add(mini);
+            d.miniHouse = mini;
+          }
+          d.miniHouse.visible = true;
+        } else if (d.miniHouse) {
+          d.miniHouse.visible = false;
+        }
+
+        if (justUnlockedOrUpgraded && animateNew && this._hasInitialSynced) {
+          const tilePos = new THREE.Vector3(vis.node.coords.x, hSpec.tileTopY + 0.15, vis.node.coords.z);
+          const provWorld = d.mesh.position.clone().setY(targetLift + 0.3);
+          this.particlePool.spawnCoinArc(tilePos, provWorld, 10);
+          this.soundFx.playProvinceLift();
+          this._spawnRipple(new THREE.Vector3(d.mesh.position.x, hSpec.seaWellY + 0.06, d.mesh.position.z), colorHex);
+          const followPid = focusPlayerId || players[pIdx]?.id;
+          if (this._shouldFollowPlayer(followPid)) {
+            this._provinceFocusTarget.copy(provWorld);
+            this._provinceFocusUntil = performance.now() + 1050;
+          }
+        }
+      }
+
+      // Đồng bộ nhà Blender tiêu chuẩn trong khe hốc ô vòng ngoài
+      if (vis.node.type === 'province' && own.s !== vis.stageLevel) {
+        const prev = vis.stageLevel;
+        vis.stageLevel = own.s;
+
+        vis.stages.forEach((stObj, idx) => {
+          if (!stObj) return;
+          const isCurrentTier = own.s >= 1 && idx + 1 === own.s;
+          stObj.visible = isCurrentTier;
+          if (animateNew && isCurrentTier && own.s > prev && this._hasInitialSynced) {
+            stObj.position.y = -0.85;
+            stObj.scale.setScalar(0.1);
+            this.popAnimations.push({
+              obj: stObj,
+              targetScale: own.s === 3 ? 0.96 : 0.94,
+              t: 0,
+              duration: 0.65
+            });
+          } else if (isCurrentTier) {
+            stObj.position.y = 0;
+            stObj.scale.setScalar(own.s === 3 ? 0.96 : 0.94);
+          }
+        });
+
+        if (animateNew && own.s > prev && this._hasInitialSynced) {
+          this.soundFx.playPopup(own.s);
+          const fxPos = new THREE.Vector3(vis.node.socketPos?.x ?? vis.node.coords.x, 2.2, vis.node.socketPos?.z ?? vis.node.coords.z);
+          this.particlePool.spawnDust(fxPos, 14, 0xfde047);
+          this._spawnRipple(fxPos, colorHex);
+          this.callbacks.onFloatingText?.(
+            fxPos.clone().add(new THREE.Vector3(0, 1.3, 0)),
+            `🏛️ Stage ${own.s}!`,
+            'popup'
+          );
+          if (own.s >= 3) {
+            this.particlePool.spawnFireworks(fxPos, 32);
+            this._shakeTime = 0.18;
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Đối soát chốt trạng thái cuối cùng sau khi chuỗi hoạt ảnh hoàn tất.
+   */
+  syncFinalState(statePatch) {
+    if (!statePatch) return;
+    this._activePlayerId = statePatch.currentPlayerId || null;
+    this.setWeatherAndRound(statePatch.weather, statePatch.round || 1);
+    const players = statePatch.players || [];
+    this.syncOwnership(statePatch.ownership || {}, players, { animateNew: false });
+    players.forEach((p, idx) => {
+      const tv = this.tokenVisuals.get(p.id);
+      if (tv) {
+        const nextJail = Boolean(p.inJail);
+        const posChanged = tv.nodeId !== p.nodeId || tv.inJail !== nextJail;
+        tv.inJail = nextJail;
+        if (!tv.activeHop && tv.hopQueue.length === 0 && this._flyingPlayerId !== p.id && posChanged) {
+          const target = this._getTokenWorldPos(p.nodeId, idx, p);
+          tv.mesh.position.copy(target);
+          tv.shadow.position.set(target.x, target.y + 0.025, target.z);
+          tv.nodeId = p.nodeId;
+        }
+      }
+    });
+    if (statePatch.lastDice?.seq) this._lastDiceSeq = Math.max(this._lastDiceSeq, statePatch.lastDice.seq);
+    if (statePatch.lastMove?.seq) this._lastMoveSeq = Math.max(this._lastMoveSeq, statePatch.lastMove.seq);
+  }
+
+  setSpeedMultiplier(mult = 1.0) {
+    this._speedMultiplier = Math.max(0.5, mult);
+    this.drumRig.setSpeedMultiplier(this._speedMultiplier);
+    this.airplaneRig.setSpeedMultiplier(this._speedMultiplier);
+    this.cardDrawRig.setSpeedMultiplier(this._speedMultiplier);
+  }
+
+  playDiceRoll(dice, playerId, speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    if (!dice || dice.byCard) return Promise.resolve();
+
+    const rollerTv = this.tokenVisuals.get(playerId);
+    if (rollerTv) this.followTargetPos.copy(rollerTv.mesh.position);
+    this._rollingPlayerId = playerId;
+
+    return new Promise((resolve) => {
+      if ((dice.mode === 'bronze_drum_v4' || dice.mode === 'bronze_drum_14') && this.drumRig.root) {
+        this.soundFx.playDrumSpin(Boolean(dice.bonusTriggered));
+        this.drumRig.spinTo(
+          dice.slotIndex,
+          dice.numberSlotIndex,
+          Boolean(dice.bonusTriggered),
+          () => {
+            this._rollingPlayerId = null;
+            resolve();
+          },
+          speedMult
+        );
+      } else {
+        this.soundFx.playDiceRattle();
+        this.diceRig.rollTo(dice.die1, dice.die2, () => {
+          this._rollingPlayerId = null;
+          resolve();
+        });
+      }
+    });
+  }
+
+  playTokenWalk(playerId, path, { speedMult = 1.0, onStepLand = null } = {}) {
+    this.setSpeedMultiplier(speedMult);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv || !Array.isArray(path) || path.length === 0) {
+      return Promise.resolve();
+    }
+
+    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
+      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
+      this._actionHoldUntil = performance.now() + (path.length * 220) / speedMult + 650;
+    }
+
+    return new Promise((resolve) => {
+      if (tv.onWalkDone) {
+        const prevResolve = tv.onWalkDone;
+        tv.onWalkDone = null;
+        prevResolve();
+      }
+      tv.onStepLand = onStepLand;
+      tv.onWalkDone = resolve;
+      path.forEach((targetNodeId, i) => {
+        tv.hopQueue.push({
+          targetNodeId,
+          stepIdx: i,
+          duration: 0.17,
+          arcHeight: 0.85,
+          isFly: false
+        });
+      });
+    });
+  }
+
+  playAirportFlight(playerId, fromNodeId, toNodeId, speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv) return Promise.resolve();
+
+    const fromPos = this._getTokenWorldPos(fromNodeId, tv.idx);
+    const toPos = this._getTokenWorldPos(toNodeId, tv.idx);
+    this._flyingPlayerId = playerId;
+    tv.mesh.visible = false;
+    tv.shadow.visible = false;
+
+    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
+      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
+      this._actionHoldUntil = performance.now() + 1800 / speedMult;
+    }
+
+    return new Promise((resolve) => {
+      this.airplaneRig.fly(fromPos, toPos, {
+        speedMult,
+        onDone: () => {
+          this._flyingPlayerId = null;
+          tv.mesh.position.copy(toPos);
+          tv.shadow.position.set(toPos.x, toPos.y + 0.025, toPos.z);
+          tv.nodeId = toNodeId;
+          tv.mesh.visible = true;
+          tv.shadow.visible = true;
+          this.followTargetPos.copy(toPos);
+          this._spawnRipple(new THREE.Vector3(toPos.x, toPos.y + 0.02, toPos.z), this.playerHex[tv.idx % 4]);
+          this.soundFx.playHop(4);
+          resolve();
+        }
+      });
+    });
+  }
+
+  playCardDraw(deck = 'chance', speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    return new Promise((resolve) => {
+      this.cardDrawRig.play(deck, this.camera, { speedMult, onDone: resolve });
+    });
+  }
+
+  playCardJump(playerId, fromNodeId, toNodeId, speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv || !toNodeId || fromNodeId === toNodeId) return Promise.resolve();
+
+    return new Promise((resolve) => {
+      tv.onStepLand = null;
+      tv.onWalkDone = resolve;
+      tv.hopQueue.push({
+        targetNodeId: toNodeId,
+        stepIdx: 0,
+        duration: 0.56,
+        arcHeight: 3.6,
+        isFly: true
+      });
+    });
+  }
+
+  playMoneyTransfer({ fromPlayerId = null, toPlayerId = null, amount = 0, anchorNodeId = null, colorHex = 0x22c55e }) {
+    const absAmt = Math.abs(Math.round(Number(amount) || 0));
+    if (absAmt === 0) return;
+
+    this.soundFx.playCashRegister();
+    const fromTv = fromPlayerId ? this.tokenVisuals.get(fromPlayerId) : null;
+    const toTv = toPlayerId ? this.tokenVisuals.get(toPlayerId) : null;
+    const nodeVis = anchorNodeId ? this.nodeVisuals.get(anchorNodeId) : null;
+
+    if (fromTv && toTv && fromPlayerId !== toPlayerId) {
+      this.particlePool.spawnBillStream(fromTv.mesh.position, toTv.mesh.position, 12, colorHex);
+      this.particlePool.spawnCoinArc(fromTv.mesh.position, toTv.mesh.position, 6);
+      this.callbacks.onMoneyFloat?.(fromTv.mesh.position.clone().add(new THREE.Vector3(0, 1.5, 0)), -absAmt);
+      this.callbacks.onMoneyFloat?.(toTv.mesh.position.clone().add(new THREE.Vector3(0, 1.7, 0)), absAmt);
+      return;
+    }
+
+    const pos = fromTv?.mesh.position
+      || toTv?.mesh.position
+      || (nodeVis ? new THREE.Vector3(nodeVis.node.coords.x, 2.5, nodeVis.node.coords.z) : new THREE.Vector3(0, 2.2, 0));
+    this.callbacks.onMoneyFloat?.(pos.clone().add(new THREE.Vector3(0, 1.5, 0)), Number(amount));
+  }
+
+  playPassGoFx(playerId, totalGain = 0) {
+    const goVis = this.nodeVisuals.get('go_khoi_hanh');
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    const pos = goVis
+      ? new THREE.Vector3(goVis.node.coords.x, 2.2, goVis.node.coords.z)
+      : tv
+        ? tv.mesh.position.clone()
+        : new THREE.Vector3(0, 2.2, 21);
+
+    this.soundFx.playPassGo();
+    this.particlePool.spawnBurstRing(pos, 0xfacc15, 22);
+    this.particlePool.spawnFireworks(pos, 18);
+    this._spawnRipple(pos, 0xfacc15);
+    if (totalGain > 0) {
+      this.callbacks.onMoneyFloat?.(pos.clone().add(new THREE.Vector3(0, 1.8, 0)), totalGain);
+    }
+  }
+
+  playFestivalPotFx(playerId, amount = 0, isGain = true) {
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    const potPos = new THREE.Vector3(0, 1.9, 0);
+    const tokenPos = tv ? tv.mesh.position.clone() : new THREE.Vector3(0, 2.1, -21);
+    const absAmt = Math.abs(Math.round(Number(amount) || 0));
+
+    if (isGain) {
+      this.soundFx.playCoin(true);
+      this.particlePool.spawnBillStream(potPos, tokenPos, 14, 0xfacc15);
+      if (absAmt > 0) {
+        this.callbacks.onMoneyFloat?.(tokenPos.clone().add(new THREE.Vector3(0, 1.7, 0)), absAmt);
+      }
+    } else {
+      this.soundFx.playAlert();
+      this.particlePool.spawnBillStream(tokenPos, potPos, 10, 0xf43f5e);
+      if (absAmt > 0) {
+        this.callbacks.onMoneyFloat?.(tokenPos.clone().add(new THREE.Vector3(0, 1.6, 0)), -absAmt);
+      }
+    }
+  }
+
+  playTakeoverFx(nodeId, buyerId, oldOwnerId, amount = 0) {
+    const vis = nodeId ? this.nodeVisuals.get(nodeId) : null;
+    const pos = vis ? new THREE.Vector3(vis.node.coords.x, 2.2, vis.node.coords.z) : new THREE.Vector3(0, 2.2, 0);
+    this.soundFx.playTakeover();
+    this.particlePool.spawnBurstRing(pos, 0xf43f5e, 24);
+    this._spawnRipple(pos, 0xf43f5e);
+    this._shakeTime = 0.22;
+    this.playMoneyTransfer({
+      fromPlayerId: buyerId,
+      toPlayerId: oldOwnerId,
+      amount: Math.abs(amount),
+      anchorNodeId: nodeId,
+      colorHex: 0xf59e0b
+    });
+  }
+
+  playLiquidateFx(nodeId, playerId, recovered = 0) {
+    const vis = nodeId ? this.nodeVisuals.get(nodeId) : null;
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    const pos = vis
+      ? new THREE.Vector3(vis.node.coords.x, 2.2, vis.node.coords.z)
+      : tv
+        ? tv.mesh.position.clone()
+        : new THREE.Vector3(0, 2.2, 0);
+    this.soundFx.playAlert();
+    this._shakeTime = 0.14;
+    this._spawnRipple(pos, 0xef4444);
+    if (recovered > 0) {
+      this.callbacks.onMoneyFloat?.(pos.clone().add(new THREE.Vector3(0, 1.5, 0)), recovered);
+    }
+  }
+
+  playVictoryFx(winnerId) {
+    const tv = winnerId ? this.tokenVisuals.get(winnerId) : null;
+    const winPos = tv ? tv.mesh.position.clone() : new THREE.Vector3(0, 2.4, 0);
+    const centerPos = new THREE.Vector3(-2.5, 2.5, 0);
+    this.soundFx.playVictory();
+    this.particlePool.spawnFireworks(winPos, 40);
+    this.particlePool.spawnFireworks(centerPos, 40);
+    setTimeout(() => {
+      this.particlePool.spawnFireworks(centerPos.clone().add(new THREE.Vector3(4, 0.5, -4)), 34);
+    }, 350);
+    setTimeout(() => {
+      this.particlePool.spawnFireworks(centerPos.clone().add(new THREE.Vector3(-4, 0.5, 4)), 34);
+    }, 700);
+  }
+
+  triggerMoneyJuice(nodeId, deltaAmount, ownerPlayerId = null, actorPlayerId = null) {
+    const targetVis = nodeId ? this.nodeVisuals.get(nodeId) : null;
+    const actorTv = actorPlayerId ? this.tokenVisuals.get(actorPlayerId) : null;
+    const worldAnchor = targetVis
+      ? new THREE.Vector3(targetVis.node.coords.x, 2.5, targetVis.node.coords.z)
+      : actorTv
+        ? actorTv.mesh.position.clone()
+        : new THREE.Vector3(0, 2, 0);
+
+    if (deltaAmount !== 0) {
+      this.soundFx.playCoin(deltaAmount > 0);
+      this.callbacks.onMoneyFloat?.(worldAnchor.clone().add(new THREE.Vector3(0, 1.4, 0)), deltaAmount);
+    }
+
+    if (ownerPlayerId && actorPlayerId && ownerPlayerId !== actorPlayerId) {
+      const fromTv = this.tokenVisuals.get(actorPlayerId);
+      const toTv = this.tokenVisuals.get(ownerPlayerId);
+      if (fromTv && toTv) {
+        this.particlePool.spawnBillStream(fromTv.mesh.position, toTv.mesh.position, 10, 0x22c55e);
+      }
+    }
+  }
+
+  projectWorldToScreen(worldPos) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const v = worldPos.clone().project(this.camera);
+    if (v.z > 1) return null;
+    return {
+      x: (v.x * 0.5 + 0.5) * rect.width,
+      y: (-v.y * 0.5 + 0.5) * rect.height
+    };
+  }
+
+  _createPlayerTokenMesh(idx) {
+    if (this.tokenTemplates[idx]) {
+      const clone = this.tokenTemplates[idx].clone(true);
+      clone.scale.setScalar(1.25);
+      return clone;
+    }
+    const mesh = new THREE.Mesh(
+      new THREE.ConeGeometry(0.32, 0.85, 12),
+      new THREE.MeshStandardMaterial({ color: this.playerHex[idx % 4], roughness: 0.3 })
+    );
+    mesh.position.y = 0.42;
+    mesh.castShadow = true;
+    return mesh;
+  }
+
+  _getTokenWorldPos(nodeId, playerIdx, playerObj = null) {
+    const { ringRaise, tileTopY } = this._getLayoutHeights();
+    const cornerTopY = ringRaise + 0.39;
+    const edgeTopY = tileTopY + 0.01;
+    const vis = this.nodeVisuals.get(nodeId);
+    if (!vis) return new THREE.Vector3(0, edgeTopY, 0);
+    const n = vis.node;
+    const lay = n.layout || {};
+    const slot = playerIdx % 4;
+
+    if (n.id === 'nha_tu_con_dao') {
+      if (playerObj?.inJail && n.jailCellPos) {
+        const cellOff = [
+          [-0.44, -0.44],
+          [0.44, -0.44],
+          [0.44, 0.44],
+          [-0.44, 0.44]
+        ][slot];
+        return new THREE.Vector3(n.jailCellPos.x + cellOff[0], tileTopY - 0.04, n.jailCellPos.z + cellOff[1]);
+      }
+      const lLane = [
+        [n.coords.x - 2.05, n.coords.z + 2.05],
+        [n.coords.x - 0.65, n.coords.z + 2.25],
+        [n.coords.x - 2.25, n.coords.z + 0.45],
+        [n.coords.x + 1.05, n.coords.z + 2.25]
+      ][slot];
+      return new THREE.Vector3(lLane[0], cornerTopY, lLane[1]);
+    }
+
+    const base = n.trackPos || n.tokenPos || n.coords;
+    if (lay.isCorner) {
+      const cOff = n.type === 'go'
+        ? [
+            [1.05, 0.95],
+            [1.45, -0.85],
+            [-0.75, 1.35],
+            [0.15, 1.45]
+          ][slot]
+        : [
+            [-0.85, -0.85],
+            [0.85, -0.85],
+            [0.85, 0.85],
+            [-0.85, 0.85]
+          ][slot];
+      return new THREE.Vector3(n.coords.x + cOff[0], cornerTopY, n.coords.z + cOff[1]);
+    }
+
+    const offsetSlot = slot - 1.5;
+    let ox = 0;
+    let oz = 0;
+    if (lay.side % 2 === 0) {
+      ox = offsetSlot * 0.48;
+    } else {
+      oz = offsetSlot * 0.48;
+    }
+    return new THREE.Vector3(base.x + ox, edgeTopY, base.z + oz);
+  }
+
+  _bindInteractions() {
+    let downX = 0;
+    let downY = 0;
+    const dom = this.renderer.domElement;
+
+    this.controls.addEventListener('start', () => {
+      this._desiredStaticCam = false;
+      this._userCameraHoldUntil = performance.now() + 3000;
+    });
+
+    dom.addEventListener('pointerdown', (e) => {
+      this.soundFx.unlock();
+      downX = e.clientX;
+      downY = e.clientY;
+    });
+
+    dom.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+      if (dist > 8) return;
+
+      const rect = dom.getBoundingClientRect();
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      this.raycaster.setFromCamera(this.pointer, this.camera);
+
+      // Cho phép chạm chọn cả 56 ô vòng ngoài VÀ 34 mảnh tỉnh trên Sa bàn giữa bàn
+      const targets = Array.from(this.nodeVisuals.values()).map((v) => v.group);
+      if (this.provinceGroup) targets.push(this.provinceGroup);
+
+      const hits = this.raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        let cur = hits[0].object;
+        while (cur && !cur.userData.nodeId) cur = cur.parent;
+        if (cur?.userData.nodeId) {
+          this.setInspectedNode(cur.userData.nodeId);
+          this.callbacks.onNodeInspect?.(cur.userData.nodeId);
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => this.onResize());
+  }
+
+  onResize() {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h);
+    this.labelRenderer.setSize(w, h);
+    this._updateDiceCameraLayout(w, h);
+    if (this.composer) this.composer.setSize(w, h);
+    if (this.bloomPass) this.bloomPass.setSize(w, h);
+  }
+
+  _updateVietnamDiorama(dt, elapsed) {
+    const lerpf = dampFactor(6.0, dt);
+    const tmpUnowned = new THREE.Color(0xd9ceb8);
+    const tmpOwned = new THREE.Color();
+
+    for (const d of this.provinceDiorama.values()) {
+      const bob = d.owned ? Math.sin(elapsed * 2.1 + d.phase) * 0.085 : 0;
+      const desiredY = d.targetY + bob + (d.isHoveredOrSelected && !d.owned ? 0.14 : 0);
+      d.currentY = THREE.MathUtils.lerp(d.currentY, desiredY, lerpf);
+      d.mesh.position.y = d.currentY;
+
+      if (d.owned) {
+        const tilt = 0.016;
+        d.mesh.rotation.x = Math.sin(elapsed * 1.4 + d.phase) * tilt;
+        d.mesh.rotation.z = Math.cos(elapsed * 1.2 + d.phase) * tilt;
+        const hex = this.playerHex[Math.max(0, d.ownerIdx) % this.playerHex.length];
+        tmpOwned.setHex(hex);
+        d.mat.color.lerp(tmpOwned, lerpf);
+        d.mat.emissive.setHex(hex);
+        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.42 : d.stage >= 3 ? 0.24 : 0.14;
+        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0xffffff : 0xfff3c4);
+        d.edgeMat.opacity = 0.95;
+
+        const liftRatio = Math.min(1, Math.max(0, (d.currentY - d.restY) / 1.35));
+        d.shadowMat.opacity = 0.55 * liftRatio;
+        d.shadowPlane.scale.setScalar(0.95 + liftRatio * 0.25);
+        d.haloMat.opacity = (0.36 + 0.14 * Math.sin(elapsed * 3.0 + d.phase)) * liftRatio;
+      } else {
+        d.mesh.rotation.x = THREE.MathUtils.lerp(d.mesh.rotation.x, 0, lerpf);
+        d.mesh.rotation.z = THREE.MathUtils.lerp(d.mesh.rotation.z, 0, lerpf);
+        d.mat.color.lerp(tmpUnowned, lerpf);
+        d.mat.emissive.setHex(d.isHoveredOrSelected ? 0xf5b82e : 0x000000);
+        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.25 : 0;
+        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0x38bdf8 : 0x6b4c2a);
+        d.edgeMat.opacity = d.isHoveredOrSelected ? 1.0 : 0.68;
+      }
+    }
+  }
+
+  _animate() {
+    this._rafId = requestAnimationFrame(this._animate);
+    const dt = Math.min(0.05, this._clock.getDelta());
+    const elapsed = this._clock.elapsedTime;
+    const now = performance.now();
+
+    // 1. Nhô nảy nhà trong khe ô vòng ngoài & độ lún nảy ô
+    for (const vis of this.nodeVisuals.values()) {
+      if (vis.bounceTimer > 0) {
+        vis.bounceTimer = Math.max(0, vis.bounceTimer - dt);
+        const bp = 1 - vis.bounceTimer / 0.22;
+        vis.group.position.y = vis.baseY - Math.sin(bp * Math.PI) * 0.08;
+      } else {
+        vis.group.position.y = vis.baseY;
+      }
+    }
+
+    for (let i = this.popAnimations.length - 1; i >= 0; i--) {
+      const a = this.popAnimations[i];
+      a.t += dt;
+      const progress = Math.min(1, a.t / a.duration);
+      const e = easeOutBack(progress);
+      a.obj.position.y = -0.85 * (1 - Math.min(1, progress * 1.15));
+      a.obj.scale.setScalar((a.targetScale || 0.96) * Math.max(0.1, e));
+      if (progress >= 1) {
+        a.obj.position.y = 0;
+        a.obj.scale.setScalar(a.targetScale || 0.96);
+        this.popAnimations.splice(i, 1);
+      }
+    }
+
+    // 2. Cập nhật Sa bàn Việt Nam 34 tỉnh nổi lơ lửng + Trống đồng quay bi + Máy bay + Bài 3D + Hạt + Xúc xắc fallback
+    this._updateVietnamDiorama(dt, elapsed);
+    this.drumRig.update(dt);
+    this.airplaneRig.update(dt);
+    this.cardDrawRig.update(dt);
+    this.diceRig.update(dt);
+    this.particlePool.update(dt);
+
+    // 3. Quân cờ nhảy từng ô
+    let anyTokenMoving = false;
+    let movingPlayerId = null;
+    for (const [pid, tv] of this.tokenVisuals.entries()) {
+      if (!tv.activeHop && tv.hopQueue.length > 0) {
+        const next = tv.hopQueue.shift();
+        const fromPos = tv.mesh.position.clone();
+        const toPos = this._getTokenWorldPos(next.targetNodeId, tv.idx, {
+          inJail: tv.inJail && next.targetNodeId === 'nha_tu_con_dao'
+        });
+        tv.activeHop = { ...next, fromPos, toPos, t: 0 };
+        tv.nodeId = next.targetNodeId;
+      }
+
+      if (tv.activeHop) {
+        anyTokenMoving = true;
+        movingPlayerId = pid;
+        const hop = tv.activeHop;
+        hop.t += dt * (this._speedMultiplier || 1.0);
+        const p = Math.min(1, hop.t / hop.duration);
+        tv.mesh.position.lerpVectors(hop.fromPos, hop.toPos, p);
+        const arc = Math.sin(p * Math.PI) * hop.arcHeight;
+        tv.mesh.position.y += arc;
+
+        const [sx, sy, sz] = computeHopSquashScale(p, tv.baseScale);
+        tv.mesh.scale.set(sx, sy, sz);
+
+        const groundY = THREE.MathUtils.lerp(hop.fromPos.y, hop.toPos.y, p);
+        tv.shadow.position.set(tv.mesh.position.x, groundY + 0.025, tv.mesh.position.z);
+        tv.shadow.scale.setScalar(Math.max(0.45, 1 - arc * 0.22));
+        if (this._shouldFollowPlayer(pid)) {
+          this.followTargetPos.copy(tv.mesh.position);
+        }
+
+        if (p >= 1) {
+          tv.mesh.position.copy(hop.toPos);
+          tv.mesh.scale.setScalar(tv.baseScale);
+          tv.shadow.position.set(hop.toPos.x, hop.toPos.y + 0.025, hop.toPos.z);
+          tv.shadow.scale.setScalar(1);
+
+          const landedVis = this.nodeVisuals.get(hop.targetNodeId);
+          if (landedVis) {
+            landedVis.bounceTimer = 0.22;
+            this._spawnRipple(new THREE.Vector3(hop.toPos.x, hop.toPos.y + 0.02, hop.toPos.z), this.playerHex[tv.idx % 4]);
+          }
+          this.particlePool.spawnDust(hop.toPos, hop.isFly ? 14 : 6, 0xfef3c7);
+          this.soundFx.playHop(hop.stepIdx);
+          const stepCb = tv.onStepLand;
+          const stepNode = hop.targetNodeId;
+          const stepIdx = hop.stepIdx;
+          tv.activeHop = null;
+
+          if (stepCb) stepCb(stepNode, stepIdx);
+          if (tv.hopQueue.length === 0 && tv.onWalkDone) {
+            const doneCb = tv.onWalkDone;
+            tv.onWalkDone = null;
+            tv.onStepLand = null;
+            doneCb();
+          }
+        }
+      }
+    }
+
+    // 4. Vòng sóng lan tỏa (Ripple)
+    for (let i = this.ripples.length - 1; i >= 0; i--) {
+      const r = this.ripples[i];
+      r.t += dt;
+      const p = Math.min(1, r.t / r.duration);
+      r.mesh.scale.setScalar(1 + p * 1.6);
+      r.mat.opacity = 0.88 * (1 - p);
+      if (p >= 1) {
+        this.scene.remove(r.mesh);
+        r.geo.dispose();
+        r.mat.dispose();
+        this.ripples.splice(i, 1);
+      }
+    }
+
+    // 5. Camera 4 Chế Độ: Từ Trên Xuống / Toàn Cảnh / POV Sau Vai Nhân Vật / Điện Ảnh Bám Sát
+    if (this._desiredStaticCam) {
+      const f = dampFactor(5.2, dt);
+      this.controls.target.lerp(this._staticCamTarget, f);
+      this.camera.position.lerp(this._staticCamPos, f);
+      if (this.camera.position.distanceTo(this._staticCamPos) < 0.25) {
+        this._desiredStaticCam = false;
+      }
+    } else if (this.cameraMode === 'pov' && now > this._userCameraHoldUntil) {
+      const focusTv = this._getFocusTokenForPov(movingPlayerId);
+      if (this.airplaneRig.isFlying() && this._shouldFollowPlayer(this._flyingPlayerId)) {
+        const planePos = this.airplaneRig.getFocusPosition();
+        const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(this.airplaneRig.group.quaternion).setY(0);
+        if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
+        else dir.normalize();
+        const targetPos = planePos.clone().addScaledVector(dir, 5.5);
+        this.controls.target.lerp(targetPos, dampFactor(5.5, dt));
+        this._desiredCam.copy(planePos).addScaledVector(dir, -6.2);
+        this._desiredCam.y = planePos.y + 2.4;
+        this.camera.position.lerp(this._desiredCam, dampFactor(4.5, dt));
+      } else if (this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) {
+        if (focusTv) {
+          const tPos = focusTv.mesh.position;
+          const toDrum = new THREE.Vector3(DRUM_CENTER.x - tPos.x, 0, DRUM_CENTER.z - tPos.z);
+          if (toDrum.lengthSq() < 0.04) toDrum.set(0, 0, 1);
+          else toDrum.normalize();
+          this.controls.target.lerp(this._drumCamTarget, dampFactor(5.0, dt));
+          this._desiredCam.copy(tPos).addScaledVector(toDrum, -3.6);
+          this._desiredCam.y = Math.max(5.8, tPos.y + 3.8);
+          this.camera.position.lerp(this._desiredCam, dampFactor(4.6, dt));
+        } else {
+          const fDrum = dampFactor(5.0, dt);
+          this.controls.target.lerp(this._drumCamTarget, fDrum);
+          this.camera.position.lerp(this._drumCamPos, fDrum);
+        }
+      } else if (focusTv) {
+        const tokenPos = focusTv.mesh.position;
+        let stepDir;
+        if (focusTv.activeHop) {
+          stepDir = new THREE.Vector3(
+            focusTv.activeHop.toPos.x - focusTv.activeHop.fromPos.x,
+            0,
+            focusTv.activeHop.toPos.z - focusTv.activeHop.fromPos.z
+          );
+        } else {
+          stepDir = this._computeBoardForwardDir(focusTv.nodeId);
+        }
+        if (stepDir.lengthSq() > 0.01) {
+          stepDir.normalize();
+          this._povForwardDir.lerp(stepDir, dampFactor(6.0, dt)).normalize();
+        }
+        const outDir = new THREE.Vector3(tokenPos.x, 0, tokenPos.z);
+        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+        else outDir.normalize();
+
+        const lookTarget = tokenPos.clone().addScaledVector(this._povForwardDir, 6.5);
+        lookTarget.y = tokenPos.y + 0.85;
+        this.controls.target.lerp(lookTarget, dampFactor(6.5, dt));
+
+        this._desiredCam
+          .copy(tokenPos)
+          .addScaledVector(this._povForwardDir, -5.6)
+          .addScaledVector(outDir, 1.25);
+        this._desiredCam.y = Math.max(4.8, tokenPos.y + 3.0);
+        this.camera.position.lerp(this._desiredCam, dampFactor(5.0, dt));
+      }
+    } else if (!['overview', 'topdown'].includes(this.cameraMode) && now > this._userCameraHoldUntil) {
+      if (this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) {
+        const fDrum = dampFactor(5.0, dt);
+        this.controls.target.lerp(this._drumCamTarget, fDrum);
+        this.camera.position.lerp(this._drumCamPos, fDrum);
+      } else if (this.airplaneRig.isFlying() && this._shouldFollowPlayer(this._flyingPlayerId)) {
+        const planePos = this.airplaneRig.getFocusPosition();
+        const fAir = dampFactor(5.2, dt);
+        this.controls.target.lerp(planePos, fAir);
+        this._desiredCam.set(planePos.x, Math.max(15.2, planePos.y + 9.2), planePos.z + 15.8);
+        this.camera.position.lerp(this._desiredCam, dampFactor(3.8, dt));
+      } else if (anyTokenMoving && this._shouldFollowPlayer(movingPlayerId)) {
+        const fTarget = dampFactor(6.5, dt);
+        const fCam = dampFactor(4.0, dt);
+        const outDir = new THREE.Vector3(this.followTargetPos.x, 0, this.followTargetPos.z);
+        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+        else outDir.normalize();
+        this.controls.target.lerp(this.followTargetPos, fTarget);
+        this._desiredCam.set(
+          this.followTargetPos.x + outDir.x * 10.2,
+          Math.max(11.4, this.followTargetPos.y + 10.6),
+          this.followTargetPos.z + outDir.z * 10.2 + 4.0
+        );
+        this.camera.position.lerp(this._desiredCam, fCam);
+      } else if (now < this._provinceFocusUntil) {
+        const fProv = dampFactor(4.2, dt);
+        this.controls.target.lerp(this._provinceFocusTarget, fProv);
+        this._desiredCam.set(
+          this._provinceFocusTarget.x - 1.5,
+          13.8,
+          this._provinceFocusTarget.z + 13.5
+        );
+        this.camera.position.lerp(this._desiredCam, fProv);
+      } else if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
+        const pinPos = this.tokenVisuals.get(this.pinnedPlayerId).mesh.position;
+        const outDir = new THREE.Vector3(pinPos.x, 0, pinPos.z);
+        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+        else outDir.normalize();
+        const fPin = dampFactor(3.4, dt);
+        this.controls.target.lerp(pinPos, fPin);
+        this._desiredCam.set(
+          pinPos.x + outDir.x * 11.0,
+          Math.max(12.2, pinPos.y + 11.4),
+          pinPos.z + outDir.z * 11.0 + 4.4
+        );
+        this.camera.position.lerp(this._desiredCam, fPin);
+      }
+    }
+
+    if (this._shakeTime > 0) {
+      this._shakeTime = Math.max(0, this._shakeTime - dt);
+      const mag = (this._shakeTime / 0.18) * 0.2;
+      this.camera.position.x += (Math.random() - 0.5) * mag;
+      this.camera.position.y += (Math.random() - 0.5) * mag;
+    }
+
+    this.controls.update();
+
+    if (this.useComposer && this.composer) {
+      this.composer.render();
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
+    if (this.diceRig.group.visible) {
+      const prevAutoClear = this.renderer.autoClear;
+      this.renderer.autoClear = false;
+      this.renderer.clearDepth();
+      this.renderer.render(this.diceScene, this.diceCamera);
+      this.renderer.autoClear = prevAutoClear;
+    }
+    this.labelRenderer.render(this.scene, this.camera);
+  }
+}
