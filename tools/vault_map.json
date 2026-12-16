@@ -36,7 +36,8 @@
         "Monopoly-Viet-Tong-Quan-Va-Quy-Tac",
         "Monopoly-Viet-Bao-Cao-2026-12-15-Chang1-ROKR-48-Va-UI",
         "Monopoly-Viet-Bao-Cao-2026-12-15-Hieu-Ung-Va-UI-UX-Monopoly",
-        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4"
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages"
       ]
     },
     {
@@ -444,6 +445,28 @@
         "Monopoly-Viet-Tien-Trinh",
         "Monopoly-Viet-03-Quy-Chuan-3D-Blender",
         "Monopoly-Viet-02-Dac-Ta-Gameplay"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-16-hoan-tat-m2-5-chon-the-san-bay-va-github-pages.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages",
+      "title": "Monopoly Việt 3D — Báo cáo hoàn tất Chặng M2.5 (v4.2.0), sửa Z-fighting/Font/Camera & Phát hành GitHub Pages",
+      "aliases": [
+        "2026-12-16-hoan-tat-m2-5-chon-the-san-bay-va-github-pages",
+        "hoan tat m2.5 va github pages monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-15-Chang-M2-Ban-Co-56-O-Tabletop",
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Tien-Trinh"
       ]
     }
   ]
