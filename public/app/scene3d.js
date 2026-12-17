@@ -1182,13 +1182,14 @@ export class MonopolyLivingScene {
     const aspect = w / Math.max(1, h);
     const halfFov = THREE.MathUtils.degToRad((this.camera?.fov || 35) * 0.5);
     const tanHalf = Math.tan(halfFov);
-    const needYVert = 34.5 / tanHalf;
-    const needYHoriz = 30.5 / (tanHalf * Math.max(0.58, aspect));
-    const camY = Math.max(104, Math.min(142, Math.max(needYVert, needYHoriz)));
-    const tx = aspect >= 1.25 ? -2.2 : 0;
-    const tz = aspect >= 1.05 ? 1.6 : 0.8;
+    const needYVert = 35.8 / tanHalf;
+    const needYHoriz = 31.0 / (tanHalf * Math.max(0.55, aspect));
+    const camY = Math.max(108, Math.min(152, Math.max(needYVert, needYHoriz)));
+    const tx = aspect >= 1.2 ? -2.8 : 0;
+    const tz = aspect >= 1.0 ? 2.2 : 1.2;
+    const zOff = Math.max(5.8, (camY - 1.5) * 0.052);
     return {
-      pos: [tx, camY, tz + 0.02],
+      pos: [tx, camY, tz + zOff],
       target: [tx, 1.5, tz]
     };
   }

@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=51';
+import { MonopolyLivingScene } from './scene3d.js?v=53';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
