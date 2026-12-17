@@ -433,9 +433,15 @@ def build_tabletop_board_56(graph_data, map_data, preset):
                 loop[uv_sea].uv = ((vx + sea_half) / (2 * sea_half), (vy + sea_half) / (2 * sea_half))
     build_mesh_obj("CENTER_SEA_WELL", bm_sea, mats["sea"], parent=root, smooth=False, bevel_w=0.0)
 
-    indo_world = [
-        (-sea_half, -sea_half), (1.3, -sea_half), (-0.2, -17.6), (-1.8, -16.6),
-        (-1.3, -15.9), (-2.2, -15.7), (-2.5, -14.8), (-3.6, -13.6),
+    def remap_old_world(wx, wz):
+        ratio = 0.54 / 0.45
+        nx = sea_half if wx >= 18.8 else (-sea_half if wx <= -18.8 else -0.6 + (wx + 1.2) * ratio)
+        nz = sea_half if wz >= 18.8 else (-sea_half if wz <= -18.8 else 0.5 + (wz - 0.8) * ratio)
+        return (max(-sea_half, min(sea_half, nx)), max(-sea_half, min(sea_half, nz)))
+
+    indo_world_old = [
+        (-sea_half, -sea_half), (1.3, -sea_half), (0.2, -18.1), (-1.2, -17.4),
+        (-0.8, -16.8), (-1.6, -16.5), (-2.0, -15.6), (-3.2, -14.1),
         (-4.55, -12.6), (-7.67, -11.13), (-8.77, -12.30), (-10.65, -10.28),
         (-10.58, -8.51), (-13.43, -7.61), (-12.58, -6.38), (-10.99, -6.47),
         (-9.40, -6.70), (-7.90, -6.45), (-6.20, -5.80), (-5.60, -4.40),
@@ -447,13 +453,16 @@ def build_tabletop_board_56(graph_data, map_data, preset):
         (-1.8, 10.8), (-4.2, 13.0), (-7.4, 14.5), (-11.8, 13.6),
         (-15.8, 11.8), (-sea_half, 12.1),
     ]
+    indo_world = [remap_old_world(wx, wz) for wx, wz in indo_world_old]
     indo_smooth_bl = [to_blender_xy(wx, wz) for (wx, wz) in dedup_and_smooth_chaikin(indo_world, iterations=1)]
     obj_indo = curve_2d_extrude("INDOCHINA_LAND", [indo_smooth_bl], z0=sea_z + 0.015, depth=0.03, bevel_depth=0.008, mat=mats["indochina"], parent=root, bevel_res=1)
     assign_sea_planar_uv(obj_indo)
 
     plateau_world = [
-        (-sea_half, -sea_half), (-5.5, -sea_half), (-5.5, -14.0), (-11.0, -8.0),
-        (-10.0, -3.5), (-14.5, -1.0), (-sea_half, -2.5),
+        remap_old_world(wx, wz) for wx, wz in [
+            (-sea_half, -sea_half), (-5.5, -sea_half), (-5.5, -14.0), (-11.0, -8.0),
+            (-10.0, -3.5), (-14.5, -1.0), (-sea_half, -2.5),
+        ]
     ]
     obj_plateau = curve_2d_extrude("INDOCHINA_PLATEAU", [[to_blender_xy(wx, wz) for (wx, wz) in plateau_world]], z0=sea_z + 0.045, depth=0.025, bevel_depth=0.006, mat=mats["indochina"], parent=root, bevel_res=1)
     assign_sea_planar_uv(obj_plateau)

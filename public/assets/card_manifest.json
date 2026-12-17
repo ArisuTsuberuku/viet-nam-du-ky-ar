@@ -1,7 +1,7 @@
 {
   "go_khoi_hanh": {
-    "cardUrl": null,
-    "tileUrl": "/assets/tiles/go_khoi_hanh.webp"
+    "cardUrl": "/assets/cards/go_khoi_hanh.webp",
+    "tileUrl": "/assets/cards/go_khoi_hanh.webp"
   },
   "tp_hcm": {
     "cardUrl": "/assets/cards/tp_hcm.webp",
@@ -48,7 +48,7 @@
     "tileUrl": "/assets/tiles/lam_dong.webp"
   },
   "khi_van_nam": {
-    "cardUrl": null,
+    "cardUrl": "/assets/cards/khi_van.webp",
     "tileUrl": "/assets/tiles/khi_van_nam.webp"
   },
   "dak_lak": {
@@ -84,7 +84,7 @@
     "tileUrl": "/assets/tiles/lao_cai.webp"
   },
   "co_hoi_bac": {
-    "cardUrl": null,
+    "cardUrl": "/assets/cards/co_hoi.webp",
     "tileUrl": "/assets/tiles/co_hoi_bac.webp"
   },
   "tuyen_quang": {
@@ -190,5 +190,49 @@
   "sb_cam_ranh": {
     "cardUrl": "/assets/cards/sb_cam_ranh.webp",
     "tileUrl": "/assets/tiles/sb_cam_ranh.webp"
+  },
+  "co_hoi_nam": {
+    "cardUrl": "/assets/cards/co_hoi.webp",
+    "tileUrl": "/assets/tiles/co_hoi_trung.webp"
+  },
+  "co_hoi_tay": {
+    "cardUrl": "/assets/cards/co_hoi.webp",
+    "tileUrl": "/assets/tiles/co_hoi_bac.webp"
+  },
+  "co_hoi_dong": {
+    "cardUrl": "/assets/cards/co_hoi.webp",
+    "tileUrl": "/assets/tiles/co_hoi_trung.webp"
+  },
+  "khi_van_tay": {
+    "cardUrl": "/assets/cards/khi_van.webp",
+    "tileUrl": "/assets/tiles/khi_van_trung.webp"
+  },
+  "khi_van_bac": {
+    "cardUrl": "/assets/cards/khi_van.webp",
+    "tileUrl": "/assets/tiles/khi_van_nam.webp"
+  },
+  "khi_van_dong": {
+    "cardUrl": "/assets/cards/khi_van.webp",
+    "tileUrl": "/assets/tiles/khi_van_trung.webp"
+  },
+  "thue_thu_nhap": {
+    "cardUrl": "/assets/cards/thue_thu_nhap.webp",
+    "tileUrl": "/assets/cards/thue_thu_nhap.webp"
+  },
+  "thue_di_san": {
+    "cardUrl": "/assets/cards/thue_di_san.webp",
+    "tileUrl": "/assets/cards/thue_di_san.webp"
+  },
+  "nha_tu_con_dao": {
+    "cardUrl": "/assets/cards/nha_tu_con_dao.webp",
+    "tileUrl": "/assets/cards/nha_tu_con_dao.webp"
+  },
+  "vao_tu": {
+    "cardUrl": "/assets/cards/vao_tu.webp",
+    "tileUrl": "/assets/cards/vao_tu.webp"
+  },
+  "tram_dung_nghi_cao_toc": {
+    "cardUrl": "/assets/cards/tram_dung_nghi_cao_toc.webp",
+    "tileUrl": "/assets/cards/tram_dung_nghi_cao_toc.webp"
   }
 }

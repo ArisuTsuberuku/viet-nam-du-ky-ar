@@ -59,7 +59,7 @@ export class SocketServer {
       );
       if (hasRollOrFly) nextDelay = 4200;
       else if (hasCard) nextDelay = 3000;
-      else if (hasAuction) nextDelay = 1300;
+      else if (hasAuction) nextDelay = 1850;
       else if (hasMajor) nextDelay = 1800;
       this._roomNextBotDelay.set(room.roomCode, nextDelay);
     }

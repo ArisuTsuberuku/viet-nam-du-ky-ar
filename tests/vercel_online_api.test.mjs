@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GAME_PHASES, GraphGameEngineCore } from '../src/engine/GraphGameEngineCore.mjs';
-import { resetMemoryStoreForTests } from '../src/server/OnlineRoomStore.mjs';
+import { FirebaseRtdbRoomStore, resetMemoryStoreForTests } from '../src/server/OnlineRoomStore.mjs';
 import { getRoomDelta, handleAction } from '../src/server/OnlineRoomService.mjs';
 import { GET as apiHealthGet } from '../api/health.mjs';
 import { GET as apiRoomGet, POST as apiRoomPost } from '../api/room.mjs';
@@ -264,5 +264,113 @@ describe('Monopoly Việt v4.4 — Vercel Online API & Snapshot Serialization', 
     assert.equal(gJson.ok, true);
     assert.equal(gJson.hasUpdates, true);
     assert.equal(gJson.roomCode, cJson.roomCode);
+  });
+
+  it('4. FirebaseRtdbRoomStore tối ưu Spark Free: multi-path PATCH, snapshotJson, events<=15, meta fast-path & lazy TTL GC', async () => {
+    const requests = [];
+    const fakeDb = { srv_testsecret123: { rooms: {}, meta: {} } };
+
+    // Chèn 1 phòng đã hết hạn để test lazy TTL GC
+    fakeDb.srv_testsecret123.rooms.OLD1 = {
+      roomCode: 'OLD1',
+      version: 1,
+      updatedAt: Date.now() - 100000,
+      expiresAt: Date.now() - 5000,
+      snapshotJson: '{}'
+    };
+    fakeDb.srv_testsecret123.meta.OLD1 = {
+      version: 1,
+      updatedAt: Date.now() - 100000,
+      expiresAt: Date.now() - 5000,
+      shouldBotAct: false
+    };
+
+    const mockFetch = async (url, init = {}) => {
+      const method = (init.method || 'GET').toUpperCase();
+      const parsed = new URL(url);
+      requests.push({ method, pathname: parsed.pathname, search: parsed.search });
+      const parts = parsed.pathname.replace(/^\//, '').replace(/\.json$/, '').split('/').filter(Boolean);
+      const [root, bucket, code] = parts;
+      if (root !== 'srv_testsecret123') {
+        return new Response(JSON.stringify({ error: 'Permission denied' }), { status: 401 });
+      }
+      if (method === 'GET') {
+        if (bucket === 'meta' && !code && parsed.searchParams.get('orderBy') === '"expiresAt"') {
+          const endAt = Number(parsed.searchParams.get('endAt') || 0);
+          const hit = {};
+          for (const [k, m] of Object.entries(fakeDb[root].meta)) {
+            if (Number(m.expiresAt || 0) <= endAt) hit[k] = m;
+          }
+          return new Response(JSON.stringify(hit), { status: 200 });
+        }
+        const val = code ? (fakeDb[root]?.[bucket]?.[code] ?? null) : (fakeDb[root]?.[bucket] ?? null);
+        return new Response(JSON.stringify(val), { status: 200 });
+      }
+      if (method === 'PATCH') {
+        const body = JSON.parse(init.body || '{}');
+        for (const [pathKey, val] of Object.entries(body)) {
+          const [b, c] = pathKey.split('/');
+          if (val === null) {
+            delete fakeDb[root][b][c];
+          } else {
+            fakeDb[root][b][c] = val;
+          }
+        }
+        return new Response(JSON.stringify(body), { status: 200 });
+      }
+      return new Response(null, { status: 405 });
+    };
+
+    const store = new FirebaseRtdbRoomStore('https://example-rtdb.firebaseio.com', {
+      secret: 'testsecret123',
+      fetchImpl: mockFetch,
+      gcCooldownMs: 0
+    });
+
+    const created = await handleAction({
+      event: 'room:create',
+      payload: { name: 'PlayerOne', options: { shuffleTurnOrder: false } },
+      store
+    });
+    assert.equal(created.ok, true);
+
+    const code = created.roomCode;
+    const savedRoom = fakeDb.srv_testsecret123.rooms[code];
+    const savedMeta = fakeDb.srv_testsecret123.meta[code];
+    assert.ok(savedRoom, 'Phải lưu rooms/<CODE> qua multi-path PATCH');
+    assert.ok(savedMeta, 'Phải lưu meta/<CODE> qua multi-path PATCH');
+    assert.equal(typeof savedRoom.snapshotJson, 'string');
+    assert.equal(savedRoom.snapshot, undefined, 'Không phình key JSON bằng snapshot lồng nhau');
+    assert.equal(fakeDb.srv_testsecret123.rooms.OLD1, undefined, 'Lazy GC phải xoá phòng OLD1 hết hạn');
+    assert.equal(fakeDb.srv_testsecret123.meta.OLD1, undefined, 'Lazy GC phải xoá meta OLD1 hết hạn');
+
+    // Tạo > 15 events giả để kiểm tra cắt sự kiện <= 15 khi lưu
+    const record = await store.get(code);
+    record.snapshot.events = Array.from({ length: 24 }, (_, idx) => ({ id: idx + 1, type: 'roll', text: `ev${idx + 1}` }));
+    record.snapshot.eventSeq = 24;
+    await store.set(code, record, 43200);
+    const joinRes = await handleAction({
+      event: 'room:join',
+      roomCode: code,
+      payload: { name: 'PlayerTwo' },
+      store
+    });
+    assert.equal(joinRes.ok, true);
+    const persistedSnap = JSON.parse(fakeDb.srv_testsecret123.rooms[code].snapshotJson);
+    assert.ok(persistedSnap.events.length <= 15, `Sự kiện lưu RTDB phải <= 15, thực tế=${persistedSnap.events.length}`);
+
+    // Fast-path getRoomDelta khi clientVersion == meta.version -> chỉ đọc meta/, KHÔNG đọc rooms/
+    requests.length = 0;
+    const noChange = await getRoomDelta({
+      roomCode: code,
+      reconnectToken: joinRes.reconnectToken,
+      sinceEventSeq: 24,
+      clientVersion: joinRes.version,
+      store
+    });
+    assert.equal(noChange.ok, true);
+    assert.equal(noChange.hasUpdates, false);
+    assert.equal(requests.some((r) => r.pathname.includes('/meta/')), true);
+    assert.equal(requests.some((r) => r.pathname.includes('/rooms/')), false);
   });
 });

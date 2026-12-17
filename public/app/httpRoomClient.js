@@ -19,7 +19,9 @@ export class OnlineApiMonopolyClient {
     this.presentationBusy = false;
     this.speedMult = 1.0;
     this.shouldBotAct = false;
-    this.pollIntervalMs = options.pollIntervalMs || 900;
+    this.lastPhase = 'WAITING';
+    this.explicitPollIntervalMs = typeof options.pollIntervalMs === 'number' ? options.pollIntervalMs : null;
+    this.pollIntervalMs = options.pollIntervalMs || 1500;
     this._pollTimer = null;
     this._pollInFlight = false;
     this._botTimer = null;
@@ -85,6 +87,7 @@ export class OnlineApiMonopolyClient {
     this.lastEmittedEventSeq = 0;
     this.presentationBusy = false;
     this.shouldBotAct = false;
+    this.lastPhase = 'WAITING';
     try {
       sessionStorage.removeItem(VERCEL_SESSION_KEY);
     } catch {
@@ -140,33 +143,42 @@ export class OnlineApiMonopolyClient {
     }
   }
 
+  _getAdaptivePollDelayMs() {
+    if (this.lastPhase === 'GAME_OVER') return 0;
+    if (typeof document !== 'undefined' && document.hidden) return 6000;
+    if (this.explicitPollIntervalMs !== null) return this.explicitPollIntervalMs;
+    if (this.lastPhase === 'WAITING') return 2500;
+    return 1500;
+  }
+
   _startPolling() {
     this._stopPolling();
-    if (!this.roomCode) return;
+    if (!this.roomCode || this.lastPhase === 'GAME_OVER') return;
 
-    const scheduleNext = (delay = this.pollIntervalMs) => {
-      if (!this.roomCode) return;
+    const scheduleNext = (delay = this._getAdaptivePollDelayMs()) => {
+      if (!this.roomCode || delay <= 0) return;
       this._pollTimer = setTimeout(async () => {
         this._pollTimer = null;
+        if (this.lastPhase === 'GAME_OVER') return;
         if (typeof document !== 'undefined' && document.hidden) {
-          scheduleNext(this.pollIntervalMs);
+          scheduleNext(this._getAdaptivePollDelayMs());
           return;
         }
         await this._pollOnce();
-        scheduleNext(this.pollIntervalMs);
+        scheduleNext(this._getAdaptivePollDelayMs());
       }, delay);
     };
 
     if (typeof document !== 'undefined') {
       this._visHandler = () => {
-        if (!document.hidden && this.roomCode) {
+        if (!document.hidden && this.roomCode && this.lastPhase !== 'GAME_OVER') {
           this._pollOnce();
         }
       };
       document.addEventListener('visibilitychange', this._visHandler);
     }
 
-    scheduleNext(this.pollIntervalMs);
+    scheduleNext(this._getAdaptivePollDelayMs());
   }
 
   async _pollOnce() {
@@ -224,6 +236,10 @@ export class OnlineApiMonopolyClient {
     }
 
     if (data.statePatch) {
+      this.lastPhase = data.statePatch.phase || this.lastPhase;
+      if (this.lastPhase === 'GAME_OVER') {
+        this._stopPolling();
+      }
       if (this.waitForPresentation && data.statePatch.phase !== 'WAITING') {
         this.presentationBusy = true;
       }
@@ -237,8 +253,11 @@ export class OnlineApiMonopolyClient {
     if (this.waitForPresentation && this.presentationBusy) return;
     if (this._botTimer || this._botInFlight) return;
 
-    const baseDelay = Math.max(220, Math.round(450 / Math.max(0.5, this.speedMult)));
-    const delayMs = this.playerId === 'p1' ? baseDelay : baseDelay + 500;
+    const spd = Math.max(0.5, this.speedMult);
+    const baseDelay = this.lastPhase === 'AUCTION'
+      ? Math.max(950, Math.round(1650 / spd))
+      : Math.max(300, Math.round(520 / spd));
+    const delayMs = this.playerId === 'p1' ? baseDelay : baseDelay + 550;
     this._botTimer = setTimeout(async () => {
       this._botTimer = null;
       await this._triggerBotStep();
@@ -295,6 +314,7 @@ export class OnlineApiMonopolyClient {
       this.version = Number(data.version || 1);
       const latest = data.fullSync?.statePatch?.latestEvents || [];
       this.lastEmittedEventSeq = latest.reduce((mx, ev) => Math.max(mx, ev?.id || 0), 0);
+      this.lastPhase = data.fullSync?.statePatch?.phase || 'WAITING';
       this.shouldBotAct = Boolean(data.shouldBotAct);
       this.saveSession({
         roomCode: this.roomCode,

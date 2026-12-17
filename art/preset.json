@@ -26,37 +26,37 @@
   },
   "light": {
     "day": {
-      "sunColor": "#FFE2B8",
-      "sunIntensity": 1.18,
-      "hemiSky": "#CFE6FF",
-      "hemiGround": "#8A6E4B",
-      "hemiIntensity": 0.55,
-      "envIntensity": 0.50,
-      "exposure": 0.90
+      "sunColor": "#FFE6C4",
+      "sunIntensity": 0.96,
+      "hemiSky": "#FFF6E8",
+      "hemiGround": "#7A634A",
+      "hemiIntensity": 0.84,
+      "envIntensity": 0.24,
+      "exposure": 0.94
     },
     "night": {
       "sunColor": "#4E6AA8",
       "sunIntensity": 0.42,
       "hemiSky": "#1E2B4D",
       "hemiGround": "#120E0B",
-      "hemiIntensity": 0.26,
-      "envIntensity": 0.22,
+      "hemiIntensity": 0.30,
+      "envIntensity": 0.16,
       "exposure": 0.88
     },
     "storm": {
       "sunColor": "#B7CBE0",
-      "sunIntensity": 0.92,
-      "hemiSky": "#8FA6BC",
+      "sunIntensity": 0.88,
+      "hemiSky": "#9CB0C4",
       "hemiGround": "#46515C",
-      "hemiIntensity": 0.58,
-      "envIntensity": 0.48,
-      "exposure": 0.88
+      "hemiIntensity": 0.72,
+      "envIntensity": 0.22,
+      "exposure": 0.90
     }
   },
   "post": {
-    "bloomThreshold": 1.25,
-    "bloomStrength": 0.20,
-    "bloomRadius": 0.25
+    "bloomThreshold": 1.35,
+    "bloomStrength": 0.14,
+    "bloomRadius": 0.24
   },
   "camera": {
     "fov": 35,

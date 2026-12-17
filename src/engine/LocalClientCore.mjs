@@ -153,10 +153,13 @@ export class LocalMonopolyClient {
     if (!this._shouldBotActNow()) return;
     if (this.waitForPresentation && this.presentationBusy) return;
     if (this.botTimer) return;
+    const spd = Math.max(0.5, this.speedMult);
     const delayMs = this.explicitBotDelayMs !== null
       ? this.explicitBotDelayMs
       : this.waitForPresentation
-        ? Math.max(180, Math.round(420 / Math.max(0.5, this.speedMult)))
+        ? this.engine?.phase === GAME_PHASES.AUCTION
+          ? Math.max(950, Math.round(1650 / spd))
+          : Math.max(180, Math.round(420 / spd))
         : this.botStepDelayMs;
     this.botTimer = setTimeout(() => {
       this.botTimer = null;

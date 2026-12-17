@@ -99,7 +99,6 @@ const els = {
   deedModalCluster: document.getElementById('deed-modal-cluster'),
   deedModalStatus: document.getElementById('deed-modal-status'),
   deedModalTitle: document.getElementById('deed-modal-title'),
-  btnDeedLightbox: document.getElementById('btn-deed-lightbox'),
   deedModalPaymentBox: document.getElementById('deed-modal-payment-box'),
   deedModalTable: document.getElementById('deed-modal-table'),
   deedModalActions: document.getElementById('deed-modal-actions'),
@@ -743,9 +742,19 @@ async function presentPatchTransition(prevPatch, nextPatch) {
 
   const handledIds = new Set();
 
-  // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh
+  // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh (giữ nguyên modal đấu giá khi chỉ có bid/pass)
   state.skipRequested = false;
-  if (hasNewDice || hasNewMove || newEvents.some((e) => !['join', 'game_start'].includes(e.type))) {
+  const isAuctionStepOnly = Boolean(
+    nextPatch.phase === 'AUCTION' &&
+      !hasNewDice &&
+      !hasNewMove &&
+      newEvents.length > 0 &&
+      newEvents.every((e) => ['auction_bid', 'auction_pass', 'auction_start'].includes(e.type))
+  );
+  if (
+    !isAuctionStepOnly &&
+    (hasNewDice || hasNewMove || newEvents.some((e) => !['join', 'game_start'].includes(e.type)))
+  ) {
     state.animStage = 'busy';
     renderCardPickModal(null, false);
     renderLandingDeedModal(null);
@@ -758,6 +767,13 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     state.presentedDiceSeq = nextPatch.lastDice.seq;
     scene3d?.focusPlayerSmooth(actorId);
     setAnimStatus(`🎡 ${actorName} đang quay Vòng Quay Di Sản...`);
+    if (scene3d?.autoZoomDrum) {
+      await scene3d.panCameraBeforeAction(scene3d.getDrumWorldPos(), {
+        playerId: actorId,
+        mode: 'drum',
+        speedMult: getSpeed()
+      });
+    }
     await scene3d.playDiceRoll(nextPatch.lastDice, actorId, getSpeed());
     showDiceBanner(nextPatch.lastDice);
     const rollEv = newEvents.find((e) =>
@@ -787,6 +803,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       const destName = state.nodeById.get(landedNodeId)?.name || landedNodeId;
       setAnimStatus(`✈️ ${actorName} đang bay tới ${destName}...`);
       const fromId = move.fromNodeId || prevActorNodeId || actor?.nodeId;
+      await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(fromId), {
+        playerId: move.playerId,
+        mode: 'tile',
+        speedMult: getSpeed()
+      });
       await scene3d.playAirportFlight(move.playerId, fromId, landedNodeId, getSpeed());
 
       if (ticketFee > 0) {
@@ -810,6 +831,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       // Để NHỊP 4 diễn hoạt ảnh bay vòng cung vào Nhà Tù Côn Đảo
     } else {
       setAnimStatus(`👣 ${actorName} đang di chuyển (${path.length} ô)...`);
+      await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
+        playerId: move.playerId,
+        mode: 'tile',
+        speedMult: getSpeed()
+      });
       await scene3d.playTokenWalk(move.playerId, path, {
         speedMult: getSpeed(),
         onStepLand: async (stepNodeId) => {
@@ -875,6 +901,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       const deck = ev.data?.deck || 'chance';
       const cardDef = findCardDef(ev.data?.cardId, deck);
       setAnimStatus(`🃏 ${actorName} rút thẻ ${deck === 'chest' ? 'Khí Vận' : 'Cơ Hội'}...`);
+      await scene3d.panCameraBeforeAction(scene3d.getDeckWorldPos(deck), {
+        playerId: ev.data?.playerId,
+        mode: 'deck',
+        speedMult: getSpeed()
+      });
       await scene3d.playCardDraw(deck, getSpeed());
       await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor);
 
@@ -986,32 +1017,54 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await waitPresentationMs(Math.round(520 / getSpeed()));
     } else if (['buy', 'upgrade', 'remote_upgrade', 'free_upgrade'].includes(ev.type)) {
       const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
+      const targetNode = ev.data?.nodeId ? state.nodeById.get(ev.data.nodeId) : null;
+      if (ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
+      if (cost > 0) {
+        stepCreditMoney(ev.data?.playerId, -cost);
+        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: true,
-        focusPlayerId: ev.data?.playerId
+        focusPlayerId: ev.data?.playerId,
+        skipCoinArc: true
       });
-      if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
       if (ev.data?.nodeId) {
         state.inspectedNodeId = ev.data.nodeId;
         scene3d?.setInspectedNode(ev.data.nodeId);
       }
       showTxBanner(`🏛️ ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(600 / getSpeed()));
+      const holdMs = targetNode?.type === 'province' ? 780 : 600;
+      await waitPresentationMs(Math.round(holdMs / getSpeed()));
     } else if (ev.type === 'takeover') {
       const tk = Math.abs(ev.data?.takeoverPrice || ev.data?.amount || 0);
-      workingPatch.ownership = nextPatch.ownership;
+      if (ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
       scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
-      scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
-        animateNew: true,
-        focusPlayerId: ev.data?.playerId
-      });
       stepCreditMoney(ev.data?.playerId, -tk);
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, tk);
+      await waitPresentationMs(Math.round(520 / getSpeed()));
+      workingPatch.ownership = nextPatch.ownership;
+      scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
+        animateNew: true,
+        focusPlayerId: ev.data?.playerId,
+        skipCoinArc: true
+      });
       showTxBanner(`⚡ ${ev.text}`, 'is-special');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(640 / getSpeed()));
+      await waitPresentationMs(Math.round(680 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, { animateNew: false });
@@ -1038,20 +1091,39 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       showTxBanner(`🎉 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(460 / getSpeed()));
+    } else if (ev.type === 'auction_bid' || ev.type === 'auction_pass') {
+      if (ev.type === 'auction_bid') scene3d?.soundFx?.playGavel?.();
+      else scene3d?.soundFx?.playWoodTap?.();
+      if (nextPatch.phase === 'AUCTION') {
+        renderAuctionModal(nextPatch, true);
+      }
+      showTxBanner(`🔨 ${ev.text}`, ev.type === 'auction_bid' ? 'is-special' : 'is-fly', 1800);
+      appendLogEntry(ev);
+      await waitPresentationMs(Math.round(850 / getSpeed()));
     } else if (ev.type === 'auction_start' || ev.type === 'auction_won') {
       const isWon = ev.type === 'auction_won';
+      if (isWon && ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
       scene3d?.soundFx?.playGavel?.();
+      if (isWon && ev.data?.price > 0) {
+        const winPrice = Math.abs(ev.data.price);
+        stepCreditMoney(ev.data?.playerId, -winPrice);
+        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: isWon,
-        focusPlayerId: isWon ? ev.data?.playerId : null
+        focusPlayerId: isWon ? ev.data?.playerId : null,
+        skipCoinArc: isWon
       });
-      if (isWon && ev.data?.price > 0) {
-        stepCreditMoney(ev.data?.playerId, -Math.abs(ev.data.price));
-      }
       showTxBanner(`🔨 ${ev.text}`, isWon ? 'is-gain' : 'is-special', 2000);
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round((isWon ? 750 : 420) / getSpeed()));
+      await waitPresentationMs(Math.round((isWon ? 780 : 420) / getSpeed()));
     } else {
       if (ev.type === 'journey_card') scene3d.soundFx?.playCardFlip();
       if (ev.data?.overflowBonus) stepCreditMoney(ev.data?.playerId, ev.data.overflowBonus);
@@ -1423,9 +1495,10 @@ function renderLandingDeedModal(p) {
   const owner = own ? p.players.find((pl) => pl.id === own.o) : null;
   const manifest = scene3d?.cardManifest || {};
   const entry = manifest[node.id] || {};
-  const photoUrl = normalizeRelUrl(entry.tileUrl || entry.cardUrl) || './assets/tiles/go_khoi_hanh.webp';
+  const photoUrl = normalizeRelUrl(entry.cardUrl || entry.tileUrl) || './assets/cards/go_khoi_hanh.webp';
 
   els.deedModalPhoto.src = photoUrl;
+  els.deedModalPhoto.onclick = () => openCardLightbox(node);
   els.deedModalTitle.textContent = node.name;
   els.deedModalCluster.textContent = node.clusterName || node.type.toUpperCase();
   els.deedModalStatus.textContent = owner
@@ -1436,7 +1509,6 @@ function renderLandingDeedModal(p) {
         ? 'Ô An Toàn'
         : 'Chức năng';
 
-  els.btnDeedLightbox.onclick = () => openCardLightbox(node);
   els.btnCloseDeedModal.onclick = () => {
     state.deedModalManual = false;
     state.deedModalNodeId = null;
@@ -1457,41 +1529,25 @@ function renderLandingDeedModal(p) {
   }
 
   if (node.type === 'province') {
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Đất tỉnh (S0) · Mua ${fmtMoney(node.price || 0)}</span>
-        <strong>Thu ${fmtMoney(node.baseToll || 10)}</strong>
-      </div>
-      ${(node.stages || [])
-        .map(
-          (st) => `
-        <div class="stage-row ${own && own.s >= st.stage ? 'unlocked' : ''}">
-          <span>S${st.stage}: ${st.title} (+${fmtMoney(st.upgradeCost)})</span>
-          <strong>Thu ${fmtMoney(st.toll)}</strong>
-        </div>`
-        )
-        .join('')}`;
+    const pills = [
+      `<span class="deed-stage-pill ${own ? 'unlocked' : ''}">S0: Đất nền (${fmtMoney(node.baseToll || 10)})</span>`,
+      ...(node.stages || []).map(
+        (st) => `<span class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}">S${st.stage}: ${st.title} (${fmtMoney(st.toll)})</span>`
+      )
+    ].join('');
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills">${pills}</div>`;
   } else if (node.type === 'airport') {
-    const eco = state.boardGraph?.meta?.economy || {};
-    const tolls = eco.airportTolls || [0, 25, 50, 100, 200];
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Giá Sân Bay · Mua ${fmtMoney(node.price || 200)}</span>
-        <strong>Phí đỗ: ${tolls.slice(1).map((t) => fmtMoney(t)).join(' / ')}</strong>
-      </div>
-      <div class="stage-row">
-        <span>Vé bay khoảng cách</span>
-        <strong>${fmtMoney(eco.airportFarePerTile || 5)}/ô (Tối thiểu ${fmtMoney(eco.airportMinFare || 40)})</strong>
-      </div>`;
+    const ownedAirports = owner
+      ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'airport').length
+      : 0;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đang kích hoạt mạng ${ownedAirports}/4 Sân bay` : `Sẵn sàng mở đấu giá / mua ${fmtMoney(node.price || 200)}`}</span></div>`;
   } else if (node.type === 'extreme_point') {
-    const eco = state.boardGraph?.meta?.economy || {};
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Giá Địa Cực · Mua ${fmtMoney(node.price || 150)}</span>
-        <strong>${fmtMoney(eco.extremePointRollMultiplierPerOwned || 10)} × bước × số Cực</strong>
-      </div>`;
+    const ownedExt = owner
+      ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'extreme_point').length
+      : 0;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đã chinh phục ${ownedExt}/4 Điểm Cực` : `Chưa có chủ · Giá ${fmtMoney(node.price || 150)}`}</span></div>`;
   } else {
-    els.deedModalTable.innerHTML = `<div style="font-size:12.5px;color:var(--text-soft)">${node.desc || ''}</div>`;
+    els.deedModalTable.innerHTML = '';
   }
 
   const me = p.players.find((pl) => pl.id === state.playerId);
@@ -1549,9 +1605,9 @@ function renderLandingDeedModal(p) {
   els.landingDeedModal.classList.remove('hidden');
 }
 
-function renderAuctionModal(p) {
+function renderAuctionModal(p, allowWhileBusy = false) {
   if (!els.auctionModal) return;
-  if (!p || state.animStage === 'busy' || p.phase !== 'AUCTION' || !p.auction) {
+  if (!p || (!allowWhileBusy && state.animStage === 'busy') || p.phase !== 'AUCTION' || !p.auction) {
     els.auctionModal.classList.add('hidden');
     return;
   }
@@ -1560,7 +1616,7 @@ function renderAuctionModal(p) {
   const node = state.nodeById.get(auc.nodeId);
   const manifest = scene3d?.cardManifest || {};
   const entry = manifest[auc.nodeId] || {};
-  const photoUrl = normalizeRelUrl(entry.tileUrl || entry.cardUrl) || './assets/tiles/go_khoi_hanh.webp';
+  const photoUrl = normalizeRelUrl(entry.cardUrl || entry.tileUrl) || './assets/cards/go_khoi_hanh.webp';
   const curBidderId = auc.activeBidders?.[auc.currentBidderIdx];
   const curBidder = p.players.find((pl) => pl.id === curBidderId);
   const highestPl = p.players.find((pl) => pl.id === auc.highestBidderId);

@@ -180,6 +180,22 @@ function createEngineFromData(options = {}) {
   });
 }
 
+const MAX_PERSISTED_EVENTS = 15;
+const TTL_ACTIVE_ROOM_SEC = 43200; // 12 giờ
+const TTL_FINISHED_ROOM_SEC = 1800; // 30 phút sau khi kết thúc ván
+
+function compactSnapshotForStore(engine) {
+  const snap = engine.exportSnapshot();
+  if (Array.isArray(snap.events) && snap.events.length > MAX_PERSISTED_EVENTS) {
+    snap.events = snap.events.slice(-MAX_PERSISTED_EVENTS);
+  }
+  return snap;
+}
+
+function computeRoomTtlSec(engine) {
+  return engine.phase === GAME_PHASES.GAME_OVER ? TTL_FINISHED_ROOM_SEC : TTL_ACTIVE_ROOM_SEC;
+}
+
 function restoreEngine(record) {
   const engine = createEngineFromData();
   engine.importSnapshot(record.snapshot);
@@ -189,7 +205,9 @@ function restoreEngine(record) {
 async function allocateUniqueRoomCode(store) {
   for (let i = 0; i < 20; i++) {
     const code = randomRoomCode();
-    const existing = await store.get(code);
+    const existing = typeof store.getMeta === 'function'
+      ? await store.getMeta(code)
+      : await store.get(code);
     if (!existing) return code;
   }
   throw new Error('Không thể cấp mã phòng 4 ký tự duy nhất lúc này.');
@@ -225,6 +243,7 @@ export async function handleAction({
         nextPlayerNum: 2,
         version: 1,
         updatedAt: Date.now(),
+        shouldBotAct: false,
         sessions: [
           {
             playerId: 'p1',
@@ -232,9 +251,9 @@ export async function handleAction({
             reconnectToken: token
           }
         ],
-        snapshot: engine.exportSnapshot()
+        snapshot: compactSnapshotForStore(engine)
       };
-      await store.set(code, record);
+      await store.set(code, record, computeRoomTtlSec(engine));
 
       return {
         ok: true,
@@ -277,8 +296,9 @@ export async function handleAction({
       });
       record.version = Number(record.version || 1) + 1;
       record.updatedAt = Date.now();
-      record.snapshot = engine.exportSnapshot();
-      await store.set(targetCode, record);
+      record.shouldBotAct = computeShouldBotAct(engine);
+      record.snapshot = compactSnapshotForStore(engine);
+      await store.set(targetCode, record, computeRoomTtlSec(engine));
 
       return {
         ok: true,
@@ -288,7 +308,7 @@ export async function handleAction({
         fullSync: engine.getFullSync(),
         version: record.version,
         events: engine.events.filter((ev) => ev.id > prevEventSeq),
-        shouldBotAct: computeShouldBotAct(engine)
+        shouldBotAct: record.shouldBotAct
       };
     }
 
@@ -303,8 +323,9 @@ export async function handleAction({
       if (pl) pl.connected = true;
       record.version = Number(record.version || 1) + 1;
       record.updatedAt = Date.now();
-      record.snapshot = engine.exportSnapshot();
-      await store.set(targetCode, record);
+      record.shouldBotAct = computeShouldBotAct(engine);
+      record.snapshot = compactSnapshotForStore(engine);
+      await store.set(targetCode, record, computeRoomTtlSec(engine));
 
       return {
         ok: true,
@@ -314,7 +335,7 @@ export async function handleAction({
         fullSync: engine.getFullSync(),
         version: record.version,
         events: [],
-        shouldBotAct: computeShouldBotAct(engine)
+        shouldBotAct: record.shouldBotAct
       };
     }
 
@@ -336,8 +357,9 @@ export async function handleAction({
       record.nextPlayerNum += 1;
       record.version = Number(record.version || 1) + 1;
       record.updatedAt = Date.now();
-      record.snapshot = engine.exportSnapshot();
-      await store.set(targetCode, record);
+      record.shouldBotAct = computeShouldBotAct(engine);
+      record.snapshot = compactSnapshotForStore(engine);
+      await store.set(targetCode, record, computeRoomTtlSec(engine));
 
       return {
         ok: true,
@@ -347,7 +369,7 @@ export async function handleAction({
         version: record.version,
         statePatch: engine.getStatePatch(),
         events: engine.events.filter((ev) => ev.id > prevEventSeq),
-        shouldBotAct: computeShouldBotAct(engine)
+        shouldBotAct: record.shouldBotAct
       };
     }
 
@@ -381,8 +403,9 @@ export async function handleAction({
 
       record.version = Number(record.version || 1) + 1;
       record.updatedAt = Date.now();
-      record.snapshot = engine.exportSnapshot();
-      await store.set(targetCode, record);
+      record.shouldBotAct = computeShouldBotAct(engine);
+      record.snapshot = compactSnapshotForStore(engine);
+      await store.set(targetCode, record, computeRoomTtlSec(engine));
 
       return {
         ok: true,
@@ -391,7 +414,7 @@ export async function handleAction({
         version: record.version,
         statePatch: engine.getStatePatch(),
         events: engine.events.filter((ev) => ev.id > prevEventSeq),
-        shouldBotAct: computeShouldBotAct(engine)
+        shouldBotAct: record.shouldBotAct
       };
     }
 
@@ -482,8 +505,9 @@ export async function handleAction({
 
     record.version = Number(record.version || 1) + 1;
     record.updatedAt = Date.now();
-    record.snapshot = engine.exportSnapshot();
-    await store.set(targetCode, record);
+    record.shouldBotAct = computeShouldBotAct(engine);
+    record.snapshot = compactSnapshotForStore(engine);
+    await store.set(targetCode, record, computeRoomTtlSec(engine));
 
     return {
       ...actionRes,
@@ -491,7 +515,7 @@ export async function handleAction({
       version: record.version,
       statePatch: engine.getStatePatch(),
       events: engine.events.filter((ev) => ev.id > prevEventSeq),
-      shouldBotAct: computeShouldBotAct(engine)
+      shouldBotAct: record.shouldBotAct
     };
   });
 }
@@ -508,6 +532,25 @@ export async function getRoomDelta({
     return { ok: false, error: 'Mã phòng không hợp lệ.' };
   }
 
+  const verNum = Number(clientVersion) || 0;
+  if (verNum > 0 && typeof store.getMeta === 'function') {
+    const meta = await store.getMeta(targetCode);
+    if (!meta) {
+      return { ok: false, error: `Phòng "${targetCode}" không tồn tại hoặc đã hết hạn.` };
+    }
+    const metaVer = Number(meta.version || 1);
+    if (metaVer <= verNum) {
+      return {
+        ok: true,
+        roomCode: targetCode,
+        version: metaVer,
+        hasUpdates: false,
+        events: [],
+        shouldBotAct: Boolean(meta.shouldBotAct)
+      };
+    }
+  }
+
   const record = await store.get(targetCode);
   if (!record) {
     return { ok: false, error: `Phòng "${targetCode}" không tồn tại hoặc đã hết hạn.` };
@@ -519,7 +562,6 @@ export async function getRoomDelta({
 
   const engine = restoreEngine(record);
   const seqNum = Number(sinceEventSeq) || 0;
-  const verNum = Number(clientVersion) || 0;
   const recVersion = Number(record.version || 1);
   const newEvents = engine.events.filter((ev) => ev.id > seqNum);
   const hasUpdates = recVersion > verNum || newEvents.length > 0;

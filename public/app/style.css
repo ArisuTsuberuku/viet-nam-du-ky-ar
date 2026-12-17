@@ -237,38 +237,60 @@ textarea {
 
 /* Modal lật lá bài 3D CSS */
 .event-card-3d {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  max-width: 390px;
-  border-radius: 20px;
-  padding: 22px;
+  max-width: 405px;
+  border-radius: 22px;
+  padding: 24px 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 250, 235, 0.18);
   transform-style: preserve-3d;
-  animation: cardFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cardFlipIn 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 250, 220, 0.24) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: cardSheen 1.15s ease-out 0.18s forwards;
+  pointer-events: none;
 }
 
 .event-card-3d.is-chance {
-  background: linear-gradient(160deg, #5c1020, #1f1219);
+  background: linear-gradient(160deg, #641122, #1f1219);
   border: 2.5px solid #f59e0b;
 }
 
 .event-card-3d.is-chest {
-  background: linear-gradient(160deg, #163d57, #111c2b);
+  background: linear-gradient(160deg, #13465f, #111c2b);
   border: 2.5px solid #38bdf8;
 }
 
 @keyframes cardFlipIn {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateY(92deg) scale(0.72) translateY(20px);
+    transform: perspective(1000px) rotateY(-165deg) scale(0.55) translateY(28px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(10deg) scale(1.04) translateY(-4px);
   }
   100% {
     opacity: 1;
-    transform: perspective(900px) rotateY(0deg) scale(1) translateY(0);
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes cardSheen {
+  to {
+    transform: translateX(100%);
   }
 }
 
@@ -470,16 +492,16 @@ textarea {
   padding: 6px 10px;
 }
 
-/* Left Column <= 218px */
+/* Left Column <= 204px (tránh che góc bàn trên cùng bên trái ở chế độ Đỉnh) */
 .left-column {
   position: fixed;
-  top: 48px;
+  top: 46px;
   left: 8px;
-  width: 218px;
+  width: 204px;
   max-height: calc(100vh - 140px);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   z-index: 18;
   pointer-events: none;
 }
@@ -582,12 +604,12 @@ textarea {
   backdrop-filter: blur(10px);
   border: 1.5px solid var(--border);
   border-radius: 12px;
-  padding: 6px 9px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 11.5px;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
@@ -1074,6 +1096,22 @@ textarea {
   padding: 16px;
 }
 
+#landing-deed-modal {
+  z-index: 44;
+}
+
+#auction-modal {
+  z-index: 46;
+}
+
+#card-lightbox {
+  z-index: 55;
+}
+
+#confirm-bankrupt-modal {
+  z-index: 80;
+}
+
 .modal-card {
   width: 100%;
   max-width: 520px;
@@ -1441,7 +1479,7 @@ textarea {
 }
 
 .deed-modal-card {
-  max-width: 470px;
+  max-width: 600px;
   padding: 0;
   overflow: hidden;
   gap: 0;
@@ -1449,15 +1487,43 @@ textarea {
 
 .deed-modal-hero {
   position: relative;
-  height: 152px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   background: #0f172a;
 }
 
 .deed-modal-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  cursor: zoom-in;
   display: block;
+}
+
+.deed-stage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deed-stage-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--muted);
+}
+
+.deed-stage-pill.unlocked {
+  background: rgba(63, 174, 106, 0.18);
+  border-color: #3fae6a;
+  color: #86efac;
+}
+
+:root[data-theme="light"] .deed-stage-pill.unlocked {
+  color: #15803d;
 }
 
 .deed-modal-hero-badges {
@@ -1535,10 +1601,11 @@ textarea {
 }
 
 .auction-photo {
-  width: 112px;
-  height: 82px;
+  width: 152px;
+  height: 86px;
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0f172a;
   border: 1.5px solid var(--border);
   flex-shrink: 0;
 }

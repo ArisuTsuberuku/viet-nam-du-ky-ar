@@ -29,8 +29,18 @@ VN_ANGLE_DEG = -40.0
 VN_ANGLE_RAD = math.radians(VN_ANGLE_DEG)
 VN_COS = math.cos(VN_ANGLE_RAD)
 VN_SIN = math.sin(VN_ANGLE_RAD)
-VN_SCALE_BASE = 0.45
-C_BASE = (-1.2, 0.8)
+VN_SCALE_BASE = 0.54
+C_BASE = (-0.6, 0.5)
+OLD_VN_SCALE = 0.45
+OLD_C_BASE = (-1.2, 0.8)
+
+
+def remap_old_world(wx, wz, edge_clamp=19.5):
+    """Quy đổi tọa độ cũ (scale 0.45) sang sa bàn mới (scale 0.54), giữ sát mép ngoài khi >= 18.8."""
+    ratio = VN_SCALE_BASE / OLD_VN_SCALE
+    nx = edge_clamp if wx >= 18.8 else (-edge_clamp if wx <= -18.8 else C_BASE[0] + (wx - OLD_C_BASE[0]) * ratio)
+    nz = edge_clamp if wz >= 18.8 else (-edge_clamp if wz <= -18.8 else C_BASE[1] + (wz - OLD_C_BASE[1]) * ratio)
+    return (max(-edge_clamp, min(edge_clamp, nx)), max(-edge_clamp, min(edge_clamp, nz)))
 
 
 def compute_vn_mid(provinces):
@@ -237,11 +247,11 @@ def main():
 
     # Đảo nhỏ tự nhiên Côn Đảo & Cù Lao Chàm / Lý Sơn / Cát Bà trên biển
     small_islands_world = [
-        ((10.6, 11.7), 0.23, 0.15, 0.35),
-        ((10.9, 11.95), 0.11, 0.08, -0.2),
-        ((5.35, -3.55), 0.10, 0.08, 0.4),
-        ((6.75, -1.95), 0.10, 0.08, 0.1),
-        ((-5.25, -9.25), 0.15, 0.09, -0.6),
+        (remap_old_world(10.6, 11.7), 0.26, 0.17, 0.35),
+        (remap_old_world(10.9, 11.95), 0.13, 0.09, -0.2),
+        (remap_old_world(5.35, -3.55), 0.12, 0.09, 0.4),
+        (remap_old_world(6.75, -1.95), 0.12, 0.09, 0.1),
+        (remap_old_world(-5.25, -9.25), 0.17, 0.11, -0.6),
     ]
     for (iwx, iwz), rx_w, rz_w, ang in small_islands_world:
         pts_i = []
@@ -261,15 +271,15 @@ def main():
     indo_bias_img = Image.new("L", (SIZE, SIZE), 85)
     dib = ImageDraw.Draw(indo_bias_img)
 
-    indo_poly_world = [
+    indo_poly_world_old = [
         (-19.5, -19.5),
         (1.4, -19.5),     # Bờ biển Nam Trung Quốc (Quảng Đông/Quảng Tây)
-        (-0.2, -17.6),
-        (-1.8, -16.6),    # Bán đảo Lôi Châu
-        (-1.3, -15.9),
-        (-2.2, -15.7),
-        (-2.5, -14.8),    # Vịnh Khâm Châu
-        (-3.6, -13.6),
+        (0.2, -18.1),
+        (-1.2, -17.4),    # Bán đảo Lôi Châu
+        (-0.8, -16.8),
+        (-1.6, -16.5),
+        (-2.0, -15.6),    # Vịnh Khâm Châu
+        (-3.2, -14.1),
         (-4.55, -12.6),   # Móng Cái (khớp Quảng Ninh)
         (-7.67, -11.13),  # Lạng Sơn (trục biên giới nằm dưới mask VN)
         (-8.77, -12.30),  # Cao Bằng
@@ -309,30 +319,31 @@ def main():
         (-15.8, 11.8),
         (-19.5, 12.2),
     ]
+    indo_poly_world = [remap_old_world(wx, wz) for wx, wz in indo_poly_world_old]
     di.polygon([world_to_px(wx, wz, SIZE) for wx, wz in indo_poly_world], fill=255)
 
     # Vùng núi cao phía Bắc Lào & Vân Nam + Dãy Cardamom Campuchia
-    dib.polygon([world_to_px(wx, wz, SIZE) for wx, wz in [
+    dib.polygon([world_to_px(*remap_old_world(wx, wz), SIZE) for wx, wz in [
         (-19.5, -19.5), (-6.0, -19.5), (-5.5, -14.0), (-11.0, -8.0),
         (-10.0, -3.5), (-14.5, -1.0), (-19.5, -2.5)
     ]], fill=188)
-    dib.polygon([world_to_px(wx, wz, SIZE) for wx, wz in [
+    dib.polygon([world_to_px(*remap_old_world(wx, wz), SIZE) for wx, wz in [
         (-3.5, 1.5), (4.5, 2.5), (5.5, 8.5), (1.0, 9.0), (-3.0, 6.0)
     ]], fill=44)  # Đồng bằng Campuchia - Biển Hồ
-    dib.polygon([world_to_px(wx, wz, SIZE) for wx, wz in [
+    dib.polygon([world_to_px(*remap_old_world(wx, wz), SIZE) for wx, wz in [
         (-1.2, 6.8), (3.0, 8.4), (1.6, 9.6), (-1.4, 8.8)
     ]], fill=130)  # Dãy Cardamom
 
-    # Đảo Hải Nam tự nhiên tách hẳn khỏi bán đảo Lôi Châu qua eo biển Quỳnh Châu
+    # Đảo Hải Nam tự nhiên tách hẳn khỏi bán đảo Lôi Châu qua eo biển Quỳnh Châu (gọn trong [-18.0..-14.6])
     hainan_raw = [
-        (-1.7, -14.4), (-1.1, -15.3), (0.1, -15.6), (0.8, -14.9),
-        (0.7, -13.9), (0.1, -13.2), (-0.9, -13.0), (-1.6, -13.4), (-1.9, -13.9)
+        (-1.1, -16.1), (-0.4, -17.0), (0.9, -17.2), (1.6, -16.4),
+        (1.5, -15.3), (0.8, -14.6), (-0.2, -14.5), (-1.0, -15.0), (-1.3, -15.6)
     ]
     hainan_smooth = chaikin_smooth(hainan_raw, iterations=3, closed=True)
     hainan_pts = [world_to_px(wx, wz, SIZE) for wx, wz in hainan_smooth]
     di.polygon(hainan_pts, fill=255)
     dib.ellipse(
-        (*world_to_px(-1.2, -14.9, SIZE), *world_to_px(0.2, -13.6, SIZE)),
+        (*world_to_px(-0.6, -16.5, SIZE), *world_to_px(0.9, -15.1, SIZE)),
         fill=195,
     )
 
@@ -340,8 +351,10 @@ def main():
     lake_img = Image.new("L", (SIZE, SIZE), 0)
     dl = ImageDraw.Draw(lake_img)
     tonle_world = chaikin_smooth([
-        (-1.6, 4.9), (-0.7, 4.4), (0.4, 4.9), (1.4, 5.9),
-        (1.9, 6.7), (1.2, 7.1), (0.2, 6.4), (-0.9, 5.5), (-1.8, 5.2),
+        remap_old_world(wx, wz) for wx, wz in [
+            (-1.6, 4.9), (-0.7, 4.4), (0.4, 4.9), (1.4, 5.9),
+            (1.9, 6.7), (1.2, 7.1), (0.2, 6.4), (-0.9, 5.5), (-1.8, 5.2),
+        ]
     ], iterations=2, closed=True)
     dl.polygon([world_to_px(wx, wz, SIZE) for wx, wz in tonle_world], fill=255)
 
@@ -349,22 +362,28 @@ def main():
     river_img = Image.new("L", (SIZE, SIZE), 0)
     dr = ImageDraw.Draw(river_img)
     mekong_pts = chaikin_smooth([
-        (-18.8, -13.2), (-16.2, -10.8), (-14.5, -7.8), (-13.0, -4.9),
-        (-12.7, -2.5), (-10.2, -0.6), (-7.0, 0.3), (-3.6, 1.5),
-        (-0.8, 2.5), (1.4, 4.2), (2.9, 6.2), (4.6, 7.8), (6.5, 9.2), (8.8, 10.7),
+        remap_old_world(wx, wz) for wx, wz in [
+            (-18.8, -13.2), (-16.2, -10.8), (-14.5, -7.8), (-13.0, -4.9),
+            (-12.7, -2.5), (-10.2, -0.6), (-7.0, 0.3), (-3.6, 1.5),
+            (-0.8, 2.5), (1.4, 4.2), (2.9, 6.2), (4.6, 7.8), (6.5, 9.2), (8.8, 10.7),
+        ]
     ], iterations=3, closed=False)
-    dr.line([world_to_px(wx, wz, SIZE) for wx, wz in mekong_pts], fill=255, width=8, joint="curve")
+    dr.line([world_to_px(wx, wz, SIZE) for wx, wz in mekong_pts], fill=255, width=9, joint="curve")
 
-    tonle_branch = chaikin_smooth([(1.3, 6.6), (2.5, 7.6), (3.8, 7.0)], iterations=2, closed=False)
+    tonle_branch = chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(1.3, 6.6), (2.5, 7.6), (3.8, 7.0)]], iterations=2, closed=False)
     dr.line([world_to_px(wx, wz, SIZE) for wx, wz in tonle_branch], fill=245, width=6, joint="curve")
 
     red_river_pts = chaikin_smooth([
-        (-18.5, -13.2), (-15.0, -10.9), (-11.6, -9.0), (-8.8, -8.5), (-6.8, -8.7),
+        remap_old_world(wx, wz) for wx, wz in [
+            (-18.5, -13.2), (-15.0, -10.9), (-11.6, -9.0), (-8.8, -8.5), (-6.8, -8.7),
+        ]
     ], iterations=3, closed=False)
-    dr.line([world_to_px(wx, wz, SIZE) for wx, wz in red_river_pts], fill=215, width=6, joint="curve")
+    dr.line([world_to_px(wx, wz, SIZE) for wx, wz in red_river_pts], fill=215, width=7, joint="curve")
 
     menam_pts = chaikin_smooth([
-        (-10.2, 1.0), (-7.6, 3.2), (-4.6, 5.4), (-1.8, 7.2), (-0.4, 8.4),
+        remap_old_world(wx, wz) for wx, wz in [
+            (-10.2, 1.0), (-7.6, 3.2), (-4.6, 5.4), (-1.8, 7.2), (-0.4, 8.4),
+        ]
     ], iterations=3, closed=False)
     dr.line([world_to_px(wx, wz, SIZE) for wx, wz in menam_pts], fill=205, width=6, joint="curve")
 
@@ -547,19 +566,19 @@ def main():
     draw = ImageDraw.Draw(out_rgba)
 
     delta_rivers = [
-        chaikin_smooth([(6.8, 9.6), (8.2, 10.3), (9.4, 11.1)], iterations=2),
-        chaikin_smooth([(6.8, 9.6), (8.5, 9.6), (9.9, 10.1)], iterations=2),
-        chaikin_smooth([(-8.2, -8.5), (-6.9, -8.6), (-5.5, -8.9)], iterations=2),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(6.8, 9.6), (8.2, 10.3), (9.4, 11.1)]], iterations=2),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(6.8, 9.6), (8.5, 9.6), (9.9, 10.1)]], iterations=2),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(-8.2, -8.5), (-6.9, -8.6), (-5.5, -8.9)]], iterations=2),
     ]
     for rline in delta_rivers:
         draw.line([world_to_px(wx, wz, SIZE) for wx, wz in rline], fill=(40, 114, 146, 200), width=4, joint="curve")
 
     # Viền quốc gia Lào - Campuchia - Thái Lan - Trung Quốc uốn mượt
     neighbor_borders_world = [
-        chaikin_smooth([(-14.2, -7.2), (-16.2, -9.8), (-18.6, -12.4)], iterations=2),
-        chaikin_smooth([(-10.8, -5.0), (-12.4, -2.5), (-10.6, 0.2), (-14.2, 2.8), (-18.6, 4.6)], iterations=3),
-        chaikin_smooth([(-3.4, 1.4), (-7.0, 2.2), (-9.6, 3.6), (-6.4, 6.2), (-3.8, 9.2), (-1.6, 8.7)], iterations=3),
-        chaikin_smooth([(-3.4, 1.4), (0.6, 1.8), (4.6, 0.8), (6.8, 2.1)], iterations=2),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(-14.2, -7.2), (-16.2, -9.8), (-18.6, -12.4)]], iterations=2),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(-10.8, -5.0), (-12.4, -2.5), (-10.6, 0.2), (-14.2, 2.8), (-18.6, 4.6)]], iterations=3),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(-3.4, 1.4), (-7.0, 2.2), (-9.6, 3.6), (-6.4, 6.2), (-3.8, 9.2), (-1.6, 8.7)]], iterations=3),
+        chaikin_smooth([remap_old_world(wx, wz) for wx, wz in [(-3.4, 1.4), (0.6, 1.8), (4.6, 0.8), (6.8, 2.1)]], iterations=2),
     ]
     for border in neighbor_borders_world:
         bpts = [world_to_px(wx, wz, SIZE) for wx, wz in border]
@@ -574,17 +593,15 @@ def main():
             draw.line(closed, fill=(248, 232, 182, 240), width=2, joint="curve")
 
     # =========================================================================
-    # 4. NHÃN CHỮ TIẾNG VIỆT XOAY +45° ĐỌC THẲNG TỪ GÓC CAMERA CHÉO
+    # 4. NHÃN BIỂN ĐÔNG / VỊNH THÁI LAN / QUẦN ĐẢO (KHÔNG VẼ TÊN TỈNH TRÁNH HỤT FONT)
     # =========================================================================
     font_sea = load_font(38, bold=True)
     font_gulf = load_font(23, bold=True, italic=True)
     font_arch = load_font(18, bold=True)
-    font_prov_lg = load_font(17, bold=True)
-    font_prov_sm = load_font(14, bold=True)
 
     draw_rotated_label(
         out_rgba,
-        (9.6, -5.2),
+        (11.6, -6.1),
         ["BIỂN ĐÔNG"],
         font_sea,
         fill_rgba=(168, 238, 250, 240),
@@ -593,7 +610,7 @@ def main():
     )
     draw_rotated_label(
         out_rgba,
-        (-1.4, 13.6),
+        (-0.2, 15.5),
         ["Vịnh", "Thái Lan"],
         font_gulf,
         fill_rgba=(158, 228, 242, 230),
@@ -618,43 +635,6 @@ def main():
         stroke_rgba=(10, 28, 48, 225),
         stroke_w=3,
     )
-
-    prov_short_labels = {
-        "tp_hcm": ["TP. HCM"],
-        "can_tho": ["Cần Thơ"],
-        "ha_noi": ["Hà Nội"],
-        "hai_phong": ["Hải Phòng"],
-        "da_nang": ["Đà Nẵng"],
-        "hue": ["Huế"],
-    }
-    small_provs = {"bac_ninh", "ha_noi", "hai_phong", "hung_yen", "ninh_binh", "vinh_long", "hue", "can_tho", "tp_hcm"}
-    label_offsets = {
-        "bac_ninh": (0.2, -0.15),
-        "ha_noi": (-0.25, 0.0),
-        "hung_yen": (0.22, 0.12),
-        "hai_phong": (0.42, -0.22),
-        "quang_ninh": (-0.25, -0.05),
-        "vinh_long": (0.25, 0.05),
-        "can_tho": (-0.15, 0.25),
-        "tuyen_quang": (-0.2, -0.2),
-        "tp_hcm": (0.28, 0.08),
-    }
-
-    for p in provinces:
-        pid = p["id"]
-        cx_w, cz_w = raw_to_world(p["centerRaw"][0], p["centerRaw"][1])
-        ox, oz = label_offsets.get(pid, (0.0, 0.0))
-        lines = prov_short_labels.get(pid, [p["name"]])
-        f_use = font_prov_sm if pid in small_provs else font_prov_lg
-        draw_rotated_label(
-            out_rgba,
-            (cx_w + ox, cz_w + oz),
-            lines,
-            f_use,
-            fill_rgba=(255, 252, 240, 245),
-            stroke_rgba=(20, 14, 8, 225),
-            stroke_w=2,
-        )
 
     out_rgba.convert("RGB").save(OUT_COLOR, format="WEBP", quality=88, method=6)
 
