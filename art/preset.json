@@ -60,8 +60,8 @@
   },
   "camera": {
     "fov": 35,
-    "overviewPos": [0, 62, 54],
-    "overviewTarget": [0, 0.5, 1.0],
+    "overviewPos": [42, 42, 42],
+    "overviewTarget": [0, 1.0, 0],
     "heroPos": [-38, 28, 40],
     "followOffset": [0, 14, 16],
     "actionOffset": [0, 9.5, 11.5]

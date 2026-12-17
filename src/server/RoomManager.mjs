@@ -277,6 +277,9 @@ export class RoomManager {
     if (engine.phase === GAME_PHASES.CARD_PICK) {
       engine.pickPendingCard(active.id, 0);
     }
+    if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
+      engine.confirmPendingPayment(active.id);
+    }
     if (engine.phase === GAME_PHASES.DEBT_RESOLVE) {
       engine.autoResolveDebt(active.id);
     }

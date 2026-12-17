@@ -10,6 +10,7 @@ export const GAME_PHASES = Object.freeze({
   JUNCTION_CHOICE: 'JUNCTION_CHOICE',
   CARD_PICK: 'CARD_PICK',
   LAND_RESOLVE: 'LAND_RESOLVE',
+  PAYMENT_DUE: 'PAYMENT_DUE',
   AIRPORT_CHOICE: 'AIRPORT_CHOICE',
   REMOTE_UPGRADE: 'REMOTE_UPGRADE',
   AUCTION: 'AUCTION',
@@ -48,6 +49,8 @@ export class GraphGameEngineCore {
         ? options.shuffleTurnOrder
         : this.eco.shuffleTurnOrderOnStart !== false;
     this.autoPickCards = Boolean(options.autoPickCards);
+    this.confirmPaymentBeforeDeduct = Boolean(options.confirmPaymentBeforeDeduct);
+    this.auctionBankruptProperties = Boolean(options.auctionBankruptProperties);
 
     this.resetGame();
   }
@@ -98,6 +101,10 @@ export class GraphGameEngineCore {
     this.pendingTrade = null;
     this.tradeSeq = 0;
     this.debtContext = null;
+    this.pendingPayment = null;
+    this.bankruptSaleQueue = [];
+    this.bankruptSaleSellerName = null;
+    this.bankruptSaleResume = null;
     this.openingRolls = [];
 
     this.cardUsedThisTurn = false;
@@ -566,7 +573,7 @@ export class GraphGameEngineCore {
         this.lastRollSteps = spin.total;
         this.remainingSteps = spin.total;
         this._pushEvent(
-          `${player.name} quay Trống Đồng trúng đúng 12⭐ — Thoát Nhà Tù Côn Đảo miễn phí và đi ${spin.total} bước!`,
+          `${player.name} quay Vòng Quay Di Sản trúng đúng 12⭐ — Thoát Nhà Tù Côn Đảo miễn phí và đi ${spin.total} bước!`,
           'jail_break_roll',
           { playerId, dice: this.lastDice }
         );
@@ -644,7 +651,7 @@ export class GraphGameEngineCore {
 
     const rollMsg = spin.isDouble
       ? `${player.name} quay trúng ĐÔI ${spin.total}⭐ — đi ${steps} bước & ĐƯỢC THÊM 1 LƯỢT!`
-      : `${player.name} quay Trống Đồng được ${steps} bước.`;
+      : `${player.name} quay Vòng Quay Di Sản được ${steps} bước.`;
 
     this._pushEvent(rollMsg, 'roll', { playerId, dice: this.lastDice });
     return this._advanceAlongGraph(player, []);
@@ -923,28 +930,91 @@ export class GraphGameEngineCore {
     return true;
   }
 
+  _startNextBankruptSaleAuction() {
+    while (this.bankruptSaleQueue.length > 0) {
+      const nodeId = this.bankruptSaleQueue.shift();
+      const node = this.board.getNode(nodeId);
+      if (!node || this.ownership[nodeId]) continue;
+
+      const aliveIds = this.players.filter((p) => !p.bankrupt).map((p) => p.id);
+      if (aliveIds.length < 2) {
+        this.bankruptSaleQueue = [];
+        return false;
+      }
+
+      const startPrice = Math.max(
+        10,
+        Math.round(((node.price || 100) * 0.5) / 10) * 10
+      );
+      this.auction = {
+        nodeId: node.id,
+        isBankruptSale: true,
+        sellerName: this.bankruptSaleSellerName || 'Người chơi phá sản',
+        remainingCount: this.bankruptSaleQueue.length,
+        startPrice,
+        currentBid: 0,
+        highestBidderId: null,
+        activeBidders: aliveIds,
+        currentBidderIdx: 0,
+        minIncrement: this.eco.auctionMinIncrement || 10
+      };
+      this.phase = GAME_PHASES.AUCTION;
+      this._pushEvent(
+        `🏷️ Bảng Sale Phá Sản (${this.auction.sellerName}): Mở đấu giá "${node.name}" từ ${formatVndK(startPrice)}!`,
+        'auction_start',
+        { nodeId: node.id, isBankruptSale: true, startPrice }
+      );
+      return true;
+    }
+    this.bankruptSaleSellerName = null;
+    return false;
+  }
+
   _declareBankruptForPlayer(player, creditorId = null) {
     if (!player || player.bankrupt) return;
     const creditor = creditorId ? this.getPlayer(creditorId) : null;
-    const transferToCreditor = Boolean(creditor && !creditor.bankrupt && creditor.id !== player.id);
+    const liquidatedNodes = Object.keys(this.ownership).filter(
+      (nid) => this.ownership[nid].ownerId === player.id
+    );
+    const remainingAlive = this.players.filter((p) => !p.bankrupt && p.id !== player.id);
+    const runSaleAuction =
+      this.auctionBankruptProperties &&
+      liquidatedNodes.length > 0 &&
+      remainingAlive.length >= 2;
 
-    for (const nid of Object.keys(this.ownership)) {
-      const st = this.ownership[nid];
-      if (st.ownerId !== player.id) continue;
-      if (transferToCreditor) {
-        st.ownerId = creditor.id;
-        st.stage = this.board.getNode(nid)?.type === 'province' ? 0 : 1;
-      } else {
+    if (runSaleAuction) {
+      for (const nid of liquidatedNodes) {
         delete this.ownership[nid];
       }
-    }
-    if (transferToCreditor && player.cards.length > 0) {
-      for (const cid of player.cards) {
-        if (creditor.cards.length < (this.eco.highlandCardMaxHand || 4)) {
-          creditor.cards.push(cid);
+    } else {
+      const transferToCreditor = Boolean(creditor && !creditor.bankrupt && creditor.id !== player.id);
+      for (const nid of liquidatedNodes) {
+        const st = this.ownership[nid];
+        if (transferToCreditor) {
+          st.ownerId = creditor.id;
+          st.stage = this.board.getNode(nid)?.type === 'province' ? 0 : 1;
+        } else {
+          delete this.ownership[nid];
+        }
+      }
+      if (transferToCreditor && player.cards.length > 0) {
+        for (const cid of player.cards) {
+          if (creditor.cards.length < (this.eco.highlandCardMaxHand || 4)) {
+            creditor.cards.push(cid);
+          }
         }
       }
     }
+
+    if (this.pendingPayment?.playerId === player.id) this.pendingPayment = null;
+    if (this.pendingCardPick?.playerId === player.id) this.pendingCardPick = null;
+    if (this.pendingTrade && (this.pendingTrade.fromId === player.id || this.pendingTrade.toId === player.id)) {
+      this.pendingTrade = null;
+    }
+
+    const activeBefore = this.getCurrentPlayer();
+    const wasActive = activeBefore?.id === player.id;
+    const resumePhase = this.phase;
 
     player.cards = [];
     player.money = 0;
@@ -953,26 +1023,112 @@ export class GraphGameEngineCore {
     this.debtContext = null;
 
     this._pushEvent(
-      `${player.name} đã PHÁ SẢN${transferToCreditor ? ` (chuyển giao tài sản cho ${creditor.name})` : ''}!`,
+      `${player.name} đã PHÁ SẢN${!runSaleAuction && creditor && !creditor.bankrupt ? ` (chuyển giao tài sản cho ${creditor.name})` : ''}!`,
       'bankrupt',
-      { playerId: player.id, creditorId: transferToCreditor ? creditor.id : null }
+      {
+        playerId: player.id,
+        creditorId: !runSaleAuction && creditor && !creditor.bankrupt ? creditor.id : null,
+        saleAuctionCount: runSaleAuction ? liquidatedNodes.length : 0
+      }
     );
+
+    if (this.auction && this.phase === GAME_PHASES.AUCTION) {
+      const bIdx = this.auction.activeBidders.indexOf(player.id);
+      if (bIdx !== -1) {
+        this.auction.activeBidders.splice(bIdx, 1);
+        if (bIdx < this.auction.currentBidderIdx) {
+          this.auction.currentBidderIdx -= 1;
+        }
+        if (this.auction.highestBidderId === player.id) {
+          this.auction.highestBidderId = null;
+          this.auction.currentBid = 0;
+        }
+        if (this.auction.activeBidders.length > 0) {
+          this.auction.currentBidderIdx %= this.auction.activeBidders.length;
+        } else {
+          this.auction.currentBidderIdx = 0;
+        }
+      }
+    }
+
     this._checkWinnerAndSet();
-    if (this.phase !== GAME_PHASES.GAME_OVER && this.getCurrentPlayer()?.id === player.id) {
+    if (this.phase === GAME_PHASES.GAME_OVER) {
+      this.bankruptSaleQueue = [];
+      this.bankruptSaleSellerName = null;
+      this.bankruptSaleResume = null;
+      this.auction = null;
+      return;
+    }
+
+    if (runSaleAuction) {
+      this.bankruptSaleQueue.push(...liquidatedNodes);
+      this.bankruptSaleSellerName = player.name;
+      if (this.phase !== GAME_PHASES.AUCTION) {
+        this.bankruptSaleResume = {
+          wasActive,
+          activeId: activeBefore?.id || null,
+          prevPhase: resumePhase
+        };
+        this._pushEvent(
+          `🏷️ Toàn bộ ${liquidatedNodes.length} tài sản của ${player.name} được đưa lên Bảng Sale Đấu Giá!`,
+          'bankrupt_sale_start',
+          { playerId: player.id, sellerName: player.name, nodeIds: liquidatedNodes }
+        );
+        this._startNextBankruptSaleAuction();
+        return;
+      }
+      this._pushEvent(
+        `🏷️ Toàn bộ ${liquidatedNodes.length} tài sản của ${player.name} được xếp hàng vào Bảng Sale Đấu Giá!`,
+        'bankrupt_sale_start',
+        { playerId: player.id, sellerName: player.name, nodeIds: liquidatedNodes, queued: true }
+      );
+      if (!this.bankruptSaleResume) {
+        this.bankruptSaleResume = {
+          wasActive,
+          activeId: activeBefore?.id || null,
+          prevPhase: GAME_PHASES.TURN_END
+        };
+      } else if (wasActive) {
+        this.bankruptSaleResume.wasActive = true;
+      }
+    } else if (wasActive && this.phase === GAME_PHASES.AUCTION) {
+      if (!this.bankruptSaleResume) {
+        this.bankruptSaleResume = {
+          wasActive: true,
+          activeId: activeBefore?.id || null,
+          prevPhase: resumePhase
+        };
+      } else {
+        this.bankruptSaleResume.wasActive = true;
+      }
+    }
+
+    if (
+      this.auction &&
+      this.phase === GAME_PHASES.AUCTION &&
+      (this.auction.activeBidders.length === 0 ||
+        (this.auction.activeBidders.length === 1 &&
+          this.auction.highestBidderId === this.auction.activeBidders[0]))
+    ) {
+      this._finalizeAuction();
+      return;
+    }
+
+    if (wasActive && this.phase !== GAME_PHASES.AUCTION) {
       this._advanceTurnToNextPlayer();
     }
   }
 
   declareBankruptcy(playerId) {
-    const guard = this._requireActivePlayer(playerId, [
-      GAME_PHASES.DEBT_RESOLVE,
-      GAME_PHASES.PRE_ROLL,
-      GAME_PHASES.LAND_RESOLVE,
-      GAME_PHASES.TURN_END
-    ]);
-    if (!guard.ok) return guard;
-    const player = guard.player;
-    this._declareBankruptForPlayer(player, this.debtContext?.creditorId || null);
+    if (this.phase === GAME_PHASES.WAITING || this.phase === GAME_PHASES.GAME_OVER) {
+      return { ok: false, error: 'Ván đấu chưa bắt đầu hoặc đã kết thúc.' };
+    }
+    const player = this.getPlayer(playerId);
+    if (!player || player.bankrupt) {
+      return { ok: false, error: 'Người chơi không hợp lệ hoặc đã phá sản.' };
+    }
+    const creditorId = this.debtContext?.creditorId || this.pendingPayment?.creditorId || null;
+    this._declareBankruptForPlayer(player, creditorId);
     return { ok: true, phase: this.phase };
   }
 
@@ -1069,6 +1225,23 @@ export class GraphGameEngineCore {
         return;
       }
       const taxAmt = node.taxAmount ?? 100;
+      if (this.confirmPaymentBeforeDeduct) {
+        this.pendingPayment = {
+          playerId: player.id,
+          kind: 'tax',
+          nodeId: node.id,
+          nodeName: node.name,
+          amount: taxAmt,
+          consumeHalfToll: false,
+          creditorId: null,
+          creditorName: 'Quỹ Trạm Nghỉ Cao Tốc',
+          formulaText: `Thuế cố định ${formatVndK(taxAmt)} nộp vào Quỹ Trạm Nghỉ`,
+          canTakeoverAfter: false,
+          isAirportAfter: false
+        };
+        this.phase = GAME_PHASES.PAYMENT_DUE;
+        return;
+      }
       player.money -= taxAmt;
       this.festivalPot += taxAmt;
       this._pushEvent(
@@ -1136,8 +1309,40 @@ export class GraphGameEngineCore {
 
     const owner = this.getPlayer(st.ownerId);
     let toll = this.calculateToll(node, this.lastRollSteps);
-    if (player.hasHalfToll) {
+    const hasHalf = Boolean(player.hasHalfToll);
+    if (hasHalf) {
       toll = Math.round(toll * 0.5);
+    }
+
+    if (this.confirmPaymentBeforeDeduct) {
+      let formulaText = '';
+      if (node.type === 'extreme_point') {
+        const mult = this.eco.extremePointRollMultiplierPerOwned || 10;
+        const cnt = this._countOwnedExtreme(st.ownerId, true);
+        formulaText = `${formatVndK(mult)} × ${this.lastRollSteps} bước × ${cnt} Điểm Cực${hasHalf ? ' × 50%' : ''}`;
+      } else if (node.type === 'airport') {
+        formulaText = `Phí đỗ Sân bay${hasHalf ? ' × 50% (Quà biếu)' : ''}`;
+      } else {
+        formulaText = `Bậc S${st.stage} · Phí tham quan${hasHalf ? ' × 50% (Quà biếu)' : ''}`;
+      }
+      this.pendingPayment = {
+        playerId: player.id,
+        kind: 'toll',
+        nodeId: node.id,
+        nodeName: node.name,
+        amount: toll,
+        consumeHalfToll: hasHalf,
+        creditorId: st.ownerId,
+        creditorName: owner ? owner.name : 'Ngân hàng',
+        formulaText,
+        canTakeoverAfter: node.type === 'province' && st.stage < 3,
+        isAirportAfter: node.type === 'airport'
+      };
+      this.phase = GAME_PHASES.PAYMENT_DUE;
+      return;
+    }
+
+    if (hasHalf) {
       player.hasHalfToll = false;
     }
     player.money -= toll;
@@ -1164,6 +1369,76 @@ export class GraphGameEngineCore {
     } else {
       this._transitionAfterAction(player);
     }
+  }
+
+  confirmPendingPayment(playerId) {
+    const guard = this._requireActivePlayer(playerId, [GAME_PHASES.PAYMENT_DUE]);
+    if (!guard.ok) return guard;
+    const player = guard.player;
+    const pay = this.pendingPayment;
+    this.pendingPayment = null;
+
+    if (!pay) {
+      this._transitionAfterAction(player);
+      return { ok: true, phase: this.phase };
+    }
+
+    if (pay.kind === 'tax') {
+      player.money -= pay.amount;
+      this.festivalPot += pay.amount;
+      this._pushEvent(
+        `${player.name} đóng ${formatVndK(pay.amount)} (${pay.nodeName}) vào Quỹ Trạm Nghỉ Cao Tốc.`,
+        'tax',
+        { playerId: player.id, nodeId: pay.nodeId, taxAmt: pay.amount, amount: -pay.amount }
+      );
+      if (this._handleNegativeBalanceIfNeeded(player, null)) {
+        return { ok: true, paid: pay.amount, inDebt: true, phase: this.phase };
+      }
+      this._checkWinnerAndSet();
+      if (this.phase !== GAME_PHASES.GAME_OVER) {
+        this._transitionAfterAction(player);
+      }
+      return { ok: true, paid: pay.amount, phase: this.phase };
+    }
+
+    if (pay.consumeHalfToll) {
+      player.hasHalfToll = false;
+    }
+    const owner = pay.creditorId ? this.getPlayer(pay.creditorId) : null;
+    player.money -= pay.amount;
+    if (owner && !owner.bankrupt) {
+      owner.money += pay.amount;
+    }
+
+    this._pushEvent(
+      `${player.name} dừng tại ${pay.nodeName}, trả ${formatVndK(pay.amount)} cho ${owner ? owner.name : 'Ngân hàng'}.`,
+      'pay_toll',
+      {
+        playerId: player.id,
+        ownerId: pay.creditorId,
+        nodeId: pay.nodeId,
+        toll: pay.amount,
+        formulaText: pay.formulaText,
+        amount: -pay.amount
+      }
+    );
+
+    if (this._handleNegativeBalanceIfNeeded(player, pay.creditorId)) {
+      return { ok: true, paid: pay.amount, inDebt: true, phase: this.phase };
+    }
+    this._checkWinnerAndSet();
+    if (this.phase === GAME_PHASES.GAME_OVER) {
+      return { ok: true, paid: pay.amount, phase: this.phase };
+    }
+
+    if (pay.canTakeoverAfter) {
+      this.phase = GAME_PHASES.LAND_RESOLVE;
+    } else if (pay.isAirportAfter) {
+      this.phase = GAME_PHASES.AIRPORT_CHOICE;
+    } else {
+      this._transitionAfterAction(player);
+    }
+    return { ok: true, paid: pay.amount, phase: this.phase };
   }
 
   pickPendingCard(playerId, slotIndex = 0) {
@@ -1440,7 +1715,7 @@ export class GraphGameEngineCore {
     const bidder = this.getPlayer(playerId);
     const minBid = this.auction.highestBidderId
       ? this.auction.currentBid + this.auction.minIncrement
-      : this.auction.minIncrement;
+      : (this.auction.startPrice || this.auction.minIncrement);
     const bidVal = Number(amount);
     if (!Number.isFinite(bidVal) || bidVal < minBid) {
       return { ok: false, error: `Giá trả tối thiểu hiện tại là ${formatVndK(minBid)}.` };
@@ -1502,35 +1777,73 @@ export class GraphGameEngineCore {
     const active = this.getCurrentPlayer();
     this.auction = null;
 
+    let winnerId = null;
     if (!auc.highestBidderId) {
       this._pushEvent(`Phiên đấu giá "${node.name}" kết thúc — không ai mua.`, 'auction_end', {
         nodeId: node.id,
-        winnerId: null
+        winnerId: null,
+        isBankruptSale: Boolean(auc.isBankruptSale)
       });
-      this._transitionAfterAction(active);
-      return { ok: true, winnerId: null, nodeId: node.id, phase: this.phase };
+    } else {
+      const winner = this.getPlayer(auc.highestBidderId);
+      winnerId = winner.id;
+      const initialStage = node.type === 'province' ? 0 : 1;
+      winner.money -= auc.currentBid;
+      this.ownership[node.id] = {
+        ownerId: winner.id,
+        stage: initialStage,
+        mortgaged: false,
+        invested: auc.currentBid
+      };
+
+      this._pushEvent(
+        `🔨 ${winner.name} thắng đấu giá "${node.name}" với giá ${formatVndK(auc.currentBid)}!`,
+        'auction_won',
+        {
+          playerId: winner.id,
+          nodeId: node.id,
+          price: auc.currentBid,
+          amount: -auc.currentBid,
+          isBankruptSale: Boolean(auc.isBankruptSale)
+        }
+      );
+      this._checkWinnerAndSet();
     }
 
-    const winner = this.getPlayer(auc.highestBidderId);
-    const initialStage = node.type === 'province' ? 0 : 1;
-    winner.money -= auc.currentBid;
-    this.ownership[node.id] = {
-      ownerId: winner.id,
-      stage: initialStage,
-      mortgaged: false,
-      invested: auc.currentBid
+    if (this.phase === GAME_PHASES.GAME_OVER) {
+      this.bankruptSaleQueue = [];
+      this.bankruptSaleSellerName = null;
+      this.bankruptSaleResume = null;
+      return { ok: true, winnerId, nodeId: node.id, price: auc.currentBid || 0, phase: this.phase };
+    }
+
+    if (this.bankruptSaleQueue.length > 0 && this._startNextBankruptSaleAuction()) {
+      return { ok: true, winnerId, nodeId: node.id, price: auc.currentBid || 0, phase: this.phase };
+    }
+
+    if (this.bankruptSaleResume) {
+      const resume = this.bankruptSaleResume;
+      this.bankruptSaleResume = null;
+      if (resume.wasActive || !active || active.bankrupt) {
+        this._advanceTurnToNextPlayer();
+      } else if (
+        [GAME_PHASES.PRE_ROLL, GAME_PHASES.CARD_PICK, GAME_PHASES.PAYMENT_DUE].includes(resume.prevPhase)
+      ) {
+        this.phase = resume.prevPhase;
+      } else {
+        this._transitionAfterAction(active);
+      }
+      return { ok: true, winnerId, nodeId: node.id, price: auc.currentBid || 0, phase: this.phase };
+    }
+
+    this._transitionAfterAction(active);
+    return {
+      ok: true,
+      winnerId,
+      nodeId: node.id,
+      price: winnerId ? auc.currentBid : 0,
+      phase: this.phase
     };
-
-    this._pushEvent(
-      `🔨 ${winner.name} thắng đấu giá "${node.name}" với giá ${formatVndK(auc.currentBid)}!`,
-      'auction_won',
-      { playerId: winner.id, nodeId: node.id, price: auc.currentBid, amount: -auc.currentBid }
-    );
-    this._checkWinnerAndSet();
-    if (this.phase !== GAME_PHASES.GAME_OVER) {
-      this._transitionAfterAction(active);
-    }
-    return { ok: true, winnerId: winner.id, nodeId: node.id, price: auc.currentBid, phase: this.phase };
   }
 
   upgradeCurrentNode(playerId) {
@@ -2272,6 +2585,8 @@ export class GraphGameEngineCore {
       auction: this.auction,
       pendingTrade: this.pendingTrade,
       debtContext: this.debtContext,
+      pendingPayment: this.pendingPayment,
+      bankruptSaleQueue: this.bankruptSaleQueue,
       ...(this.round === 1 && this.turnCounter <= 2 ? { openingRolls: this.openingRolls } : {}),
       winner: this.winner,
       players: this.players.map((p) => ({

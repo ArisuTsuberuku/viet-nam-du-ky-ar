@@ -56,6 +56,7 @@ export class SoundFX {
   constructor() {
     this.enabled = true;
     this.ctx = null;
+    this._rollHum = null;
   }
 
   _ensureCtx() {
@@ -81,7 +82,11 @@ export class SoundFX {
 
   setEnabled(val) {
     this.enabled = Boolean(val);
-    if (this.enabled) this._ensureCtx();
+    if (this.enabled) {
+      this._ensureCtx();
+    } else {
+      this.stopBallRollHum();
+    }
   }
 
   _playTone(freq, duration = 0.1, type = 'triangle', gainPeak = 0.08, delay = 0) {
@@ -133,19 +138,111 @@ export class SoundFX {
     }
   }
 
-  playDrumSpin(isBonus = false) {
-    // Tiếng trống đồng rền ấm + tiếng bi thép lăn gõ vách đồng
-    this._playTone(98, 0.28, 'sine', 0.12, 0);
-    this._playTone(146.83, 0.22, 'triangle', 0.07, 0.04);
-    const clicks = [680, 740, 810, 720, 860, 920];
-    clicks.forEach((f, i) => {
-      this._playTone(f, 0.045, 'triangle', 0.04, 0.12 + i * 0.16);
-    });
-    if (isBonus) {
-      this._playTone(110, 0.35, 'sine', 0.13, 1.55);
-      this._playTone(523.25, 0.24, 'triangle', 0.08, 1.6);
-      this._playTone(783.99, 0.32, 'triangle', 0.09, 1.72);
+  playDrumSpin(_isBonus = false) {
+    // Tiếng trống đồng rền trầm mở màn khi đẩy mâm quay & phóng bi
+    this._playTone(96, 0.28, 'sine', 0.12, 0);
+    this._playTone(146.83, 0.20, 'triangle', 0.065, 0.035);
+    this._playTone(720, 0.04, 'triangle', 0.03, 0.06);
+  }
+
+  playDrumBonusChime() {
+    // Hợp âm trống & chuông sáng báo trúng ô ĐÔI (x2) ngay khi bi yên vị vào hốc
+    this._playTone(110, 0.34, 'sine', 0.12, 0);
+    this._playTone(523.25, 0.24, 'triangle', 0.08, 0.05);
+    this._playTone(783.99, 0.32, 'triangle', 0.09, 0.16);
+  }
+
+  startBallRollHum() {
+    const ctx = this._ensureCtx();
+    if (!ctx) return;
+    if (this._rollHum) {
+      try {
+        this._rollHum.gain.gain.setTargetAtTime(0.024, ctx.currentTime, 0.03);
+      } catch {
+        // ignore
+      }
+      return;
     }
+    try {
+      const len = Math.floor(ctx.sampleRate * 1.0);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1180, ctx.currentTime);
+      filter.Q.setValueAtTime(4.5, ctx.currentTime);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.026, ctx.currentTime + 0.08);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(ctx.currentTime);
+      this._rollHum = { src, filter, gain };
+    } catch {
+      this._rollHum = null;
+    }
+  }
+
+  updateBallRollHum(speedRatio = 0.5) {
+    if (!this._rollHum || !this.ctx || !this.enabled) return;
+    const r = Math.max(0, Math.min(1, speedRatio));
+    try {
+      const now = this.ctx.currentTime;
+      this._rollHum.filter.frequency.setTargetAtTime(480 + r * 1150, now, 0.04);
+      this._rollHum.gain.gain.setTargetAtTime(0.004 + r * 0.026, now, 0.04);
+    } catch {
+      // ignore
+    }
+  }
+
+  stopBallRollHum() {
+    const hum = this._rollHum;
+    if (!hum) return;
+    this._rollHum = null;
+    try {
+      const ctx = this.ctx;
+      if (ctx) {
+        const now = ctx.currentTime;
+        hum.gain.gain.cancelScheduledValues(now);
+        hum.gain.gain.setTargetAtTime(0.0001, now, 0.02);
+        hum.src.stop(now + 0.08);
+      } else {
+        hum.src.stop();
+      }
+      setTimeout(() => {
+        try {
+          hum.src.disconnect();
+          hum.filter.disconnect();
+          hum.gain.disconnect();
+        } catch {
+          // ignore
+        }
+      }, 120);
+    } catch {
+      // ignore
+    }
+  }
+
+  playDeflectorClack(strength = 1.0) {
+    const s = Math.max(0.25, Math.min(1.2, strength));
+    this._playTone(1950, 0.055, 'triangle', 0.065 * s, 0);
+    this._playTone(3120, 0.038, 'sine', 0.042 * s, 0.008);
+  }
+
+  playPocketBounce(strength = 0.7) {
+    const s = Math.max(0.2, Math.min(1.0, strength));
+    this._playTone(1180 + s * 420, 0.045, 'triangle', 0.05 * s, 0);
+    this._playTone(620, 0.042, 'sine', 0.03 * s, 0.01);
   }
 
   playProvinceLift() {
@@ -194,6 +291,25 @@ export class SoundFX {
     // Âm máy tính tiền "cha-ching" khi nộp / nhận tiền thuê
     this._playTone(1046.5, 0.09, 'triangle', 0.065, 0);
     this._playTone(1567.98, 0.22, 'sine', 0.075, 0.075);
+  }
+
+  playCardShuffle() {
+    // Chuỗi 6 tiếng tạch nhanh mô phỏng xào bài riffle trước khi rút thẻ
+    for (let i = 0; i < 6; i++) {
+      this._playTone(320 + i * 38, 0.032, 'triangle', 0.035, i * 0.065);
+    }
+  }
+
+  playWoodTap() {
+    // Tiếng gõ thẻ gỗ nhẹ khi chạm vào cọc tiền / thẻ đất trên Playmat
+    this._playTone(210, 0.055, 'triangle', 0.06, 0);
+    this._playTone(420, 0.035, 'sine', 0.03, 0.015);
+  }
+
+  playGavel() {
+    // Tiếng búa đấu giá gỗ 2 nhịp chắc chắn
+    this._playTone(185, 0.08, 'triangle', 0.085, 0);
+    this._playTone(145, 0.11, 'sine', 0.075, 0.12);
   }
 
   playPassGo() {
@@ -698,6 +814,30 @@ export class ParticlePool {
 // TRỐNG ĐỒNG BÀN QUAY BI 14 Ô (KHỚP 100% KẾT QUẢ SERVER `bronze_drum_14`)
 // ============================================================================
 
+const W_IDLE = 0.24;
+const R_BALL = 0.20;
+const R_REST = 2.48;
+const Y_REST = 1.34;
+const R_RING = 2.98;
+const Y_RING = 1.16;
+
+function mod2Pi(a) {
+  const twopi = Math.PI * 2;
+  return ((a % twopi) + twopi) % twopi;
+}
+
+function wrapDeltaPi(a) {
+  const twopi = Math.PI * 2;
+  let d = mod2Pi(a);
+  if (d > Math.PI) d -= twopi;
+  return d;
+}
+
+function yApron(r) {
+  // Mặt gỗ nghiêng (4.28, 1.76) -> (3.55, 1.06) cộng thêm độ cao pháp tuyến bóng 0.277
+  return 1.06 + (r - 3.55) * (0.70 / 0.73) + 0.275;
+}
+
 export class BronzeDrumRig3D {
   constructor(soundFx = null) {
     this.soundFx = soundFx;
@@ -706,28 +846,47 @@ export class BronzeDrumRig3D {
     this.knob = null;
     this.marble = null;
     this.winGlowRing = null;
-    this.center = new THREE.Vector3(8.6, 0.08, 0.2);
+    this.center = new THREE.Vector3(12.6, 0.62, -12.6);
     this.slotCount = 14;
     this.currentRotorY = Math.PI;
+    this._rotorVel = W_IDLE;
     this.lockedSlot = 0;
+    this.lockedAz = Math.PI;
     this._spinState = null;
+    this._prevMarblePos = new THREE.Vector3();
+    this._hasPrevMarble = false;
+    this._rollAxis = new THREE.Vector3(1, 0, 0);
   }
 
   setSoundFx(sfx) {
     this.soundFx = sfx;
   }
 
-  attach(drumRoot, worldCenter = { x: 8.6, y: 0.62, z: 0.2 }) {
+  _placeRingAtSlot(slotIdx = 0, radius = R_RING, localY = Y_RING) {
+    if (!this.winGlowRing) return;
+    const stepAng = (Math.PI * 2) / this.slotCount;
+    const az = slotIdx * stepAng - this.currentRotorY;
+    this.winGlowRing.position.set(Math.sin(az) * radius, localY, -Math.cos(az) * radius);
+  }
+
+  attach(drumRoot, worldCenter = { x: 12.6, y: 0.62, z: -12.6 }) {
+    const isSameRoot = this.root === drumRoot;
     this.root = drumRoot;
     this.center.set(worldCenter.x, worldCenter.y, worldCenter.z);
     this.rotor = drumRoot.getObjectByName('DRUM_ROTOR') || null;
     this.knob = drumRoot.getObjectByName('DRUM_KNOB') || null;
     this.marble = drumRoot.getObjectByName('DRUM_MARBLE') || null;
 
-    // Đặt mâm xoay mặc định hướng ô 0 về vị trí 6 giờ (mép trước +Z, không bị DRUM_KNOB che)
-    this.currentRotorY = Math.PI;
+    if (!isSameRoot) {
+      this.currentRotorY = Math.PI;
+      this._rotorVel = W_IDLE;
+      this._hasPrevMarble = false;
+    }
     if (this.rotor) {
       this.rotor.rotation.y = this.currentRotorY;
+    }
+    if (this.knob) {
+      this.knob.rotation.y = this.currentRotorY;
     }
 
     if (!this.winGlowRing) {
@@ -737,22 +896,26 @@ export class BronzeDrumRig3D {
         opacity: 0.88,
         side: THREE.DoubleSide
       });
-      this.winGlowRing = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.64, 24), glowMat);
+      this.winGlowRing = new THREE.Mesh(new THREE.RingGeometry(0.44, 0.62, 24), glowMat);
       this.winGlowRing.rotation.x = -Math.PI / 2;
-      this.winGlowRing.position.set(0, 1.16, 2.88);
       this.winGlowRing.visible = false;
       drumRoot.add(this.winGlowRing);
+    } else if (this.winGlowRing.parent !== drumRoot) {
+      drumRoot.add(this.winGlowRing);
     }
+    this._placeRingAtSlot(this.lockedSlot, R_RING, Y_RING);
 
     if (this.marble) {
-      this._placeMarbleAtSlot(this.lockedSlot, 2.88, 1.24);
+      this._placeMarbleAtSlot(this.lockedSlot, R_REST, Y_REST);
+      this._prevMarblePos.copy(this.marble.position);
+      this._hasPrevMarble = true;
     }
   }
 
-  _placeMarbleAtSlot(slotIdx, radius = 2.88, localY = 1.24, bounceOffset = 0) {
+  _placeMarbleAtSlot(slotIdx, radius = R_REST, localY = Y_REST, bounceOffset = 0, relPhiOffset = 0) {
     if (!this.marble) return;
     const stepAng = (Math.PI * 2) / this.slotCount;
-    const slotTheta = slotIdx * stepAng;
+    const slotTheta = slotIdx * stepAng + relPhiOffset;
     const az = slotTheta - this.currentRotorY;
     this.marble.position.set(
       Math.sin(az) * radius,
@@ -761,17 +924,23 @@ export class BronzeDrumRig3D {
     );
   }
 
-  _ballInertiaCurve(u) {
-    // Hàm vị trí C1 liên tục: pha tăng tốc sine [0..w1] -> pha quán tính giảm tốc bậc 3.4 [w1..1]
-    const w1 = 0.385;
-    const i1 = w1 * (2 / Math.PI);
-    const i2 = (1 - w1) / 3.4;
-    const norm = i1 + i2;
-    if (u <= w1) {
-      return (w1 * (2 / Math.PI) * (1 - Math.cos((u / w1) * (Math.PI * 0.5)))) / norm;
+  _applyMarbleSelfRoll(dt = 0) {
+    if (!this.marble) return;
+    const cur = this.marble.position;
+    if (this._hasPrevMarble) {
+      const dx = cur.x - this._prevMarblePos.x;
+      const dz = cur.z - this._prevMarblePos.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > 1e-4) {
+        this._rollAxis.set(dz, 0, -dx).normalize();
+        this.marble.rotateOnWorldAxis(this._rollAxis, dist / R_BALL);
+      } else if (dt > 0 && !this._spinState) {
+        // Bi nhẹ nhàng lắc nhỏ theo mâm
+        this.marble.rotation.y += W_IDLE * dt * 0.25;
+      }
     }
-    const q = (u - w1) / (1 - w1);
-    return (i1 + ((1 - w1) * (1 - Math.pow(1 - q, 3.4))) / 3.4) / norm;
+    this._prevMarblePos.copy(cur);
+    this._hasPrevMarble = true;
   }
 
   setSpeedMultiplier(mult = 1.0) {
@@ -788,44 +957,89 @@ export class BronzeDrumRig3D {
     }
 
     if (this.winGlowRing) this.winGlowRing.visible = false;
+    this.soundFx?.stopBallRollHum();
 
-    const stepAng = (Math.PI * 2) / this.slotCount;
+    const twopi = Math.PI * 2;
+    const stepAng = twopi / this.slotCount;
     const slotTheta = targetSlot * stepAng;
-    // Dừng chính xác hốc trúng ở hướng 6 giờ (az = Math.PI -> tọa độ (+Z) sát mép trước dưới mũi tên đỏ)
-    const targetAz = Math.PI;
-    const desiredRotorBase = slotTheta - targetAz;
-    const kTarget = Math.ceil((this.currentRotorY + Math.PI * 2 * 2.5 - desiredRotorBase) / (Math.PI * 2));
-    const endRotorY = desiredRotorBase + kTarget * Math.PI * 2;
+
     const startRotorY = this.currentRotorY;
-    const startKnobY = this.knob ? this.knob.rotation.y : 0;
-    const endKnobY = startKnobY + Math.PI * 2 * 3.8;
+    const dW = 5.2 + Math.random() * 1.2;
+    const tauR = 1.65;
+    const rotorAt = (t) => startRotorY + W_IDLE * t + dW * tauR * (1 - Math.exp(-t / tauR));
+    const rotorVelAt = (t) => W_IDLE + dW * Math.exp(-t / tauR);
 
-    // Pha 1 thả bi tại rãnh ngoài góc phía Đông-Nam để dễ quan sát từ góc camera trước
-    const dropAz = Math.PI * 0.72;
-    const finalSlotAz = slotTheta - endRotorY;
-    const turns = Math.ceil((dropAz + Math.PI * 2 * 4.5 - finalSlotAz) / (Math.PI * 2));
-    const totalEndAz = finalSlotAz + turns * Math.PI * 2;
+    const t1 = 1.15;
+    const t2 = 1.55;
+    const tb1 = 1.92;
+    const tb2 = 2.28;
+    const t3 = 2.62;
+    const duration = 3.05;
+    const holdDuration = bonusTriggered ? 0.55 : 0.38;
 
+    const rT2 = rotorAt(t2);
+    // Chọn 1 trong 8 chướng ngại đồng (az = k * π/4) sao cho sau va chạm bi nảy tiến 3..6 ô đúng targetSlot
+    const desiredPostPhi = (3.0 + Math.random() * 3.0) * stepAng;
+    const idealAzHit = mod2Pi(slotTheta - desiredPostPhi - rT2);
+    let bestK = 0;
+    let bestDiff = 999;
+    for (let k = 0; k < 8; k++) {
+      const kAng = k * (Math.PI * 0.25);
+      const diff = Math.abs(wrapDeltaPi(kAng - idealAzHit));
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestK = k;
+      }
+    }
+
+    const azHitMod = bestK * (Math.PI * 0.25);
+    const phiHit = azHitMod + rT2;
+    // Giải nguyên m để phiTarget = slotTheta + 2π*m nằm trong [phiHit + 2*stepAng, phiHit + 9*stepAng]
+    let mTarget = Math.ceil((phiHit + 2.0 * stepAng - slotTheta) / twopi);
+    let phiTarget = slotTheta + twopi * mTarget;
+    if (phiTarget - phiHit > 9.0 * stepAng) {
+      mTarget -= 1;
+      phiTarget = slotTheta + twopi * mTarget;
+    }
+    const totalDeltaPhi = phiTarget - phiHit;
+    const bounce2Frac = 0.86 + (Math.random() - 0.5) * 0.04;
+
+    const azStart = Math.random() * twopi;
+    const extraTurns = 3.6 + Math.random() * 1.0;
+    const kBall = Math.ceil((azStart + twopi * extraTurns - azHitMod) / twopi);
+    const azHitTotal = azHitMod + kBall * twopi;
+
+    this.lockedAz = slotTheta - rotorAt(duration);
     this._spinState = {
       t: 0,
-      tDrop: 0.28,
-      tPushEnd: 1.05,
-      tRotorStop: 2.02,
-      tBallStop: 2.28,
-      duration: 2.68,
-      holdDuration: bonusTriggered ? 0.42 : 0.24,
+      t1,
+      t2,
+      tb1,
+      tb2,
+      t3,
+      duration,
+      holdDuration,
+      bonusTriggered: Boolean(bonusTriggered),
       speedMult: Math.max(0.5, speedMult),
       targetSlot,
       slotTheta,
       startRotorY,
-      endRotorY,
-      startKnobY,
-      endKnobY,
-      dropAz,
-      totalEndAz,
-      dropSoundPlayed: false,
+      dW,
+      tauR,
+      rotorAt,
+      rotorVelAt,
+      azStart,
+      azHitTotal,
+      phiHit,
+      phiTarget,
+      totalDeltaPhi,
+      bounce2Frac,
+      humStarted: false,
+      deflectorPlayed: false,
+      bounce1Played: false,
+      bounce2Played: false,
+      settledPlayed: false,
       lastSlotCell: null,
-      tickBounce: 0,
       doneCalled: false,
       onDone
     };
@@ -836,98 +1050,160 @@ export class BronzeDrumRig3D {
   }
 
   update(dt) {
-    if (!this._spinState || !this.rotor || !this.marble) return;
-    const st = this._spinState;
-    const stepDt = dt * (st.speedMult || 1.0);
-    st.t += stepDt;
-    st.tickBounce = Math.max(0, st.tickBounce - stepDt * 0.42);
+    if (!this.rotor || !this.marble) return;
     const stepAng = (Math.PI * 2) / this.slotCount;
 
-    if (st.t < st.tDrop) {
-      // PHA 1 (0..0.28s): Thả bi từ trên ống đồng rơi xuống rãnh ngoài kèm 1 cú nảy chạm vành
-      const p = st.t / st.tDrop;
-      let y = 3.25;
-      if (p < 0.72) {
-        const g = p / 0.72;
-        y = THREE.MathUtils.lerp(3.25, 1.98, g * g);
-      } else {
-        if (!st.dropSoundPlayed) {
-          st.dropSoundPlayed = true;
-          this.soundFx?.playMarbleDrop();
-        }
-        const b = (p - 0.72) / 0.28;
-        y = 1.98 + Math.sin(b * Math.PI) * 0.16;
-      }
-      this.marble.position.set(Math.sin(st.dropAz) * 4.22, y, -Math.cos(st.dropAz) * 4.22);
+    // 1. Trạng thái nghỉ: mâm vẫn quay êm liên tục quanh trục và bi nằm gọn theo ô trúng
+    if (!this._spinState) {
+      const kIdle = 1 - Math.exp(-3.5 * dt);
+      this._rotorVel = THREE.MathUtils.lerp(this._rotorVel, W_IDLE, kIdle);
+      this.currentRotorY += this._rotorVel * dt;
+      this.rotor.rotation.y = this.currentRotorY;
+      if (this.knob) this.knob.rotation.y = this.currentRotorY;
+      this._placeMarbleAtSlot(this.lockedSlot, R_REST, Y_REST, 0);
+      this._applyMarbleSelfRoll(dt);
       return;
+    }
+
+    const st = this._spinState;
+    const stepDt = Math.min(0.06, dt) * (st.speedMult || 1.0);
+    st.t += stepDt;
+
+    this.currentRotorY = st.rotorAt(st.t);
+    this._rotorVel = st.rotorVelAt(st.t);
+    this.rotor.rotation.y = this.currentRotorY;
+    if (this.knob) {
+      // Tay vặn khẽ xoắn tròn khớp hoàn toàn sau ~0.8s về cùng mâm
+      const knobFlick = (Math.PI * 2) * (1 - Math.exp(-st.t / 0.42));
+      this.knob.rotation.y = this.currentRotorY + knobFlick;
+    }
+
+    let r = R_REST;
+    let y = Y_REST;
+    let az = st.slotTheta - this.currentRotorY;
+
+    if (st.t <= st.t2) {
+      // PHA 1 & PHA 2: Quỹ đạo xoáy vành ngoài ngược chiều mâm + mất ly tâm tụt dốc
+      const u = Math.min(1, st.t / st.t2);
+      const q = 0.40 * u + 0.60 * (1 - Math.pow(1 - u, 2.3));
+      const dq = 0.40 + 0.60 * 2.3 * Math.pow(1 - u, 1.3);
+      az = st.azStart + (st.azHitTotal - st.azStart) * q;
+
+      if (!st.humStarted) {
+        st.humStarted = true;
+        this.soundFx?.startBallRollHum();
+      }
+      this.soundFx?.updateBallRollHum(Math.min(1, Math.max(0.15, (dq - 0.35) / 1.4)));
+
+      if (st.t <= st.t1) {
+        r = 4.20;
+        y = 1.96;
+      } else {
+        const p2 = (st.t - st.t1) / (st.t2 - st.t1);
+        r = THREE.MathUtils.lerp(4.20, 3.94, Math.pow(p2, 1.85));
+        y = yApron(r);
+      }
+      this.marble.position.set(Math.sin(az) * r, y, -Math.cos(az) * r);
+      this._applyMarbleSelfRoll(stepDt);
+      return;
+    }
+
+    // Vừa vượt t2: tắt tiếng rít rãnh & gõ va chướng ngại đồng (Deflector)
+    if (!st.deflectorPlayed) {
+      st.deflectorPlayed = true;
+      this.soundFx?.stopBallRollHum();
+      this.soundFx?.playDeflectorClack(1.0);
+    }
+
+    if (st.t <= st.t3) {
+      // PHA 3 & PHA 4: 3 nhịp nảy văng từ chướng ngại qua các vách ngăn vào đúng hốc số
+      let phi = st.phiTarget;
+      let hop = 0;
+
+      if (st.t <= st.tb1) {
+        const p = (st.t - st.t2) / (st.tb1 - st.t2);
+        const ep = 1 - Math.pow(1 - p, 1.55);
+        phi = st.phiHit + st.totalDeltaPhi * 0.52 * ep;
+        r = THREE.MathUtils.lerp(3.94, 3.12, p);
+        hop = Math.sin(p * Math.PI) * 0.30;
+        y = THREE.MathUtils.lerp(yApron(3.94), 1.38, p) + hop;
+      } else if (st.t <= st.tb2) {
+        if (!st.bounce1Played) {
+          st.bounce1Played = true;
+          this.soundFx?.playPocketBounce(0.85);
+        }
+        const p = (st.t - st.tb1) / (st.tb2 - st.tb1);
+        const ep = 1 - Math.pow(1 - p, 1.65);
+        phi = st.phiHit + st.totalDeltaPhi * THREE.MathUtils.lerp(0.52, st.bounce2Frac, ep);
+        r = THREE.MathUtils.lerp(3.12, 2.60, p);
+        hop = Math.sin(p * Math.PI) * 0.16;
+        y = THREE.MathUtils.lerp(1.38, Y_REST + 0.04, p) + hop;
+      } else {
+        if (!st.bounce2Played) {
+          st.bounce2Played = true;
+          this.soundFx?.playPocketBounce(0.55);
+        }
+        const p = (st.t - st.tb2) / (st.t3 - st.tb2);
+        const ep = 1 - Math.pow(1 - p, 1.85);
+        phi = st.phiHit + st.totalDeltaPhi * THREE.MathUtils.lerp(st.bounce2Frac, 1.0, ep);
+        r = THREE.MathUtils.lerp(2.60, R_REST, p);
+        hop = Math.sin(p * Math.PI) * 0.08;
+        y = THREE.MathUtils.lerp(Y_REST + 0.04, Y_REST, p) + hop;
+      }
+
+      const cell = Math.floor((phi + stepAng * 0.5) / stepAng);
+      if (st.lastSlotCell !== null && cell !== st.lastSlotCell) {
+        const remP = Math.max(0.1, 1 - (st.t - st.t2) / (st.t3 - st.t2));
+        this.soundFx?.playSlotTick(remP);
+      }
+      st.lastSlotCell = cell;
+
+      az = phi - this.currentRotorY;
+      this.marble.position.set(Math.sin(az) * r, y, -Math.cos(az) * r);
+      this._applyMarbleSelfRoll(stepDt);
+      return;
+    }
+
+    if (!st.settledPlayed) {
+      st.settledPlayed = true;
+      this.soundFx?.playPocketBounce(0.32);
+      if (st.bonusTriggered) {
+        this.soundFx?.playDrumBonusChime();
+      }
     }
 
     if (st.t <= st.duration) {
-      // Cập nhật quay Mâm & Núm: mâm chậm dần và dừng HẲN ở tRotorStop (2.02s)
-      if (st.t <= st.tRotorStop) {
-        const pr = Math.min(1, (st.t - st.tDrop) / (st.tRotorStop - st.tDrop));
-        const rotorEase = 1 - Math.pow(1 - pr, 2.75);
-        const knobEase = 1 - Math.pow(1 - Math.min(1, pr / 0.72), 2.1);
-        this.currentRotorY = THREE.MathUtils.lerp(st.startRotorY, st.endRotorY, rotorEase);
-        this.rotor.rotation.y = this.currentRotorY;
-        if (this.knob) {
-          this.knob.rotation.y = THREE.MathUtils.lerp(st.startKnobY, st.endKnobY, knobEase);
-        }
-      } else {
-        this.currentRotorY = st.endRotorY;
-        this.rotor.rotation.y = this.currentRotorY;
-      }
-
-      if (st.t <= st.tBallStop) {
-        // PHA 2 & PHA 3 (0.28..2.28s): Bi chạy mạnh cùng tốc độ rồi trôi QUÁN TÍNH khi mâm đã chậm
-        const ub = Math.min(1, (st.t - st.tDrop) / (st.tBallStop - st.tDrop));
-        const az = THREE.MathUtils.lerp(st.dropAz, st.totalEndAz, this._ballInertiaCurve(ub));
-
-        let r = 4.22;
-        let y = 1.98;
-        if (st.t > st.tPushEnd) {
-          const dropP = (st.t - st.tPushEnd) / (st.tBallStop - st.tPushEnd);
-          const radialP = Math.max(0, (dropP - 0.14) / 0.86);
-          const easeSpiral = 1 - Math.pow(1 - radialP, 2.2);
-          r = THREE.MathUtils.lerp(4.22, 2.88, easeSpiral);
-          y = THREE.MathUtils.lerp(1.98, 1.24, Math.pow(radialP, 1.35));
-
-          const relAngle = az + this.currentRotorY;
-          const cell = Math.floor((relAngle + stepAng * 0.5) / stepAng);
-          if (st.lastSlotCell !== null && cell !== st.lastSlotCell && dropP > 0.16) {
-            this.soundFx?.playSlotTick(1 - dropP);
-            st.tickBounce = 0.055 * (1 - dropP * 0.55);
-          }
-          st.lastSlotCell = cell;
-        }
-        this.marble.position.set(Math.sin(az) * r, y + st.tickBounce, -Math.cos(az) * r);
-      } else {
-        // PHA 4 (2.28..2.68s): Bi rơi nảy 2 nhịp + bật vòng sáng ô kết quả tại 6 giờ
-        const settleP = (st.t - st.tBallStop) / (st.duration - st.tBallStop);
-        const bounce = Math.abs(Math.sin(settleP * Math.PI * 2)) * 0.15 * (1 - settleP);
-        this._placeMarbleAtSlot(st.targetSlot, 2.88, 1.24, bounce);
-        if (this.winGlowRing) {
-          this.winGlowRing.visible = true;
-          this.winGlowRing.material.opacity = 0.45 + 0.45 * Math.abs(Math.sin(st.t * 14));
-          this.winGlowRing.scale.setScalar(1 + 0.08 * Math.sin(st.t * 14));
-        }
+      // PHA 5: Bi rung tắt dần cùng hốc đang quay & bật vòng hào quang quanh ô số trúng
+      const p5 = (st.t - st.t3) / (st.duration - st.t3);
+      const damp = 1 - p5;
+      const relOff = Math.sin(p5 * Math.PI * 3.0) * 0.075 * damp;
+      const rOff = Math.sin(p5 * Math.PI * 2.0) * 0.045 * damp;
+      const yOff = Math.abs(Math.sin(p5 * Math.PI * 2.0)) * 0.055 * damp;
+      this._placeMarbleAtSlot(st.targetSlot, R_REST + rOff, Y_REST, yOff, relOff);
+      this._applyMarbleSelfRoll(stepDt);
+      this._placeRingAtSlot(st.targetSlot, R_RING, Y_RING);
+      if (this.winGlowRing) {
+        this.winGlowRing.visible = true;
+        this.winGlowRing.material.opacity = 0.55 + 0.40 * Math.abs(Math.sin(st.t * 14));
+        this.winGlowRing.scale.setScalar(1 + 0.07 * Math.sin(st.t * 14));
       }
       return;
     }
 
-    // Hoàn tất: khóa chặt rotor & marble vào tâm ô trúng tại vị trí 6 giờ
-    this.currentRotorY = st.endRotorY;
-    this.rotor.rotation.y = this.currentRotorY;
+    // Hoàn tất: khóa bi trong hốc & vòng sáng quay bám đúng theo rotor trong lúc giữ
     this.lockedSlot = st.targetSlot;
-    this._placeMarbleAtSlot(st.targetSlot, 2.88, 1.24, 0);
+    this._placeMarbleAtSlot(st.targetSlot, R_REST, Y_REST, 0);
+    this._applyMarbleSelfRoll(stepDt);
+    this._placeRingAtSlot(st.targetSlot, R_RING, Y_RING);
     if (this.winGlowRing) {
       this.winGlowRing.visible = true;
-      this.winGlowRing.material.opacity = 0.85;
+      this.winGlowRing.material.opacity = 0.9;
       this.winGlowRing.scale.setScalar(1);
     }
 
     if (!st.doneCalled && st.t >= st.duration + st.holdDuration) {
       st.doneCalled = true;
+      this.soundFx?.stopBallRollHum();
       if (this.winGlowRing) this.winGlowRing.visible = false;
       const cb = st.onDone;
       this._spinState = null;
@@ -1159,7 +1435,7 @@ export class CardDrawRig3D {
     this.topMat.map = isChance ? this.frontTexChance : this.frontTexChest;
     this.topMat.needsUpdate = true;
 
-    const startPos = new THREE.Vector3(4.6, 1.12, isChance ? -13.0 : 13.0);
+    const startPos = isChance ? new THREE.Vector3(-14.2, 1.12, 8.2) : new THREE.Vector3(-8.2, 1.12, 14.2);
     const targetPos = startPos.clone().add(new THREE.Vector3(0, 6.2, 0));
     if (camera) {
       camera.getWorldDirection(this._camDir);
@@ -1169,7 +1445,7 @@ export class CardDrawRig3D {
 
     this.cardMesh.visible = true;
     this.cardMesh.position.copy(startPos);
-    this.cardMesh.rotation.set(0, 0, 0);
+    this.cardMesh.rotation.set(0, Math.PI / 4, 0);
     this.cardMesh.scale.setScalar(1.0);
     this.soundFx?.playCardFlip();
     this.particlePool?.spawnBurstRing(startPos, isChance ? 0xf43f5e : 0x38bdf8, 14);

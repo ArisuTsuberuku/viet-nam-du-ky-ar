@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { createMonopolyWebServer } from '../src/server/index.mjs';
 import { GraphBoardCore } from '../src/engine/GraphBoardCore.mjs';
 import { GraphGameEngineCore } from '../src/engine/GraphGameEngineCore.mjs';
+import { LocalMonopolyClient } from '../src/engine/LocalClientCore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -551,12 +552,14 @@ describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live
       const rLore = await httpGetRaw(`${base}/data/landmarks_lore.json`);
       const rBoardCore = await httpGetRaw(`${base}/engine/GraphBoardCore.mjs`);
       const rEngineCore = await httpGetRaw(`${base}/engine/GraphGameEngineCore.mjs`);
+      const rLocalCore = await httpGetRaw(`${base}/engine/LocalClientCore.mjs`);
 
       assert.equal(rGraph.status, 200);
       assert.equal(rCards.status, 200);
       assert.equal(rLore.status, 200);
       assert.equal(rBoardCore.status, 200);
       assert.equal(rEngineCore.status, 200);
+      assert.equal(rLocalCore.status, 200);
       assert.match(rEngineCore.headers['content-type'] || '', /javascript/);
 
       // Chặn path traversal ra ngoài /data và /engine
@@ -603,5 +606,135 @@ describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live
     const fareOther = engine.calculateAirportFlightFare('p1', 'sb_tan_son_nhat', 'sb_noi_bai');
     assert.equal(fareOwn.ticketFee, 0);
     assert.equal(fareOther.ticketFee, 70);
+  });
+
+  it('14. [Dot1 / StrictPacing] LocalMonopolyClient waitForPresentation chặn Bot chạy sớm tới khi notifyPresentationIdle()', async () => {
+    const graphData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/board_graph.json'), 'utf8'));
+    const cardsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/journey_cards.json'), 'utf8'));
+    const loreData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/landmarks_lore.json'), 'utf8'));
+
+    const client = new LocalMonopolyClient({ waitForPresentation: true, botStepDelayMs: 15 });
+    client.boardGraphData = graphData;
+    client.cardsData = cardsData;
+    client.landmarksLore = loreData;
+    client.connected = true;
+
+    const events = [];
+    const patches = [];
+    client.on('turn_event', (ev) => events.push(ev));
+    client.on('state_patch', (p) => patches.push(p));
+
+    await client.emit('room:create', {
+      name: 'Host',
+      options: { shuffleTurnOrder: false, rng: () => 13.5 / 14 }
+    });
+    await client.emit('room:add_bot');
+    await client.emit('game:start');
+    client.notifyPresentationIdle();
+
+    await client.emit('turn:roll');
+    assert.match(events.map((e) => e.text).join(' '), /Vòng Quay Di Sản/);
+    assert.equal(client.presentationBusy, true);
+
+    await client.emit('turn:buy');
+    await client.emit('turn:end');
+    assert.equal(client.engine.getCurrentPlayer().id, 'p2');
+    assert.equal(client.presentationBusy, true);
+
+    const patchesBeforeIdle = patches.length;
+    await new Promise((r) => setTimeout(r, 90));
+    assert.equal(patches.length, patchesBeforeIdle, 'Bot không được bắn patch khi presentationBusy = true');
+
+    client.notifyPresentationIdle();
+    await new Promise((r) => setTimeout(r, 120));
+    assert.ok(patches.length > patchesBeforeIdle, 'Bot phải chạy bước tiếp theo sau notifyPresentationIdle()');
+
+    client.clearSession();
+  });
+
+  it('15. [Dot1 / Payment & BankruptSale] Dừng ô trả phí vào PAYMENT_DUE chưa trừ tiền, Phá sản mọi lúc mở Bảng Sale Đấu Giá', () => {
+    const graphData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/board_graph.json'), 'utf8'));
+    const cardsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/journey_cards.json'), 'utf8'));
+    const loreData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/landmarks_lore.json'), 'utf8'));
+
+    const engine = new GraphGameEngineCore(graphData, cardsData, {
+      landmarksLore: loreData,
+      shuffleTurnOrder: false,
+      confirmPaymentBeforeDeduct: true,
+      auctionBankruptProperties: true,
+      rng: () => 13.5 / 14 // 3 bước -> an_giang
+    });
+    engine.addPlayer('p1', 'Host');
+    engine.addPlayer('p2', 'Khách 2');
+    engine.addPlayer('p3', 'Khách 3');
+    engine.startGame();
+
+    engine.ownership['an_giang'] = { ownerId: 'p2', stage: 1, mortgaged: false };
+    engine.ownership['ca_mau'] = { ownerId: 'p1', stage: 0, mortgaged: false };
+
+    const moneyBeforeRoll = engine.getPlayer('p1').money;
+    const rollRes = engine.rollAndMove('p1');
+    assert.equal(rollRes.ok, true);
+    assert.equal(engine.phase, 'PAYMENT_DUE');
+    assert.equal(engine.getPlayer('p1').money, moneyBeforeRoll, 'Chưa được trừ tiền trước khi người chơi xác nhận thanh toán');
+    assert.equal(engine.pendingPayment?.amount, 25);
+
+    const payRes = engine.confirmPendingPayment('p1');
+    assert.equal(payRes.ok, true);
+    assert.equal(engine.getPlayer('p1').money, moneyBeforeRoll - 25);
+    assert.equal(engine.getPlayer('p2').money, 1525);
+
+    // Tuyên bố phá sản ngay ở LAND_RESOLVE -> mở Bảng Sale Đấu Giá ca_mau
+    const bkRes = engine.declareBankruptcy('p1');
+    assert.equal(bkRes.ok, true);
+    assert.equal(engine.getPlayer('p1').bankrupt, true);
+    assert.equal(engine.phase, 'AUCTION');
+    assert.equal(engine.auction?.nodeId, 'ca_mau');
+    assert.equal(engine.auction?.isBankruptSale, true);
+    assert.equal(engine.auction?.startPrice, 30);
+    assert.equal(engine.ownership['ca_mau'], undefined);
+  });
+
+  it('16. [Dot1 / BankruptInAuction] Người đang đấu giá tuyên bố phá sản -> tự chốt phiên hiện tại và mở Đấu Giá Thanh Lý', () => {
+    const graphData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/board_graph.json'), 'utf8'));
+    const cardsData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/journey_cards.json'), 'utf8'));
+    const loreData = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'data/landmarks_lore.json'), 'utf8'));
+
+    const engine = new GraphGameEngineCore(graphData, cardsData, {
+      landmarksLore: loreData,
+      shuffleTurnOrder: false,
+      confirmPaymentBeforeDeduct: true,
+      auctionBankruptProperties: true,
+      rng: () => 13.5 / 14 // 3 bước -> an_giang
+    });
+    engine.addPlayer('p1', 'Host');
+    engine.addPlayer('p2', 'Khách 2');
+    engine.addPlayer('p3', 'Khách 3');
+    engine.startGame();
+
+    engine.ownership['ca_mau'] = { ownerId: 'p3', stage: 0, mortgaged: false };
+
+    const rollRes = engine.rollAndMove('p1');
+    assert.equal(rollRes.ok, true);
+    assert.equal(engine.phase, 'LAND_RESOLVE');
+
+    const aucRes = engine.declineBuyAndStartAuction('p1');
+    assert.equal(aucRes.ok, true);
+    assert.equal(engine.phase, 'AUCTION');
+
+    // Thứ tự đấu giá từ p1 là ['p2', 'p3', 'p1']
+    assert.equal(engine.passBid('p2').ok, true);
+    assert.equal(engine.placeBid('p3', 50).ok, true);
+    assert.equal(engine.placeBid('p1', 60).ok, true);
+
+    // Đến lượt p3 trong phiên đấu giá an_giang -> p3 tuyên bố phá sản
+    const bkRes = engine.declareBankruptcy('p3');
+    assert.equal(bkRes.ok, true);
+    assert.equal(engine.getPlayer('p3').bankrupt, true);
+    assert.equal(engine.ownership['an_giang']?.ownerId, 'p1');
+    assert.equal(engine.phase, 'AUCTION');
+    assert.equal(engine.auction?.nodeId, 'ca_mau');
+    assert.equal(engine.auction?.isBankruptSale, true);
+    assert.deepEqual(engine.auction?.activeBidders, ['p1', 'p2']);
   });
 });

@@ -10,8 +10,10 @@ export class SocketServer {
     this.io = io;
     this.roomManager = roomManager;
     this.autoRunBots = options.autoRunBots !== false;
-    this.botStepDelayMs = typeof options.botStepDelayMs === 'number' ? options.botStepDelayMs : 950;
+    this.dynamicBotPacing = typeof options.botStepDelayMs !== 'number';
+    this.botStepDelayMs = typeof options.botStepDelayMs === 'number' ? options.botStepDelayMs : 1600;
     this._botTimers = new Map();
+    this._roomNextBotDelay = new Map();
   }
 
   attach() {
@@ -37,14 +39,33 @@ export class SocketServer {
   }
 
   _broadcastRoomPatch(room, prevEventSeq = 0) {
-    const patch = room.engine.getStatePatch();
-    this.io.to(room.roomCode).emit('state_patch', patch);
-
+    const newEvents = [];
     for (const ev of room.engine.events) {
       if (ev.id > prevEventSeq) {
+        newEvents.push(ev);
         this.io.to(room.roomCode).emit('turn_event', ev);
       }
     }
+
+    if (this.dynamicBotPacing) {
+      let nextDelay = 1400;
+      const hasRollOrFly = newEvents.some((e) =>
+        ['roll', 'jail_break_roll', 'jail_forced_bail', 'jail_stay', 'airport_fly'].includes(e.type)
+      );
+      const hasCard = newEvents.some((e) => e.type === 'draw_card');
+      const hasAuction = room.engine.phase === GAME_PHASES.AUCTION || newEvents.some((e) => e.type?.startsWith('auction_'));
+      const hasMajor = newEvents.some((e) =>
+        ['buy', 'upgrade', 'remote_upgrade', 'takeover', 'go_to_jail', 'bankrupt', 'trade_completed'].includes(e.type)
+      );
+      if (hasRollOrFly) nextDelay = 4200;
+      else if (hasCard) nextDelay = 3000;
+      else if (hasAuction) nextDelay = 1300;
+      else if (hasMajor) nextDelay = 1800;
+      this._roomNextBotDelay.set(room.roomCode, nextDelay);
+    }
+
+    const patch = room.engine.getStatePatch();
+    this.io.to(room.roomCode).emit('state_patch', patch);
   }
 
   _shouldBotActNow(engine) {
@@ -68,10 +89,14 @@ export class SocketServer {
     if (!this._shouldBotActNow(room.engine)) return;
     if (this._botTimers.has(room.roomCode)) return;
 
+    const delayMs = this.dynamicBotPacing
+      ? (this._roomNextBotDelay.get(room.roomCode) ?? this.botStepDelayMs)
+      : this.botStepDelayMs;
+
     const timer = setTimeout(() => {
       this._botTimers.delete(room.roomCode);
       this._executeOneBotStep(room);
-    }, this.botStepDelayMs);
+    }, delayMs);
     this._botTimers.set(room.roomCode, timer);
   }
 
@@ -114,10 +139,10 @@ export class SocketServer {
       const bidder = engine.getPlayer(engine.getCurrentAuctionBidderId());
       if (bidder?.isBot) {
         const node = engine.board.getNode(engine.auction.nodeId);
-        const maxBid = Math.round((node?.price || 100) * 0.85);
+        const maxBid = Math.round((node?.price || 100) * (engine.auction.isBankruptSale ? 0.9 : 0.85));
         const nextBid = engine.auction.highestBidderId
           ? engine.auction.currentBid + engine.auction.minIncrement
-          : engine.auction.minIncrement;
+          : (engine.auction.startPrice || engine.auction.minIncrement);
         if (nextBid <= maxBid && bidder.money >= nextBid + 80) {
           engine.placeBid(bidder.id, nextBid);
         } else {
@@ -132,7 +157,9 @@ export class SocketServer {
     const bot = engine.getCurrentPlayer();
     if (!bot || !bot.isBot) return;
 
-    if (engine.phase === GAME_PHASES.DEBT_RESOLVE) {
+    if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
+      engine.confirmPendingPayment(bot.id);
+    } else if (engine.phase === GAME_PHASES.DEBT_RESOLVE) {
       engine.autoResolveDebt(bot.id);
     } else if (engine.phase === GAME_PHASES.PRE_ROLL) {
       if (bot.inJail) {
@@ -323,6 +350,12 @@ export class SocketServer {
     socket.on('turn:pick_card', (payload = {}, ack) => {
       this._handleRoomActionIntent(socket, ack, (engine, playerId) =>
         engine.pickPendingCard(playerId, payload.slotIndex ?? 0)
+      );
+    });
+
+    socket.on('turn:pay_fee', (_payload = {}, ack) => {
+      this._handleRoomActionIntent(socket, ack, (engine, playerId) =>
+        engine.confirmPendingPayment(playerId)
       );
     });
 

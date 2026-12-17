@@ -37,7 +37,10 @@
         "Monopoly-Viet-Bao-Cao-2026-12-15-Chang1-ROKR-48-Va-UI",
         "Monopoly-Viet-Bao-Cao-2026-12-15-Hieu-Ung-Va-UI-UX-Monopoly",
         "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
-        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages"
+        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages",
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Chuan-Hoa-Nhip-Game-Va-UI-UX",
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Trien-Khai-Dot-1",
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Ban-Do-Dia-Hinh-Roulette"
       ]
     },
     {
@@ -465,6 +468,75 @@
       "status": "hoan-tat",
       "related": [
         "Monopoly-Viet-Bao-Cao-2026-12-15-Chang-M2-Ban-Co-56-O-Tabletop",
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Chuan-Hoa-Nhip-Game-Va-UI-UX"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-17-chuan-hoa-nhip-choi-hoat-anh-va-ui-ux-monopoly.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-17-Chuan-Hoa-Nhip-Game-Va-UI-UX",
+      "title": "Monopoly Việt 3D — Báo cáo Chuẩn hóa Nhịp chơi (Pacing/Bot), Ma trận Thao tác–Hoạt ảnh & Thiết kế UI/UX theo Chuẩn Monopoly",
+      "aliases": [
+        "2026-12-17-chuan-hoa-nhip-choi-hoat-anh-va-ui-ux-monopoly",
+        "chuan hoa nhip game va ui ux monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages",
+        "Monopoly-Viet-Bao-Cao-2026-12-15-Hieu-Ung-Va-UI-UX-Monopoly",
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-17-trien-khai-dot-1-nhip-choi-ui-ux-va-playmat-3d.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-17-Trien-Khai-Dot-1",
+      "title": "Monopoly Việt 3D — Báo cáo hoàn tất Đợt 1 (v4.3.0): Nhịp chơi, Clean Tabletop HUD, Bản đồ chéo -45° & Playmat 3D",
+      "aliases": [
+        "2026-12-17-trien-khai-dot-1-nhip-choi-ui-ux-va-playmat-3d",
+        "bao cao dot 1 v4.3.0 monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Chuan-Hoa-Nhip-Game-Va-UI-UX",
+        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages",
+        "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-17-ban-do-dia-hinh-roulette-va-online.md",
+      "note": "Monopoly-Viet-Bao-Cao-2026-12-17-Ban-Do-Dia-Hinh-Roulette",
+      "title": "Monopoly Việt 3D — Bản đồ Địa hình -40° (1,25× vị tự), Roulette 5 pha, Online WS & 3 Thẻ Mẫu Canva",
+      "aliases": [
+        "2026-12-17-ban-do-dia-hinh-roulette-va-online",
+        "ban do dia hinh roulette canva monopoly viet"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-tat",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Trien-Khai-Dot-1",
+        "Monopoly-Viet-Bao-Cao-2026-12-16-Hoan-Tat-M2-5-Va-GitHub-Pages",
         "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
         "Monopoly-Viet-Tien-Trinh"
       ]

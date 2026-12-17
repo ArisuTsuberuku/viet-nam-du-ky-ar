@@ -47,6 +47,7 @@ class NativeWsSocket extends EventEmitter {
     this._buffer = Buffer.alloc(0);
     this._fragmentChunks = [];
     this._closed = false;
+    this._isAlive = true;
 
     this._raw.on('data', (chunk) => this._onData(chunk));
     this._raw.on('close', () => this._cleanup());
@@ -130,16 +131,19 @@ class NativeWsSocket extends EventEmitter {
       }
       if (opcode === 0x9) {
         // Ping -> Pong
+        this._isAlive = true;
         if (!this._closed && !this._raw.destroyed) {
           this._raw.write(encodeWsControlFrame(0xA, payload));
         }
         continue;
       }
       if (opcode === 0xA) {
+        this._isAlive = true;
         continue;
       }
 
       if (opcode === 0x1 || opcode === 0x0) {
+        this._isAlive = true;
         this._fragmentChunks.push(payload);
         if (fin) {
           const fullText = Buffer.concat(this._fragmentChunks).toString('utf8');
@@ -190,9 +194,39 @@ export class NativeWsBridge extends EventEmitter {
     this._rooms = new Map();
     this._sockets = new Set();
     this._seq = 1;
+    this._heartbeatTimer = null;
+  }
+
+  _startHeartbeat(intervalMs = 25000) {
+    if (this._heartbeatTimer) return;
+    this._heartbeatTimer = setInterval(() => {
+      for (const sock of Array.from(this._sockets)) {
+        if (sock._closed || sock._raw.destroyed) continue;
+        if (!sock._isAlive) {
+          try {
+            sock._raw.destroy();
+          } catch {
+            // ignore
+          }
+          sock._cleanup();
+          continue;
+        }
+        sock._isAlive = false;
+        try {
+          sock._raw.write(encodeWsControlFrame(0x9));
+        } catch {
+          sock._cleanup();
+        }
+      }
+    }, intervalMs);
+    this._heartbeatTimer.unref?.();
   }
 
   closeAll() {
+    if (this._heartbeatTimer) {
+      clearInterval(this._heartbeatTimer);
+      this._heartbeatTimer = null;
+    }
     for (const sock of Array.from(this._sockets)) {
       try {
         sock._raw.destroy();
@@ -241,6 +275,7 @@ export class NativeWsBridge extends EventEmitter {
   }
 
   attachToHttpServer(httpServer, wsPath = '/ws') {
+    this._startHeartbeat();
     httpServer.on('upgrade', (req, socket, head) => {
       const reqUrl = (req.url || '').split('?')[0];
       if (reqUrl !== wsPath) {

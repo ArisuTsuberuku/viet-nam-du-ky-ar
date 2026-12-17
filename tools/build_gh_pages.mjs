@@ -22,7 +22,8 @@ const RUNTIME_DATA_FILES = [
 
 const RUNTIME_ENGINE_FILES = [
   'GraphBoardCore.mjs',
-  'GraphGameEngineCore.mjs'
+  'GraphGameEngineCore.mjs',
+  'LocalClientCore.mjs'
 ];
 
 function parseOutArg() {

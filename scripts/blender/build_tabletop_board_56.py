@@ -39,8 +39,10 @@ from lib_diorama import (
     make_pbr_mat,
 )
 from build_rokr_board_48 import (
+    VN_DIAG_ANGLE_RAD,
     add_arch_bay_to_bm,
     add_local_box,
+    assign_sea_planar_uv,
     build_mesh_obj,
     chamfered_rect_pts,
     curve_2d_extrude,
@@ -147,15 +149,16 @@ def build_tabletop_board_56(graph_data, map_data, preset):
     ]
     for _, wx, wz, sx, sz, rot_y in playmat_specs:
         bx, by = to_blender_xy(wx, wz)
-        add_local_box(bm_pm_wood, bx, by, z_top + 0.085, sx, sz, 0.16)
+        # Tách tầng Z rõ ràng: [0.05..0.17] gỗ nằm hở trên mặt bàn & brass inlay (+0.04)
+        add_local_box(bm_pm_wood, bx, by, z_top + 0.11, sx, sz, 0.12)
 
-        # Mặt nỉ trên cùng có UV hướng đúng về phía người chơi ngồi tại cạnh đó
+        # Mặt nỉ trên cùng có UV hướng đúng về phía người chơi ngồi tại cạnh đó [0.18..0.235]
         long_span = max(sx, sz) - 0.8
         short_span = min(sx, sz) - 0.8
         r_bl = (math.cos(rot_y), math.sin(rot_y))
         d_bl = (math.sin(rot_y), -math.cos(rot_y))
-        z_bot_f = z_top + 0.17
-        z_top_f = z_top + 0.21
+        z_bot_f = z_top + 0.18
+        z_top_f = z_top + 0.235
 
         def pm_pt(u01, d01):
             lu = (u01 - 0.5) * long_span
@@ -184,17 +187,17 @@ def build_tabletop_board_56(graph_data, map_data, preset):
         for lp, uv in zip(f_top_pm.loops, uv_corners):
             lp[uv_pm_felt].uv = uv
 
-        # 4 cạnh nẹp đồng & 2 vách đồng chia 3 khay (Sổ Nhà Đất | 5 Cọc Tiền | Thẻ Giữ Tay)
-        add_local_box(bm_pm_brass, bx, by + sz * 0.5 - 0.12, z_top + 0.19, sx, 0.18, 0.09)
-        add_local_box(bm_pm_brass, bx, by - sz * 0.5 + 0.12, z_top + 0.19, sx, 0.18, 0.09)
-        add_local_box(bm_pm_brass, bx - sx * 0.5 + 0.12, by, z_top + 0.19, 0.18, sz, 0.09)
-        add_local_box(bm_pm_brass, bx + sx * 0.5 - 0.12, by, z_top + 0.19, 0.18, sz, 0.09)
+        # 4 cạnh nẹp đồng nằm gọn mép ngoài [0.19..0.28] & 2 vách đồng chia 3 khay nằm hẳn trên mặt nỉ [0.24..0.31]
+        add_local_box(bm_pm_brass, bx, by + sz * 0.5 - 0.12, z_top + 0.235, sx, 0.18, 0.09)
+        add_local_box(bm_pm_brass, bx, by - sz * 0.5 + 0.12, z_top + 0.235, sx, 0.18, 0.09)
+        add_local_box(bm_pm_brass, bx - sx * 0.5 + 0.12, by, z_top + 0.235, 0.18, sz, 0.09)
+        add_local_box(bm_pm_brass, bx + sx * 0.5 - 0.12, by, z_top + 0.235, 0.18, sz, 0.09)
         for div_u in (-4.4, 7.2):
             cx_d = bx + div_u * r_bl[0]
             cy_d = by + div_u * r_bl[1]
             div_sx = abs(0.16 * r_bl[0]) + abs((short_span - 0.3) * d_bl[0])
             div_sy = abs(0.16 * r_bl[1]) + abs((short_span - 0.3) * d_bl[1])
-            add_local_box(bm_pm_brass, cx_d, cy_d, z_top + 0.21, div_sx, div_sy, 0.10)
+            add_local_box(bm_pm_brass, cx_d, cy_d, z_top + 0.275, div_sx, div_sy, 0.07)
 
     build_mesh_obj("PLAYMATS_WOOD_FRAME", bm_pm_wood, mats["wood_mid"], parent=pm_parent, smooth=False, bevel_w=0.0)
     build_mesh_obj("PLAYMATS_FELT_PAD", bm_pm_felt, mats["playmat_felt"], parent=pm_parent, smooth=False, bevel_w=0.0)
@@ -431,54 +434,68 @@ def build_tabletop_board_56(graph_data, map_data, preset):
     build_mesh_obj("CENTER_SEA_WELL", bm_sea, mats["sea"], parent=root, smooth=False, bevel_w=0.0)
 
     indo_world = [
-        (-sea_half, -sea_half), (1.65, -sea_half), (1.05, -15.0), (0.35, -12.8),
-        (-0.35, -11.3), (-1.60, -10.8), (-3.20, -12.0), (-4.40, -14.1),
-        (-7.80, -13.9), (-9.20, -12.3), (-12.30, -13.5), (-12.30, -11.8),
-        (-10.80, -10.8), (-8.50, -8.5), (-7.50, -6.6), (-8.50, -5.4),
-        (-7.30, -3.7), (-5.50, -1.2), (-3.80, 0.4), (-2.90, 2.2),
-        (-3.10, 3.9), (-2.40, 5.2), (-2.50, 6.9), (-3.10, 9.2),
-        (-7.00, 9.2), (-8.20, 11.6), (-9.90, 11.7), (-11.20, 11.1),
-        (-13.20, 10.3), (-15.80, 10.2), (-sea_half, 11.1),
+        (-sea_half, -sea_half), (1.3, -sea_half), (-0.2, -17.6), (-1.8, -16.6),
+        (-1.3, -15.9), (-2.2, -15.7), (-2.5, -14.8), (-3.6, -13.6),
+        (-4.55, -12.6), (-7.67, -11.13), (-8.77, -12.30), (-10.65, -10.28),
+        (-10.58, -8.51), (-13.43, -7.61), (-12.58, -6.38), (-10.99, -6.47),
+        (-9.40, -6.70), (-7.90, -6.45), (-6.20, -5.80), (-5.60, -4.40),
+        (-3.52, -3.90), (-1.10, -3.35), (0.40, -2.97), (2.09, -2.95),
+        (4.09, -2.49), (5.34, -0.67), (7.54, -0.74), (8.92, 2.14),
+        (7.95, 5.63), (7.60, 7.20), (8.25, 8.85), (8.05, 9.55),
+        (7.25, 10.15), (6.40, 10.90), (5.72, 11.45), (4.4, 10.4),
+        (2.8, 9.9), (1.6, 8.9), (-0.2, 8.2), (-0.6, 9.2),
+        (-1.8, 10.8), (-4.2, 13.0), (-7.4, 14.5), (-11.8, 13.6),
+        (-15.8, 11.8), (-sea_half, 12.1),
     ]
     indo_smooth_bl = [to_blender_xy(wx, wz) for (wx, wz) in dedup_and_smooth_chaikin(indo_world, iterations=1)]
-    curve_2d_extrude("INDOCHINA_LAND", [indo_smooth_bl], z0=sea_z + 0.02, depth=0.06, bevel_depth=0.01, mat=mats["indochina"], parent=root, bevel_res=1)
+    obj_indo = curve_2d_extrude("INDOCHINA_LAND", [indo_smooth_bl], z0=sea_z + 0.015, depth=0.03, bevel_depth=0.008, mat=mats["indochina"], parent=root, bevel_res=1)
+    assign_sea_planar_uv(obj_indo)
 
     plateau_world = [
-        (-sea_half, -sea_half), (-2.00, -sea_half), (-4.50, -15.5), (-11.00, -14.8),
-        (-13.80, -12.6), (-12.20, -8.8), (-10.80, -4.5), (-8.20, 0.5),
-        (-6.20, 5.2), (-9.50, 8.6), (-14.20, 8.2), (-sea_half, 9.0),
+        (-sea_half, -sea_half), (-5.5, -sea_half), (-5.5, -14.0), (-11.0, -8.0),
+        (-10.0, -3.5), (-14.5, -1.0), (-sea_half, -2.5),
     ]
-    curve_2d_extrude("INDOCHINA_PLATEAU", [[to_blender_xy(wx, wz) for (wx, wz) in plateau_world]], z0=sea_z + 0.10, depth=0.04, bevel_depth=0.01, mat=mats["indochina"], parent=root, bevel_res=1)
+    obj_plateau = curve_2d_extrude("INDOCHINA_PLATEAU", [[to_blender_xy(wx, wz) for (wx, wz) in plateau_world]], z0=sea_z + 0.045, depth=0.025, bevel_depth=0.006, mat=mats["indochina"], parent=root, bevel_res=1)
+    assign_sea_planar_uv(obj_plateau)
 
-    def add_card_deck_tray(name_prefix, wx, wz, card_mat):
+    def add_card_deck_tray(name_prefix, wx, wz, card_mat, rot_z_bl=math.pi / 4.0):
         bx, by = to_blender_xy(wx, wz)
+        ca, sa = math.cos(rot_z_bl), math.sin(rot_z_bl)
+
+        def rot_pt(lx, ly):
+            return (bx + lx * ca - ly * sa, by + lx * sa + ly * ca)
+
         bm_t = bmesh.new()
-        add_local_box(bm_t, bx, by, sea_z + 0.09, 3.7, 4.9, 0.14)
+        add_local_box(bm_t, bx, by, sea_z + 0.09, 3.7, 4.9, 0.14, rot_z=rot_z_bl)
         for (ox, oy) in [(0, 2.38), (0, -2.38)]:
-            add_local_box(bm_t, bx + ox, by + oy, sea_z + 0.24, 3.7, 0.18, 0.34)
+            px, py = rot_pt(ox, oy)
+            add_local_box(bm_t, px, py, sea_z + 0.24, 3.7, 0.18, 0.34, rot_z=rot_z_bl)
         for (ox, oy) in [(-1.78, 0), (1.78, 0)]:
-            add_local_box(bm_t, bx + ox, by + oy, sea_z + 0.24, 0.18, 4.9, 0.34)
+            px, py = rot_pt(ox, oy)
+            add_local_box(bm_t, px, py, sea_z + 0.24, 0.18, 4.9, 0.34, rot_z=rot_z_bl)
         build_mesh_obj(f"{name_prefix}_TRAY", bm_t, mats["wood_mid"], parent=root, smooth=False, bevel_w=0.0)
 
         bm_p = bmesh.new()
         for sx in (-1.78, 1.78):
             for sy in (-2.38, 2.38):
-                add_local_box(bm_p, bx + sx, by + sy, sea_z + 0.28, 0.26, 0.26, 0.48)
+                px, py = rot_pt(sx, sy)
+                add_local_box(bm_p, px, py, sea_z + 0.28, 0.26, 0.26, 0.48, rot_z=rot_z_bl)
         build_mesh_obj(f"{name_prefix}_POSTS", bm_p, mats["brass"], parent=root, smooth=False, bevel_w=0.0)
 
         bm_stack = bmesh.new()
         for k in range(5):
-            add_local_box(bm_stack, bx + (k % 2 - 0.5) * 0.04, by + (k % 3 - 1) * 0.03, sea_z + 0.18 + k * 0.06, 2.85, 3.95, 0.055, rot_z=(k - 2) * 0.015)
+            px, py = rot_pt((k % 2 - 0.5) * 0.04, (k % 3 - 1) * 0.03)
+            add_local_box(bm_stack, px, py, sea_z + 0.18 + k * 0.06, 2.85, 3.95, 0.055, rot_z=rot_z_bl + (k - 2) * 0.015)
         build_mesh_obj(f"{name_prefix}_STACK", bm_stack, mats["card_paper"], parent=root, smooth=False, bevel_w=0.0)
 
         bm_top = bmesh.new()
         hw, hd = 1.44, 1.98
         z_t = sea_z + 0.50
         v = [
-            bm_top.verts.new((bx - hw, by - hd, z_t)),
-            bm_top.verts.new((bx + hw, by - hd, z_t)),
-            bm_top.verts.new((bx + hw, by + hd, z_t)),
-            bm_top.verts.new((bx - hw, by + hd, z_t)),
+            bm_top.verts.new((*rot_pt(-hw, -hd), z_t)),
+            bm_top.verts.new((*rot_pt(hw, -hd), z_t)),
+            bm_top.verts.new((*rot_pt(hw, hd), z_t)),
+            bm_top.verts.new((*rot_pt(-hw, hd), z_t)),
         ]
         f = bm_top.faces.new(v)
         uv_l = bm_top.loops.layers.uv.new("UVMap")
@@ -486,48 +503,77 @@ def build_tabletop_board_56(graph_data, map_data, preset):
             loop[uv_l].uv = uv
         build_mesh_obj(f"{name_prefix}_TOP", bm_top, card_mat, parent=root, smooth=False, bevel_w=0.0)
 
-    add_card_deck_tray("CARD_CHANCE", 4.6, -13.0, mats["card_chance"])
-    add_card_deck_tray("CARD_CHEST", 4.6, 13.0, mats["card_chest"])
+    add_card_deck_tray("CARD_CHANCE", -14.2, 8.2, mats["card_chance"])
+    add_card_deck_tray("CARD_CHEST", -8.2, 14.2, mats["card_chest"])
 
-    def add_archipelago_frame(name_prefix, island_key, wx, wz, w, d):
-        bx, by = to_blender_xy(wx, wz)
-        bm_fr = bmesh.new()
-        add_local_box(bm_fr, bx, by + d * 0.5, sea_z + 0.16, w + 0.36, 0.16, 0.24)
-        add_local_box(bm_fr, bx, by - d * 0.5, sea_z + 0.16, w + 0.36, 0.16, 0.24)
-        add_local_box(bm_fr, bx - w * 0.5, by, sea_z + 0.16, 0.16, d, 0.24)
-        add_local_box(bm_fr, bx + w * 0.5, by, sea_z + 0.16, 0.16, d, 0.24)
-        build_mesh_obj(f"{name_prefix}_FRAME", bm_fr, mats["brass"], parent=root, smooth=False, bevel_w=0.0)
+    def clean_island_rings(rings):
+        cleaned = []
+        for r in rings:
+            if not r or len(r) < 3:
+                continue
+            xs = [p[0] for p in r]
+            ys = [p[1] for p in r]
+            bw_r = max(xs) - min(xs)
+            bh_r = max(ys) - min(ys)
+            bbox_area = bw_r * bh_r
+            if bbox_area <= 0.0:
+                continue
+            area2 = 0.0
+            n_r = len(r)
+            for i in range(n_r):
+                x1, y1 = r[i]
+                x2, y2 = r[(i + 1) % n_r]
+                area2 += x1 * y2 - x2 * y1
+            area = abs(area2) * 0.5
+            fill = area / bbox_area
+            aspect = max(bw_r, bh_r) / max(1e-6, min(bw_r, bh_r))
+            if area < 0.008 or fill < 0.22 or aspect > 4.5:
+                continue
+            cleaned.append(r)
+        return cleaned
 
-        bm_bg = bmesh.new()
-        hw, hd = w * 0.48, d * 0.48
-        v = [
-            bm_bg.verts.new((bx - hw, by - hd, sea_z + 0.11)),
-            bm_bg.verts.new((bx + hw, by - hd, sea_z + 0.11)),
-            bm_bg.verts.new((bx + hw, by + hd, sea_z + 0.11)),
-            bm_bg.verts.new((bx - hw, by + hd, sea_z + 0.11)),
-        ]
-        f = bm_bg.faces.new(v)
-        uv_l = bm_bg.loops.layers.uv.new("UVMap")
-        for loop, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
-            loop[uv_l].uv = uv
-        build_mesh_obj(f"{name_prefix}_CHART", bm_bg, mats["sea"], parent=root, smooth=False, bevel_w=0.0)
-
-        rings = map_data["islands"][island_key]
+    def add_archipelago_islets(name_prefix, island_key, target_wx, target_wz, box_w, box_d):
+        rings = clean_island_rings(map_data["islands"][island_key])
+        if not rings:
+            return
         all_pts = [pt for r in rings for pt in r]
-        bw = max(0.01, max(p[0] for p in all_pts) - min(p[0] for p in all_pts))
-        bh = max(0.01, max(p[1] for p in all_pts) - min(p[1] for p in all_pts))
-        min_px, min_py = min(p[0] for p in all_pts), min(p[1] for p in all_pts)
-        s = min((w - 1.1) / bw, (d - 1.6) / bh)
+        min_x = min(p[0] for p in all_pts)
+        max_x = max(p[0] for p in all_pts)
+        min_y = min(p[1] for p in all_pts)
+        max_y = max(p[1] for p in all_pts)
+        bw = max(0.05, max_x - min_x)
+        bh = max(0.05, max_y - min_y)
+        sc = min(box_w / bw, box_d / bh)
+        ca, sa = math.cos(VN_DIAG_ANGLE_RAD), math.sin(VN_DIAG_ANGLE_RAD)
+        cx_src = (min_x + max_x) * 0.5
+        cy_src = (min_y + max_y) * 0.5
+
         rings_bl = []
         for r in rings:
-            pts_bl = [(bx - (bw * s) * 0.5 + (px - min_px) * s, by + (bh * s) * 0.5 - (py - min_py) * s + 0.15) for (px, py) in r]
-            if len(pts_bl) >= 3:
-                rings_bl.append(pts_bl)
+            wpts = []
+            for (px, py) in r:
+                lx = (px - cx_src) * sc
+                lz = (py - cy_src) * sc
+                wx = target_wx + lx * ca - lz * sa
+                wz = target_wz + lx * sa + lz * ca
+                wpts.append(to_blender_xy(wx, wz))
+            if len(wpts) >= 3:
+                rings_bl.append(wpts)
         if rings_bl:
-            curve_2d_extrude(f"{name_prefix}_ISLANDS", rings_bl, z0=sea_z + 0.12, depth=0.14, bevel_depth=0.01, mat=mats["island_red"], parent=root, bevel_res=0)
+            obj_is = curve_2d_extrude(
+                f"{name_prefix}_ISLANDS",
+                rings_bl,
+                z0=sea_z + 0.015,
+                depth=0.09,
+                bevel_depth=0.008,
+                mat=mats["prov_unowned"],
+                parent=root,
+                bevel_res=0,
+            )
+            assign_sea_planar_uv(obj_is)
 
-    add_archipelago_frame("HOANG_SA", "hoangSaCarto", 13.0, -12.6, 5.8, 4.6)
-    add_archipelago_frame("TRUONG_SA", "truongSaCarto", 13.0, 12.6, 5.8, 5.0)
+    add_archipelago_islets("HOANG_SA", "hoangSaRaw", 4.2, -12.2, 4.2, 3.2)
+    add_archipelago_islets("TRUONG_SA", "truongSaRaw", 15.6, -4.8, 4.4, 3.6)
 
     out_path = os.path.join(OUT_DIR, "board_tabletop_56.glb")
     export_glb(out_path)

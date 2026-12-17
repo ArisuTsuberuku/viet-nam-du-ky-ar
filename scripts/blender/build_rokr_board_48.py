@@ -58,6 +58,58 @@ def carto_to_blender_xy(px, py):
     return (wx, -wz)
 
 
+SEA_HALF = 18.95
+VN_DIAG_ANGLE_RAD = math.radians(-40.0)  # -40°: tối ưu sa bàn rộng nhất dọc đường chéo
+VN_DIAG_COS = math.cos(VN_DIAG_ANGLE_RAD)
+VN_DIAG_SIN = math.sin(VN_DIAG_ANGLE_RAD)
+VN_DIAG_SCALE = 0.45
+VN_BASE_CENTER = (-1.2, 0.8)
+VN_DIAG_MID_RX = -1.6907
+VN_DIAG_MID_RZ = 1.2671
+VN_DIAG_OX = VN_BASE_CENTER[0] - VN_DIAG_MID_RX * VN_DIAG_SCALE
+VN_DIAG_OZ = VN_BASE_CENTER[1] - VN_DIAG_MID_RZ * VN_DIAG_SCALE
+
+
+def init_vn_diag_bounds(map_data):
+    """Đồng bộ chính xác tâm xoay -40° từ toàn bộ đỉnh rawPolys của 34 tỉnh."""
+    global VN_DIAG_MID_RX, VN_DIAG_MID_RZ, VN_DIAG_OX, VN_DIAG_OZ
+    rxs, rzs = [], []
+    for prov in map_data.get("provinces", []):
+        for poly in prov.get("rawPolys", []):
+            for ring in poly:
+                for px, py in ring:
+                    rxs.append(px * VN_DIAG_COS - py * VN_DIAG_SIN)
+                    rzs.append(px * VN_DIAG_SIN + py * VN_DIAG_COS)
+    if rxs and rzs:
+        VN_DIAG_MID_RX = (min(rxs) + max(rxs)) * 0.5
+        VN_DIAG_MID_RZ = (min(rzs) + max(rzs)) * 0.5
+        VN_DIAG_OX = VN_BASE_CENTER[0] - VN_DIAG_MID_RX * VN_DIAG_SCALE
+        VN_DIAG_OZ = VN_BASE_CENTER[1] - VN_DIAG_MID_RZ * VN_DIAG_SCALE
+
+
+def raw_diag_to_blender_xy(px, py):
+    """Chuyển đỉnh bản đồ thực (rawPolys) xoay -40 độ theo trục chéo bàn cờ sang Blender XY."""
+    rx = px * VN_DIAG_COS - py * VN_DIAG_SIN
+    rz = px * VN_DIAG_SIN + py * VN_DIAG_COS
+    wx = rx * VN_DIAG_SCALE + VN_DIAG_OX
+    wz = rz * VN_DIAG_SCALE + VN_DIAG_OZ
+    return (wx, -wz)
+
+
+def assign_sea_planar_uv(obj, sea_half=SEA_HALF):
+    """Gán UV phẳng toàn cục [-sea_half..sea_half] -> [0..1] đồng bộ với CENTER_SEA_WELL."""
+    mesh = obj.data
+    uv_layer = mesh.uv_layers.active or mesh.uv_layers.new(name="UVMap")
+    ox, oy = obj.location.x, obj.location.y
+    span = 2.0 * sea_half
+    for poly in mesh.polygons:
+        for loop_idx in poly.loop_indices:
+            v = mesh.vertices[mesh.loops[loop_idx].vertex_index].co
+            wx = ox + v.x
+            wy = oy + v.y
+            uv_layer.data[loop_idx].uv = ((wx + sea_half) / span, (wy + sea_half) / span)
+
+
 def hex_to_rgba(hex_str, alpha=1.0):
     h = hex_str.lstrip("#")
     r = int(h[0:2], 16) / 255.0
@@ -726,6 +778,7 @@ def build_board_rokr_48(graph_data, map_data, preset):
 
 def build_vietnam_provinces_34(map_data, preset):
     clear_scene()
+    init_vn_diag_bounds(map_data)
     mats = load_materials(preset)
     root = create_empty("ROOT_VIETNAM_34", (0.0, 0.0, 0.0))
 
@@ -733,16 +786,16 @@ def build_vietnam_provinces_34(map_data, preset):
 
     for prov in map_data["provinces"]:
         pid = prov["id"]
-        cx_c, cy_c = prov["centerCarto"]
-        piv_x, piv_y = carto_to_blender_xy(cx_c, cy_c)
+        cx_r, cy_r = prov["centerRaw"]
+        piv_x, piv_y = raw_diag_to_blender_xy(cx_r, cy_r)
         depth = 0.44 if prov.get("cluster") in highland_clusters else 0.36
 
         rings_rel = []
-        for poly in prov["cartoPolys"]:
+        for poly in prov["rawPolys"]:
             for ring in poly:
                 pts = []
                 for px, py in ring:
-                    bx, by = carto_to_blender_xy(px, py)
+                    bx, by = raw_diag_to_blender_xy(px, py)
                     pts.append((bx - piv_x, by - piv_y))
                 if len(pts) >= 3:
                     rings_rel.append(pts)
@@ -758,6 +811,7 @@ def build_vietnam_provinces_34(map_data, preset):
             bevel_res=1,
         )
         obj.location = (piv_x, piv_y, 0.0)
+        assign_sea_planar_uv(obj)
 
     export_glb(os.path.join(OUT_DIR, "vietnam_provinces_34.glb"))
 
@@ -815,6 +869,56 @@ def build_bronze_drum_wheel(preset):
     # Gờ chỉ đồng đường chạy bi
     create_torus_ring("DRUM_BRASS_RACEWAY", major_r=4.34, minor_r=0.06, major_seg=64, minor_seg=6, z=1.80, mat=mats["brass"], parent=drum_base)
 
+    # 8 chướng ngại hất bi hình thoi/xuồng bằng đồng (bốn dọc hướng tâm, bốn ngang tiếp tuyến xen kẽ) trên thành dốc 43.8°
+    bm_def = bmesh.new()
+    slope_len = math.hypot(0.73, 0.70)
+    cos_s, sin_s = 0.73 / slope_len, 0.70 / slope_len
+    r_mid, z_mid = 3.915, 1.41
+    for k in range(8):
+        az = k * math.pi * 0.25
+        sa, ca = math.sin(az), math.cos(az)
+        bx, by, bz = r_mid * sa, r_mid * ca, z_mid
+
+        def to_world_def(us, ut, un):
+            # us: hướng dọc thành dốc (lên/ra), ut: tiếp tuyến, un: pháp tuyến nhô khỏi mặt gỗ
+            wx = bx + us * (cos_s * sa) + ut * ca + un * (-sin_s * sa)
+            wy = by + us * (cos_s * ca) - ut * sa + un * (-sin_s * ca)
+            wz = bz + us * sin_s + un * cos_s
+            return (wx, wy, wz)
+
+        if k % 2 == 0:
+            # Thanh ngang kiểu xuồng roulette
+            hs, ht, ch = 0.10, 0.30, 0.105
+            base_pts = [(-hs, -ht * 0.65), (hs, -ht * 0.65), (0.0, -ht), (hs, ht * 0.65), (-hs, ht * 0.65), (0.0, ht)]
+            b_verts = [bm_def.verts.new(to_world_def(u, v, -0.04)) for (u, v) in (
+                (-hs, -ht * 0.65), (0.0, -ht), (hs, -ht * 0.65), (hs, ht * 0.65), (0.0, ht), (-hs, ht * 0.65)
+            )]
+            t_s = bm_def.verts.new(to_world_def(0.0, -ht * 0.45, ch))
+            t_n = bm_def.verts.new(to_world_def(0.0, ht * 0.45, ch))
+            bm_def.faces.new((b_verts[0], b_verts[1], t_s))
+            bm_def.faces.new((b_verts[1], b_verts[2], t_s))
+            bm_def.faces.new((b_verts[2], b_verts[3], t_n, t_s))
+            bm_def.faces.new((b_verts[3], b_verts[4], t_n))
+            bm_def.faces.new((b_verts[4], b_verts[5], t_n))
+            bm_def.faces.new((b_verts[5], b_verts[0], t_s, t_n))
+            bm_def.faces.new(list(reversed(b_verts)))
+        else:
+            # Thanh thoi dọc theo chiều dốc
+            hs, ht, ch = 0.27, 0.10, 0.105
+            b_verts = [bm_def.verts.new(to_world_def(u, v, -0.04)) for (u, v) in (
+                (-hs, 0.0), (-hs * 0.65, -ht), (hs * 0.65, -ht), (hs, 0.0), (hs * 0.65, ht), (-hs * 0.65, ht)
+            )]
+            t_lo = bm_def.verts.new(to_world_def(-hs * 0.42, 0.0, ch))
+            t_hi = bm_def.verts.new(to_world_def(hs * 0.42, 0.0, ch))
+            bm_def.faces.new((b_verts[0], b_verts[1], t_lo))
+            bm_def.faces.new((b_verts[1], b_verts[2], t_hi, t_lo))
+            bm_def.faces.new((b_verts[2], b_verts[3], t_hi))
+            bm_def.faces.new((b_verts[3], b_verts[4], t_hi))
+            bm_def.faces.new((b_verts[4], b_verts[5], t_lo, t_hi))
+            bm_def.faces.new((b_verts[5], b_verts[0], t_lo))
+            bm_def.faces.new(list(reversed(b_verts)))
+    build_mesh_obj("DRUM_DEFLECTORS", bm_def, mats["brass"], parent=drum_base, smooth=False, bevel_w=0.0)
+
     # Mũi tên chỉ số phía Nam / 6 giờ (-Y trong Blender = +Z trong Three.js — sát mép trước camera, không bị trục giữa che)
     bm_ptr = bmesh.new()
     v1 = bm_ptr.verts.new((0.0, -4.20, 2.26))
@@ -858,13 +962,16 @@ def build_bronze_drum_wheel(preset):
         mid_r = 2.88
         cx = mid_r * math.sin(az)
         cy = mid_r * math.cos(az)
-        # Xoay hộp dọc bán kính: vector bán kính (sin az, cos az) khớp trục local Y khi rot_z = -az
-        add_local_box(bm_div, cx, cy, 1.20, 0.065, 1.28, 0.24, rot_z=-az)
+        # Xoay hộp dọc bán kính: tăng nhẹ chiều cao vách lên 0.28 để bi nảy rành mạch hơn
+        add_local_box(bm_div, cx, cy, 1.22, 0.068, 1.28, 0.28, rot_z=-az)
     # 4 tay gạt đồng trên chóp nón trung tâm
     for i in range(4):
         a = i * math.pi * 0.5 + math.pi * 0.25
         add_local_box(bm_div, math.cos(a) * 1.25, math.sin(a) * 1.25, 1.62, 1.65, 0.14, 0.12, rot_z=a)
     build_mesh_obj("DRUM_DIVIDERS", bm_div, mats["brass"], parent=drum_rotor, smooth=True, bevel_w=0.0)
+
+    # Vành đồng chặn bi mảnh phía trong giúp giữ bi gọn trong hốc ở mép r = 2.22
+    create_torus_ring("DRUM_INNER_CATCH_RING", major_r=2.22, minor_r=0.045, major_seg=56, minor_seg=6, z=1.22, mat=mats["brass"], parent=drum_rotor)
 
     # Chóp nón đồng trung tâm trên rotor
     cone_prof = [(2.26, 1.15), (1.75, 1.42), (1.05, 1.72), (0.36, 1.88), (0.0, 1.90)]
@@ -950,12 +1057,33 @@ def build_bronze_drum_wheel(preset):
 
 
 def main():
+    import sys
+
+    only_target = None
+    if "--" in sys.argv:
+        args = sys.argv[sys.argv.index("--") + 1:]
+        if "--only" in args:
+            idx = args.index("--only")
+            if idx + 1 < len(args):
+                only_target = args[idx + 1].strip().lower()
+
     with open(PRESET_JSON, "r", encoding="utf-8") as f:
         preset = json.load(f)
     with open(GRAPH_JSON, "r", encoding="utf-8") as f:
         graph_data = json.load(f)
     with open(MAP_JSON, "r", encoding="utf-8") as f:
         map_data = json.load(f)
+
+    if only_target:
+        targets = {t.strip() for t in only_target.split(",") if t.strip()}
+        if "board" in targets:
+            build_board_rokr_48(graph_data, map_data, preset)
+        if "vietnam" in targets:
+            build_vietnam_provinces_34(map_data, preset)
+        if "drum" in targets:
+            build_bronze_drum_wheel(preset)
+        print(f"[build_rokr_board_48] Đã xuất riêng {sorted(targets)} theo cấu hình -40° mới!")
+        return
 
     # 1. Bàn cờ ROKR 48 ô + Lòng biển + Đất liền Đông Dương + Thẻ + Đảo
     build_board_rokr_48(graph_data, map_data, preset)

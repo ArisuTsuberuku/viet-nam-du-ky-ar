@@ -17,7 +17,7 @@ import {
   computeHopSquashScale,
   dampFactor,
   easeOutBack
-} from './animPresets.js';
+} from './animPresets.js?v=49';
 
 const DEFAULT_PRESET = {
   currency: { multiplier: 1 },
@@ -45,8 +45,8 @@ const DEFAULT_PRESET = {
   post: { bloomThreshold: 0.95, bloomStrength: 0.34, bloomRadius: 0.32 },
   camera: {
     fov: 35,
-    overviewPos: [0, 62, 54],
-    overviewTarget: [0, 0.5, 1.0],
+    overviewPos: [42, 42, 42],
+    overviewTarget: [0, 1.0, 0],
     followOffset: [0, 14, 16],
     actionOffset: [0, 9.5, 11.5]
   }
@@ -76,7 +76,7 @@ const TYPE_ICON = {
   tax: '$'
 };
 
-const DRUM_CENTER = { x: 8.6, y: 0.62, z: 0.2 };
+const DRUM_CENTER = { x: 12.6, y: 0.62, z: -12.6 };
 const DRUM_SEGMENTS_FALLBACK = [12, 5, 9, 6, 11, 7, 4, 8, 6, 10, 7, 8, 5, 3];
 const FONT_STACK = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
 
@@ -438,21 +438,25 @@ function createPlaymatTexture() {
     drawRoundedRect(ctx, 10, 10, w - 20, h - 20, 14);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(216, 162, 58, 0.22)';
-    ctx.setLineDash([8, 6]);
+    // 3 khay khớp chính xác 2 vách đồng (div_u = -4.4 -> 0.367, +7.2 -> 0.717)
+    ctx.strokeStyle = 'rgba(216, 162, 58, 0.24)';
+    ctx.setLineDash([7, 5]);
     ctx.lineWidth = 2;
-    drawRoundedRect(ctx, 24, 24, w * 0.44, h - 48, 10);
+    drawRoundedRect(ctx, 18, 22, w * 0.33, h - 44, 10);
     ctx.stroke();
-    drawRoundedRect(ctx, w * 0.52, 24, w * 0.43, h - 48, 10);
+    drawRoundedRect(ctx, w * 0.382, 22, w * 0.32, h - 44, 10);
+    ctx.stroke();
+    drawRoundedRect(ctx, w * 0.73, 22, w * 0.235, h - 44, 10);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = 'rgba(245, 224, 179, 0.28)';
+    ctx.fillStyle = 'rgba(245, 224, 179, 0.32)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `800 18px ${FONT_STACK}`;
-    ctx.fillText('SỔ BẤT ĐỘNG SẢN', w * 0.27, h * 0.5);
-    ctx.fillText('TIỀN MẶT (k VNĐ)', w * 0.735, h * 0.5);
+    ctx.font = `800 13px ${FONT_STACK}`;
+    ctx.fillText('SỔ BẤT ĐỘNG SẢN', w * 0.195, h * 0.17);
+    ctx.fillText('TIỀN MẶT (k VNĐ)', w * 0.542, h * 0.17);
+    ctx.fillText('THẺ GIỮ TAY', w * 0.848, h * 0.17);
   });
 }
 
@@ -694,97 +698,115 @@ function createCornerFaceTexture56(node, accentHex) {
       ctx.lineWidth = 6;
       ctx.strokeRect(cx0, 26, w - cx0 - 26, cy1 - 26);
 
-      // Làn chữ L Thăm Di Tích bên Trái & Dưới (chữ nằm hoàn toàn ngoài khu song sắt, không bị che)
+      // Làn chữ L Thăm Tù bên Trái & Dưới (ghi đầy đủ THĂM TÙ, nằm hoàn toàn ngoài khu song sắt)
       ctx.save();
-      ctx.translate(108, 200);
+      ctx.translate(108, 174);
       ctx.rotate(-Math.PI / 2);
       ctx.fillStyle = '#23150A';
-      ctx.font = `800 42px ${FONT_STACK}`;
-      ctx.fillText('THĂM', 0, 0);
+      ctx.font = `800 38px ${FONT_STACK}`;
+      ctx.fillText('THĂM TÙ', 0, 0);
       ctx.restore();
 
       ctx.fillStyle = '#9A3412';
-      ctx.font = `800 24px ${FONT_STACK}`;
+      ctx.font = `800 22px ${FONT_STACK}`;
       ctx.fillText('KHU GIAM CÔN ĐẢO', 340, 336);
 
       ctx.fillStyle = '#23150A';
-      ctx.font = `800 38px ${FONT_STACK}`;
+      ctx.font = `800 36px ${FONT_STACK}`;
       ctx.fillText('DI TÍCH CÔN ĐẢO', 298, 384);
 
-      drawRoundedRect(ctx, 178, 424, 240, 48, 12);
+      drawRoundedRect(ctx, 168, 424, 260, 48, 12);
       ctx.fillStyle = '#15803D';
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 26px ${FONT_STACK}`;
+      ctx.font = `800 24px ${FONT_STACK}`;
       ctx.fillText('AN TOÀN (0 PHÍ)', 298, 449);
       return;
     }
 
     if (node.type === 'go') {
-      // Góc Khởi Hành: chừa góc Trên-Trái cho Cổng Chào 3D, vẽ mũi tên đỏ ← tách rời hoàn toàn khỏi pill
-      drawTileVectorEmblem(ctx, 'go', 370, 114, 44, '#C8102E');
+      // Góc Khởi Hành: xoay chéo -45° hướng ra ngoài góc Đông-Nam chuẩn bàn Monopoly
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(-Math.PI / 4);
+      ctx.scale(0.84, 0.84);
+      ctx.translate(-256, -256);
+
+      drawTileVectorEmblem(ctx, 'go', 256, 114, 42, '#C8102E');
 
       ctx.fillStyle = '#C8102E';
-      ctx.font = `800 52px ${FONT_STACK}`;
-      ctx.fillText('KHỞI HÀNH', 310, 214);
+      ctx.font = `800 50px ${FONT_STACK}`;
+      ctx.fillText('KHỞI HÀNH', 256, 204);
 
       ctx.fillStyle = '#5C3A16';
-      ctx.font = `800 26px ${FONT_STACK}`;
-      ctx.fillText('HELLO VIỆT NAM', 310, 260);
+      ctx.font = `800 25px ${FONT_STACK}`;
+      ctx.fillText('HELLO VIỆT NAM', 256, 248);
 
-      // Mũi tên đỏ lớn chỉ sang Trái (hướng về Cà Mau trên cạnh Nam) nằm cao thoáng y=316..388
       ctx.fillStyle = '#C8102E';
       ctx.beginPath();
-      ctx.moveTo(78, 352);
-      ctx.lineTo(164, 314);
-      ctx.lineTo(164, 336);
-      ctx.lineTo(430, 336);
-      ctx.lineTo(430, 368);
-      ctx.lineTo(164, 368);
-      ctx.lineTo(164, 390);
+      ctx.moveTo(78, 326);
+      ctx.lineTo(160, 290);
+      ctx.lineTo(160, 312);
+      ctx.lineTo(426, 312);
+      ctx.lineTo(426, 340);
+      ctx.lineTo(160, 340);
+      ctx.lineTo(160, 362);
       ctx.closePath();
       ctx.fill();
 
-      drawRoundedRect(ctx, 148, 424, 290, 46, 12);
+      drawRoundedRect(ctx, 96, 396, 320, 48, 12);
       ctx.fillStyle = '#23150A';
       ctx.fill();
       ctx.fillStyle = '#FACC15';
-      ctx.font = `800 24px ${FONT_STACK}`;
-      ctx.fillText('LƯƠNG +200k • NÂNG S1', 293, 448);
+      ctx.font = `800 23px ${FONT_STACK}`;
+      ctx.fillText('LƯƠNG +200k • NÂNG S1', 256, 421);
+      ctx.restore();
       return;
     }
 
     if (node.type === 'parking') {
-      drawTileVectorEmblem(ctx, 'parking', w * 0.5, 146, 62, accentHex);
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(-Math.PI / 4);
+      ctx.scale(0.84, 0.84);
+      ctx.translate(-256, -256);
+      drawTileVectorEmblem(ctx, 'parking', w * 0.5, 136, 56, accentHex);
       ctx.fillStyle = '#14532D';
-      ctx.font = `800 46px ${FONT_STACK}`;
-      ctx.fillText('TRẠM DỪNG NGHỈ', w * 0.5, 276);
+      ctx.font = `800 44px ${FONT_STACK}`;
+      ctx.fillText('TRẠM DỪNG NGHỈ', w * 0.5, 256);
       ctx.fillStyle = '#5C3A16';
-      ctx.font = `800 28px ${FONT_STACK}`;
-      ctx.fillText('CAO TỐC BẮC - NAM', w * 0.5, 330);
-      drawRoundedRect(ctx, 116, 388, 280, 54, 14);
+      ctx.font = `800 26px ${FONT_STACK}`;
+      ctx.fillText('CAO TỐC BẮC - NAM', w * 0.5, 310);
+      drawRoundedRect(ctx, 96, 368, 320, 52, 14);
       ctx.fillStyle = accentHex;
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 30px ${FONT_STACK}`;
-      ctx.fillText('NHẬN QUỸ LỄ HỘI', w * 0.5, 416);
+      ctx.font = `800 26px ${FONT_STACK}`;
+      ctx.fillText('NHẬN QUỸ LỄ HỘI', w * 0.5, 395);
+      ctx.restore();
       return;
     }
 
-    // go_to_jail
-    drawTileVectorEmblem(ctx, 'go_to_jail', w * 0.5, 146, 62, accentHex);
+    // go_to_jail: xoay +45° hướng ra ngoài góc Đông-Bắc + mở rộng pill để 'ÁP GIẢI (KHÔNG LƯƠNG)' vừa gọn
+    ctx.save();
+    ctx.translate(256, 256);
+    ctx.rotate(Math.PI / 4);
+    ctx.scale(0.84, 0.84);
+    ctx.translate(-256, -256);
+    drawTileVectorEmblem(ctx, 'go_to_jail', w * 0.5, 136, 56, accentHex);
     ctx.fillStyle = '#7F1D1D';
-    ctx.font = `800 52px ${FONT_STACK}`;
-    ctx.fillText('VÀO TÙ!', w * 0.5, 276);
+    ctx.font = `800 50px ${FONT_STACK}`;
+    ctx.fillText('VÀO TÙ!', w * 0.5, 256);
     ctx.fillStyle = '#5C3A16';
-    ctx.font = `800 28px ${FONT_STACK}`;
-    ctx.fillText('ĐẾN NHÀ TÙ CÔN ĐẢO', w * 0.5, 330);
-    drawRoundedRect(ctx, 126, 388, 260, 54, 14);
+    ctx.font = `800 26px ${FONT_STACK}`;
+    ctx.fillText('ĐẾN NHÀ TÙ CÔN ĐẢO', w * 0.5, 310);
+    drawRoundedRect(ctx, 76, 368, 360, 52, 14);
     ctx.fillStyle = accentHex;
     ctx.fill();
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `800 28px ${FONT_STACK}`;
-    ctx.fillText('ÁP GIẢI (KHÔNG LƯƠNG)', w * 0.5, 416);
+    ctx.font = `800 21px ${FONT_STACK}`;
+    ctx.fillText('ÁP GIẢI (KHÔNG LƯƠNG)', w * 0.5, 395);
+    ctx.restore();
   });
 }
 
@@ -870,8 +892,8 @@ export class MonopolyLivingScene {
     this.inspectedNodeId = 'go_khoi_hanh';
     this.cardManifest = {};
 
-    this.cameraMode = 'cinematic';
-    this._userCameraMode = 'cinematic';
+    this.cameraMode = 'overview';
+    this._userCameraMode = 'overview';
     this.spectateOthers = true;
     this.pinnedPlayerId = null;
     this._activePlayerId = null;
@@ -879,13 +901,26 @@ export class MonopolyLivingScene {
     this._flyingPlayerId = null;
     this._speedMultiplier = 1.0;
     this._desiredStaticCam = false;
-    this._staticCamTarget = new THREE.Vector3(0, 1.5, 1.0);
-    this._staticCamPos = new THREE.Vector3(0, 62, 54);
+    this._staticCamTarget = new THREE.Vector3(0, 1.0, 0);
+    this._staticCamPos = new THREE.Vector3(42, 42, 42);
     this._povForwardDir = new THREE.Vector3(-1, 0, 0);
     this._provinceFocusTarget = new THREE.Vector3();
     this._provinceFocusUntil = 0;
-    this._drumCamTarget = new THREE.Vector3(DRUM_CENTER.x, 1.75, DRUM_CENTER.z + 1.35);
-    this._drumCamPos = new THREE.Vector3(DRUM_CENTER.x - 0.85, 11.8, DRUM_CENTER.z + 11.8);
+    this._drumCamTarget = new THREE.Vector3(DRUM_CENTER.x, 1.42, DRUM_CENTER.z);
+    this._drumCamPos = new THREE.Vector3(DRUM_CENTER.x, 19.42, DRUM_CENTER.z + 0.9);
+    this.autoZoomDrum = true;
+    this._wasDrumZooming = false;
+    this._drumZoomReturnAt = 0;
+    this._savedCamBeforeDrum = null;
+    this._reliefColorTex = null;
+    this._reliefBumpTex = null;
+    this._playmatGroup = new THREE.Group();
+    this.scene.add(this._playmatGroup);
+    this._playmatInteractiveTargets = [];
+    this._playmatMoneyTexCache = new Map();
+    this._playmatCardTexCache = new Map();
+    this._playmatStateSignature = '';
+    this._playmatPulseAnims = [];
     this._userCameraHoldUntil = 0;
     this._actionHoldUntil = 0;
     this.followTargetPos = new THREE.Vector3(0, 2.0, 21.1);
@@ -1069,8 +1104,8 @@ export class MonopolyLivingScene {
 
   _applyLayoutHeightsToLoadedModels() {
     const h = this._getLayoutHeights();
-    this._drumCamTarget.set(DRUM_CENTER.x, h.drumCenterY + 1.15, DRUM_CENTER.z + 1.35);
-    this._drumCamPos.set(DRUM_CENTER.x - 0.85, h.drumCenterY + 11.2, DRUM_CENTER.z + 11.6);
+    this._drumCamTarget.set(DRUM_CENTER.x, h.drumCenterY + 0.8, DRUM_CENTER.z);
+    this._drumCamPos.set(DRUM_CENTER.x, h.drumCenterY + 18.8, DRUM_CENTER.z + 0.9);
 
     if (this.drumRoot) {
       this.drumRoot.position.y = h.drumCenterY;
@@ -1084,7 +1119,7 @@ export class MonopolyLivingScene {
         d.targetY = h.provinceRestY;
         d.mesh.position.y = h.provinceRestY;
       } else {
-        const lift = d.stage >= 3 ? 1.38 : d.stage === 2 ? 1.08 : d.stage === 1 ? 0.80 : 0.48;
+        const lift = d.stage >= 3 ? 1.85 : d.stage === 2 ? 1.45 : d.stage === 1 ? 1.05 : 0.65;
         d.targetY = h.provinceRestY + lift;
       }
       if (d.shadowPlane) d.shadowPlane.position.y = h.seaWellY + 0.03;
@@ -1129,6 +1164,9 @@ export class MonopolyLivingScene {
     if (isUserClick) {
       this._userCameraMode = mode;
       this._userCameraHoldUntil = 0;
+      this._wasDrumZooming = false;
+      this._savedCamBeforeDrum = null;
+      this._drumZoomReturnAt = 0;
     }
     const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
     if (mode === 'topdown') {
@@ -1137,8 +1175,8 @@ export class MonopolyLivingScene {
       this._staticCamPos.set(0, 86, 4);
     } else if (mode === 'overview') {
       this._desiredStaticCam = true;
-      this._staticCamTarget.set(...(camCfg.overviewTarget || [0, 1.5, 1.0]));
-      this._staticCamPos.set(...(camCfg.overviewPos || [0, 62, 54]));
+      this._staticCamTarget.set(...(camCfg.overviewTarget || [0, 1.0, 0]));
+      this._staticCamPos.set(...(camCfg.overviewPos || [42, 42, 42]));
     } else {
       this._desiredStaticCam = false;
       if (mode === 'pov') {
@@ -1146,6 +1184,8 @@ export class MonopolyLivingScene {
         if (focusTv) {
           this._povForwardDir.copy(this._computeBoardForwardDir(focusTv.nodeId));
         }
+      } else {
+        this.focusPlayerSmooth(this._activePlayerId || this.callbacks.getLocalPlayerId?.());
       }
     }
   }
@@ -1156,7 +1196,8 @@ export class MonopolyLivingScene {
   setDebugCameraView(view = 'topdown') {
     const views = {
       topdown: { pos: [0, 86, 4], target: [0, 1.5, 0] },
-      overview: { pos: [0, 62, 54], target: [0, 1.5, 1.0] },
+      overview: { pos: [42, 42, 42], target: [0, 1.0, 0] },
+      drum: { pos: [DRUM_CENTER.x, 19.4, DRUM_CENTER.z + 0.9], target: [DRUM_CENTER.x, 1.4, DRUM_CENTER.z] },
       south: { pos: [0, 21, 41], target: [0, 1.8, 22] },
       west: { pos: [-41, 21, 0], target: [-22, 1.8, 0] },
       north: { pos: [0, 21, -41], target: [0, 1.8, -22] },
@@ -1166,6 +1207,9 @@ export class MonopolyLivingScene {
     const v = views[view] || views.topdown;
     this.cameraMode = 'overview';
     this._desiredStaticCam = false;
+    this._wasDrumZooming = false;
+    this._savedCamBeforeDrum = null;
+    this._drumZoomReturnAt = 0;
     this._actionHoldUntil = 0;
     this._provinceFocusUntil = 0;
     this._userCameraHoldUntil = performance.now() + 60000;
@@ -1177,6 +1221,10 @@ export class MonopolyLivingScene {
 
   setSpectateOthers(enabled) {
     this.spectateOthers = Boolean(enabled);
+  }
+
+  setAutoZoomDrum(enabled) {
+    this.autoZoomDrum = Boolean(enabled);
   }
 
   setPinnedPlayer(playerId) {
@@ -1350,8 +1398,27 @@ export class MonopolyLivingScene {
     return this._terrainPromise;
   }
 
+  _getReliefTextures() {
+    if (!this._reliefColorTex) {
+      const loader = new THREE.TextureLoader();
+      const maxAniso = this.renderer?.capabilities?.getMaxAnisotropy?.() || 4;
+      const colorTex = loader.load('./assets/vietnam_relief_2048.webp?v=50');
+      colorTex.flipY = false;
+      colorTex.colorSpace = THREE.SRGBColorSpace;
+      colorTex.anisotropy = Math.min(8, maxAniso);
+      this._reliefColorTex = colorTex;
+
+      const bumpTex = loader.load('./assets/vietnam_relief_bump_1024.webp?v=49');
+      bumpTex.flipY = false;
+      bumpTex.anisotropy = Math.min(4, maxAniso);
+      this._reliefBumpTex = bumpTex;
+    }
+    return { colorTex: this._reliefColorTex, bumpTex: this._reliefBumpTex };
+  }
+
   async _loadRokrBoardBase() {
     const seaTex = createSeaWellTexture();
+    const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
     const oakTex = createOakTableTexture();
     oakTex.wrapS = THREE.RepeatWrapping;
     oakTex.wrapT = THREE.RepeatWrapping;
@@ -1359,11 +1426,9 @@ export class MonopolyLivingScene {
     const playmatTex = createPlaymatTexture();
     const chanceTex = createCardFaceTexture('CƠ HỘI', '?', '#C8102E');
     const chestTex = createCardFaceTexture('KHÍ VẬN', '♦', '#2D6C8F');
-    const hoangSaTex = createArchipelagoChartTexture('Q.đ. Hoàng Sa', '(TP. Đà Nẵng)');
-    const truongSaTex = createArchipelagoChartTexture('Q.đ. Trường Sa', '(tỉnh Khánh Hòa)');
 
     try {
-      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=46');
+      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=49');
       gltf.scene.traverse((obj) => {
         if (!obj.isMesh) return;
         obj.castShadow = true;
@@ -1386,27 +1451,45 @@ export class MonopolyLivingScene {
         } else if (obj.name === 'CENTER_SEA_WELL') {
           obj.castShadow = false;
           obj.material = new THREE.MeshPhysicalMaterial({
-            map: seaTex,
+            map: reliefColor || seaTex,
+            bumpMap: reliefBump,
+            bumpScale: 0.14,
             color: 0xffffff,
-            roughness: 0.44,
-            metalness: 0.04,
-            clearcoat: 0.22,
-            clearcoatRoughness: 0.45,
+            roughness: 0.56,
+            metalness: 0.03,
+            clearcoat: 0.14,
+            clearcoatRoughness: 0.48,
             side: THREE.DoubleSide
+          });
+        } else if (obj.name === 'INDOCHINA_LAND' || obj.name === 'INDOCHINA_PLATEAU') {
+          obj.castShadow = false;
+          obj.material = new THREE.MeshStandardMaterial({
+            map: reliefColor,
+            bumpMap: reliefBump,
+            bumpScale: 0.12,
+            color: 0xffffff,
+            roughness: 0.78,
+            metalness: 0.02,
+            side: THREE.DoubleSide
+          });
+        } else if (obj.name === 'HOANG_SA_ISLANDS' || obj.name === 'TRUONG_SA_ISLANDS') {
+          obj.material = new THREE.MeshStandardMaterial({
+            map: reliefColor,
+            bumpMap: reliefBump,
+            bumpScale: 0.10,
+            color: 0xffffff,
+            roughness: 0.65,
+            metalness: 0.02
           });
         } else if (obj.name === 'CARD_CHANCE_TOP') {
           obj.material = new THREE.MeshStandardMaterial({ map: chanceTex, roughness: 0.48, side: THREE.DoubleSide });
         } else if (obj.name === 'CARD_CHEST_TOP') {
           obj.material = new THREE.MeshStandardMaterial({ map: chestTex, roughness: 0.48, side: THREE.DoubleSide });
-        } else if (obj.name === 'HOANG_SA_CHART') {
-          obj.material = new THREE.MeshStandardMaterial({ map: hoangSaTex, roughness: 0.45, side: THREE.DoubleSide });
-        } else if (obj.name === 'TRUONG_SA_CHART') {
-          obj.material = new THREE.MeshStandardMaterial({ map: truongSaTex, roughness: 0.45, side: THREE.DoubleSide });
         } else if (obj.material?.name === 'MAT_LED_WARM') {
           obj.material = obj.material.clone();
           obj.castShadow = false;
           this.cabinetLedMats.push(obj.material);
-        } else if (obj.material?.name === 'MAT_INDOCHINA_LAND' || obj.name === 'JAIL_CELL_PAD') {
+        } else if (obj.name === 'JAIL_CELL_PAD') {
           obj.castShadow = false;
         }
       });
@@ -1426,9 +1509,14 @@ export class MonopolyLivingScene {
   async _loadVietnamDioramaGlb() {
     if (this.provinceGroup) return;
     try {
-      const gltf = await this._loadGlb('./models/vietnam_provinces_34.glb?v=32');
+      const gltf = await this._loadGlb('./models/vietnam_provinces_34.glb?v=49');
       const root = gltf.scene;
       this.provinceGroup = root;
+      const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
+
+      const C_BASE_X = -1.2;
+      const C_BASE_Z = 0.8;
+      const LIFT_SCALE = 1.25;
 
       let phaseIdx = 0;
       root.traverse((obj) => {
@@ -1438,18 +1526,21 @@ export class MonopolyLivingScene {
         obj.receiveShadow = true;
 
         const mat = new THREE.MeshStandardMaterial({
-          color: 0xd9ceb8,
-          roughness: 0.64,
-          metalness: 0.04,
+          map: reliefColor,
+          bumpMap: reliefBump,
+          bumpScale: 0.18,
+          color: 0xffffff,
+          roughness: 0.62,
+          metalness: 0.03,
           emissive: 0x000000,
           emissiveIntensity: 0
         });
         obj.material = mat;
         obj.userData.nodeId = pid;
 
-        // Viền ranh giới 34 tỉnh sắc nét kể cả khi chưa mở khóa
+        // Viền mảnh hỗ trợ khi tỉnh nhô lên (địa hình đã có sẵn viền đôi vàng-nâu rõ)
         const edgesGeo = new THREE.EdgesGeometry(obj.geometry, 28);
-        const edgeMat = new THREE.LineBasicMaterial({ color: 0x5c4024, transparent: true, opacity: 0.75 });
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0xfff0c2, transparent: true, opacity: 0.45 });
         const edges = new THREE.LineSegments(edgesGeo, edgeMat);
         obj.add(edges);
 
@@ -1458,9 +1549,11 @@ export class MonopolyLivingScene {
         const topY = bb ? bb.max.y : 0.38;
         const spanW = bb ? Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) : 1.0;
 
-        // Bóng đổ mềm + Vòng hào quang sáng đặt trên mặt nền dưới mảnh tỉnh khi lơ lửng
+        // Bóng đổ mềm + Vòng hào quang sáng đặt trên mặt nền dưới mảnh tỉnh khi phóng đại vị tự
         const baseX = obj.position.x;
         const baseZ = obj.position.z;
+        const liftX = LIFT_SCALE * (baseX - C_BASE_X);
+        const liftZ = LIFT_SCALE * (baseZ - C_BASE_Z);
         const ringSize = Math.max(1.25, Math.min(2.6, spanW * 1.15));
 
         const hSpec = this._getLayoutHeights();
@@ -1495,7 +1588,6 @@ export class MonopolyLivingScene {
         haloPlane.visible = false;
         this.scene.add(haloPlane);
 
-        // Chiều cao nghỉ trên mặt biển / Đông Dương (theo layoutSpec)
         const restY = hSpec.provinceRestY;
         obj.position.y = restY;
 
@@ -1508,6 +1600,11 @@ export class MonopolyLivingScene {
           shadowMat,
           haloPlane,
           haloMat,
+          baseX,
+          baseZ,
+          liftX,
+          liftZ,
+          liftT: 0,
           restY,
           currentY: restY,
           targetY: restY,
@@ -1530,7 +1627,7 @@ export class MonopolyLivingScene {
 
   async _loadBronzeDrumGlb() {
     try {
-      const gltf = await this._loadGlb('./models/bronze_drum_wheel.glb?v=32');
+      const gltf = await this._loadGlb('./models/bronze_drum_wheel.glb?v=49');
       const drumRoot = gltf.scene;
       this.drumRoot = drumRoot;
       const drumY = this._getLayoutHeights().drumCenterY;
@@ -1547,10 +1644,13 @@ export class MonopolyLivingScene {
         if (!obj.isMesh) return;
         obj.castShadow = true;
         obj.receiveShadow = true;
-        if (obj.name === 'DRUM_RIM_TOP') {
+        if (obj.name === 'DRUM_SOUTH_POINTER') {
+          // Ẩn mũi tên cố định hướng Nam vì Vòng Quay Di Sản dừng ngẫu nhiên 360°
+          obj.visible = false;
+        } else if (obj.name === 'DRUM_RIM_TOP') {
           obj.material = new THREE.MeshStandardMaterial({ map: rimTex, roughness: 0.34, metalness: 0.72, side: THREE.DoubleSide });
         } else if (obj.name === 'DRUM_DIAL_PLATE') {
-          obj.material = new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.42, metalness: 0.25, side: THREE.DoubleSide });
+          obj.material = new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.72, metalness: 0.08, side: THREE.DoubleSide });
           this.drumDialMesh = obj;
         } else if (obj.name === 'DRUM_SUN_FACE') {
           obj.material = new THREE.MeshStandardMaterial({ map: sunTex, roughness: 0.36, metalness: 0.72, side: THREE.DoubleSide });
@@ -1572,7 +1672,7 @@ export class MonopolyLivingScene {
     if (Object.keys(this.kitTemplates).length > 0) return;
     this._housesPromise = (async () => {
       try {
-        const gltf = await this._loadGlb('./models/houses_kit.glb?v=32');
+        const gltf = await this._loadGlb('./models/houses_kit.glb?v=49');
         const names = [
           'HOUSE_STAGE_1',
           'HOUSE_STAGE_2',
@@ -1630,7 +1730,7 @@ export class MonopolyLivingScene {
     if (this._tokensPromise) return this._tokensPromise;
     this._tokensPromise = (async () => {
       try {
-        const gltf = await this._loadGlb('./models/tokens.glb?v=32');
+        const gltf = await this._loadGlb('./models/tokens.glb?v=49');
         for (let i = 0; i < 4; i++) {
           const obj = gltf.scene.getObjectByName(`TOKEN_${i}`);
           if (obj) {
@@ -1751,9 +1851,9 @@ export class MonopolyLivingScene {
         plate.userData.nodeId = node.id;
         group.add(plate);
 
-        selectRing = new THREE.Mesh(
-          new THREE.BoxGeometry(plateSize + 0.14, 0.05, plateSize + 0.14),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+        selectRing = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(plateSize + 0.14, 0.06, plateSize + 0.14)),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
         );
         selectRing.position.y = tileTopY - 0.02;
         selectRing.visible = false;
@@ -1848,9 +1948,9 @@ export class MonopolyLivingScene {
         ownerChip.userData.nodeId = node.id;
         faceGroup.add(ownerChip);
 
-        selectRing = new THREE.Mesh(
-          new THREE.BoxGeometry(lay.width - 0.06, 0.05, lay.depth - 0.06),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true })
+        selectRing = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(lay.width - 0.06, 0.06, lay.depth - 0.06)),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
         );
         selectRing.position.y = tileTopY + 0.04;
         selectRing.visible = false;
@@ -2015,6 +2115,7 @@ export class MonopolyLivingScene {
     if (active) {
       this.followTargetPos.copy(this._getTokenWorldPos(active.nodeId, players.indexOf(active), active));
     }
+    this.syncPlaymatProps(statePatch);
   }
 
   syncState(statePatch) {
@@ -2053,6 +2154,7 @@ export class MonopolyLivingScene {
           idx,
           hopQueue: [],
           activeHop: null,
+          walkPaused: false,
           onStepLand: null,
           onWalkDone: null
         });
@@ -2101,8 +2203,6 @@ export class MonopolyLivingScene {
           d.ownerIdx = -1;
           d.stage = 0;
           d.targetY = d.restY;
-          d.shadowPlane.visible = false;
-          d.haloPlane.visible = false;
           if (d.miniHouse) d.miniHouse.visible = false;
         }
         continue;
@@ -2152,7 +2252,7 @@ export class MonopolyLivingScene {
       if (d) {
         const hSpec = this._getLayoutHeights();
         const justUnlockedOrUpgraded = !d.owned || d.ownerIdx !== pIdx || own.s > d.stage;
-        const targetLift = d.restY + (own.s >= 3 ? 1.38 : own.s === 2 ? 1.08 : own.s === 1 ? 0.80 : 0.48);
+        const targetLift = d.restY + (own.s >= 3 ? 1.85 : own.s === 2 ? 1.45 : own.s === 1 ? 1.05 : 0.65);
         d.owned = true;
         d.ownerIdx = pIdx;
         d.stage = own.s;
@@ -2251,6 +2351,8 @@ export class MonopolyLivingScene {
         const nextJail = Boolean(p.inJail);
         const posChanged = tv.nodeId !== p.nodeId || tv.inJail !== nextJail;
         tv.inJail = nextJail;
+        tv.mesh.visible = !p.bankrupt && this._flyingPlayerId !== p.id;
+        tv.shadow.visible = tv.mesh.visible;
         if (!tv.activeHop && tv.hopQueue.length === 0 && this._flyingPlayerId !== p.id && posChanged) {
           const target = this._getTokenWorldPos(p.nodeId, idx, p);
           tv.mesh.position.copy(target);
@@ -2261,6 +2363,19 @@ export class MonopolyLivingScene {
     });
     if (statePatch.lastDice?.seq) this._lastDiceSeq = Math.max(this._lastDiceSeq, statePatch.lastDice.seq);
     if (statePatch.lastMove?.seq) this._lastMoveSeq = Math.max(this._lastMoveSeq, statePatch.lastMove.seq);
+    this.syncPlaymatProps(statePatch);
+  }
+
+  focusPlayerSmooth(playerId) {
+    if (!playerId) return;
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv) return;
+    this.followTargetPos.copy(tv.mesh.position);
+    if (!['overview', 'topdown'].includes(this._userCameraMode) && performance.now() > this._userCameraHoldUntil) {
+      this._desiredStaticCam = false;
+      this._provinceFocusUntil = 0;
+      this._smoothFocusUntil = performance.now() + 1100;
+    }
   }
 
   setSpeedMultiplier(mult = 1.0) {
@@ -2308,9 +2423,10 @@ export class MonopolyLivingScene {
       return Promise.resolve();
     }
 
+    this.followTargetPos.copy(tv.mesh.position);
     if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
       this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
-      this._actionHoldUntil = performance.now() + (path.length * 220) / speedMult + 650;
+      this._actionHoldUntil = performance.now() + (path.length * 300) / speedMult + 750;
     }
 
     return new Promise((resolve) => {
@@ -2319,18 +2435,68 @@ export class MonopolyLivingScene {
         tv.onWalkDone = null;
         prevResolve();
       }
+      tv.walkPaused = false;
       tv.onStepLand = onStepLand;
       tv.onWalkDone = resolve;
       path.forEach((targetNodeId, i) => {
         tv.hopQueue.push({
           targetNodeId,
           stepIdx: i,
-          duration: 0.17,
-          arcHeight: 0.85,
+          duration: 0.26,
+          arcHeight: 0.48,
           isFly: false
         });
       });
     });
+  }
+
+  playGoToJail(playerId, fromNodeId, jailNodeId = 'nha_tu_con_dao', speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv) return Promise.resolve();
+
+    this.soundFx.playAlert();
+    this._shakeTime = 0.16;
+    const fromVis = fromNodeId ? this.nodeVisuals.get(fromNodeId) : null;
+    if (fromVis) {
+      this._spawnRipple(new THREE.Vector3(fromVis.node.coords.x, 2.5, fromVis.node.coords.z), 0xef4444);
+    }
+    this.followTargetPos.copy(tv.mesh.position);
+    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
+      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
+      this._actionHoldUntil = performance.now() + 950 / speedMult;
+    }
+
+    return new Promise((resolve) => {
+      tv.hopQueue.length = 0;
+      tv.activeHop = null;
+      tv.walkPaused = false;
+      tv.inJail = true;
+      tv.onStepLand = null;
+      tv.onWalkDone = resolve;
+      tv.hopQueue.push({
+        targetNodeId: jailNodeId,
+        stepIdx: 0,
+        duration: 0.72,
+        arcHeight: 4.5,
+        isFly: true
+      });
+    });
+  }
+
+  playBankruptFx(playerId) {
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    if (!tv) return;
+    const pos = tv.mesh.position.clone();
+    this.soundFx.playAlert();
+    this._shakeTime = 0.22;
+    this._spawnRipple(pos, 0xef4444);
+    this.particlePool.spawnDust(pos, 18, 0xef4444);
+    tv.hopQueue.length = 0;
+    tv.activeHop = null;
+    tv.walkPaused = false;
+    tv.mesh.visible = false;
+    tv.shadow.visible = false;
   }
 
   playAirportFlight(playerId, fromNodeId, toNodeId, speedMult = 1.0) {
@@ -2535,6 +2701,282 @@ export class MonopolyLivingScene {
     };
   }
 
+  _getPlaymatMoneyTexture(denom) {
+    if (this._playmatMoneyTexCache.has(denom)) {
+      return this._playmatMoneyTexCache.get(denom);
+    }
+    const loader = new THREE.TextureLoader();
+    const tex = loader.load(`./assets/money_temp/money_${denom}.webp?v=47`);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    this._playmatMoneyTexCache.set(denom, tex);
+    return tex;
+  }
+
+  _getPlaymatDeedTexture(node, level = 0, mortgaged = false) {
+    const key = `${node.id}:${level}:${mortgaged ? 1 : 0}`;
+    if (this._playmatCardTexCache.has(key)) {
+      return this._playmatCardTexCache.get(key);
+    }
+    const accent = node.color || TYPE_ACCENT[node.type] || '#334155';
+    const tex = makeCanvasTexture(192, 268, (ctx, w, h) => {
+      ctx.fillStyle = mortgaged ? '#D6CFC2' : '#FAF1DE';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 0, w, 54);
+      ctx.strokeStyle = '#7A4E24';
+      ctx.lineWidth = 6;
+      drawRoundedRect(ctx, 5, 5, w - 10, h - 10, 10);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFDF5';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 18px ${FONT_STACK}`;
+      const badge = mortgaged ? 'CẦM CỐ' : level > 0 ? `S${level}` : node.type === 'airport' ? 'SÂN BAY' : node.type === 'extreme_point' ? 'ĐỊA CỰC' : 'ĐẤT';
+      ctx.fillText(badge, w * 0.5, 28);
+
+      ctx.fillStyle = '#1E140B';
+      const title = shortTileName(node.name);
+      const lines = wrapTextLines(ctx, title, w - 26).slice(0, 2);
+      ctx.font = `800 ${lines.length > 1 ? 22 : 26}px ${FONT_STACK}`;
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, w * 0.5, (lines.length === 1 ? 124 : 108 + idx * 30));
+      });
+
+      const price = node.basePrice || node.price || 0;
+      if (price > 0) {
+        drawRoundedRect(ctx, 28, h - 64, w - 56, 38, 8);
+        ctx.fillStyle = mortgaged ? '#78716C' : '#23150A';
+        ctx.fill();
+        ctx.fillStyle = '#FACC15';
+        ctx.font = `800 20px ${FONT_STACK}`;
+        ctx.fillText(`${price}k`, w * 0.5, h - 45);
+      }
+    });
+    this._playmatCardTexCache.set(key, tex);
+    return tex;
+  }
+
+  _getPlaymatHeldTexture(label = 'THẺ GIỮ TAY', tone = '#0369A1') {
+    const key = `held:${label}:${tone}`;
+    if (this._playmatCardTexCache.has(key)) {
+      return this._playmatCardTexCache.get(key);
+    }
+    const tex = makeCanvasTexture(192, 268, (ctx, w, h) => {
+      ctx.fillStyle = tone;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 8;
+      drawRoundedRect(ctx, 8, 8, w - 16, h - 16, 12);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFDF5';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const lines = wrapTextLines(ctx, label, w - 34).slice(0, 3);
+      ctx.font = `800 22px ${FONT_STACK}`;
+      lines.forEach((ln, idx) => {
+        ctx.fillText(ln, w * 0.5, h * 0.5 + (idx - (lines.length - 1) * 0.5) * 30);
+      });
+    });
+    this._playmatCardTexCache.set(key, tex);
+    return tex;
+  }
+
+  _clearPlaymatProps() {
+    while (this._playmatGroup.children.length > 0) {
+      const child = this._playmatGroup.children[0];
+      this._playmatGroup.remove(child);
+      child.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.geometry?.dispose();
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach((m) => m?.dispose());
+          } else {
+            obj.material?.dispose();
+          }
+        }
+      });
+    }
+    this._playmatInteractiveTargets = [];
+    this._playmatPulseAnims = [];
+  }
+
+  syncPlaymatProps(statePatch) {
+    if (!statePatch || !Array.isArray(statePatch.players)) return;
+    const players = statePatch.players;
+    const ownership = statePatch.ownership || {};
+    const sig = JSON.stringify({
+      p: players.map((p) => [p.id, Math.round(p.money ?? p.cash ?? 0), p.bankrupt ? 1 : 0, (p.cards || p.heldCards || []).length]),
+      o: Object.entries(ownership).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => [k, v?.o || '', v?.s || 0, v?.m ? 1 : 0])
+    });
+    if (sig === this._playmatStateSignature) return;
+    this._playmatStateSignature = sig;
+
+    this._clearPlaymatProps();
+
+    const seatSpecs = [
+      { x: 0.0, z: 34.4, rotY: 0.0 },
+      { x: -34.4, z: 0.0, rotY: -Math.PI / 2 },
+      { x: 0.0, z: -34.4, rotY: Math.PI },
+      { x: 34.4, z: 0.0, rotY: Math.PI / 2 }
+    ];
+    const feltTopY = 0.242;
+    const woodEdgeColor = 0xe7d6b8;
+
+    const decomposeCash = (cash) => {
+      let rem = Math.max(0, Math.floor((Number(cash) || 0) / 10) * 10);
+      const counts = { 500: 0, 100: 0, 50: 0, 20: 0, 10: 0 };
+      if (rem <= 0) return counts;
+      for (const [d, targetN] of [[10, 4], [20, 3], [50, 2], [100, 3]]) {
+        for (let i = 0; i < targetN; i++) {
+          if (rem >= d * 2) {
+            counts[d] += 1;
+            rem -= d;
+          }
+        }
+      }
+      for (const d of [500, 100, 50, 20, 10]) {
+        const n = Math.floor(rem / d);
+        counts[d] += n;
+        rem -= n * d;
+      }
+      return counts;
+    };
+
+    const moneySlots = [
+      { denom: 500, u: -2.2, d: -1.65 },
+      { denom: 100, u: 1.4, d: -1.65 },
+      { denom: 50, u: 5.0, d: -1.65 },
+      { denom: 20, u: -0.4, d: 1.75 },
+      { denom: 10, u: 3.4, d: 1.75 }
+    ];
+
+    players.slice(0, 4).forEach((p, idx) => {
+      if (p.bankrupt) return;
+      const spec = seatSpecs[idx % 4];
+      const matRoot = new THREE.Group();
+      matRoot.position.set(spec.x, feltTopY, spec.z);
+      matRoot.rotation.y = spec.rotY;
+      this._playmatGroup.add(matRoot);
+
+      const edgeMat = new THREE.MeshStandardMaterial({ color: woodEdgeColor, roughness: 0.58 });
+
+      // 1. Khay Trái (lu ∈ [-15.9 .. -4.9]): Sổ Bất Động Sản bằng thẻ gỗ 3D tương tác
+      const ownedList = Object.entries(ownership)
+        .filter(([, own]) => own && own.o === p.id)
+        .map(([nodeId, own]) => ({ node: this.nodeVisuals.get(nodeId)?.node, nodeId, own }))
+        .filter((item) => item.node);
+
+      const cols = ownedList.length > 10 ? 6 : 5;
+      const rows = Math.max(1, Math.ceil(ownedList.length / cols));
+      const colStep = cols >= 6 ? 1.62 : 1.92;
+      const rowStep = rows >= 3 ? 2.15 : 2.75;
+      const cardW = cols >= 6 ? 1.42 : 1.65;
+      const cardD = rows >= 3 ? 1.95 : 2.32;
+
+      ownedList.slice(0, 18).forEach((item, ci) => {
+        const col = ci % cols;
+        const row = Math.floor(ci / cols);
+        const lu = -14.8 + col * colStep;
+        const ld = (row - (rows - 1) * 0.5) * rowStep;
+        const cardH = 0.05;
+        const faceTex = this._getPlaymatDeedTexture(item.node, item.own.s, item.own.m);
+        const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.45 });
+        const cardMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(cardW, cardH, cardD),
+          [edgeMat.clone(), edgeMat.clone(), faceMat, edgeMat.clone(), edgeMat.clone(), edgeMat.clone()]
+        );
+        const baseY = cardH * 0.5;
+        cardMesh.position.set(lu, baseY, ld);
+        cardMesh.rotation.y = ((ci % 3) - 1) * 0.025;
+        cardMesh.castShadow = true;
+        cardMesh.receiveShadow = true;
+        cardMesh.userData = {
+          playmatAction: 'card',
+          nodeId: item.nodeId,
+          playerId: p.id,
+          baseY
+        };
+        matRoot.add(cardMesh);
+        this._playmatInteractiveTargets.push(cardMesh);
+      });
+
+      // 2. Khay Giữa (lu ∈ [-3.9 .. +6.7]): 5 cọc Thẻ Tiền Gỗ tạm (.webp 512x256)
+      const pMoney = p.money ?? p.cash ?? 0;
+      const stacks = decomposeCash(pMoney);
+      for (const slot of moneySlots) {
+        const count = stacks[slot.denom] || 0;
+        if (count <= 0) continue;
+        const visLayers = Math.min(12, Math.max(1, count));
+        const stackH = 0.045 + visLayers * 0.032;
+        const mTex = this._getPlaymatMoneyTexture(slot.denom);
+        const topMat = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.44 });
+        const stackMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(2.95, stackH, 1.48),
+          [edgeMat.clone(), edgeMat.clone(), topMat, edgeMat.clone(), edgeMat.clone(), edgeMat.clone()]
+        );
+        const baseY = stackH * 0.5;
+        stackMesh.position.set(slot.u, baseY, slot.d);
+        stackMesh.castShadow = true;
+        stackMesh.receiveShadow = true;
+        stackMesh.userData = {
+          playmatAction: 'money',
+          denom: slot.denom,
+          count,
+          cash: pMoney,
+          playerId: p.id,
+          baseY
+        };
+        matRoot.add(stackMesh);
+        this._playmatInteractiveTargets.push(stackMesh);
+      }
+
+      // 3. Khay Phải (lu ∈ [+7.8 .. +15.8]): Thẻ Giữ Tay (7 thẻ đặc biệt từ journey_cards.json)
+      const HELD_CARD_VISUALS = {
+        get_out_of_jail_free: { label: 'LỆNH ĐẶC XÁ', tone: '#B45309' },
+        choose_destination: { label: 'CHỌN ĐÍCH ĐẾN', tone: '#0369A1' },
+        remote_upgrade_stage2: { label: 'NÂNG TỪ XA S2', tone: '#15803D' },
+        toll_shield_half: { label: 'GIẢM 50% PHÍ', tone: '#0E7490' },
+        free_flight_voucher: { label: 'VÉ BAY 0 ĐỒNG', tone: '#1D4ED8' },
+        build_discount_50: { label: 'GIẢM 50% XÂY', tone: '#7C3AED' },
+        tax_amnesty_shield: { label: 'MIỄN THUẾ', tone: '#0F766E' }
+      };
+      const rawCards = p.cards || p.heldCards || [];
+      const heldItems = rawCards.map((cid) => {
+        if (cid && typeof cid === 'object') return { label: cid.title || 'THẺ GIỮ TAY', tone: '#0369A1' };
+        return HELD_CARD_VISUALS[cid] || { label: String(cid || 'THẺ GIỮ TAY').toUpperCase(), tone: '#0369A1' };
+      });
+      heldItems.slice(0, 6).forEach((hc, hi) => {
+        const col = hi % 3;
+        const row = Math.floor(hi / 3);
+        const lu = 9.0 + col * 2.25;
+        const ld = heldItems.length > 3 ? (row === 0 ? -1.4 : 1.4) : 0;
+        const hCard = 0.06;
+        const hMat = new THREE.MeshStandardMaterial({
+          map: this._getPlaymatHeldTexture(hc.label, hc.tone),
+          roughness: 0.4
+        });
+        const heldMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(1.75, hCard, 2.45),
+          [edgeMat.clone(), edgeMat.clone(), hMat, edgeMat.clone(), edgeMat.clone(), edgeMat.clone()]
+        );
+        const baseY = hCard * 0.5;
+        heldMesh.position.set(lu, baseY, ld);
+        heldMesh.castShadow = true;
+        heldMesh.userData = {
+          playmatAction: 'held',
+          playerId: p.id,
+          label: hc.label,
+          baseY
+        };
+        matRoot.add(heldMesh);
+        this._playmatInteractiveTargets.push(heldMesh);
+      });
+
+      edgeMat.dispose();
+    });
+  }
+
   _createPlayerTokenMesh(idx) {
     if (this.tokenTemplates[idx]) {
       const clone = this.tokenTemplates[idx].clone(true);
@@ -2633,6 +3075,30 @@ export class MonopolyLivingScene {
       this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       this.raycaster.setFromCamera(this.pointer, this.camera);
 
+      // Ưu tiên kiểm tra click prop tương tác trên 4 Playmat trước
+      if (this._playmatInteractiveTargets?.length > 0) {
+        const pmHits = this.raycaster.intersectObjects(this._playmatInteractiveTargets, false);
+        if (pmHits.length > 0) {
+          const hitMesh = pmHits[0].object;
+          const ud = hitMesh.userData || {};
+          this.soundFx.playWoodTap?.();
+          this._playmatPulseAnims.push({ mesh: hitMesh, baseY: ud.baseY ?? hitMesh.position.y, t: 0, duration: 0.42 });
+          if (ud.playmatAction === 'card' && ud.nodeId) {
+            this.setInspectedNode(ud.nodeId);
+            this.callbacks.onPlaymatCardClick?.(ud.nodeId, ud.playerId);
+            return;
+          }
+          if (ud.playmatAction === 'money') {
+            this.callbacks.onPlaymatMoneyClick?.(ud.playerId, ud.denom, ud.count);
+            return;
+          }
+          if (ud.playmatAction === 'held') {
+            this.callbacks.onPlaymatHeldClick?.(ud.playerId, ud.label);
+            return;
+          }
+        }
+      }
+
       // Cho phép chạm chọn cả 56 ô vòng ngoài VÀ 34 mảnh tỉnh trên Sa bàn giữa bàn
       const targets = Array.from(this.nodeVisuals.values()).map((v) => v.group);
       if (this.provinceGroup) targets.push(this.provinceGroup);
@@ -2665,39 +3131,62 @@ export class MonopolyLivingScene {
 
   _updateVietnamDiorama(dt, elapsed) {
     const lerpf = dampFactor(6.0, dt);
-    const tmpUnowned = new THREE.Color(0xd9ceb8);
+    const tmpUnowned = new THREE.Color(0xffffff);
     const tmpOwned = new THREE.Color();
+    const tmpTint = new THREE.Color();
 
     for (const d of this.provinceDiorama.values()) {
+      const targetLiftT = d.owned ? 1 : 0;
+      d.liftT = THREE.MathUtils.lerp(d.liftT || 0, targetLiftT, lerpf);
+      const k = 1 + 0.25 * d.liftT;
+
       const bob = d.owned ? Math.sin(elapsed * 2.1 + d.phase) * 0.085 : 0;
       const desiredY = d.targetY + bob + (d.isHoveredOrSelected && !d.owned ? 0.14 : 0);
       d.currentY = THREE.MathUtils.lerp(d.currentY, desiredY, lerpf);
-      d.mesh.position.y = d.currentY;
+
+      const curX = THREE.MathUtils.lerp(d.baseX, d.liftX, d.liftT);
+      const curZ = THREE.MathUtils.lerp(d.baseZ, d.liftZ, d.liftT);
+      d.mesh.position.set(curX, d.currentY, curZ);
+      d.mesh.scale.setScalar(k);
+
+      d.shadowPlane.position.x = curX;
+      d.shadowPlane.position.z = curZ;
+      d.haloPlane.position.x = curX;
+      d.haloPlane.position.z = curZ;
+
+      if (d.owned || d.liftT > 0.01) {
+        const liftRatio = Math.min(1, Math.max(0, (d.currentY - d.restY) / 1.85));
+        d.shadowPlane.visible = true;
+        d.shadowMat.opacity = 0.55 * liftRatio;
+        d.shadowPlane.scale.setScalar(k * (0.95 + liftRatio * 0.25));
+        d.haloPlane.visible = d.owned;
+        d.haloMat.opacity = d.owned ? (0.36 + 0.14 * Math.sin(elapsed * 3.0 + d.phase)) * liftRatio : 0;
+        d.haloPlane.scale.setScalar(k);
+      } else {
+        d.shadowPlane.visible = false;
+        d.haloPlane.visible = false;
+      }
 
       if (d.owned) {
-        const tilt = 0.016;
+        const tilt = 0.014;
         d.mesh.rotation.x = Math.sin(elapsed * 1.4 + d.phase) * tilt;
         d.mesh.rotation.z = Math.cos(elapsed * 1.2 + d.phase) * tilt;
         const hex = this.playerHex[Math.max(0, d.ownerIdx) % this.playerHex.length];
-        tmpOwned.setHex(hex);
+        tmpTint.setHex(hex);
+        tmpOwned.setHex(0xffffff).lerp(tmpTint, 0.55);
         d.mat.color.lerp(tmpOwned, lerpf);
         d.mat.emissive.setHex(hex);
-        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.42 : d.stage >= 3 ? 0.24 : 0.14;
+        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.36 : d.stage >= 3 ? 0.22 : 0.14;
         d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0xffffff : 0xfff3c4);
         d.edgeMat.opacity = 0.95;
-
-        const liftRatio = Math.min(1, Math.max(0, (d.currentY - d.restY) / 1.35));
-        d.shadowMat.opacity = 0.55 * liftRatio;
-        d.shadowPlane.scale.setScalar(0.95 + liftRatio * 0.25);
-        d.haloMat.opacity = (0.36 + 0.14 * Math.sin(elapsed * 3.0 + d.phase)) * liftRatio;
       } else {
         d.mesh.rotation.x = THREE.MathUtils.lerp(d.mesh.rotation.x, 0, lerpf);
         d.mesh.rotation.z = THREE.MathUtils.lerp(d.mesh.rotation.z, 0, lerpf);
         d.mat.color.lerp(tmpUnowned, lerpf);
         d.mat.emissive.setHex(d.isHoveredOrSelected ? 0xf5b82e : 0x000000);
-        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.25 : 0;
-        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0x38bdf8 : 0x6b4c2a);
-        d.edgeMat.opacity = d.isHoveredOrSelected ? 1.0 : 0.68;
+        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.22 : 0;
+        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0x38bdf8 : 0xfff0c2);
+        d.edgeMat.opacity = d.isHoveredOrSelected ? 1.0 : 0.45;
       }
     }
   }
@@ -2741,11 +3230,22 @@ export class MonopolyLivingScene {
     this.diceRig.update(dt);
     this.particlePool.update(dt);
 
+    for (let i = this._playmatPulseAnims.length - 1; i >= 0; i--) {
+      const pm = this._playmatPulseAnims[i];
+      pm.t += dt;
+      const p = Math.min(1, pm.t / pm.duration);
+      pm.mesh.position.y = pm.baseY + Math.sin(p * Math.PI) * 0.42;
+      if (p >= 1) {
+        pm.mesh.position.y = pm.baseY;
+        this._playmatPulseAnims.splice(i, 1);
+      }
+    }
+
     // 3. Quân cờ nhảy từng ô
     let anyTokenMoving = false;
     let movingPlayerId = null;
     for (const [pid, tv] of this.tokenVisuals.entries()) {
-      if (!tv.activeHop && tv.hopQueue.length > 0) {
+      if (!tv.activeHop && !tv.walkPaused && tv.hopQueue.length > 0) {
         const next = tv.hopQueue.shift();
         const fromPos = tv.mesh.position.clone();
         const toPos = this._getTokenWorldPos(next.targetNodeId, tv.idx, {
@@ -2793,8 +3293,22 @@ export class MonopolyLivingScene {
           const stepIdx = hop.stepIdx;
           tv.activeHop = null;
 
-          if (stepCb) stepCb(stepNode, stepIdx);
-          if (tv.hopQueue.length === 0 && tv.onWalkDone) {
+          if (stepCb) {
+            const maybePromise = stepCb(stepNode, stepIdx);
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              tv.walkPaused = true;
+              maybePromise.finally(() => {
+                tv.walkPaused = false;
+                if (tv.hopQueue.length === 0 && !tv.activeHop && tv.onWalkDone) {
+                  const doneCb = tv.onWalkDone;
+                  tv.onWalkDone = null;
+                  tv.onStepLand = null;
+                  doneCb();
+                }
+              });
+            }
+          }
+          if (!tv.walkPaused && tv.hopQueue.length === 0 && tv.onWalkDone) {
             const doneCb = tv.onWalkDone;
             tv.onWalkDone = null;
             tv.onStepLand = null;
@@ -2819,8 +3333,55 @@ export class MonopolyLivingScene {
       }
     }
 
-    // 5. Camera 4 Chế Độ: Từ Trên Xuống / Toàn Cảnh / POV Sau Vai Nhân Vật / Điện Ảnh Bám Sát
-    if (this._desiredStaticCam) {
+    // 5. Camera Tự Zoom Vòng Quay + 4 Chế Độ: Đỉnh / Chéo / POV / Theo dõi
+    const wantDrumZoom =
+      this.autoZoomDrum &&
+      this.drumRig.isSpinning() &&
+      now > this._userCameraHoldUntil &&
+      this._shouldFollowPlayer(this._rollingPlayerId);
+
+    if (wantDrumZoom) {
+      if (!this._wasDrumZooming) {
+        if (['overview', 'topdown'].includes(this.cameraMode)) {
+          this._savedCamBeforeDrum = {
+            pos: (this._desiredStaticCam ? this._staticCamPos : this.camera.position).clone(),
+            target: (this._desiredStaticCam ? this._staticCamTarget : this.controls.target).clone()
+          };
+        } else {
+          this._savedCamBeforeDrum = null;
+        }
+        this._wasDrumZooming = true;
+        this._drumZoomReturnAt = 0;
+        this._desiredStaticCam = false;
+      }
+      const fDrum = dampFactor(5.4, dt);
+      this.controls.target.lerp(this._drumCamTarget, fDrum);
+      this.camera.position.lerp(this._drumCamPos, fDrum);
+    } else if (this._wasDrumZooming) {
+      if (this._drumZoomReturnAt === 0) {
+        this._drumZoomReturnAt = now + 250;
+      }
+      if (now < this._drumZoomReturnAt && ['overview', 'topdown'].includes(this.cameraMode)) {
+        const fDrumHold = dampFactor(5.0, dt);
+        this.controls.target.lerp(this._drumCamTarget, fDrumHold);
+        this.camera.position.lerp(this._drumCamPos, fDrumHold);
+      } else {
+        this._wasDrumZooming = false;
+        this._drumZoomReturnAt = 0;
+        if (
+          this._savedCamBeforeDrum &&
+          ['overview', 'topdown'].includes(this.cameraMode) &&
+          now > this._userCameraHoldUntil
+        ) {
+          this._staticCamPos.copy(this._savedCamBeforeDrum.pos);
+          this._staticCamTarget.copy(this._savedCamBeforeDrum.target);
+          this._desiredStaticCam = true;
+        }
+        this._savedCamBeforeDrum = null;
+      }
+    }
+
+    if (!wantDrumZoom && this._desiredStaticCam) {
       const f = dampFactor(5.2, dt);
       this.controls.target.lerp(this._staticCamTarget, f);
       this.camera.position.lerp(this._staticCamPos, f);
@@ -2840,20 +3401,9 @@ export class MonopolyLivingScene {
         this._desiredCam.y = planePos.y + 2.4;
         this.camera.position.lerp(this._desiredCam, dampFactor(4.5, dt));
       } else if (this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) {
-        if (focusTv) {
-          const tPos = focusTv.mesh.position;
-          const toDrum = new THREE.Vector3(DRUM_CENTER.x - tPos.x, 0, DRUM_CENTER.z - tPos.z);
-          if (toDrum.lengthSq() < 0.04) toDrum.set(0, 0, 1);
-          else toDrum.normalize();
-          this.controls.target.lerp(this._drumCamTarget, dampFactor(5.0, dt));
-          this._desiredCam.copy(tPos).addScaledVector(toDrum, -3.6);
-          this._desiredCam.y = Math.max(5.8, tPos.y + 3.8);
-          this.camera.position.lerp(this._desiredCam, dampFactor(4.6, dt));
-        } else {
-          const fDrum = dampFactor(5.0, dt);
-          this.controls.target.lerp(this._drumCamTarget, fDrum);
-          this.camera.position.lerp(this._drumCamPos, fDrum);
-        }
+        const fDrum = dampFactor(5.2, dt);
+        this.controls.target.lerp(this._drumCamTarget, fDrum);
+        this.camera.position.lerp(this._drumCamPos, fDrum);
       } else if (focusTv) {
         const tokenPos = focusTv.mesh.position;
         let stepDir;
@@ -2918,6 +3468,18 @@ export class MonopolyLivingScene {
           this._provinceFocusTarget.z + 13.5
         );
         this.camera.position.lerp(this._desiredCam, fProv);
+      } else if (now < (this._smoothFocusUntil || 0)) {
+        const fTarget = dampFactor(4.8, dt);
+        const outDir = new THREE.Vector3(this.followTargetPos.x, 0, this.followTargetPos.z);
+        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+        else outDir.normalize();
+        this.controls.target.lerp(this.followTargetPos, fTarget);
+        this._desiredCam.set(
+          this.followTargetPos.x + outDir.x * 11.2,
+          Math.max(12.2, this.followTargetPos.y + 11.2),
+          this.followTargetPos.z + outDir.z * 11.2 + 4.2
+        );
+        this.camera.position.lerp(this._desiredCam, fTarget);
       } else if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
         const pinPos = this.tokenVisuals.get(this.pinnedPlayerId).mesh.position;
         const outDir = new THREE.Vector3(pinPos.x, 0, pinPos.z);
@@ -2956,5 +3518,21 @@ export class MonopolyLivingScene {
       this.renderer.autoClear = prevAutoClear;
     }
     this.labelRenderer.render(this.scene, this.camera);
+
+    // Kẹp vị trí nhãn CSS2D đang hiển thị không để tràn vào HUD trên (<54px) hoặc #action-bar dưới (> h-130px)
+    const viewH = this.container.clientHeight || window.innerHeight;
+    const minTop = 54;
+    const maxBottom = Math.max(minTop + 40, viewH - 130);
+    for (const vis of this.nodeVisuals.values()) {
+      const div = vis.labelDiv;
+      if (!div || div.style.visibility === 'hidden') continue;
+      div.style.marginTop = '0px';
+      const rect = div.getBoundingClientRect();
+      if (rect.top < minTop) {
+        div.style.marginTop = `${Math.round(minTop - rect.top)}px`;
+      } else if (rect.bottom > maxBottom) {
+        div.style.marginTop = `${Math.round(maxBottom - rect.bottom)}px`;
+      }
+    }
   }
 }
