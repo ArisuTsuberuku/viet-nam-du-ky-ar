@@ -1696,3 +1696,9 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.btn.is-pending {
+  opacity: 0.7;
+  pointer-events: none;
+  transform: scale(0.98);
+}

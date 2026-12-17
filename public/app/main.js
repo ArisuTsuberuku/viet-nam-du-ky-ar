@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=53';
+import { MonopolyLivingScene } from './scene3d.js?v=54';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -154,6 +154,7 @@ const state = {
   cardShuffleReady: false,
   cardShuffleTimer: null,
   quickPlayBusy: false,
+  actionInFlight: false,
   inspectedNodeId: 'go_khoi_hanh',
   deedModalNodeId: null,
   deedModalManual: false,
@@ -1574,8 +1575,11 @@ function renderLandingDeedModal(p) {
   }
   els.deedModalActions.innerHTML = actions;
 
-  document.getElementById('btn-deed-pay')?.addEventListener('click', () => sendAction('turn:pay_fee'));
+  document.getElementById('btn-deed-pay')?.addEventListener('click', (e) => {
+    sendAction('turn:pay_fee', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
+  });
   document.getElementById('btn-deed-manage')?.addEventListener('click', () => {
+    scene3d?.soundFx?.playWoodTap?.();
     state.deedModalManual = false;
     els.landingDeedModal.classList.add('hidden');
     state.drawerPlayerId = state.playerId;
@@ -1583,23 +1587,20 @@ function renderLandingDeedModal(p) {
     renderLeftAssetDrawer(p);
   });
   document.getElementById('btn-deed-bankrupt')?.addEventListener('click', () => {
+    scene3d?.soundFx?.playWoodTap?.();
     els.confirmBankruptModal?.classList.remove('hidden');
   });
-  document.getElementById('btn-deed-buy')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:buy');
+  document.getElementById('btn-deed-buy')?.addEventListener('click', (e) => {
+    sendAction('turn:buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-auc')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:decline_buy');
+  document.getElementById('btn-deed-auc')?.addEventListener('click', (e) => {
+    sendAction('turn:decline_buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-upg')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:upgrade');
+  document.getElementById('btn-deed-upg')?.addEventListener('click', (e) => {
+    sendAction('turn:upgrade', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-pass')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:end');
+  document.getElementById('btn-deed-pass')?.addEventListener('click', (e) => {
+    sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
 
   els.landingDeedModal.classList.remove('hidden');
@@ -1670,12 +1671,14 @@ function renderAuctionModal(p, allowWhileBusy = false) {
         .join('') + `<button id="btn-auc-pass" class="btn btn-ghost">✖️ Bỏ Lượt</button>`;
 
     els.auctionActions.querySelectorAll('[data-auc-bid]').forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
         scene3d?.soundFx?.playGavel?.();
-        sendAction('auction:bid', { amount: Number(btn.dataset.aucBid) });
+        sendAction('auction:bid', { amount: Number(btn.dataset.aucBid) }, { triggerBtn: e.currentTarget });
       };
     });
-    document.getElementById('btn-auc-pass')?.addEventListener('click', () => sendAction('auction:pass'));
+    document.getElementById('btn-auc-pass')?.addEventListener('click', (e) => {
+      sendAction('auction:pass', {}, { triggerBtn: e.currentTarget });
+    });
   } else {
     els.auctionActions.innerHTML = `<span class="turn-banner">⏳ Vui lòng chờ lượt trả giá của ${curBidder?.name || 'đối thủ'}...</span>`;
   }
@@ -1853,8 +1856,8 @@ function renderActionBar() {
       els.actionBar.innerHTML = `
         <button id="act-bid" class="btn btn-emerald">🔨 Trả giá ${fmtMoney(nextBid)}</button>
         <button id="act-pass-bid" class="btn btn-ghost">✖️ Bỏ Đấu Giá</button>`;
-      document.getElementById('act-bid').onclick = () => sendAction('auction:bid', { amount: nextBid });
-      document.getElementById('act-pass-bid').onclick = () => sendAction('auction:pass');
+      document.getElementById('act-bid').onclick = (e) => sendAction('auction:bid', { amount: nextBid }, { triggerBtn: e.currentTarget });
+      document.getElementById('act-pass-bid').onclick = (e) => sendAction('auction:pass', {}, { triggerBtn: e.currentTarget });
     } else {
       const bidderName = p.players.find((pl) => pl.id === curBidderId)?.name || '...';
       els.actionBar.innerHTML = `<span class="turn-banner">🔨 Đợi ${bidderName} trả giá...</span>`;
@@ -1984,49 +1987,81 @@ function renderActionBar() {
 
   const byId = (id) => document.getElementById(id);
   byId('act-open-deck')?.addEventListener('click', () => handlePickCardSlot(Math.floor(Math.random() * 5)));
-  byId('act-pay-fee')?.addEventListener('click', () => sendAction('turn:pay_fee'));
+  byId('act-pay-fee')?.addEventListener('click', (e) => sendAction('turn:pay_fee', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
   byId('act-open-bill')?.addEventListener('click', () => renderLandingDeedModal(p));
   byId('act-inspect-cur')?.addEventListener('click', () => openDeedModalForNode(me.nodeId));
-  byId('act-roll')?.addEventListener('click', () => sendAction('turn:roll'));
-  byId('act-bail')?.addEventListener('click', () => sendAction('jail:pay_bail'));
-  byId('act-jail-card')?.addEventListener('click', () => sendAction('jail:use_card'));
-  byId('act-buy')?.addEventListener('click', () => sendAction('turn:buy'));
-  byId('act-decline-buy')?.addEventListener('click', () => sendAction('turn:decline_buy'));
-  byId('act-upgrade')?.addEventListener('click', () => sendAction('turn:upgrade'));
-  byId('act-takeover')?.addEventListener('click', () => sendAction('turn:takeover'));
+  byId('act-roll')?.addEventListener('click', (e) => sendAction('turn:roll', {}, { triggerBtn: e.currentTarget }));
+  byId('act-bail')?.addEventListener('click', (e) => sendAction('jail:pay_bail', {}, { triggerBtn: e.currentTarget }));
+  byId('act-jail-card')?.addEventListener('click', (e) => sendAction('jail:use_card', {}, { triggerBtn: e.currentTarget }));
+  byId('act-buy')?.addEventListener('click', (e) => sendAction('turn:buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-decline-buy')?.addEventListener('click', (e) => sendAction('turn:decline_buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-upgrade')?.addEventListener('click', (e) => sendAction('turn:upgrade', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-takeover')?.addEventListener('click', (e) => sendAction('turn:takeover', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
   if (byId('act-sell-lm')) {
     const n = state.boardGraph.nodes.find((nd) => p.ownership?.[nd.id]?.o === me.id && nd.type === 'province' && p.ownership[nd.id].s > 0);
-    if (n) byId('act-sell-lm').onclick = () => sendAction('property:sell_landmark', { nodeId: n.id });
+    if (n) byId('act-sell-lm').onclick = (e) => sendAction('property:sell_landmark', { nodeId: n.id }, { triggerBtn: e.currentTarget });
   }
   if (byId('act-mortgage')) {
     const n = state.boardGraph.nodes.find((nd) => p.ownership?.[nd.id]?.o === me.id && (nd.type !== 'province' || p.ownership[nd.id].s === 0) && !p.ownership[nd.id].m);
-    if (n) byId('act-mortgage').onclick = () => sendAction('property:mortgage', { nodeId: n.id });
+    if (n) byId('act-mortgage').onclick = (e) => sendAction('property:mortgage', { nodeId: n.id }, { triggerBtn: e.currentTarget });
   }
   byId('act-bankrupt')?.addEventListener('click', () => els.confirmBankruptModal?.classList.remove('hidden'));
-  byId('act-end')?.addEventListener('click', () => sendAction('turn:end'));
+  byId('act-end')?.addEventListener('click', (e) => sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
 
   els.actionBar.querySelectorAll('[data-branch]').forEach((btn) => {
     btn.onclick = () => handleChooseBranch(btn.dataset.branch);
   });
   els.actionBar.querySelectorAll('[data-fly]').forEach((btn) => {
-    btn.onclick = () => sendAction('turn:fly', { targetAirportId: btn.dataset.fly });
+    btn.onclick = (e) => sendAction('turn:fly', { targetAirportId: btn.dataset.fly }, { triggerBtn: e.currentTarget });
   });
   els.actionBar.querySelectorAll('[data-remote]').forEach((btn) => {
-    btn.onclick = () => sendAction('turn:remote_upgrade', { nodeId: btn.dataset.remote });
+    btn.onclick = (e) => sendAction('turn:remote_upgrade', { nodeId: btn.dataset.remote }, { triggerBtn: e.currentTarget });
   });
 }
 
-async function sendAction(event, payload = {}) {
+async function sendAction(event, payload = {}, opts = {}) {
+  if (state.actionInFlight) return { ok: false, ignored: true };
   scene3d?.soundFx?.unlock();
+  scene3d?.soundFx?.playWoodTap?.();
+  if (opts.closeDeedModal) {
+    state.deedModalManual = false;
+    els.landingDeedModal?.classList.add('hidden');
+  }
+
+  const pendingBtns = [];
+  if (!isLocalMode) {
+    state.actionInFlight = true;
+    const candidates = new Set();
+    if (opts.triggerBtn) candidates.add(opts.triggerBtn);
+    els.actionBar?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    els.auctionActions?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    els.deedModalActions?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    for (const b of candidates) {
+      b.disabled = true;
+      b.classList.add('is-pending');
+      pendingBtns.push(b);
+    }
+  }
+
   try {
     const res = await netClient.emit(event, payload);
     if (res && res.ok === false) {
       showToast(res.error || 'Thao tác không hợp lệ.');
+      if (opts.closeDeedModal) renderAll();
     }
     return res;
   } catch (err) {
     showToast(err.message || 'Lỗi kết nối máy chủ.');
+    if (opts.closeDeedModal) renderAll();
     return { ok: false, error: err.message };
+  } finally {
+    state.actionInFlight = false;
+    for (const b of pendingBtns) {
+      if (b.isConnected) {
+        b.disabled = false;
+        b.classList.remove('is-pending');
+      }
+    }
   }
 }
 
@@ -2050,9 +2085,22 @@ if (els.btnQuickPlay) {
   els.btnQuickPlay.onclick = async () => {
     if (state.quickPlayBusy) return;
     state.quickPlayBusy = true;
+    const origText = els.btnQuickPlay.textContent;
     els.btnQuickPlay.disabled = true;
+    els.btnQuickPlay.classList.add('is-pending');
+    els.btnQuickPlay.textContent = '⏳ Đang vào bàn cục bộ...';
     scene3d?.soundFx?.unlock();
+    scene3d?.soundFx?.playWoodTap?.();
     try {
+      // Chơi Ngay (1 Người + 3 Bot AI) luôn chạy cục bộ ngay trên trình duyệt để đạt 0ms độ trễ
+      if (!(netClient instanceof LocalMonopolyClient)) {
+        netClient?.clearSession?.();
+        netClient?.close?.();
+        netClient = new LocalMonopolyClient();
+        bindNetClientEvents(netClient);
+        await netClient.connect();
+        setConnectionModeUi('local');
+      }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
       const cRes = await netClient.emit('room:create', { name });
       if (!cRes?.ok) {
@@ -2072,30 +2120,50 @@ if (els.btnQuickPlay) {
     } finally {
       state.quickPlayBusy = false;
       els.btnQuickPlay.disabled = false;
+      els.btnQuickPlay.classList.remove('is-pending');
+      els.btnQuickPlay.textContent = origText;
     }
   };
 }
 
 els.btnCreateRoom.onclick = async () => {
+  if (els.btnCreateRoom.disabled) return;
   scene3d?.soundFx?.unlock();
-  const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-  const res = await netClient.emit('room:create', { name });
-  if (!res.ok) return showToast(res.error);
-  await applyFullSync(res);
+  scene3d?.soundFx?.playWoodTap?.();
+  els.btnCreateRoom.disabled = true;
+  els.btnCreateRoom.classList.add('is-pending');
+  try {
+    const name = els.playerNameInput.value.trim() || 'Thầy Linh';
+    const res = await netClient.emit('room:create', { name });
+    if (!res.ok) return showToast(res.error);
+    await applyFullSync(res);
+  } finally {
+    els.btnCreateRoom.disabled = false;
+    els.btnCreateRoom.classList.remove('is-pending');
+  }
 };
 
 els.btnJoinRoom.onclick = async () => {
+  if (els.btnJoinRoom.disabled) return;
   scene3d?.soundFx?.unlock();
+  scene3d?.soundFx?.playWoodTap?.();
   const name = els.playerNameInput.value.trim() || 'Người chơi';
   const roomCode = els.roomCodeInput.value.trim().toUpperCase();
   if (roomCode.length !== 4) return showToast('Vui lòng nhập đủ 4 ký tự mã phòng.');
-  const res = await netClient.emit('room:join', { roomCode, name });
-  if (!res.ok) return showToast(res.error);
-  await applyFullSync(res);
+  els.btnJoinRoom.disabled = true;
+  els.btnJoinRoom.classList.add('is-pending');
+  try {
+    const res = await netClient.emit('room:join', { roomCode, name });
+    if (!res.ok) return showToast(res.error);
+    await applyFullSync(res);
+  } finally {
+    els.btnJoinRoom.disabled = false;
+    els.btnJoinRoom.classList.remove('is-pending');
+  }
 };
 
-els.btnAddBot.onclick = () => sendAction('room:add_bot');
-els.btnStartGame.onclick = () => sendAction('game:start');
+els.btnAddBot.onclick = (e) => sendAction('room:add_bot', {}, { triggerBtn: e.currentTarget });
+els.btnStartGame.onclick = (e) => sendAction('game:start', {}, { triggerBtn: e.currentTarget });
 els.btnCopyCode.onclick = async () => {
   if (!state.roomCode) return;
   const inviteUrl =

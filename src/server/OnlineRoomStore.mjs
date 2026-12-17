@@ -1,4 +1,4 @@
-import { getCache } from '@vercel/functions';
+import { getCache, waitUntil } from '@vercel/functions';
 
 const ROOM_TTL_SECONDS = 14400; // 4 giờ cho Upstash / Runtime Cache
 const RTDB_DEFAULT_TTL_SEC = 43200; // 12 giờ cho Firebase RTDB
@@ -94,6 +94,8 @@ export class FirebaseRtdbRoomStore {
     this.auth = opts.auth || '';
     this._fetch = opts.fetchImpl || globalThis.fetch.bind(globalThis);
     this._gcCooldownMs = typeof opts.gcCooldownMs === 'number' ? opts.gcCooldownMs : RTDB_GC_COOLDOWN_MS;
+    this._waitUntil = typeof opts.waitUntilImpl === 'function' ? opts.waitUntilImpl : null;
+    this._syncGc = Boolean(opts.syncGc);
     this._lastGcAt = 0;
   }
 
@@ -192,7 +194,20 @@ export class FirebaseRtdbRoomStore {
       throw new Error(`Firebase RTDB PATCH ${res.status}${errBody ? `: ${errBody}` : ''}`);
     }
 
-    await this._maybeGcExpired(now, code);
+    const gcPromise = this._maybeGcExpired(now, code);
+    if (this._syncGc) {
+      await gcPromise;
+    } else if (this._waitUntil) {
+      this._waitUntil(gcPromise);
+    } else if (process.env.VERCEL || process.env.VERCEL_ENV) {
+      try {
+        waitUntil(gcPromise);
+      } catch {
+        gcPromise.catch(() => {});
+      }
+    } else {
+      await gcPromise;
+    }
 
     return {
       ...record,

@@ -30,7 +30,7 @@
 | `RV-017` | `HUONG-DAN` | `P1-Quan-Trong` | `GD-4` | Ô địa danh tích luỹ 3 cấp + hoạt cảnh có thời gian tối thiểu (mẫu Lào Cai), ô to hơn | `MO` |
 | `RV-018` | `PHAN-BIEN` | `P2-Cai-Thien` | `GD-4` | Phương án bàn cờ chữ S chuẩn bản đồ — Thầy chốt: LÀM BẢN NHÁP SVG 2D TRƯỚC | `MO` |
 | `RV-019` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Bản đồ chữ S khó quan sát — hướng mới: BÀN VUÔNG 48 Ô + TRỐNG ĐỒNG + SA BÀN 34 TỈNH NỔI LƠ LỬNG (Blender) | `DA-SUA` |
-| `RV-020` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Đổi toàn bộ tên hiển thị "Monopoly" → "Một vòng Việt Nam" | `MO` |
+| `RV-020` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Đổi toàn bộ tên hiển thị "Monopoly" → **"Việt Nam Du Ký"** (tên chốt 17/12) | `MO` |
 | `RV-021` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Bỏ dấu hiệu nhận diện Monopoly: "Cơ Hội / Khí Vận", biểu tượng `?` | `MO` |
 | `RV-022` | `PHAN-BIEN` | `P1-Quan-Trong` | `KN-AR` | Ô phạt "Nhà Tù Côn Đảo" → ô trung tính (giữ Côn Đảo là địa danh) | `MO` |
 | `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) | `MO` |
@@ -39,8 +39,12 @@
 | `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `MO` |
 | `RV-027` | `PHAN-BIEN` | `P2-Cai-Thien` | `KN-AR` | Gỡ tham chiếu ROKR/Monopoly khỏi nội dung công khai + khai báo AI | `MO` |
 | `RV-028` | `HUONG-DAN` | `P3-Goi-Y` | `KN-AR` | Chế độ lớp học (sau 20/02/2027) | `MO` |
+| `RV-029` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Dấu hiệu thương hiệu còn sót (tiền giấy "MONOPOLY VIỆT"/"VNĐ", "Cờ Tỷ Phú", "ROKR" trong lore) + gom tên vào `data/brand.json` | `MO` |
+| `RV-030` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ranh giới 34 tỉnh lấy từ repo không giấy phép + font Windows nướng vào texture/bản in | `MO` |
+| `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `MO` |
+| `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `MO` |
 
-*(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md))*
+*(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 
 ---
 
@@ -432,7 +436,7 @@
 
 > **Vòng 4 — Tách dự án khởi nghiệp "Một vòng Việt Nam AR" (Thầy Linh chốt 2026-12-17):** mở giai đoạn riêng `KN-AR`, đặc tả đầy đủ tại [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md). Neon làm `RV-020` → `RV-024` trước (tuần 1, hạn 24/12/2026), rồi `RV-025` → `RV-027`. `RV-028` để sau 20/02/2027.
 
-### [RV-020] [PHAN-BIEN] [P0-Chan-Gate] Đổi toàn bộ tên hiển thị "Monopoly" thành "Một vòng Việt Nam"
+### [RV-020] [PHAN-BIEN] [P0-Chan-Gate] Đổi toàn bộ tên hiển thị "Monopoly" thành "Việt Nam Du Ký" (bản AR: "Việt Nam Du Ký AR")
 - **Ngay:** 2026-12-17
 - **Giai-doan:** KN-AR
 - **Agent-bao-cao:** Claude (Cowork) - Phản biện pháp lí & thương hiệu, theo chỉ đạo Thầy Linh
@@ -440,12 +444,13 @@
 - **Mo-ta-va-bang-chung:**
   Tìm kiếm nội dung `Monopoly` trong `*.html`, `manifest*`, `index.*` trả về 14 kết quả ở `public/index.html` (dòng 6, 113, 130), `public/manifest.json` (dòng 2, 3), `src/server/index.mjs` (dòng 42, 52, 173, 175) và bản build `dist-pages/`. "Monopoly" (Cờ tỷ phú) là nhãn hiệu của Hasbro; sản phẩm đem dự thi khởi nghiệp và định thương mại hoá không được mang tên thương hiệu của người khác. Tên miền đã dùng là `motvongvietnam.vercel.app`.
 - **De-xuat-sua:**
-  1. Đổi mọi chuỗi người dùng nhìn thấy (tiêu đề trang, `<title>`, `manifest.json` `name`/`short_name`, thông điệp server, màn hình chờ, README công khai) thành **"Một vòng Việt Nam"** (bản AR: "Một vòng Việt Nam AR").
-  2. Đổi `meta.boardMode` sang `MVVN_56_TABLETOP_DIORAMA`, cập nhật mọi chỗ so sánh chuỗi này trong engine và test.
+  0. **⚠️ Bổ sung 2026-12-17 (Claude):** tên "Một vòng Việt Nam" trùng tên ca khúc nổi tiếng của nhạc sĩ Đông Thiên Đức → **Thầy đang chọn tên thương hiệu mới**. **Tên đích (Thầy chốt 17/12/2026): `name` = "Việt Nam Du Ký", bản AR = "Việt Nam Du Ký AR", `fullProjectName` = "Việt Nam Du Ký AR – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam", `tagline` = "Mỗi ô một trang sử, mỗi tỉnh một trang địa".** Trong lúc chờ, Neon vẫn được gỡ chữ "Monopoly"/"Cờ Tỷ Phú" bằng cách gom mọi chuỗi thương hiệu vào `data/brand.json` (`RV-029`). Xem [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md) mục 1.
+  1. Đổi mọi chuỗi người dùng nhìn thấy (tiêu đề trang, `<title>`, `manifest.json` `name`/`short_name`, thông điệp server, màn hình chờ, README công khai) thành **tên đích ở bước 0** (trước đây ghi "Một vòng Việt Nam").
+  2. Đổi `meta.boardMode` sang mã trung tính không gắn tên thương hiệu, ví dụ `VN34_56_TABLETOP_DIORAMA` (bổ sung 2026-12-17: không dùng `MVVN_…` vì tên có thể đổi), cập nhật mọi chỗ so sánh chuỗi này trong engine và test.
   3. Tên thư mục repo, `CLAUDE.md`, `AGENTS.md` và tài liệu nội bộ **giữ nguyên** trong đợt này (đổi tên repo là việc riêng, Thầy quyết sau).
   4. Build lại `dist-pages/` và bản Vercel.
 - **Tieu-chi-dat:**
-  Tìm kiếm không phân biệt hoa thường `monopoly` trong `public/`, `client/`, `src/` (trừ comment nội bộ), `data/`, `README.md` và bản build mới = **0 kết quả hiển thị cho người dùng**; `npm test` 100 % PASS; trang live hiện "Một vòng Việt Nam" ở tab trình duyệt và màn hình chính.
+  Tìm kiếm không phân biệt hoa thường `monopoly` trong `public/`, `client/`, `src/` (trừ comment nội bộ), `data/`, `README.md` và bản build mới = **0 kết quả hiển thị cho người dùng**; `npm test` 100 % PASS; trang live hiện **tên đích đã chốt** ở tab trình duyệt và màn hình chính.
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
   - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
@@ -605,6 +610,98 @@
   Giáo viên mở phòng cho cả lớp; bộ câu hỏi 34 tỉnh gắn chương trình Lịch sử – Địa lí (xuất hiện khi dừng ở ô tỉnh); báo cáo kết quả từng học sinh. **Không làm trước 20/02/2027.**
 - **Tieu-chi-dat:**
   Thầy duyệt đặc tả riêng trước khi bắt đầu.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
+  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+
+---
+
+> **Vòng 4b — Bổ sung khởi nghiệp AR (Claude, 2026-12-17):** tên thương hiệu Thầy chốt **"Việt Nam Du Ký AR"** (xem `RV-020` bước 0); thêm `RV-029` → `RV-032`. Bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md). Neon làm `RV-029`, `RV-030` cùng tuần 1 với `RV-020` → `RV-024`.
+
+### [RV-029] [PHAN-BIEN] [P0-Chan-Gate] Dấu hiệu thương hiệu còn sót ngoài RV-020/021/022 và gom tên thương hiệu vào một tệp
+- **Ngay:** 2026-12-17
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Phản biện pháp lí & thương hiệu
+- **File-lien-quan:** `public/assets/money/*.webp`, `public/assets/money_temp/`, `dist-pages/assets/money*`, `tools/generate_temp_money_cards.py`, `public/manifest.json` (description "Cờ Tỷ Phú 3D…"), `public/Render3D.js` (`_createCenterEmblem` "Cờ Tỷ Phú Việt Nam"), `scripts/test_engine.js`, `package.json` (`name: "3d-vietnamese-monopoly"`), `data/landmarks_lore.json` (3 chỗ "lồng kính ROKR"), `data/journey_cards.json` (`ch_12` "Lệnh Áp Giải Vào Nhà Tù Côn Đảo"), `public/app/main.js` ("⛓️ … bị áp giải tới Nhà Tù Côn Đảo", nút "📜 Dùng Lệnh Đặc Xá"), tệp cũ `data_full.json`, `data_full_2.json`, `data/board.json`, `data/cards.json`, `src/GameEngine.js`, `public/client.js`
+- **Mo-ta-va-bang-chung:**
+  Quét chuỗi toàn repo (trừ `node_modules`, `vendor`, `dist-pages`) và xem trực tiếp ảnh: tờ `money_100.webp` in dòng **"MONOPOLY VIỆT · MỘT VÒNG VIỆT NAM"**, ghi **"VNĐ · NGÂN HÀNG DI SẢN"**, "MỘT TRĂM NGHÌN ĐỒNG". "Cờ Tỷ Phú" (tên tiếng Việt quen thuộc của Monopoly) còn ở manifest và biểu tượng giữa bàn của `Render3D.js`. `landmarks_lore.json` là nội dung người chơi đọc nhưng có chữ "ROKR". Thẻ `ch_12` và thông báo trong `main.js` dùng "áp giải", "đặc xá" nằm ngoài danh sách tệp của `RV-022`. Tên thương hiệu đang chờ Thầy chốt nên không được rải chuỗi tên mới vào nhiều tệp.
+- **De-xuat-sua:**
+  1. Tạo `data/brand.json` (`name`, `shortName`, `tagline`, `fullProjectName`, `currencyName`). `index.html` (`<title>`, tiêu đề modal, nhật ký chào), `manifest.json`, thông điệp server, biểu tượng giữa bàn đọc từ tệp này (manifest sinh bằng script build). Giá trị: tên đích ở `RV-020` bước 0.
+  2. Sinh lại 5 tờ tiền: bỏ "MONOPOLY", dùng **đơn vị tiền hư cấu** (`currencyName`, ví dụ "Xu Đông Sơn"), không ghi "VNĐ", "đồng", không mô phỏng tiền thật. Xoá `money_temp/`.
+  3. Đổi "lồng kính ROKR" → "lồng kính trưng bày" trong `landmarks_lore.json`.
+  4. Mở rộng phạm vi `RV-022` cho `ch_12` và các chuỗi trong `main.js`, `scene3d.js`, `GraphGameEngineCore.mjs`, `tools/generate_special_postcards.py`.
+  5. Tệp cũ không còn dùng (`data_full*.json`, `data/board.json`, `data/cards.json`, `src/GameEngine.js`, `public/client.js`, `public/Render3D.js` nếu không còn nạp): chuyển vào `archive/` và loại khỏi bản build/Vercel.
+  6. `package.json` `name` → mã trung tính (ví dụ `vn34-ar-board`).
+- **Tieu-chi-dat:**
+  Tìm không phân biệt hoa thường `monopoly|cờ tỷ phú|rokr|vnđ|áp giải|đặc xá` trong `public/` (trừ `vendor/`), `src/`, `data/` và bản build = 0 chuỗi hiển thị; ảnh 5 tờ tiền mới không còn chữ "MONOPOLY"/"VNĐ"; `data/brand.json` là nơi duy nhất chứa tên thương hiệu (tìm "Việt Nam Du Ký" trong mã nguồn chỉ ra `data/brand.json`, không tính bản build); `npm test` 100 % PASS.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
+  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+
+---
+
+### [RV-030] [REVIEW] [P0-Chan-Gate] Ranh giới 34 tỉnh lấy từ repo không có giấy phép; font Windows nướng vào texture và bản in
+- **Ngay:** 2026-12-17
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Reviewer pháp lí
+- **File-lien-quan:** `data/vn_provinces_34_simplified.json` (`meta.source`), `tools/generate_vietnam_relief_map.py` (dòng nạp font `segoeui*.ttf`, `tahoma*.ttf`, `arial*.ttf`), `public/assets/vietnam_relief_2048.webp`, `public/assets/vietnam_relief_bump_1024.webp`, `tools/export_print_board.mjs` (sẽ tạo ở `RV-026`)
+- **Mo-ta-va-bang-chung:**
+  `meta.source` tự ghi: "Cục Đo đạc, Bản đồ & Thông tin Địa lý (2025) / nguyenduy1133/Free-GIS-Data (tham khảo ranh giới 34 tỉnh sau sáp nhập 2025, **chưa gắn tệp LICENSE SPDX chuẩn trên repo gốc**)". Dữ liệu không ghi giấy phép thì mặc nhiên tác giả giữ mọi quyền; bản đồ địa hình, sa bàn 34 tỉnh và bản in thương mại đều sinh từ tệp này. Script sinh bản đồ nạp font hệ thống Windows của Microsoft, chữ được nướng vào texture và sẽ vào bản in.
+- **De-xuat-sua:**
+  1. Thêm mục cho `vn_provinces_34_simplified.json` vào `data/asset_licenses.json` (`RV-023`) với `commercialOk: false` cho tới khi có bằng chứng.
+  2. Hai hướng, Thầy chọn: (a) học sinh viết thư xin phép tác giả repo dùng cho sản phẩm thương mại, lưu email vào hồ sơ ngoài repo, ghi `license: "permission-letter"`; (b) dựng lại ranh giới từ nguồn có giấy phép rõ (ví dụ OpenStreetMap, ODbL, ghi công "© OpenStreetMap contributors"), giữ đúng 34 tỉnh, tự thêm Hoàng Sa, Trường Sa (`RV-024`). Viết script chuyển đổi trong `tools/` để tái lập được.
+  3. Đổi font trong `generate_vietnam_relief_map.py` và bản in sang **Be Vietnam Pro** (SIL OFL, đã dùng trên web): để tệp `.ttf` + `OFL.txt` trong `art/fonts/`, script nạp từ đó, không phụ thuộc `C:\Windows\Fonts`.
+  4. Sinh lại 2 texture bản đồ sau khi đổi nguồn/font; chạy lại `audit_glb.mjs`.
+- **Tieu-chi-dat:**
+  `node scripts/audit_licenses.mjs` không còn mục `commercialOk: false` cho dữ liệu ranh giới; `generate_vietnam_relief_map.py` chạy được trên máy không có `C:\Windows\Fonts` (ví dụ Linux CI); ảnh chụp bản đồ mới có đủ 34 tỉnh, Hoàng Sa, Trường Sa.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
+  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+
+---
+
+### [RV-031] [HUONG-DAN] [P1-Quan-Trong] Bổ sung cho AR trên bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR và trình duyệt trong Zalo, khớp phiên bản mốc
+- **Ngay:** 2026-12-17
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Hướng dẫn kỹ thuật & dùng thử
+- **File-lien-quan:** [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md) mục 3–6, `data/ar_board_spec.json` (`RV-026`), `tools/export_print_board.mjs`, `public/proto/ar-spike-*.html` (`RV-025`)
+- **Mo-ta-va-bang-chung:**
+  Rà đặc tả AR theo góc dùng thật ở lớp học, thấy 7 điểm dễ hỏng: (1) bàn vuông nhưng A1 = 594 × 841 mm, A3 = 297 × 420 mm; (2) hoạ tiết Trống Đồng ở tâm bàn đối xứng xoay, nếu dùng làm mốc trung tâm thì thư viện dễ nhận sai hướng; (3) xưởng in hay co giãn 1–3 % khi "fit to page", ở A1 đủ làm lệch ô > 10 mm; (4) học sinh Việt Nam quét QR chủ yếu bằng Zalo, trình duyệt trong ứng dụng có thể không cấp camera cho trang web; (5) in bản cũ mà app dùng tệp mốc mới thì không nhận; (6) MindAR bản mới nhất 1.2.5 (MIT), lần đẩy mã cuối trên GitHub 11/06/2024, 101 issue mở; (7) tay người chơi che mốc khi chạm ô.
+- **De-xuat-sua:**
+  1. `ar_board_spec.json`: bàn vuông 594 × 594 mm (A1) / 297 × 297 mm (A3); dải thừa chứa tên, QR, **thước 100 mm + ô vuông 50 × 50 mm**, hướng dẫn 3 bước, **mã phiên bản bản in**. Thêm `printScaleCorrection` nhập trong app sau khi đo bản in bằng thước.
+  2. Mốc trung tâm **bất đối xứng** (bản đồ chữ S + chữ + hoạ tiết lệch), Trống Đồng chỉ là lớp ảo; 4 mốc góc khác nhau từng góc.
+  3. `export_print_board.mjs` sinh luôn tệp mốc (ví dụ `.mind`) từ cùng ảnh và ghi mã phiên bản; app cảnh báo nếu phiên bản bản in ≠ phiên bản tệp mốc.
+  4. QR trên bàn mở thẳng chế độ AR; nhận diện trình duyệt trong ứng dụng (Zalo, Facebook, Messenger, Instagram qua User-Agent) → màn "Mở bằng Safari/Chrome" + nút sao chép liên kết.
+  5. Spike `RV-025` đo thêm: chạy với Three.js 0.187 đang dùng; quét QR bằng Zalo/Messenger/camera mặc định trên 2 máy chuẩn; kịch bản bàn tay che 30 % mốc trung tâm. Ghi giấy phép và ngày cập nhật cuối của từng thư viện vào `THIRD_PARTY_LICENSES.md`; nếu chọn MindAR thì vendor và khoá phiên bản, ghi phương án thay thế.
+  6. Tạo `docs/khoi-nghiep/do-kiem-ar.csv` (ngày, máy, trình duyệt, mức sáng, khoảng cách cm, lần thử, thời gian nhận s, nhận được 0/1, lệch ô mm, FPS) để học sinh nhập số đo 7 tiêu chí ở docs/06 mục 5.
+- **Tieu-chi-dat:**
+  Bản in A3 thử có thước, mã phiên bản, QR; đo thước sai ≤ 0,5 % sau hiệu chỉnh; mở từ QR qua Zalo trên 2 máy chuẩn đều vào được AR hoặc hiện đúng màn hướng dẫn; che 30 % mốc trung tâm vẫn giữ bàn ≥ 90 % số khung hình; `do-kiem-ar.csv` có đủ số liệu cho 7 tiêu chí.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
+  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+
+---
+
+### [RV-032] [HUONG-DAN] [P1-Quan-Trong] Lớp học tập Lịch sử – Địa lí gắn Chương trình GDPT 2018 (sửa bởi Thông tư 17/2025/TT-BGDĐT)
+- **Ngay:** 2026-12-17
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Hướng dẫn sản phẩm giáo dục
+- **File-lien-quan:** tạo mới `data/learning_objectives.json`, `data/landmarks_lore.json`, `data/journey_cards.json`, `data/vn_provinces_34_simplified.json` (trường `sapNhap` đã có), Inspector tỉnh trong `public/app/main.js`, `tests/`
+- **Mo-ta-va-bang-chung:**
+  Từ 01/7/2025 cả nước còn 34 tỉnh, thành. Thông tư 17/2025/TT-BGDĐT (12/9/2025) sửa chương trình Lịch sử và Địa lí tiểu học, THCS, Lịch sử 10, Địa lí (ví dụ "Trung du và miền núi phía Bắc", "Bắc Trung Bộ và Nam Trung Bộ", lớp 8 "phạm vi lãnh thổ nước ta và các tỉnh, thành phố"); SGK các lớp liên quan biên soạn lại theo kế hoạch áp dụng từ năm học 2026–2027. Game đã có dữ liệu 34 tỉnh nhưng chưa gắn mục tiêu học tập nào, nên hồ sơ lĩnh vực giáo dục chưa chứng minh được giá trị học. Bảng ánh xạ lớp → nội dung → cơ chế ở mục 3.2 tài liệu review.
+- **De-xuat-sua:**
+  1. `data/learning_objectives.json`: mỗi mục `ma`, `lop`, `mon`, `noiDung`, `nguon` (SGK/Phụ lục Thông tư, trang — học sinh điền), `nodes`, `cards`. Lược đồ + test: mọi câu hỏi trỏ tới ≥ 1 mục; mọi mục có `nguon`.
+  2. Thêm vào 34 tỉnh: `vung` (tên vùng mới), `vungKinhTe`, `trungTamHanhChinh`, `giapRanh`, 1 `diTich` gắn sự kiện lịch sử, 1 `dacDiemDiaLi`. Nội dung do học sinh viết, giáo viên Sử – Địa duyệt; Neon chỉ dựng lược đồ, dữ liệu mẫu 3 tỉnh (Lào Cai, Đà Nẵng, An Giang) và test.
+  3. Inspector tỉnh có tab **"Học"**: sáp nhập từ tỉnh nào, vùng, 1 di tích, 1 đặc điểm địa lí, 1 câu hỏi nhanh.
+  4. Thẻ Hành Trình / Thẻ Lễ Hội có thể mang câu hỏi 4 lựa chọn: đúng được thưởng nhỏ, sai không phạt nặng, tối đa 15 giây, không làm chậm lượt.
+  5. "Hộ chiếu vùng": đóng dấu đủ các tỉnh của một vùng → thưởng; ô Hoàng Sa, Trường Sa có thẻ kiến thức chủ quyền riêng.
+  6. Không làm báo cáo giáo viên/chế độ lớp học (thuộc `RV-028`).
+- **Tieu-chi-dat:**
+  Test lược đồ `learning_objectives.json` PASS; 3 tỉnh mẫu hiện đủ tab "Học" ở 1366×768 và 768×1024; câu hỏi trên thẻ không kéo dài lượt quá 15 s; `node scripts/simulate_economy.mjs` vẫn đạt Gate-1; `npm test` 100 % PASS.
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
   - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*

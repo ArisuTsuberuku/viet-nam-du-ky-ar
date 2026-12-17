@@ -1,4 +1,6 @@
-# 06 — Dự Án Khởi Nghiệp "Một Vòng Việt Nam AR" (Bàn Cờ In + AR Trên Điện Thoại)
+# 06 — Dự Án Khởi Nghiệp "Việt Nam Du Ký AR" (Bàn Cờ In + AR Trên Điện Thoại)
+
+> **Tên chốt (Thầy Linh, 17/12/2026):** **Việt Nam Du Ký AR** — *"Việt Nam Du Ký AR – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam"*. Khẩu hiệu gợi ý: "Mỗi ô một trang sử, mỗi tỉnh một trang địa". Thay tên cũ "Một vòng Việt Nam" (tên tệp này giữ nguyên để không vỡ liên kết).
 
 > **Trạng thái:** Thầy Vũ Hoàng Linh chốt ngày **17/12/2026** — mở giai đoạn riêng **`KN-AR`** (Khởi nghiệp – AR).
 > **Mục tiêu:** Dự thi *"Học sinh, sinh viên với ý tưởng khởi nghiệp" lần thứ IX* (SV_STARTUP-IX), lĩnh vực **Giáo dục, văn hóa, du lịch, tài chính và dịch vụ**. Hạn nộp hồ sơ cấp cơ sở lên cổng Đề án 1665: **trước 17:00 ngày 20/02/2027**.
@@ -8,7 +10,7 @@
 
 ## 1. Tách Dự Án — Nguyên Tắc Chung
 
-1. **Tên công khai duy nhất:** **"Một vòng Việt Nam"** (bản AR: "Một vòng Việt Nam AR"). Không dùng chữ "Monopoly", "Cờ tỷ phú" ở bất kỳ chỗ nào người dùng, giám khảo hoặc khách hàng nhìn thấy (giao diện, tiêu đề trang, manifest, README công khai, bản in, video, hồ sơ dự thi).
+1. **Tên công khai duy nhất:** **"Việt Nam Du Ký"** (bản AR: **"Việt Nam Du Ký AR"**), Thầy chốt 17/12/2026, thay "Một vòng Việt Nam" (trùng tên ca khúc nổi tiếng của nhạc sĩ Đông Thiên Đức). Mọi chuỗi thương hiệu đọc từ `data/brand.json` (`RV-029`). Không dùng chữ "Monopoly", "Cờ tỷ phú" ở bất kỳ chỗ nào người dùng, giám khảo hoặc khách hàng nhìn thấy (giao diện, tiêu đề trang, manifest, README công khai, bản in, video, hồ sơ dự thi).
 2. **Dùng chung lõi:** AR là một **chế độ hiển thị mới** của client hiện có, dùng lại nguyên `GraphGameEngineCore`, máy chủ authoritative, mã phòng 4 ký tự và dữ liệu `data/*.json`. **Không** viết lại luật chơi, **không** tạo engine thứ hai.
 3. **Không phần cứng ở MVP:** không NFC, không ESP32, không bàn gỗ cơ khí pop-up. Các hướng này để sau 20/02/2027 (mục 8).
 4. **Tài liệu khởi nghiệp** đặt tại `docs/khoi-nghiep/`. **Tuyệt đối không đưa dữ liệu cá nhân** (số điện thoại, CCCD, tài khoản ngân hàng của học sinh, bản đăng ký có chữ ký) vào repo, vì repo có bản công khai trên GitHub. Hồ sơ cá nhân lưu ở thư mục ngoài repo.
@@ -54,7 +56,7 @@
 - Quân cờ và Trống Đồng là **vật thể ảo**; không có quân cờ vật lý trong MVP (tránh lệch trạng thái).
 
 ### 3.4. Mạng, HTTPS, quyền riêng tư
-- Camera chỉ mở trên **HTTPS** (hoặc `localhost`). Bản AR chạy trên bản Vercel `motvongvietnam.vercel.app`. Bản LAN `http://192.168.x.x` chỉ dùng cho chế độ 3D thường.
+- Camera chỉ mở trên **HTTPS** (hoặc `localhost`). Bản AR chạy trên bản Vercel; đổi tên miền theo tên mới (ví dụ `vietnamduky.vercel.app` nếu còn trống), tên miền cũ `motvongvietnam.vercel.app` chuyển hướng sang tên mới. Bản LAN `http://192.168.x.x` chỉ dùng cho chế độ 3D thường.
 - **Xử lý hình ảnh camera 100 % trên máy**, không gửi, không lưu, không ghi hình. Hiển thị dòng giải thích trước khi trình duyệt hỏi quyền camera.
 
 ### 3.5. Hiệu năng mục tiêu
@@ -114,3 +116,38 @@ Mỗi mốc kết thúc theo Gate 5 (cập nhật `TIEN_TRINH.md`, báo cáo `do
 - Bàn cờ thông minh: ESP32 + cảm biến Hall + LED/servo, NFC.
 - Chế độ lớp học: giáo viên mở phòng, câu hỏi theo chương trình Lịch sử – Địa lí, báo cáo (`RV-028`).
 - Bán vật phẩm trong game cho người chơi lẻ: **chỉ sau khi có doanh nghiệp và giấy phép trò chơi G1** theo Nghị định 147/2024/NĐ-CP.
+
+---
+
+## 9. Bổ Sung 2026-12-17 — Tên, AR Bàn In, Mục Tiêu Sử – Địa, Bản Quyền
+
+> Bản đầy đủ có bảng, nguồn và bằng chứng: [`review-va-phan-bien/2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](review-va-phan-bien/2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md). Việc cho Neon: `RV-029` → `RV-032`.
+
+### 9.1. Tên thương hiệu — ĐÃ CHỐT "Việt Nam Du Ký AR" (17/12/2026)
+- Mẫu tên đầy đủ trong hồ sơ: **"[Tên thương hiệu] – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam"**.
+- Thầy chốt **Việt Nam Du Ký AR** ("du ký" = ghi chép hành trình: vừa đi qua 34 tỉnh vừa học Sử – Địa). Các phương án đã cân nhắc: Non Sông AR, Bản Đồ Sống AR, Hộ Chiếu Di Sản, S-Quest Việt Nam.
+- Đăng ký nhãn hiệu cần kèm logo riêng vì "du ký" là cụm từ chung; tra trùng trên cổng của Cục Sở hữu trí tuệ trước khi nộp.
+- Mọi chuỗi thương hiệu gom vào `data/brand.json` (`RV-029`); sau khi chốt: tra trùng nhãn hiệu (nhóm 9, 28, 41), đổi tên miền Vercel, logo, bản đăng ký.
+
+### 9.2. AR trên bàn in — bổ sung cho mục 3–5 (`RV-031`)
+- Bàn vuông 594 × 594 mm (A1) / 297 × 297 mm (A3); dải thừa có QR, **thước 100 mm**, mã phiên bản bản in; hệ số `printScaleCorrection`.
+- **Mốc trung tâm bất đối xứng**, không dùng hoạ tiết Trống Đồng (đối xứng xoay); 4 mốc góc khác nhau.
+- Tệp mốc sinh cùng bản in, khớp mã phiên bản.
+- QR quét bằng **Zalo/Messenger** có thể mở trình duyệt trong ứng dụng không cấp camera → nhận diện và hướng dẫn mở Safari/Chrome; spike phải đo trường hợp này.
+- MindAR 1.2.5 (MIT) không cập nhật từ 06/2024 → tính điểm bảo trì, khoá phiên bản, có phương án ArUco.
+- Số đo 7 tiêu chí ghi vào `docs/khoi-nghiep/do-kiem-ar.csv` (học sinh đo).
+
+### 9.3. Mục tiêu học Lịch sử – Địa lí (`RV-032`)
+- Căn cứ: 34 tỉnh, thành từ 01/7/2025; **Thông tư 17/2025/TT-BGDĐT** (12/9/2025) sửa chương trình LS&ĐL tiểu học, THCS, Lịch sử 10, Địa lí; SGK liên quan biên soạn lại theo kế hoạch áp dụng từ năm học 2026–2027 → nhu cầu giáo cụ bản đồ mới (giá trị cốt lõi của sản phẩm).
+- Gắn với: lớp 4 (địa phương em, các vùng tên mới), lớp 5 (lãnh thổ, biển đảo, Văn Lang – Âu Lạc, Phù Nam, Champa), lớp 6 (lịch sử cổ đại), lớp 8 (lãnh thổ và các tỉnh, thành phố, tự nhiên), lớp 9 (vùng kinh tế), chủ đề chung THCS (hai châu thổ, đô thị, chủ quyền Biển Đông), Lịch sử 10–11, Địa lí 12, giáo dục địa phương. **Học sinh đối chiếu với SGK đang dùng, ghi số trang.**
+- Trong game: `learning_objectives.json`, tab "Học" ở Inspector tỉnh (sáp nhập từ tỉnh nào, vùng, di tích, đặc điểm địa lí), câu hỏi trên thẻ, "hộ chiếu vùng", thẻ chủ quyền Hoàng Sa – Trường Sa.
+- Minh chứng: kiểm tra trước/sau 10 câu, 2–3 lớp, khảo sát ẩn danh.
+
+### 9.4. Bản quyền, thương hiệu — phát hiện thêm (`RV-029`, `RV-030`)
+- Tiền giấy in "MONOPOLY VIỆT" và "VNĐ"; "Cờ Tỷ Phú" ở manifest và biểu tượng giữa bàn; "ROKR" trong `landmarks_lore.json`; thẻ phạt còn sót ngoài `RV-022`.
+- **Ranh giới 34 tỉnh lấy từ repo GitHub không có giấy phép** → xin phép tác giả hoặc thay nguồn có giấy phép (ví dụ OpenStreetMap).
+- Font Windows nướng vào texture/bản in → Be Vietnam Pro (OFL).
+- Ảnh Canva: được in trên sản phẩm bán nếu là thiết kế gốc, không in nguyên trạng; ảnh AI của Canva không thuộc giấy phép nội dung Canva → ghi nguồn từng ảnh (`RV-023`).
+- Video dự thi không dùng bài "Một vòng Việt Nam" hay nhạc thương mại chưa xin phép.
+- Repo công khai chứa ảnh Canva → cân nhắc chuyển riêng tư.
+- Thoả thuận sở hữu trí tuệ trong nhóm (lưu ngoài repo).

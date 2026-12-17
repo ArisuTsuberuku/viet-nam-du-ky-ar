@@ -587,6 +587,93 @@
         "Monopoly-Viet-05-Ke-Hoach-Tai-Thiet-Ke-V4",
         "Monopoly-Viet-Tien-Trinh"
       ]
+    },
+    {
+      "src": "docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md",
+      "note": "Monopoly-Viet-06-Du-An-Khoi-Nghiep-AR",
+      "title": "Monopoly Việt 3D — 06 Dự án khởi nghiệp \"Việt Nam Du Ký AR\" (bàn cờ in + AR, giai đoạn KN-AR)",
+      "aliases": [
+        "06-du-an-khoi-nghiep-mot-vong-viet-nam-ar",
+        "du an khoi nghiep ar monopoly viet",
+        "KN-AR"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/dac-ta",
+        "linh-vuc/phan-mem",
+        "linh-vuc/khoi-nghiep",
+        "cong-nghe/ar"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Review-Khoi-Nghiep-AR-2026-12-17",
+        "Monopoly-Viet-Tien-Trinh",
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17"
+      ]
+    },
+    {
+      "src": "docs/review-va-phan-bien/2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md",
+      "note": "Monopoly-Viet-Review-Khoi-Nghiep-AR-2026-12-17",
+      "title": "Monopoly Việt 3D — Review khởi nghiệp AR: tên thương hiệu, AR bàn in, mục tiêu Sử – Địa, bản quyền (RV-029–RV-032)",
+      "aliases": [
+        "2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen",
+        "review khoi nghiep ar su dia ban quyen"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/khoi-nghiep",
+        "cong-nghe/ar"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-06-Du-An-Khoi-Nghiep-AR",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/khoi-nghiep/2026-12-17-bao-cao-viet-nam-du-ky-ar-dinh-huong.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17",
+      "title": "Việt Nam Du Ký AR — Báo cáo chốt tên, hiện trạng và định hướng AR song song bản web độc lập",
+      "aliases": [
+        "2026-12-17-bao-cao-viet-nam-du-ky-ar-dinh-huong",
+        "viet nam du ky ar dinh huong",
+        "Việt Nam Du Ký AR"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/khoi-nghiep",
+        "cong-nghe/ar"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Monopoly-Viet-06-Du-An-Khoi-Nghiep-AR",
+        "Monopoly-Viet-Review-Khoi-Nghiep-AR-2026-12-17",
+        "Viet-Nam-Du-Ky-AR-Prompt-Neon",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/khoi-nghiep/PROMPT-NEON-phien-tiep-theo.md",
+      "note": "Viet-Nam-Du-Ky-AR-Prompt-Neon",
+      "title": "Việt Nam Du Ký AR — Prompt giao Neon đợt sửa một lượt (RV-020 → RV-032)",
+      "aliases": [
+        "PROMPT-NEON-phien-tiep-theo",
+        "prompt neon viet nam du ky"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/khoi-nghiep"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

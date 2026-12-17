@@ -2508,7 +2508,7 @@ export class MonopolyLivingScene {
     return null;
   }
 
-  panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 560 } = {}) {
+  panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 300 } = {}) {
     const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
     if (
       !worldTarget ||
@@ -2558,17 +2558,17 @@ export class MonopolyLivingScene {
     }
 
     if (
-      this.controls.target.distanceTo(this._preFocusTarget) < 1.2 &&
-      this.camera.position.distanceTo(this._preFocusCamPos) < 2.2
+      this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
+      this.camera.position.distanceTo(this._preFocusCamPos) < 3.5
     ) {
-      this._preFocusHoldUntil = performance.now() + 260;
+      this._preFocusHoldUntil = performance.now() + 160;
       return Promise.resolve();
     }
 
     return new Promise((resolve) => {
       this._preFocusState = {
         t: 0,
-        maxSec: Math.max(0.16, maxWaitMs / 1000 / Math.max(0.5, speedMult)),
+        maxSec: Math.max(0.14, maxWaitMs / 1000 / Math.max(0.5, speedMult)),
         resolve
       };
     });
@@ -3337,7 +3337,7 @@ export class MonopolyLivingScene {
 
     dom.addEventListener('pointerup', (e) => {
       const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dist > 8) return;
+      if (dist > 14) return;
 
       const rect = dom.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -3658,18 +3658,18 @@ export class MonopolyLivingScene {
         }
       }
     } else if (!wantDrumZoom && (this._preFocusState || now < this._preFocusHoldUntil) && now > this._userCameraHoldUntil) {
-      const fPre = dampFactor(10.5, dt);
+      const fPre = dampFactor(14.5, dt);
       this.controls.target.lerp(this._preFocusTarget, fPre);
       this.camera.position.lerp(this._preFocusCamPos, fPre);
       if (this._preFocusState) {
         this._preFocusState.t += dt;
         const arrived =
-          this.controls.target.distanceTo(this._preFocusTarget) < 1.3 &&
-          this.camera.position.distanceTo(this._preFocusCamPos) < 2.4;
+          this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
+          this.camera.position.distanceTo(this._preFocusCamPos) < 3.6;
         if (arrived || this._preFocusState.t >= this._preFocusState.maxSec) {
           const resolvePre = this._preFocusState.resolve;
           this._preFocusState = null;
-          this._preFocusHoldUntil = now + 260;
+          this._preFocusHoldUntil = now + 160;
           resolvePre?.();
         }
       }

@@ -372,5 +372,18 @@ describe('Monopoly Việt v4.4 — Vercel Online API & Snapshot Serialization', 
     assert.equal(noChange.hasUpdates, false);
     assert.equal(requests.some((r) => r.pathname.includes('/meta/')), true);
     assert.equal(requests.some((r) => r.pathname.includes('/rooms/')), false);
+
+    // Non-blocking GC via waitUntilImpl trên đường nóng PATCH
+    const queuedPromises = [];
+    const nonBlockStore = new FirebaseRtdbRoomStore('https://example-rtdb.firebaseio.com', {
+      secret: 'testsecret123',
+      fetchImpl: mockFetch,
+      gcCooldownMs: 0,
+      waitUntilImpl: (p) => queuedPromises.push(p)
+    });
+    const setRec = await nonBlockStore.get(code);
+    await nonBlockStore.set(code, setRec, 43200);
+    assert.equal(queuedPromises.length, 1, 'set() phải đẩy GC vào waitUntil thay vì await chặn response');
+    await queuedPromises[0];
   });
 });
