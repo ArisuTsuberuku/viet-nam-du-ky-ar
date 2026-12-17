@@ -1,9 +1,9 @@
 # Báo Cáo Triển Khai Firebase RTDB, Nâng Cấp 3D Sa Bàn, Bưu Thiếp 56 Ô & Tinh Chỉnh Camera/Hoạt Ảnh (`v4.5.0`)
 
 > **Ngày báo cáo:** 17/12/2026 (`HOANGLINH-PC`)  
-> **Phiên bản:** `v4.5.0` (kế tiếp `v4.4.0`)  
+> **Phiên bản:** `v4.5.1` (bổ sung tối ưu độ nhạy bấm & RTDB Singapore kế tiếp `v4.5.0`)  
 > **Link chơi Online trực tiếp:** https://motvongvietnam.vercel.app/  
-> **Trạng thái cổng giai đoạn:** ✅ **Hoàn tất trọn gói — Firebase RTDB Live (`sin1` ↔ `us-central1`) · Live trên Vercel `motvongvietnam` · Push nhánh `main` (`2538f71`) · Đồng bộ Obsidian Vault**
+> **Trạng thái cổng giai đoạn:** ✅ **Hoàn tất trọn gói — Bot Local 0ms + Firebase RTDB Singapore (`sin1` ↔ `asia-southeast1`) · Live Vercel `motvongvietnam` · Push `main` (`3557fdd`) · Đồng bộ Obsidian Vault**
 
 ---
 
@@ -22,7 +22,29 @@
 |---|---|---|
 | **Dung lượng lưu trữ** | `1 GB` | Thực đo phòng `9XXR`: **`2.821 bytes`** (~`2,8 KB/phòng`) + `meta` tí hon; sức chứa lý thuyết > `100.000` phòng đồng thời (cộng dọn TTL 12h/30p) |
 | **Băng thông tải xuống** | `10 GB / tháng` | Chỉ poll nhánh `meta` khi không có biến động; ước tính ~`3–5 MB` cho cả ván 4 người ~25 phút → đủ **`~2.000–3.000+` ván/tháng** trong hạn mức Free |
-| **Kết nối đồng thời** | `100` concurrent | Client dùng REST HTTP ngắn qua Serverless Functions nên không giữ socket treo dài trên RTDB |
+| **1. Kết nối đồng thời** | `100` concurrent | Client dùng REST HTTP ngắn qua Serverless Functions nên không giữ socket treo dài trên RTDB |
+
+---
+
+## 5. Cập Nhật `v4.5.1`: Chạy Bot Ở Local, Chuyển RTDB Về Singapore (`asia-southeast1`) & Phản Hồi Bấm Tức Thì
+
+1. **Nguyên nhân trễ bấm trên bản `v4.5.0`:**
+   - Khi mở `motvongvietnam.vercel.app`, kể cả nút `⚡ Chơi Ngay (1 Người + 3 Bot AI)` cũng đi vòng qua Vercel (`sin1`) ↔ Firebase RTDB ở Mỹ (`us-central1`) + `await _maybeGcExpired()`, gây độ trễ `540–1.027 ms` mỗi thao tác; đồng thời UI chưa khóa/đóng modal ngay tại thời điểm `0 ms` nhấn nút và camera trước hoạt ảnh đợi tối đa `560 ms`.
+2. **Các tối ưu đã triển khai trong `v4.5.1`:**
+   - **Tách Bot chơi đơn về trình duyệt (`public/app/main.js`, `public/index.html`):** Nút `⚡ Chơi Ngay (1 Người + 3 Bot AI · Siêu mượt)` chủ động đóng phiên Online (nếu có) và khởi chạy `LocalMonopolyClient` với `0 ms` độ trễ mạng, không phát sinh request `/api/room`; các nút `✨ Tạo Phòng Mới` và `🚪 Vào Phòng` vẫn dùng Firebase RTDB Online nhiều người.
+   - **Chuyển Firebase RTDB về Singapore (`motvongvietnam-sg`, `asia-southeast1`):** Tạo database `motvongvietnam-sg-default-rtdb` tại `asia-southeast1` cùng cụm `sin1` của Vercel, deploy rules khóa nhánh gốc (`401 Permission denied`) và cập nhật cặp biến môi trường mã hóa trên Vercel (không ghi secret ra repo/tài liệu).
+   - **GC chạy nền không chặn phản hồi (`src/server/OnlineRoomStore.mjs`, `tests/vercel_online_api.test.mjs`):** Dùng `waitUntil` của `@vercel/functions` đưa `_maybeGcExpired()` ra chạy nền sau khi phản hồi client; bổ sung kiểm thử `waitUntilImpl`.
+   - **Phản hồi bấm tức thì `0 ms` & độ nhạy 3D (`public/app/main.js`, `public/app/style.css`, `public/app/scene3d.js`):** Khóa chống bấm đúp (`state.actionInFlight` + `.btn.is-pending`), phát tiếng chạm gỗ ngay lúc click, đóng ngay modal mua/thuê tại `0 ms` ở chế độ bám sát (`sendAction`), giảm ngưỡng chờ `panCameraBeforeAction` từ `560 ms` → `300 ms` (`dampFactor 14,5`) và nới ngưỡng chạm ô 3D `8 px` → `14 px`.
+3. **So sánh độ trễ thực đo trực tiếp (Mỹ `us-central1` vs Singapore `asia-southeast1` + `waitUntil`):**
+
+| Thao tác / Chỉ số | Trước (`us-central1` + `await` GC) | Sau (`asia-southeast1` + `waitUntil`) | Ghi chú kiểm chứng |
+|---|---|---|---|
+| `⚡ Chơi Ngay` (`LocalMonopolyClient`) | ~`3,5–4s` (qua API Online) | **`0` request `/api/room`** (`0 ms` mạng) | QA trình duyệt `?qa=451c`: `0` request API |
+| `POST /api/room` `room:create` | `878 ms` | **`479 ms`** (`397 ms` trên trình duyệt) | Gồm khởi tạo & tạo 2 node `rooms/` + `meta/` |
+| `POST /api/room` `room:add_bot` | `760 – 1.027 ms` | **`108 – 114 ms`** | Nhanh hơn **7–9 lần** |
+| `POST /api/room` `game:start` | `540 ms` | **`114 ms`** | Nhanh hơn **4,7 lần** |
+| `GET /api/room` trùng version | `325 ms` | **`103 ms`** (`hasUpdates: false`) | Poll qua `meta/<CODE>` không đọc snapshot |
+| Kiểm thử cục bộ (`3557fdd`) & QA | `93 / 93 PASS` | **`93 / 93 PASS`** (`624,13 ms`) · `12/12` GLB · `158` files / `9,06 MB` · QA **`0`** console / `>= 400` | Đạt 100% (`?qa=451c`, `?qa=451d`, dọn `DYF5` & `HDGE`) |
 
 ---
 

@@ -674,6 +674,26 @@
         "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17",
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
       ]
+    },
+    {
+      "src": "docs/khoi-nghiep/ke-hoach-doi-ten-thu-muc-repo-ten-mien.md",
+      "note": "Viet-Nam-Du-Ky-AR-Ke-Hoach-Doi-Ten",
+      "title": "Việt Nam Du Ký AR — Kế hoạch đổi tên thư mục, repo GitHub, tên miền không làm gãy Neon/GitHub/Obsidian (RV-033)",
+      "aliases": [
+        "ke-hoach-doi-ten-thu-muc-repo-ten-mien",
+        "doi ten repo viet nam du ky"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/khoi-nghiep"
+      ],
+      "status": "dang-lam",
+      "related": [
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17",
+        "Viet-Nam-Du-Ky-AR-Prompt-Neon",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

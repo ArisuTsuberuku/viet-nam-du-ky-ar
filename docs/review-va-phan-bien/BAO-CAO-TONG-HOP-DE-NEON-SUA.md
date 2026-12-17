@@ -43,6 +43,7 @@
 | `RV-030` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ranh giới 34 tỉnh lấy từ repo không giấy phép + font Windows nướng vào texture/bản in | `MO` |
 | `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `MO` |
 | `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `MO` |
+| `RV-033` | `HUONG-DAN` | `P2-Cai-Thien` | `KN-AR` | Đổi tên công khai (repo GitHub, Pages, tên miền Vercel) không làm gãy Neon/GitHub/Obsidian — làm SAU đợt sửa một lượt, chờ Thầy duyệt | `MO` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 
@@ -702,6 +703,24 @@
   6. Không làm báo cáo giáo viên/chế độ lớp học (thuộc `RV-028`).
 - **Tieu-chi-dat:**
   Test lược đồ `learning_objectives.json` PASS; 3 tỉnh mẫu hiện đủ tab "Học" ở 1366×768 và 768×1024; câu hỏi trên thẻ không kéo dài lượt quá 15 s; `node scripts/simulate_economy.mjs` vẫn đạt Gate-1; `npm test` 100 % PASS.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
+  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+
+---
+
+### [RV-033] [HUONG-DAN] [P2-Cai-Thien] Đổi tên công khai sang "Việt Nam Du Ký AR" (repo GitHub, GitHub Pages, tên miền Vercel) mà không làm gãy Neon, GitHub, Vercel, Obsidian
+- **Ngay:** 2026-12-17
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Hướng dẫn vận hành
+- **File-lien-quan:** [`docs/khoi-nghiep/ke-hoach-doi-ten-thu-muc-repo-ten-mien.md`](../khoi-nghiep/ke-hoach-doi-ten-thu-muc-repo-ten-mien.md), `AGENTS.md` (dòng "Repo chính thức"), `.agents/rules/system-rules.md`, `README.md`, `render.yaml`, `package.json`, `D:\Dev\monopoly-viet-3d`, `D:\Dev\monopoly-viet-3d-pages`, Vercel `motvongvietnam`
+- **Mo-ta-va-bang-chung:**
+  Kiểm tra trên máy Thầy: thư mục OneDrive `Monopoly Việt` không phải git repo; bản sạch `D:\Dev\monopoly-viet-3d` có remote công khai `github.com/ArisuTsuberuku/monopoly-viet-3d` (commit mới nhất `3557fdd`); GitHub Pages `arisutsuberuku.github.io/monopoly-viet-3d/`; Vercel `motvongvietnam.vercel.app`; `AGENTS.md` ghi cứng đường dẫn tuyệt đối thư mục OneDrive; `sync_vault.py` dùng đường dẫn tương đối nên không phụ thuộc tên thư mục. Tên "monopoly" còn trong repo GitHub công khai và địa chỉ Pages, giám khảo nhìn thấy được. Bản đăng ký đã chuyển sang thư mục hồ sơ ngoài repo `Dự án HS Startup Viet_Nam_Du_Ky_AR\Ho_so_dang_ky\`.
+- **De-xuat-sua:**
+  Làm theo kế hoạch: **chỉ đổi tên công khai** (repo GitHub → `viet-nam-du-ky-ar`, link Pages mới trong README, `render.yaml`, tên miền Vercel `vietnamduky.vercel.app` + chuyển hướng tên cũ). **Giữ nguyên** thư mục OneDrive `Monopoly Việt`, thư mục `D:\Dev\…`, thư mục và tên ghi chú Obsidian. Chỉ thực hiện **sau** phiên sửa một lượt (`RV-020` → `RV-030`), khi không có phiên Neon nào đang chạy và **Thầy đã duyệt** (đổi tên repo công khai là thao tác bên ngoài).
+- **Tieu-chi-dat:**
+  Link GitHub, Pages, Vercel mới mở được, 0 lỗi console; link Vercel cũ vẫn mở được; `git push` từ `D:\Dev\…` thành công; `npm test` PASS; `python tools/sync_vault.py --check` 100 % khớp.
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
   - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*

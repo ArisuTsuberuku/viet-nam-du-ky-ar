@@ -14,7 +14,8 @@
 | Cuộc thi | "Học sinh, sinh viên với ý tưởng khởi nghiệp" lần thứ IX, lĩnh vực Giáo dục, văn hóa, du lịch, tài chính và dịch vụ; hạn nộp cấp cơ sở trước 17:00 ngày 20/02/2027. |
 | Sản phẩm MVP | Bàn cờ in A1/A3 + điện thoại quét thấy sa bàn 3D; nhiều người chơi cùng phòng; dự phòng về bàn 3D thường. Không phần cứng. |
 | Giá trị cốt lõi | Học Lịch sử, Địa lí theo **bản đồ 34 tỉnh thành** (từ 01/7/2025) và chương trình đã sửa bởi **Thông tư 17/2025/TT-BGDĐT**. |
-| Bản đăng ký | Đã đổi tên dự án trong bản đăng ký; tệp đổi tên thành `Mau_dang_ky_Viet_Nam_Du_Ky_AR.docx` (lưu ngoài repo, thư mục Startup). |
+| Bản đăng ký | Đã đổi tên dự án trong bản đăng ký; tệp đổi tên thành `Mau_dang_ky_Viet_Nam_Du_Ky_AR.docx`, chuyển vào thư mục hồ sơ riêng `05_Du_An_Code_&_EdTech\Dự án HS Startup Viet_Nam_Du_Ky_AR\Ho_so_dang_ky\` (ngoài repo, không đồng bộ Obsidian/GitHub). |
+| Đổi tên thư mục, repo, tên miền | Chỉ đổi tên công khai (repo GitHub, Pages, Vercel), giữ tên thư mục nội bộ — kế hoạch [`ke-hoach-doi-ten-thu-muc-repo-ten-mien.md`](ke-hoach-doi-ten-thu-muc-repo-ten-mien.md) (`RV-033`), làm sau phiên sửa của Neon. |
 
 ## 2. Hiện Trạng Ngắn Gọn
 

@@ -46,6 +46,7 @@ KHÔNG LÀM TRONG PHIÊN NÀY
 - Không tích hợp AR vào client chính (RV-025, RV-026, RV-031 là phiên sau, bắt đầu bằng spike).
 - Không làm chế độ lớp học (RV-028).
 - Không đổi luật chơi, kinh tế, khoá JSON engine. Không đổi tên thư mục repo, CLAUDE.md, AGENTS.md.
+- Không đổi tên repo GitHub, thư mục D:\Dev\..., ghi chú Obsidian (RV-033 làm sau, khi Thầy duyệt).
 - Không đưa dữ liệu cá nhân học sinh vào repo. Không tự thay nguồn ranh giới tỉnh.
 
 KIỂM TRA TRƯỚC KHI BÁO XONG
