@@ -2624,4 +2624,100 @@ export class GraphGameEngineCore {
       statePatch: this.getStatePatch()
     };
   }
+
+  exportSnapshot() {
+    return structuredClone({
+      phase: this.phase,
+      players: this.players,
+      ownership: this.ownership,
+      round: this.round,
+      turnCounter: this.turnCounter,
+      currentPlayerIdx: this.currentPlayerIdx,
+      month: this.month,
+      season: this.season,
+      weather: this.weather,
+      festivalPot: this.festivalPot,
+      festivalBoostOwnerId: this.festivalBoostOwnerId,
+      remainingSteps: this.remainingSteps,
+      pendingBranches: this.pendingBranches,
+      pendingCardPick: this.pendingCardPick,
+      lastRollSteps: this.lastRollSteps,
+      lastDice: this.lastDice,
+      diceSeq: this.diceSeq,
+      lastMove: this.lastMove,
+      moveSeq: this.moveSeq,
+      winner: this.winner,
+      auction: this.auction,
+      pendingTrade: this.pendingTrade,
+      tradeSeq: this.tradeSeq,
+      debtContext: this.debtContext,
+      pendingPayment: this.pendingPayment,
+      bankruptSaleQueue: this.bankruptSaleQueue,
+      bankruptSaleSellerName: this.bankruptSaleSellerName,
+      bankruptSaleResume: this.bankruptSaleResume,
+      openingRolls: this.openingRolls,
+      cardUsedThisTurn: this.cardUsedThisTurn,
+      forcedStepsThisTurn: this.forcedStepsThisTurn,
+      extraStepsThisTurn: this.extraStepsThisTurn,
+      events: this.events,
+      eventSeq: this.eventSeq,
+      maxPlayers: this.maxPlayers,
+      shuffleTurnOrder: this.shuffleTurnOrder,
+      autoPickCards: this.autoPickCards,
+      confirmPaymentBeforeDeduct: this.confirmPaymentBeforeDeduct,
+      auctionBankruptProperties: this.auctionBankruptProperties
+    });
+  }
+
+  importSnapshot(snap) {
+    if (!snap || typeof snap !== 'object') {
+      throw new Error('Snapshot phòng chơi không hợp lệ.');
+    }
+    const s = structuredClone(snap);
+    this.phase = s.phase || GAME_PHASES.WAITING;
+    this.players = Array.isArray(s.players) ? s.players : [];
+    this.ownership = s.ownership || {};
+    this.round = Number(s.round) || 1;
+    this.turnCounter = Number(s.turnCounter) || 0;
+    this.currentPlayerIdx = Number(s.currentPlayerIdx) || 0;
+    this.month = Number(s.month) || 1;
+    const s0 = this._getSeasonDefForMonth(this.month);
+    this.season = s.season || s0.id;
+    this.weather = s.weather || s0.weather || 'sunny';
+    this.festivalPot = Number(s.festivalPot ?? 100);
+    this.festivalBoostOwnerId = s.festivalBoostOwnerId || null;
+    this.remainingSteps = Number(s.remainingSteps) || 0;
+    this.pendingBranches = Array.isArray(s.pendingBranches) ? s.pendingBranches : [];
+    this.pendingCardPick = s.pendingCardPick || null;
+    this.lastRollSteps = Number(s.lastRollSteps) || 7;
+    this.lastDice = s.lastDice || null;
+    this.diceSeq = Number(s.diceSeq) || 0;
+    this.lastMove = s.lastMove || null;
+    this.moveSeq = Number(s.moveSeq) || 0;
+    this.winner = s.winner || null;
+    this.auction = s.auction || null;
+    this.pendingTrade = s.pendingTrade || null;
+    this.tradeSeq = Number(s.tradeSeq) || 0;
+    this.debtContext = s.debtContext || null;
+    this.pendingPayment = s.pendingPayment || null;
+    this.bankruptSaleQueue = Array.isArray(s.bankruptSaleQueue) ? s.bankruptSaleQueue : [];
+    this.bankruptSaleSellerName = s.bankruptSaleSellerName || null;
+    this.bankruptSaleResume = s.bankruptSaleResume || null;
+    this.openingRolls = Array.isArray(s.openingRolls) ? s.openingRolls : [];
+    this.cardUsedThisTurn = Boolean(s.cardUsedThisTurn);
+    this.forcedStepsThisTurn = s.forcedStepsThisTurn ?? null;
+    this.extraStepsThisTurn = Number(s.extraStepsThisTurn) || 0;
+    this.events = Array.isArray(s.events) ? s.events : [];
+    this.eventSeq = Number(s.eventSeq) || 0;
+    if (typeof s.maxPlayers === 'number') this.maxPlayers = s.maxPlayers;
+    if (typeof s.shuffleTurnOrder === 'boolean') this.shuffleTurnOrder = s.shuffleTurnOrder;
+    if (typeof s.autoPickCards === 'boolean') this.autoPickCards = s.autoPickCards;
+    if (typeof s.confirmPaymentBeforeDeduct === 'boolean') {
+      this.confirmPaymentBeforeDeduct = s.confirmPaymentBeforeDeduct;
+    }
+    if (typeof s.auctionBankruptProperties === 'boolean') {
+      this.auctionBankruptProperties = s.auctionBankruptProperties;
+    }
+    return this;
+  }
 }

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node tools/build_gh_pages.mjs --out dist-pages",
+  "outputDirectory": "dist-pages",
+  "regions": ["sin1"],
+  "functions": {
+    "api/**/*.mjs": {
+      "includeFiles": "{data/board_graph.json,data/journey_cards.json,data/landmarks_lore.json}",
+      "excludeFiles": "{public/**,dist-pages/**,art/**,docs/**,scripts/**,tests/**,tools/**}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/models/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    }
+  ]
+}

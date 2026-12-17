@@ -7,7 +7,7 @@
     "start": "node src/server.js",
     "start:v2": "node src/server/index.mjs",
     "dev": "nodemon src/server.js",
-    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs",
+    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs tests/vercel_online_api.test.mjs",
     "test:engine": "node scripts/test_engine.js",
     "build:graph": "node scripts/generate_board_graph.mjs",
     "build:models": "powershell -ExecutionPolicy Bypass -Command \"& 'D:\\Blender\\blender.exe' -b -P scripts/blender/build_sample_landmarks.py\"",
@@ -17,6 +17,7 @@
     "check:vault": "python tools/sync_vault.py --check"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.3",
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "socket.io": "^4.7.5"

@@ -13,11 +13,12 @@ const ROOT_FILES = [
   'TIEN_TRINH.md',
   'README.md',
   'render.yaml',
+  'vercel.json',
   'package.json',
   'package-lock.json'
 ];
 
-const CLEAN_DIRS = ['src', 'data', 'scripts', 'tests', 'tools', 'docs'];
+const CLEAN_DIRS = ['api', 'src', 'data', 'scripts', 'tests', 'tools', 'docs'];
 
 const PUBLIC_FILES = ['index.html', 'manifest.json'];
 const PUBLIC_SUBDIRS = ['app', 'assets', 'models', 'vendor', 'proto'];

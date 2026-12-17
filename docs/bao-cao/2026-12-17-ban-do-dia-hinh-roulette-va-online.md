@@ -2,7 +2,7 @@
 
 > **Ngày báo cáo:** 17/12/2026 (`MSI`)  
 > **Phiên bản tiếp nối:** Đợt 1 (`v4.3.0`) → Hoàn thiện trực quan sa bàn, cơ khí quay bi & mẫu Canva đối chiếu  
-> **Trạng thái cổng giai đoạn:** ✅ **Hoàn tất Phần A (Game & Kiểm thử 100%) + Phần B (3 trang mẫu Canva trên bản sao độc lập `DAHd8i98MK8`, chờ Thầy duyệt chạy hàng loạt)**  
+> **Trạng thái cổng giai đoạn:** ✅ **Hoàn tất Phần A (Game & Kiểm thử + Push GitHub `main`/`gh-pages`) + Phần B (Full bộ thẻ & tiền Canva 56 trang `DAHd9EkS1Ck`)**  
 
 ---
 
@@ -42,21 +42,28 @@
    - **Cùng mạng Wi-Fi / LAN:** Chạy `node src/server/index.mjs`, các máy điện thoại / iPad / laptop khác truy cập địa chỉ LAN (ví dụ máy `MSI` hiện log `http://10.10.0.214:3001`).
    - **Chơi qua Internet bằng Cloudflare Tunnel nhanh:** Mở song song `node src/server/index.mjs` và `cloudflared tunnel --url http://localhost:3001`, gửi link HTTPS được cấp cho bạn bè (hỗ trợ sẵn `/ws` cùng origin).
    - **Triển khai Server cố định trên Render.com (`render.yaml`):** Tạo Web Service từ repo GitHub sạch `monopoly-viet-3d` theo `render.yaml` có sẵn, sau đó người chơi mở web chính trên Render hoặc ghép nối qua tham số `?ws=wss://<ten-app>.onrender.com/ws`.
+3. **Nếu up lên Vercel có chơi Online nhiều người với nhau được không? (Đối chiếu docs Vercel chính thức):**
+   - **Nếu chỉ deploy bản tĩnh (`dist-pages`) lên Vercel:** Chơi được ngay chế độ **1 Người + 3 Bot AI** (giống GitHub Pages `https://arisutsuberuku.github.io/monopoly-viet-3d/`).
+   - **Không chạy được ngay WebSocket phòng nhiều người trực tiếp trên Vercel:** Tài liệu chính thức của Vercel (`https://vercel.com/docs/functions/websockets` và `vercel-json` `maxDuration`) chỉ hỗ trợ WebSocket theo cơ chế Serverless Function (`upgradeWebSocket` + client tự reconnect khi function chạm `maxDuration`). Server hiện tại (`src/server/index.mjs` + `src/server/NativeWsBridge.mjs`) là tiến trình Node stateful giữ phòng trong RAM (`RoomManager`) và không dùng kho state dùng chung ngoài (như Redis), nên sẽ bị ngắt kết nối khi hết `maxDuration` và rơi phòng giữa các instance serverless.
+   - **2 giải pháp thực tế:**
+     - **Giữ nguyên code game (khuyến nghị ngay):** Chạy Frontend trên Vercel (hoặc GitHub Pages) + chạy Backend Node WS trên Render (`render.yaml`), mở game với tham số `?ws=wss://<ten-app>.onrender.com/ws`.
+     - **Chạy 100% trên Vercel:** Cần refactor kết nối sang `@vercel/functions` `upgradeWebSocket`, đưa trạng thái phòng từ RAM `RoomManager` sang kho lưu trữ ngoài (ví dụ Upstash Redis) và bổ sung client reconnect/exponential backoff.
 
 ---
 
-## 4. Bản Sao 3 Thẻ Mẫu Canva Mới (`DAHd8i98MK8`) — Chờ Thầy Duyệt
+## 4. Bộ Thẻ Canva — Mẫu `DAHd8i98MK8` & Bản Hoàn Chỉnh 56 Trang `DAHd9EkS1Ck`
 
-Đã nhân bản riêng 3 trang `[1, 39, 40]` từ `DAHd6j4p4Mg` thành thiết kế mới **`DAHd8i98MK8`** (*`[Mẫu duyệt v4.3] Cờ tỷ phú: Một vòng Việt Nam (3 thẻ mẫu)`*, **giữ nguyên 100% hai bản gốc `DAHd6j4p4Mg` và `DAHO6GkS5So`**):
+Đã giữ nguyên 100% hai bản gốc `DAHd6j4p4Mg`, `DAHO6GkS5So` và bản 3 trang mẫu Thầy đã chỉnh (`DAHd8i98MK8`, xem: `https://www.canva.com/d/NCN0FMgCFpDm1ls`). Sau đó nhân bản đầy đủ sang thiết kế **`DAHd9EkS1Ck`** (*`[v4.3.1] Cờ tỷ phú: Một vòng Việt Nam — Full Bộ Thẻ & Tiền Mới`*, **`56` trang**):
 
-- **Link chỉnh sửa Canva:** https://www.canva.com/d/Hv3kJvOf5psIEdl  
-- **Link xem Canva:** https://www.canva.com/d/NCN0FMgCFpDm1ls
+- **Link chỉnh sửa Canva (56 trang):** https://www.canva.com/d/TvTep9Da7d_EGeQ  
+- **Link xem Canva (56 trang):** https://www.canva.com/d/u6z-DWHShDzttqf
 
-| Trang mẫu | Nội dung đã chuẩn hóa theo `data/board_graph.json` (`k VNĐ`) | Lưu ý kỹ thuật để Thầy duyệt |
+| Nhóm trang | Phạm vi cập nhật & quy chuẩn đã kiểm tra trực quan | Lưu ý kỹ thuật |
 |---|---|---|
-| **1 — Tuyên Quang** | **Đất trống (S0):** Mua `210k` / Phí `22k` · **C1 Thành Nhà Mạc Tuyên Quang** `85k / 75k` · **C2 Dinh Thự Vua Mèo (Họ Vương)** `115k / 180k` · **C3★ Đình Tân Trào - Lán Nà Nưa** `170k / 370k` · Đủ cụm Việt Bắc `×1,5 S0` (`33k`) · Bán công trình hoàn `50%` / Chuộc `+10%` · **Thế chấp `105k`** | Canva MCP không có thao tác xóa dòng bảng nên đã tận dụng đủ 8 dòng bảng để hiển thị sạch luật mới thay vì để thừa dòng trống |
-| **2 — Sân Bay Quốc Tế Cam Ranh** *(thay Cát Bi)* | **Mua: `200k`** · Sở hữu 1/2/3/4 sân bay: `25k / 50k / 100k / 200k` · **Thế chấp (50%): `100k`** · Bổ sung ghi chú: Vé bay `5k/ô` (tối thiểu `40k`), chủ miễn phí về sân bay mình / `-50%` sân bay khác, nối `Nội Bài · Đà Nẵng · Tân Sơn Nhất` | Đã thay đủ tên & thông số Cam Ranh; ảnh nền vẫn là ảnh Cát Bi cũ để Thầy hoặc đợt hàng loạt sau thay bằng ảnh sân bay Cam Ranh |
-| **3 — Điểm Cực Bắc (Lũng Cú)** | **Giá mua: `150k` · Thế chấp `75k` (chuộc `+10%`) — Lũng Cú** · Phí tham quan `10k × bước quay × số Điểm Cực` · Qua Khởi Hành `+25k / Điểm Cực` · Đủ 4 Điểm Cực **thắng ngay** | Giữ dòng chữ trang trí script `"Vietnam"` vì font script gốc (`YAEDY9_L0nI`) thiếu dấu tiếng Việt khi gõ `"Lũng Cú"`; ảnh cột mốc Lũng Cú giữ nguyên sắc nét |
+| **1–34 — 34 Tỉnh/Thành** | Đúng 100% dữ liệu `data/board_graph.json` (`Giá`, `Phí qua`, 3 cấp `C1 / C2 / C3★`, thế chấp `50%`, bán công trình `50%`, chuộc `+10%`); chuẩn hóa công thức đủ cụm đất trống là **`×2 S0`** theo `GraphGameEngineCore.calculateToll`; tăng cỡ chữ bảng lên `35px` (chữ) / `37px` (số) | Đã đẩy cao bảng trên 5 trang dài chữ (`P16 Nghệ An`, `P19 Hà Tĩnh`, `P22 Đà Nẵng`, `P25 Gia Lai`, `P30 An Giang`) để không bị cắt mép dưới (`bottom <= 1046 px`) |
+| **36–39 — 4 Sân bay Quốc tế** | Tân Sơn Nhất, Nội Bài, Đà Nẵng và **Cam Ranh** (đổi từ Cát Bi); `Mua: 200k`, `25k / 50k / 100k / 200k`, `Thế chấp (50%): 100k`, nhãn `45px` / số `44px`, bổ sung ghi chú quy tắc vé bay `5k/ô` (tối thiểu `40k`, chủ miễn phí / `-50%`) và danh sách sân bay kết nối | Trang `39 — Cam Ranh` hiện vẫn giữ ảnh nền Cát Bi cũ (cờ ghi chú chờ thay ảnh Cam Ranh nếu cần) |
+| **40–43 — 4 Điểm Cực Tổ Quốc** | Chuẩn hóa tiêu đề chữ hoa (`ĐIỂM CỰC BẮC`, `ĐIỂM CỰC NAM`, `ĐIỂM CỰC TÂY`, `ĐIỂM CỰC ĐÔNG`), cập nhật đúng địa danh `Lũng Cú / Đất Mũi / A Pa Chải / Mũi Đôi`, giá `150k`, thế chấp `75k (+10%)`, phí `10k × bước × số Cực`, thưởng Khởi Hành `+25k / Cực`, thắng khi đủ 4 Cực (`41px`, `#111111`) | Giữ nguyên chữ script `"Vietnam"` vì font script gốc (`YAEDY9_L0nI`) thiếu dấu tiếng Việt |
+| **52–56 — 5 Tờ Tiền Mới** | Bổ sung mới 5 trang kích thước `1920×1080` cho **`10k`, `20k`, `50k`, `100k`, `500k`** khớp bảng màu trong `tools/generate_temp_money_cards.py`, viền kép bo góc, huy hiệu bầu dục trung tâm và tên mệnh giá tiếng Việt | Đã kiểm tra ảnh render cả 5 trang (`10k–500k`), không tràn/xuống dòng chữ số |
 
 ---
 
@@ -78,6 +85,6 @@
 
 ## 6. Mục Chờ Thầy Vũ Hoàng Linh Chốt
 
-1. **Canva hàng loạt:** Thầy duyệt 3 trang mẫu **`DAHd8i98MK8`** để quyết định chạy tiếp 39 thẻ còn lại + thiết kế 5 tờ tiền (`10k, 20k, 50k, 100k, 500k`) và cung cấp/chọn ảnh mới cho Sân bay Cam Ranh nếu muốn thay ảnh Cát Bi cũ.
-2. **Đồng bộ & phát hành GitHub:** Có đồng bộ mã nguồn mới sang `D:\Dev\monopoly-viet-3d` để push lên `main` + `gh-pages` (`https://arisutsuberuku.github.io/monopoly-viet-3d/`) luôn chưa.
+1. **GitHub (`main` + `gh-pages`):** Mã nguồn & build bản `v4.3.1` đã lên nhánh `main` (`5e674b5`) và `gh-pages` (`1d6ddcf`, live `https://arisutsuberuku.github.io/monopoly-viet-3d/`). Phần cập nhật tài liệu `TIEN_TRINH.md` & báo cáo này hiện đã đồng bộ Obsidian Vault — báo em nếu Thầy muốn push thêm commit tài liệu.
+2. **Thẻ Canva `DAHd9EkS1Ck` (`56` trang):** Thầy kiểm tra lại nếu muốn thay ảnh nền **Cam Ranh** (trang 39) và quyết định có xuất bộ 56 thẻ Canva thành `.webp` thay ảnh thẻ trong `public/assets/` không.
 3. **Cấu hình phòng Online WebSocket:** Có bật mặc định `confirmPaymentBeforeDeduct` & `auctionBankruptProperties` cho phòng WebSocket đa người chơi (`src/server/RoomManager.mjs`) hay tiếp tục giữ riêng ở chế độ Local.

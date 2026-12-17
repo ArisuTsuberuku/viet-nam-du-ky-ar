@@ -448,6 +448,14 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
       }
       eng.rollAndMove(pid);
       ops++;
+      if (eng.phase === GAME_PHASES.CARD_PICK) {
+        eng.pickPendingCard(pid, 0);
+        ops++;
+      }
+      if (eng.phase === GAME_PHASES.PAYMENT_DUE) {
+        eng.confirmPendingPayment(pid);
+        ops++;
+      }
       if (eng.phase === GAME_PHASES.LAND_RESOLVE) {
         eng.buyCurrentNode(pid);
         ops++;
@@ -538,5 +546,45 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
     assert.equal(eng.round, 2);
     assert.equal(eng.month, 2);
     assert.equal(eng.season, 'spring');
+  });
+
+  it('21. RoomManager bật mặc định confirmPaymentBeforeDeduct & auctionBankruptProperties cho phòng Online', () => {
+    const { ss, rm, room, s1 } = createStartedRoomWith2([13.5 / 14]);
+    try {
+      const p1 = room.engine.players[0];
+      const p2 = room.engine.players[1];
+      assert.equal(room.engine.confirmPaymentBeforeDeduct, true);
+      assert.equal(room.engine.auctionBankruptProperties, true);
+
+      // Tạo phòng 3 người để kiểm chứng Đấu Giá Thanh Lý khi 1 người phá sản
+      const c3 = rm.createRoom('h3', 'Host3', { shuffleTurnOrder: false, rng: () => 13.5 / 14 });
+      rm.joinRoom(c3.roomCode, 'g3a', 'Khách A');
+      rm.joinRoom(c3.roomCode, 'g3b', 'Khách B');
+      const eng3 = rm.getRoom(c3.roomCode).engine;
+      eng3.startGame();
+      eng3.ownership.an_giang = { ownerId: 'p2', stage: 1, mortgaged: false };
+      eng3.ownership.ca_mau = { ownerId: 'p1', stage: 0, mortgaged: false };
+
+      const mBefore = eng3.players[0].money;
+      eng3.rollAndMove('p1');
+      assert.equal(eng3.phase, GAME_PHASES.PAYMENT_DUE);
+      assert.equal(eng3.players[0].money, mBefore);
+
+      // Trả phí qua SocketServer trên phòng 2 người
+      room.engine.ownership.an_giang = { ownerId: p2.id, stage: 1, mortgaged: false };
+      room.engine.ownership.ca_mau = { ownerId: p1.id, stage: 0, mortgaged: false };
+      s1.trigger('turn:roll', {});
+      assert.equal(room.engine.phase, GAME_PHASES.PAYMENT_DUE);
+      s1.trigger('turn:pay_fee', {});
+      assert.equal(room.engine.players[0].money, 1475);
+
+      // Phá sản trên phòng 3 người -> mở đấu giá thanh lý ca_mau
+      eng3.declareBankruptcy('p1');
+      assert.equal(eng3.phase, GAME_PHASES.AUCTION);
+      assert.equal(eng3.auction?.nodeId, 'ca_mau');
+      assert.equal(eng3.auction?.isBankruptSale, true);
+    } finally {
+      ss.dispose();
+    }
   });
 });

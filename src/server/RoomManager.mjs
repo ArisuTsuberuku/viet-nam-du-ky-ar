@@ -62,7 +62,12 @@ export class RoomManager {
     const engine = new GraphGameEngine(
       this.boardGraphData,
       this.cardsData,
-      { landmarksLore: this.landmarksLore, ...engineOptions }
+      {
+        landmarksLore: this.landmarksLore,
+        confirmPaymentBeforeDeduct: true,
+        auctionBankruptProperties: true,
+        ...engineOptions
+      }
     );
     const playerId = 'p1';
     const addRes = engine.addPlayer(playerId, playerName);

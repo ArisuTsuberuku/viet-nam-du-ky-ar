@@ -1,6 +1,7 @@
-import { MonopolyLivingScene } from './scene3d.js?v=49';
+import { MonopolyLivingScene } from './scene3d.js?v=51';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
+import { OnlineApiMonopolyClient } from './httpRoomClient.js';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -481,15 +482,27 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
 
 let netClient = new MonopolyWsClient();
 let isLocalMode = false;
+let connectionMode = 'ws';
 let scene3d = null;
 
-function setConnectionModeUi(localMode) {
-  isLocalMode = Boolean(localMode);
+function setConnectionModeUi(modeOrLocal) {
+  const mode =
+    modeOrLocal === true
+      ? 'local'
+      : modeOrLocal === false
+        ? 'ws'
+        : String(modeOrLocal || 'ws');
+  connectionMode = mode;
+  isLocalMode = mode === 'local';
   if (els.lobbyModeBadge) {
     els.lobbyModeBadge.className = `mode-badge ${isLocalMode ? 'is-local' : ''}`;
-    els.lobbyModeBadge.textContent = isLocalMode
-      ? '🎮 Chế độ Chơi Ngay Cục Bộ (1 Người + Bot AI ngay trên trình duyệt)'
-      : '🌐 Đã kết nối Máy chủ WebSocket Đa Người Chơi (Nhập mã phòng 4 ký tự)';
+    if (mode === 'local') {
+      els.lobbyModeBadge.textContent = '🎮 Chế độ Chơi Ngay Cục Bộ (1 Người + Bot AI ngay trên trình duyệt)';
+    } else if (mode === 'online') {
+      els.lobbyModeBadge.textContent = '🌐 Chế độ Online Vercel (Mã phòng 4 ký tự · Chơi 2–4 người qua Internet)';
+    } else {
+      els.lobbyModeBadge.textContent = '🌐 Đã kết nối Máy chủ WebSocket Đa Người Chơi (Nhập mã phòng 4 ký tự)';
+    }
   }
   if (els.lobbyJoinSection) {
     els.lobbyJoinSection.classList.toggle('hidden', isLocalMode);
@@ -2029,9 +2042,17 @@ els.btnAddBot.onclick = () => sendAction('room:add_bot');
 els.btnStartGame.onclick = () => sendAction('game:start');
 els.btnCopyCode.onclick = async () => {
   if (!state.roomCode) return;
+  const inviteUrl =
+    connectionMode === 'online'
+      ? `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`
+      : state.roomCode;
   try {
-    await navigator.clipboard.writeText(state.roomCode);
-    showToast(`Đã sao chép mã phòng: ${state.roomCode}`);
+    await navigator.clipboard.writeText(inviteUrl);
+    showToast(
+      connectionMode === 'online'
+        ? `Đã sao chép link mời & mã phòng ${state.roomCode}!`
+        : `Đã sao chép mã phòng: ${state.roomCode}`
+    );
   } catch {
     showToast(`Mã phòng của bạn: ${state.roomCode}`);
   }
@@ -2214,6 +2235,10 @@ async function bootstrap() {
   window.__monopolyScene = scene3d;
 
   const urlParams = new URLSearchParams(window.location.search);
+  const prefillRoom = (urlParams.get('room') || '').trim().toUpperCase();
+  if (prefillRoom && els.roomCodeInput) {
+    els.roomCodeInput.value = prefillRoom.slice(0, 4);
+  }
   const initCam = urlParams.get('cam');
   if (initCam) {
     scene3d.setDebugCameraView(initCam);
@@ -2245,21 +2270,57 @@ async function bootstrap() {
   const forceMode = urlParams.get('mode');
   const customWsUrl = urlParams.get('ws');
   const isGithubPagesHost = window.location.hostname.endsWith('github.io');
+  const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   const preferLocal = forceMode === 'local' || (isGithubPagesHost && !customWsUrl);
+
+  const tryRestoreSession = async () => {
+    const saved = netClient.loadSession();
+    if (saved && saved.roomCode && saved.reconnectToken) {
+      const rec = await netClient.emit('room:reconnect', {
+        roomCode: saved.roomCode,
+        reconnectToken: saved.reconnectToken
+      });
+      if (rec?.ok) {
+        await applyFullSync(rec);
+        return true;
+      }
+      netClient.clearSession();
+    }
+    return false;
+  };
 
   if (preferLocal) {
     netClient = new LocalMonopolyClient();
     bindNetClientEvents(netClient);
     try {
       await netClient.connect();
-      setConnectionModeUi(true);
+      setConnectionModeUi('local');
     } catch {
       showToast('Không thể khởi tạo dữ liệu bàn cờ cục bộ.');
+    }
+  } else if (!customWsUrl && forceMode !== 'ws' && (forceMode === 'online' || !isLocalHost)) {
+    const apiClient = new OnlineApiMonopolyClient();
+    try {
+      await apiClient.connect(5000);
+      netClient = apiClient;
+      bindNetClientEvents(netClient);
+      setConnectionModeUi('online');
+      if (await tryRestoreSession()) return;
+    } catch {
+      netClient = new LocalMonopolyClient();
+      bindNetClientEvents(netClient);
+      try {
+        await netClient.connect();
+        setConnectionModeUi('local');
+        showToast('Chưa thấy máy chủ Online — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
+      } catch {
+        showToast('Không thể kết nối máy chủ hoặc tải dữ liệu cục bộ.');
+      }
     }
   } else {
     netClient = new MonopolyWsClient();
     bindNetClientEvents(netClient);
-    const isRemoteWs = Boolean(customWsUrl) || !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    const isRemoteWs = Boolean(customWsUrl) || !isLocalHost;
     try {
       if (isRemoteWs) {
         if (els.lobbyModeBadge) {
@@ -2277,29 +2338,18 @@ async function bootstrap() {
       } else {
         await netClient.connect(customWsUrl || null, 3500);
       }
-      setConnectionModeUi(false);
-      const saved = netClient.loadSession();
-      if (saved && saved.roomCode && saved.reconnectToken) {
-        const rec = await netClient.emit('room:reconnect', {
-          roomCode: saved.roomCode,
-          reconnectToken: saved.reconnectToken
-        });
-        if (rec.ok) {
-          await applyFullSync(rec);
-          return;
-        }
-        netClient.clearSession();
-      }
+      setConnectionModeUi('ws');
+      if (await tryRestoreSession()) return;
     } catch {
       if (forceMode === 'ws') {
-        setConnectionModeUi(false);
+        setConnectionModeUi('ws');
         showToast('Không thể kết nối WebSocket tới máy chủ.');
       } else {
         netClient = new LocalMonopolyClient();
         bindNetClientEvents(netClient);
         try {
           await netClient.connect();
-          setConnectionModeUi(true);
+          setConnectionModeUi('local');
           showToast('Chưa thấy máy chủ WebSocket — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
         } catch {
           showToast('Không thể kết nối máy chủ hoặc tải dữ liệu cục bộ.');

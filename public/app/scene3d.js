@@ -1334,10 +1334,14 @@ export class MonopolyLivingScene {
   async _loadCardManifest() {
     if (Object.keys(this.cardManifest).length > 0) return;
     try {
-      const res = await fetch('./assets/card_manifest.json?v=45');
+      const res = await fetch('./assets/card_manifest.json?v=51');
       if (res.ok) {
         const raw = await res.json();
-        const norm = (u) => (typeof u === 'string' && u.startsWith('/') ? `.${u}` : u);
+        const norm = (u) => {
+          if (typeof u !== 'string' || !u) return u;
+          const rel = u.startsWith('/') ? `.${u}` : u;
+          return rel.includes('?') ? rel : `${rel}?v=51`;
+        };
         const normalized = {};
         for (const [k, v] of Object.entries(raw || {})) {
           normalized[k] = {
@@ -2706,7 +2710,7 @@ export class MonopolyLivingScene {
       return this._playmatMoneyTexCache.get(denom);
     }
     const loader = new THREE.TextureLoader();
-    const tex = loader.load(`./assets/money_temp/money_${denom}.webp?v=47`);
+    const tex = loader.load(`./assets/money/money_${denom}.webp?v=51`);
     tex.colorSpace = THREE.SRGBColorSpace;
     this._playmatMoneyTexCache.set(denom, tex);
     return tex;
