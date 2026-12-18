@@ -138,6 +138,11 @@ export class SoundFX {
     }
   }
 
+  playCoinClink() {
+    this._playTone(1567.98, 0.07, 'sine', 0.045, 0);
+    this._playTone(2093.0, 0.11, 'sine', 0.05, 0.045);
+  }
+
   playDrumSpin(_isBonus = false) {
     // Tiếng trống đồng rền trầm mở màn khi đẩy mâm quay & phóng bi
     this._playTone(96, 0.28, 'sine', 0.12, 0);
@@ -1648,6 +1653,297 @@ export class CardDrawRig3D {
       const cb = st.onDone;
       this._state = null;
       if (cb) cb();
+    }
+  }
+}
+
+// ============================================================================
+// ĐỒNG XU ĐÔNG SƠN 3D BAY CHẬM & RÕ KHI MUA / TRẢ PHÍ / NHẬN TIỀN
+// ============================================================================
+
+const MAX_TRANSFER_COINS = 96;
+
+function createDongSonCoinTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const cx = 128;
+  const cy = 128;
+
+  const grad = ctx.createRadialGradient(cx - 26, cy - 28, 12, cx, cy, 126);
+  grad.addColorStop(0.0, '#fff5b8');
+  grad.addColorStop(0.45, '#f5b82e');
+  grad.addColorStop(0.84, '#d97706');
+  grad.addColorStop(1.0, '#b45309');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+
+  // Vành gờ đúc nổi đôi sáng - tối quanh mép đồng xu
+  ctx.strokeStyle = '#78350f';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 114, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#fef3c7';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 104, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Hoa văn chấm tròn nổi quanh vành ngoài
+  ctx.fillStyle = '#fffbeb';
+  for (let i = 0; i < 24; i++) {
+    const a = (Math.PI * 2 * i) / 24;
+    const px = cx + Math.cos(a) * 90;
+    const py = cy + Math.sin(a) * 90;
+    ctx.beginPath();
+    ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Vòng trong bao ngôi sao Đông Sơn
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Ngôi sao mặt trời 12 cánh Đông Sơn tương phản rõ ở tâm
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = '#fff9d6';
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  const rays = 12;
+  for (let i = 0; i < rays * 2; i++) {
+    const r = i % 2 === 0 ? 64 : 25;
+    const a = (Math.PI * i) / rays - Math.PI / 2;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.arc(0, 0, 16, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+export class CoinTransferRig3D {
+  constructor(scene, particlePool = null, soundFx = null) {
+    this.scene = scene;
+    this.particlePool = particlePool;
+    this.soundFx = soundFx;
+    this._speedMultiplier = 1.0;
+
+    const coinTex = createDongSonCoinTexture();
+    const rimMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      metalness: 0.78,
+      roughness: 0.24,
+      emissive: 0x78350f,
+      emissiveIntensity: 0.35
+    });
+    const faceMat = new THREE.MeshStandardMaterial({
+      map: coinTex,
+      color: 0xffe58f,
+      metalness: 0.62,
+      roughness: 0.26,
+      emissive: 0x6b4300,
+      emissiveIntensity: 0.28
+    });
+
+    const geo = new THREE.CylinderGeometry(0.42, 0.42, 0.11, 24);
+    this.mesh = new THREE.InstancedMesh(geo, [rimMat, faceMat, faceMat], MAX_TRANSFER_COINS);
+    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.frustumCulled = false;
+    this.mesh.castShadow = false;
+
+    this._dummy = new THREE.Object3D();
+    this._dummy.scale.setScalar(0);
+    this._dummy.updateMatrix();
+    for (let i = 0; i < MAX_TRANSFER_COINS; i++) {
+      this.mesh.setMatrixAt(i, this._dummy.matrix);
+    }
+    scene.add(this.mesh);
+
+    this.coins = Array.from({ length: MAX_TRANSFER_COINS }, () => ({
+      active: false,
+      life: 0,
+      maxLife: 1.18,
+      arcHeight: 4.8,
+      accentHex: 0xfacc15,
+      idx: 0,
+      total: 1,
+      midSparked: false,
+      onArrive: null,
+      fromPos: { x: 0, y: 0, z: 0 },
+      toPos: { x: 0, y: 0, z: 0 },
+      sideOffset: { x: 0, z: 0 },
+      phase: 0
+    }));
+  }
+
+  setSpeedMultiplier(mult = 1.0) {
+    this._speedMultiplier = Math.max(0.5, Number(mult) || 1.0);
+  }
+
+  _alloc() {
+    for (let i = 0; i < MAX_TRANSFER_COINS; i++) {
+      if (!this.coins[i].active) return i;
+    }
+    let bestIdx = 0;
+    let maxP = -1;
+    for (let i = 0; i < MAX_TRANSFER_COINS; i++) {
+      const p = this.coins[i].life / Math.max(0.01, this.coins[i].maxLife);
+      if (p > maxP) {
+        maxP = p;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  }
+
+  spawnTransfer(
+    fromPos,
+    toPos,
+    { count = null, amount = 0, arcHeight = null, duration = null, stagger = null, accentHex = 0xfacc15, onArrive = null } = {}
+  ) {
+    if (!fromPos || !toPos) return;
+    const absAmt = Math.abs(Math.round(Number(amount) || 0));
+    const coinCount = count != null
+      ? Math.max(1, Math.min(18, Math.round(count)))
+      : absAmt <= 40
+        ? 5
+        : absAmt <= 120
+          ? 7
+          : absAmt <= 250
+            ? 10
+            : 12;
+
+    const dx = toPos.x - fromPos.x;
+    const dz = toPos.z - fromPos.z;
+    const horizDist = Math.hypot(dx, dz);
+    const perpX = horizDist > 0.05 ? -dz / horizDist : 0;
+    const perpZ = horizDist > 0.05 ? dx / horizDist : 1;
+
+    const baseLife = duration ?? 1.18;
+    const stepStagger = stagger ?? 0.085;
+    const arcH = arcHeight ?? Math.min(7.2, Math.max(4.4, 3.6 + horizDist * 0.095));
+
+    for (let i = 0; i < coinCount; i++) {
+      const slot = this._alloc();
+      const c = this.coins[slot];
+      const spread = (i - (coinCount - 1) * 0.5) * 0.22;
+      c.active = true;
+      c.life = -i * stepStagger;
+      c.maxLife = baseLife;
+      c.arcHeight = arcH + (i % 3) * 0.24;
+      c.accentHex = accentHex;
+      c.idx = i;
+      c.total = coinCount;
+      c.midSparked = false;
+      c.onArrive = i === coinCount - 1 ? onArrive : null;
+      c.phase = i * 0.65;
+      c.fromPos = {
+        x: fromPos.x + perpX * spread * 0.45,
+        y: (fromPos.y ?? 2.0) + 0.75,
+        z: fromPos.z + perpZ * spread * 0.45
+      };
+      c.toPos = {
+        x: toPos.x + (Math.random() - 0.5) * 0.24,
+        y: (toPos.y ?? 2.0) + 0.75,
+        z: toPos.z + (Math.random() - 0.5) * 0.24
+      };
+      c.sideOffset = {
+        x: perpX * spread * 1.15,
+        z: perpZ * spread * 1.15
+      };
+    }
+  }
+
+  update(dt) {
+    let dirty = false;
+    const effDt = Math.min(0.1, dt) * (this._speedMultiplier || 1.0);
+
+    for (let i = 0; i < MAX_TRANSFER_COINS; i++) {
+      const c = this.coins[i];
+      if (!c.active) continue;
+      dirty = true;
+      c.life += effDt;
+
+      if (c.life < 0) {
+        this._dummy.scale.setScalar(0);
+        this._dummy.updateMatrix();
+        this.mesh.setMatrixAt(i, this._dummy.matrix);
+        continue;
+      }
+
+      const p = c.life / Math.max(0.01, c.maxLife);
+      if (p >= 1) {
+        c.active = false;
+        this._dummy.scale.setScalar(0);
+        this._dummy.updateMatrix();
+        this.mesh.setMatrixAt(i, this._dummy.matrix);
+
+        if (c.idx === 0 || c.idx === c.total - 1) {
+          this.particlePool?.spawnBurstRing(c.toPos, c.accentHex || 0xfacc15, 10);
+          this.soundFx?.playCoinClink?.();
+        }
+        if (c.onArrive) {
+          const cb = c.onArrive;
+          c.onArrive = null;
+          cb();
+        }
+        continue;
+      }
+
+      const e = easeInOutCubic(p);
+      const bell = Math.sin(p * Math.PI);
+      const px = THREE.MathUtils.lerp(c.fromPos.x, c.toPos.x, e) + c.sideOffset.x * bell;
+      const pz = THREE.MathUtils.lerp(c.fromPos.z, c.toPos.z, e) + c.sideOffset.z * bell;
+      const py = THREE.MathUtils.lerp(c.fromPos.y, c.toPos.y, e) + bell * c.arcHeight;
+
+      if (!c.midSparked && p >= 0.48) {
+        c.midSparked = true;
+        if (c.idx % 2 === 0) {
+          this.particlePool?.spawnDust({ x: px, y: py, z: pz }, 1, 0xfde047);
+        }
+      }
+
+      let sc = 1.0;
+      if (p < 0.14) {
+        sc = THREE.MathUtils.lerp(0.35, 1.05, p / 0.14);
+      } else if (p > 0.86) {
+        sc = THREE.MathUtils.lerp(1.0, 0.25, (p - 0.86) / 0.14);
+      }
+
+      this._dummy.position.set(px, py, pz);
+      this._dummy.rotation.set(
+        Math.PI * 0.35 + c.life * 3.4 + c.phase,
+        c.life * 4.6 + c.phase,
+        c.phase * 0.4
+      );
+      this._dummy.scale.setScalar(sc);
+      this._dummy.updateMatrix();
+      this.mesh.setMatrixAt(i, this._dummy.matrix);
+    }
+
+    if (dirty) {
+      this.mesh.instanceMatrix.needsUpdate = true;
     }
   }
 }
