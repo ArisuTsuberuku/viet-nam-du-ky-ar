@@ -1,9 +1,17 @@
-import { MonopolyLivingScene } from './scene3d.js?v=49';
+import { MonopolyLivingScene } from './scene3d.js?v=56';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
+import { OnlineApiMonopolyClient } from './httpRoomClient.js';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
+let CURRENCY_SHORT = 'Xu';
+let BRAND_INFO = {
+  name: 'Sa Bàn 34 Tỉnh',
+  tagline: 'Mỗi ô một trang sử, mỗi tỉnh một trang địa',
+  currencyName: 'Xu Đông Sơn',
+  currencyShort: 'Xu'
+};
 
 const els = {
   viewport: document.getElementById('viewport-3d'),
@@ -42,8 +50,18 @@ const els = {
   btnThemeLobby: document.getElementById('btn-theme-lobby'),
   btnTime: document.getElementById('btn-time'),
   btnQuality: document.getElementById('btn-quality'),
+  btnOpenCredits: document.getElementById('btn-open-credits'),
+  btnOpenCreditsLobby: document.getElementById('btn-open-credits-lobby'),
   btnLobbyReopen: document.getElementById('btn-lobby-reopen'),
   btnDeclareBankrupt: document.getElementById('btn-declare-bankrupt'),
+  lobbyBrandTitle: document.getElementById('lobby-brand-title'),
+  lobbyBrandTagline: document.getElementById('lobby-brand-tagline'),
+  lobbyBrandSubtitle: document.getElementById('lobby-brand-subtitle'),
+  welcomeLogItem: document.getElementById('welcome-log-item'),
+  creditsModal: document.getElementById('credits-modal'),
+  creditsSummary: document.getElementById('credits-summary'),
+  creditsBody: document.getElementById('credits-body'),
+  btnCloseCredits: document.getElementById('btn-close-credits'),
 
   playersDock: document.getElementById('players-dock'),
   leftAssetDrawer: document.getElementById('left-asset-drawer'),
@@ -64,6 +82,8 @@ const els = {
   journeyTray: document.getElementById('journey-tray'),
   actionBar: document.getElementById('action-bar'),
   toast: document.getElementById('toast'),
+  sovereigntyInset: document.getElementById('sovereignty-inset'),
+  btnSovereigntyLearn: document.getElementById('btn-sovereignty-learn'),
   winnerTitle: document.getElementById('winner-title'),
   winnerDesc: document.getElementById('winner-desc'),
   btnPlayAgain: document.getElementById('btn-play-again'),
@@ -98,9 +118,13 @@ const els = {
   deedModalCluster: document.getElementById('deed-modal-cluster'),
   deedModalStatus: document.getElementById('deed-modal-status'),
   deedModalTitle: document.getElementById('deed-modal-title'),
-  btnDeedLightbox: document.getElementById('btn-deed-lightbox'),
   deedModalPaymentBox: document.getElementById('deed-modal-payment-box'),
   deedModalTable: document.getElementById('deed-modal-table'),
+  deedTabBar: document.getElementById('deed-tab-bar'),
+  deedTabPostcard: document.getElementById('deed-tab-postcard'),
+  deedTabLearn: document.getElementById('deed-tab-learn'),
+  deedPostcardPanel: document.getElementById('deed-postcard-panel'),
+  deedLearnPanel: document.getElementById('deed-learn-panel'),
   deedModalActions: document.getElementById('deed-modal-actions'),
   btnCloseDeedModal: document.getElementById('btn-close-deed-modal'),
 
@@ -125,7 +149,10 @@ const els = {
   btnConfirmBankruptNo: document.getElementById('btn-confirm-bankrupt-no'),
 
   qaCameraBar: document.getElementById('qa-camera-bar'),
-  btnQaToggleHud: document.getElementById('btn-qa-toggle-hud')
+  btnQaSpread: document.getElementById('btn-qa-spread'),
+  btnQaDanang: document.getElementById('btn-qa-danang'),
+  btnQaToggleHud: document.getElementById('btn-qa-toggle-hud'),
+  qaStatusPill: document.getElementById('qa-status-pill')
 };
 
 const state = {
@@ -154,9 +181,15 @@ const state = {
   cardShuffleReady: false,
   cardShuffleTimer: null,
   quickPlayBusy: false,
+  actionInFlight: false,
   inspectedNodeId: 'go_khoi_hanh',
   deedModalNodeId: null,
   deedModalManual: false,
+  deedActiveTab: 'postcard',
+  selectedLearnArchipelago: null,
+  brand: null,
+  assetLicenses: null,
+  learningObjectives: null,
   drawerPlayerId: null,
   logDrawerOpen: false,
   settingsOpen: false,
@@ -173,7 +206,7 @@ const state = {
   qualityIdx: 1
 };
 
-const UI_THEME_KEY = 'monopoly_viet_ui_theme';
+const UI_THEME_KEY = 'vn34_ar_ui_theme';
 
 function applyUiTheme(theme = 'dark') {
   const safeTheme = theme === 'light' ? 'light' : 'dark';
@@ -205,6 +238,39 @@ function updateCameraModeUi(modeKey) {
     els.btnCameraPov.textContent =
       state.cameraMode === 'pov' ? '🧭 Camera POV Nhân Vật: BẬT' : '🧭 Camera POV Nhân Vật';
   }
+  if (scene3d) {
+    scene3d._lastInsetShown = null;
+  }
+}
+
+function refreshQaSovereigntyStatus() {
+  if (!els.qaStatusPill || els.qaStatusPill.dataset.holdText || !scene3d) return;
+  const markers = scene3d.getSovereigntyMarkersStatus();
+  const hs = markers.find((m) => m.key === 'HOANG_SA_ISLANDS' || m.key === 'hoang_sa');
+  const ts = markers.find((m) => m.key === 'TRUONG_SA_ISLANDS' || m.key === 'truong_sa');
+  const srcTag = (m) => (m?.in3dView ? '3D' : '') + (m?.insetVisible ? (m?.in3dView ? '+Inset' : 'Inset') : '') || 'OFF';
+  els.qaStatusPill.textContent = `cam=${state.cameraMode} · ${window.innerWidth}x${window.innerHeight} · HS:${srcTag(hs)} · TS:${srcTag(ts)}`;
+}
+
+function updateSovereigntyInsetUi(status) {
+  const inset = els.sovereigntyInset;
+  if (!inset) {
+    refreshQaSovereigntyStatus();
+    return;
+  }
+  const lobbyOpen = Boolean(els.lobbyModal && !els.lobbyModal.classList.contains('hidden'));
+  const show = Boolean(status?.showInset) && !lobbyOpen;
+  inset.classList.toggle('hidden', !show);
+  if (show) {
+    const hudBottom = document.querySelector('.hud-bottom');
+    if (hudBottom) {
+      const bRect = hudBottom.getBoundingClientRect();
+      const w = window.innerWidth || 1280;
+      const overlapX = bRect.width > 0 && bRect.right > w - 236;
+      inset.style.bottom = overlapX || w <= 1024 ? `${Math.max(96, Math.round(bRect.height + 16))}px` : '10px';
+    }
+  }
+  refreshQaSovereigntyStatus();
 }
 
 function updateSpeedUi(mult = 1.0) {
@@ -230,17 +296,49 @@ const QUALITY_LEVELS = [
 
 function fmtMoney(pts) {
   const k = Math.round(Number(pts || 0) * CURRENCY_MULT);
-  return `${k.toLocaleString('vi-VN')}k`;
+  return `${k.toLocaleString('vi-VN')} ${CURRENCY_SHORT}`;
 }
 
 function fmtMoneyShort(pts) {
   const k = Math.round(Number(pts || 0) * CURRENCY_MULT);
-  if (Math.abs(k) >= 1000) {
-    const tr = k / 1000;
-    const text = Number.isInteger(tr) ? String(tr) : tr.toFixed(1).replace('.', ',');
-    return `${text} Tr`;
+  return `${k.toLocaleString('vi-VN')} ${CURRENCY_SHORT}`;
+}
+
+function getJailNodeIdFromBoard() {
+  return state.boardGraph?.nodes?.find((n) => n.type === 'jail')?.id || 'ben_pha_cho_gio';
+}
+
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function applyBrandDataUi(brand) {
+  if (!brand || typeof brand !== 'object') return;
+  BRAND_INFO = { ...BRAND_INFO, ...brand };
+  state.brand = BRAND_INFO;
+  CURRENCY_SHORT = BRAND_INFO.currencyShort || 'Xu';
+  if (BRAND_INFO.name) {
+    document.title = `${BRAND_INFO.name} — Bàn Cờ 56 Ô & Sa Bàn 34 Tỉnh`;
   }
-  return `${k.toLocaleString('vi-VN')}k`;
+  if (els.lobbyBrandTitle && BRAND_INFO.name) {
+    els.lobbyBrandTitle.textContent = `🎡 ${BRAND_INFO.name} — Bàn Cờ 56 Ô`;
+  }
+  if (els.lobbyBrandTagline && BRAND_INFO.tagline) {
+    els.lobbyBrandTagline.textContent = `“${BRAND_INFO.tagline}”`;
+  }
+  if (els.lobbyBrandSubtitle && BRAND_INFO.currencyName) {
+    els.lobbyBrandSubtitle.textContent = `Bàn gỗ 56 ô chuẩn Tabletop (3 dải chống chồng chéo), quay Vòng Quay Di Sản 14 ô điều khiển bi thép và mở khóa từng mảnh tỉnh Việt Nam nhô lơ lửng trên Biển Đông (Đơn vị: ${BRAND_INFO.currencyName}, vốn khởi đầu ${fmtMoney(1500)}).`;
+  }
+  if (els.welcomeLogItem && BRAND_INFO.name) {
+    els.welcomeLogItem.textContent = `Chào mừng bạn đến với ${BRAND_INFO.name}!`;
+  }
+  if (els.hudPot && !state.patch) {
+    els.hudPot.textContent = `🎁 Quỹ: ${fmtMoney(100)}`;
+  }
 }
 
 function spawnFloatingDom(worldPos, text, kind = 'gain') {
@@ -399,15 +497,15 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
   if (!els.eventCardModal) return Promise.resolve();
   const list = deck === 'chest' ? (state.cardsCatalog.chest || []) : (state.cardsCatalog.chance || []);
   const card = list.find((c) => c.id === cardId) || {
-    title: deck === 'chest' ? 'Thẻ Khí Vận' : 'Thẻ Cơ Hội',
+    title: deck === 'chest' ? 'Thẻ Lễ Hội' : 'Thẻ Hành Trình',
     desc: actorName ? `${actorName} vừa kích hoạt một thẻ sự kiện đặc biệt.` : 'Kích hoạt sự kiện đặc biệt.',
     action: 'info'
   };
   const isChest = deck === 'chest';
 
   els.eventCardShell.className = `event-card-3d ${isChest ? 'is-chest' : 'is-chance'}`;
-  els.eventCardBadge.textContent = isChest ? '♦ THẺ KHÍ VẬN' : '? THẺ CƠ HỘI';
-  els.eventCardIcon.textContent = isChest ? '📜' : '🎴';
+  els.eventCardBadge.textContent = isChest ? '🏮 THẺ LỄ HỘI' : '🎒 THẺ HÀNH TRÌNH';
+  els.eventCardIcon.textContent = isChest ? '🏮' : '🎒';
   els.eventCardTitle.textContent = card.title || 'Thẻ Sự Kiện';
   els.eventCardDesc.textContent = card.desc || '';
 
@@ -431,7 +529,7 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
   } else if (card.action === 'weather_bonus') {
     effText = 'Chuyển thời tiết thuận lợi & nhận thưởng';
   } else if (card.action === 'go_to_jail') {
-    effText = '⛓️ Di chuyển thẳng tới Nhà Tù Côn Đảo';
+    effText = '⛵ Di chuyển thẳng tới Bến Phà Chờ Gió';
   } else if (card.action === 'grant_held_card') {
     const heldDef = (state.cardsCatalog.journeyItems || []).find((c) => c.id === card.heldCardId);
     effText = `🎴 Nhận thẻ đặc biệt: ${heldDef?.name || 'Thẻ Đặc Quyền'}`;
@@ -481,15 +579,27 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
 
 let netClient = new MonopolyWsClient();
 let isLocalMode = false;
+let connectionMode = 'ws';
 let scene3d = null;
 
-function setConnectionModeUi(localMode) {
-  isLocalMode = Boolean(localMode);
+function setConnectionModeUi(modeOrLocal) {
+  const mode =
+    modeOrLocal === true
+      ? 'local'
+      : modeOrLocal === false
+        ? 'ws'
+        : String(modeOrLocal || 'ws');
+  connectionMode = mode;
+  isLocalMode = mode === 'local';
   if (els.lobbyModeBadge) {
     els.lobbyModeBadge.className = `mode-badge ${isLocalMode ? 'is-local' : ''}`;
-    els.lobbyModeBadge.textContent = isLocalMode
-      ? '🎮 Chế độ Chơi Ngay Cục Bộ (1 Người + Bot AI ngay trên trình duyệt)'
-      : '🌐 Đã kết nối Máy chủ WebSocket Đa Người Chơi (Nhập mã phòng 4 ký tự)';
+    if (mode === 'local') {
+      els.lobbyModeBadge.textContent = '🎮 Chế độ Chơi Ngay Cục Bộ (1 Người + Bot AI ngay trên trình duyệt)';
+    } else if (mode === 'online') {
+      els.lobbyModeBadge.textContent = '🌐 Chế độ Online Vercel (Mã phòng 4 ký tự · Chơi 2–4 người qua Internet)';
+    } else {
+      els.lobbyModeBadge.textContent = '🌐 Đã kết nối Máy chủ WebSocket Đa Người Chơi (Nhập mã phòng 4 ký tự)';
+    }
   }
   if (els.lobbyJoinSection) {
     els.lobbyJoinSection.classList.toggle('hidden', isLocalMode);
@@ -650,7 +760,7 @@ function renderEventLogOnly() {
     const top2 = recent.slice(0, 2);
     els.tickerLines.innerHTML = top2.length
       ? top2.map((ev) => `<div class="ticker-line" title="${ev.text}">${ev.text}</div>`).join('')
-      : '<div class="ticker-line">Chào mừng bạn đến với Monopoly Việt 3D!</div>';
+      : `<div class="ticker-line">Chào mừng bạn đến với ${escapeHtml(BRAND_INFO.name)}!</div>`;
   }
   if (els.eventLog) {
     els.eventLog.innerHTML = recent
@@ -730,9 +840,19 @@ async function presentPatchTransition(prevPatch, nextPatch) {
 
   const handledIds = new Set();
 
-  // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh
+  // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh (giữ nguyên modal đấu giá khi chỉ có bid/pass)
   state.skipRequested = false;
-  if (hasNewDice || hasNewMove || newEvents.some((e) => !['join', 'game_start'].includes(e.type))) {
+  const isAuctionStepOnly = Boolean(
+    nextPatch.phase === 'AUCTION' &&
+      !hasNewDice &&
+      !hasNewMove &&
+      newEvents.length > 0 &&
+      newEvents.every((e) => ['auction_bid', 'auction_pass', 'auction_start'].includes(e.type))
+  );
+  if (
+    !isAuctionStepOnly &&
+    (hasNewDice || hasNewMove || newEvents.some((e) => !['join', 'game_start'].includes(e.type)))
+  ) {
     state.animStage = 'busy';
     renderCardPickModal(null, false);
     renderLandingDeedModal(null);
@@ -745,6 +865,13 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     state.presentedDiceSeq = nextPatch.lastDice.seq;
     scene3d?.focusPlayerSmooth(actorId);
     setAnimStatus(`🎡 ${actorName} đang quay Vòng Quay Di Sản...`);
+    if (scene3d?.autoZoomDrum) {
+      await scene3d.panCameraBeforeAction(scene3d.getDrumWorldPos(), {
+        playerId: actorId,
+        mode: 'drum',
+        speedMult: getSpeed()
+      });
+    }
     await scene3d.playDiceRoll(nextPatch.lastDice, actorId, getSpeed());
     showDiceBanner(nextPatch.lastDice);
     const rollEv = newEvents.find((e) =>
@@ -774,6 +901,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       const destName = state.nodeById.get(landedNodeId)?.name || landedNodeId;
       setAnimStatus(`✈️ ${actorName} đang bay tới ${destName}...`);
       const fromId = move.fromNodeId || prevActorNodeId || actor?.nodeId;
+      await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(fromId), {
+        playerId: move.playerId,
+        mode: 'tile',
+        speedMult: getSpeed()
+      });
       await scene3d.playAirportFlight(move.playerId, fromId, landedNodeId, getSpeed());
 
       if (ticketFee > 0) {
@@ -794,9 +926,14 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         showTxBanner(`🎉 ${pg.text}`, 'is-gain');
       }
     } else if (move.mode === 'jail') {
-      // Để NHỊP 4 diễn hoạt ảnh bay vòng cung vào Nhà Tù Côn Đảo
+      // Để NHỊP 4 diễn hoạt ảnh bay vòng cung tới Bến Phà Chờ Gió
     } else {
       setAnimStatus(`👣 ${actorName} đang di chuyển (${path.length} ô)...`);
+      await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
+        playerId: move.playerId,
+        mode: 'tile',
+        speedMult: getSpeed()
+      });
       await scene3d.playTokenWalk(move.playerId, path, {
         speedMult: getSpeed(),
         onStepLand: async (stepNodeId) => {
@@ -861,7 +998,12 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     if (ev.type === 'draw_card') {
       const deck = ev.data?.deck || 'chance';
       const cardDef = findCardDef(ev.data?.cardId, deck);
-      setAnimStatus(`🃏 ${actorName} rút thẻ ${deck === 'chest' ? 'Khí Vận' : 'Cơ Hội'}...`);
+      setAnimStatus(`🃏 ${actorName} rút ${deck === 'chest' ? 'Thẻ Lễ Hội' : 'Thẻ Hành Trình'}...`);
+      await scene3d.panCameraBeforeAction(scene3d.getDeckWorldPos(deck), {
+        playerId: ev.data?.playerId,
+        mode: 'deck',
+        speedMult: getSpeed()
+      });
       await scene3d.playCardDraw(deck, getSpeed());
       await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor);
 
@@ -901,13 +1043,14 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
 
       if (cardDef?.action === 'go_to_jail') {
-        await scene3d.playGoToJail(ev.data.playerId, landedNodeId || prevActorNodeId, 'nha_tu_con_dao', getSpeed());
-        state.inspectedNodeId = 'nha_tu_con_dao';
-        scene3d?.setInspectedNode('nha_tu_con_dao');
+        const jailNodeId = getJailNodeIdFromBoard();
+        await scene3d.playGoToJail(ev.data.playerId, landedNodeId || prevActorNodeId, jailNodeId, getSpeed());
+        state.inspectedNodeId = jailNodeId;
+        scene3d?.setInspectedNode(jailNodeId);
         const jailEv = newEvents.find((e) => e.type === 'go_to_jail' && !handledIds.has(e.id));
         if (jailEv) {
           handledIds.add(jailEv.id);
-          showTxBanner(`⛓️ ${jailEv.text}`, 'is-loss');
+          showTxBanner(`⛵ ${jailEv.text}`, 'is-loss');
           appendLogEntry(jailEv);
         }
       } else if (nextPatch.lastMove?.cardJump) {
@@ -931,11 +1074,12 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(320 / getSpeed()));
     } else if (ev.type === 'go_to_jail') {
-      setAnimStatus(`⛓️ ${actorName} bị áp giải tới Nhà Tù Côn Đảo...`);
-      await scene3d.playGoToJail(ev.data?.playerId, prevActorNodeId || landedNodeId, 'nha_tu_con_dao', getSpeed());
-      state.inspectedNodeId = 'nha_tu_con_dao';
-      scene3d?.setInspectedNode('nha_tu_con_dao');
-      showTxBanner(`⛓️ ${ev.text}`, 'is-loss');
+      const jailNodeId = getJailNodeIdFromBoard();
+      setAnimStatus(`⛵ ${actorName} ghé Bến Phà Chờ Gió...`);
+      await scene3d.playGoToJail(ev.data?.playerId, prevActorNodeId || landedNodeId, jailNodeId, getSpeed());
+      state.inspectedNodeId = jailNodeId;
+      scene3d?.setInspectedNode(jailNodeId);
+      showTxBanner(`⛵ ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(480 / getSpeed()));
     } else if (ev.type === 'pay_toll') {
@@ -973,32 +1117,54 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await waitPresentationMs(Math.round(520 / getSpeed()));
     } else if (['buy', 'upgrade', 'remote_upgrade', 'free_upgrade'].includes(ev.type)) {
       const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
+      const targetNode = ev.data?.nodeId ? state.nodeById.get(ev.data.nodeId) : null;
+      if (ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
+      if (cost > 0) {
+        stepCreditMoney(ev.data?.playerId, -cost);
+        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: true,
-        focusPlayerId: ev.data?.playerId
+        focusPlayerId: ev.data?.playerId,
+        skipCoinArc: true
       });
-      if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
       if (ev.data?.nodeId) {
         state.inspectedNodeId = ev.data.nodeId;
         scene3d?.setInspectedNode(ev.data.nodeId);
       }
       showTxBanner(`🏛️ ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(600 / getSpeed()));
+      const holdMs = targetNode?.type === 'province' ? 780 : 600;
+      await waitPresentationMs(Math.round(holdMs / getSpeed()));
     } else if (ev.type === 'takeover') {
       const tk = Math.abs(ev.data?.takeoverPrice || ev.data?.amount || 0);
-      workingPatch.ownership = nextPatch.ownership;
+      if (ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
       scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
-      scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
-        animateNew: true,
-        focusPlayerId: ev.data?.playerId
-      });
       stepCreditMoney(ev.data?.playerId, -tk);
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, tk);
+      await waitPresentationMs(Math.round(520 / getSpeed()));
+      workingPatch.ownership = nextPatch.ownership;
+      scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
+        animateNew: true,
+        focusPlayerId: ev.data?.playerId,
+        skipCoinArc: true
+      });
       showTxBanner(`⚡ ${ev.text}`, 'is-special');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(640 / getSpeed()));
+      await waitPresentationMs(Math.round(680 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, { animateNew: false });
@@ -1025,20 +1191,39 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       showTxBanner(`🎉 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(460 / getSpeed()));
+    } else if (ev.type === 'auction_bid' || ev.type === 'auction_pass') {
+      if (ev.type === 'auction_bid') scene3d?.soundFx?.playGavel?.();
+      else scene3d?.soundFx?.playWoodTap?.();
+      if (nextPatch.phase === 'AUCTION') {
+        renderAuctionModal(nextPatch, true);
+      }
+      showTxBanner(`🔨 ${ev.text}`, ev.type === 'auction_bid' ? 'is-special' : 'is-fly', 1800);
+      appendLogEntry(ev);
+      await waitPresentationMs(Math.round(850 / getSpeed()));
     } else if (ev.type === 'auction_start' || ev.type === 'auction_won') {
       const isWon = ev.type === 'auction_won';
+      if (isWon && ev.data?.nodeId) {
+        await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(ev.data.nodeId), {
+          playerId: ev.data?.playerId,
+          mode: 'tile',
+          speedMult: getSpeed()
+        });
+      }
       scene3d?.soundFx?.playGavel?.();
+      if (isWon && ev.data?.price > 0) {
+        const winPrice = Math.abs(ev.data.price);
+        stepCreditMoney(ev.data?.playerId, -winPrice);
+        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: isWon,
-        focusPlayerId: isWon ? ev.data?.playerId : null
+        focusPlayerId: isWon ? ev.data?.playerId : null,
+        skipCoinArc: isWon
       });
-      if (isWon && ev.data?.price > 0) {
-        stepCreditMoney(ev.data?.playerId, -Math.abs(ev.data.price));
-      }
       showTxBanner(`🔨 ${ev.text}`, isWon ? 'is-gain' : 'is-special', 2000);
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round((isWon ? 750 : 420) / getSpeed()));
+      await waitPresentationMs(Math.round((isWon ? 780 : 420) / getSpeed()));
     } else {
       if (ev.type === 'journey_card') scene3d.soundFx?.playCardFlip();
       if (ev.data?.overflowBonus) stepCreditMoney(ev.data?.playerId, ev.data.overflowBonus);
@@ -1283,6 +1468,7 @@ function renderAll() {
 
   if (p.phase === 'WAITING') {
     els.lobbyModal.classList.remove('hidden');
+    els.sovereigntyInset?.classList.add('hidden');
     els.lobbySetupBox.classList.add('hidden');
     els.lobbyWaitingBox.classList.remove('hidden');
     els.displayRoomCode.textContent = state.roomCode;
@@ -1301,7 +1487,11 @@ function renderAll() {
     els.btnAddBot.disabled = !isHost || p.players.length >= 4;
     els.btnStartGame.disabled = !isHost || p.players.length < 2;
   } else {
+    const wasLobbyOpen = els.lobbyModal && !els.lobbyModal.classList.contains('hidden');
     els.lobbyModal.classList.add('hidden');
+    if (wasLobbyOpen && scene3d) {
+      scene3d._lastInsetShown = null;
+    }
   }
 
   const me = p.players.find((pl) => pl.id === state.playerId);
@@ -1335,13 +1525,197 @@ function renderAll() {
   }
 }
 
-function openDeedModalForNode(nodeId) {
+function openDeedModalForNode(nodeId, defaultTab = 'postcard', archId = null) {
   if (!nodeId) return;
   state.inspectedNodeId = nodeId;
   state.deedModalNodeId = nodeId;
   state.deedModalManual = true;
+  state.deedActiveTab = defaultTab === 'learn' ? 'learn' : 'postcard';
+  state.selectedLearnArchipelago = archId || null;
   scene3d?.setInspectedNode(nodeId);
   renderLandingDeedModal(state.patch);
+}
+
+function setDeedTabUi(tabName = 'postcard') {
+  const isLearn = tabName === 'learn';
+  state.deedActiveTab = isLearn ? 'learn' : 'postcard';
+  els.deedTabPostcard?.classList.toggle('is-on', !isLearn);
+  els.deedTabLearn?.classList.toggle('is-on', isLearn);
+  els.deedPostcardPanel?.classList.toggle('hidden', isLearn);
+  els.deedLearnPanel?.classList.toggle('hidden', !isLearn);
+}
+
+function renderLearnTabPanel(node) {
+  if (!els.deedLearnPanel) return;
+  const loData = state.learningObjectives || {};
+  const objMap = new Map((loData.objectives || []).map((o) => [o.ma, o]));
+  const archList = loData.archipelagos || [];
+
+  if (state.selectedLearnArchipelago) {
+    const arch = archList.find((a) => a.id === state.selectedLearnArchipelago);
+    if (arch) {
+      const objChips = (arch.objectiveCodes || [])
+        .map((ma) => {
+          const obj = objMap.get(ma);
+          return `<span class="badge-chip" title="${escapeHtml(obj?.noiDung || '')}">${escapeHtml(ma)}${obj ? ` (${escapeHtml(obj.lop)} · ${escapeHtml(obj.mon)})` : ''}</span>`;
+        })
+        .join('');
+      els.deedLearnPanel.innerHTML = `
+        <div class="learn-archipelago-pills">
+          <button type="button" class="mini-btn" data-learn-arch-back="1">← Quay lại ${escapeHtml(node.name)}</button>
+          ${archList.map((a) => `<button type="button" class="mini-btn ${a.id === arch.id ? 'is-on' : ''}" data-learn-arch="${escapeHtml(a.id)}">🏝️ ${escapeHtml(a.name)}</button>`).join('')}
+        </div>
+        <div class="learn-box">
+          <strong>${escapeHtml(arch.title)}</strong><br/>
+          <div>• <strong>Trực thuộc:</strong> ${escapeHtml(arch.adminUnit)}</div>
+          <div>• <strong>Ý nghĩa lịch sử – địa lí:</strong> ${escapeHtml(arch.summary)}</div>
+          <div>• <strong>Khẳng định chủ quyền:</strong> ${escapeHtml(arch.sovereigntyNote)}</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">${objChips}</div>`;
+      els.deedLearnPanel.querySelector('[data-learn-arch-back]')?.addEventListener('click', () => {
+        state.selectedLearnArchipelago = null;
+        renderLearnTabPanel(node);
+      });
+      els.deedLearnPanel.querySelectorAll('[data-learn-arch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedLearnArchipelago = btn.dataset.learnArch;
+          renderLearnTabPanel(node);
+        });
+      });
+      return;
+    }
+  }
+
+  const pLearn = loData.provinces?.[node.id] || null;
+  const loreArr = state.boardGraph?.landmarksLore?.provinces?.[node.id] || [];
+  const mergeFallback = node.noteChange || 'Giữ đơn vị hành chính cấp tỉnh theo sắp xếp mới 2025.';
+  const archButtonsHtml = archList.length
+    ? `<div class="learn-archipelago-pills">${archList
+        .map((a) => `<button type="button" class="mini-btn" data-learn-arch="${escapeHtml(a.id)}">🏝️ ${escapeHtml(a.name)}</button>`)
+        .join('')}</div>`
+    : '';
+
+  if (pLearn) {
+    const objChips = (pLearn.objectiveCodes || [])
+      .map((ma) => {
+        const obj = objMap.get(ma);
+        return `<span class="badge-chip" title="${escapeHtml(obj?.noiDung || '')}">${escapeHtml(ma)}${obj ? ` (${escapeHtml(obj.lop)} · ${escapeHtml(obj.mon)})` : ''}</span>`;
+      })
+      .join('');
+    const quiz = pLearn.cauHoiNhanh;
+    els.deedLearnPanel.innerHTML = `
+      ${archButtonsHtml}
+      <div class="learn-meta-grid">
+        <div class="learn-box"><strong>Sáp nhập (từ 01/7/2025)</strong><br/>${escapeHtml(pLearn.sapNhap)}</div>
+        <div class="learn-box"><strong>Vùng mới (TT 17/2025)</strong><br/>${escapeHtml(pLearn.vung)}</div>
+        <div class="learn-box"><strong>Vùng kinh tế</strong><br/>${escapeHtml(pLearn.vungKinhTe)}</div>
+        <div class="learn-box"><strong>Trung tâm hành chính</strong><br/>${escapeHtml(pLearn.trungTamHanhChinh)}</div>
+      </div>
+      <div class="learn-box"><strong>Tiếp giáp:</strong> ${escapeHtml(pLearn.giapRanh)}</div>
+      <div class="learn-box"><strong>🏛️ Di tích lịch sử:</strong> ${escapeHtml(pLearn.diTich)}</div>
+      <div class="learn-box"><strong>⛰️ Đặc điểm địa lí:</strong> ${escapeHtml(pLearn.dacDiemDiaLi)}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">${objChips}</div>
+      ${
+        quiz
+          ? `<div class="learn-box" id="learn-quiz-box">
+              <strong>📝 Câu hỏi nhanh (${escapeHtml(quiz.objectiveCode || '')}):</strong> ${escapeHtml(quiz.question)}
+              <div id="learn-quiz-options">${(quiz.options || [])
+                .map((opt, idx) => `<button type="button" class="learn-quiz-opt" data-quiz-idx="${idx}">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`)
+                .join('')}</div>
+              <div id="learn-quiz-feedback" style="margin-top:6px;font-size:12px;color:var(--muted)"></div>
+            </div>`
+          : ''
+      }`;
+    if (quiz) {
+      const opts = els.deedLearnPanel.querySelectorAll('[data-quiz-idx]');
+      const fb = document.getElementById('learn-quiz-feedback');
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = Number(btn.dataset.quizIdx);
+          const ok = picked === Number(quiz.answerIndex);
+          opts.forEach((b, idx) => {
+            b.classList.remove('is-correct', 'is-wrong');
+            if (idx === Number(quiz.answerIndex)) b.classList.add('is-correct');
+            else if (idx === picked && !ok) b.classList.add('is-wrong');
+          });
+          if (fb) {
+            fb.style.color = ok ? '#4ade80' : '#fca5a5';
+            fb.textContent = `${ok ? '✔ Chính xác!' : '✖ Chưa đúng.'} ${quiz.explanation || ''}`;
+          }
+        });
+      });
+    }
+  } else if (node.type === 'province') {
+    const firstLandmark = loreArr[0]?.name || 'Đang cập nhật địa danh lịch sử – địa lí';
+    els.deedLearnPanel.innerHTML = `
+      ${archButtonsHtml}
+      <div class="learn-box">
+        <strong>${escapeHtml(node.name)}</strong><br/>
+        <div>• <strong>Thông tin sáp nhập:</strong> ${escapeHtml(mergeFallback)}</div>
+        <div>• <strong>Cụm trên sa bàn:</strong> ${escapeHtml(node.clusterName || '')}</div>
+        <div>• <strong>Địa danh gợi ý:</strong> ${escapeHtml(firstLandmark)}</div>
+      </div>
+      <div class="learn-box" style="color:var(--muted)">
+        📚 Bộ dữ liệu chi tiết theo Chương trình GDPT 2018 (sửa đổi theo Thông tư 17/2025/TT-BGDĐT) cho tỉnh này đang chờ học sinh biên soạn và giáo viên Lịch sử – Địa lí kiểm duyệt.
+      </div>`;
+  } else {
+    els.deedLearnPanel.innerHTML = `
+      ${archButtonsHtml}
+      <div class="learn-box">
+        <strong>${escapeHtml(node.name)}</strong><br/>
+        <div>${escapeHtml(node.desc || 'Ô chức năng trên sa bàn 56 ô.')}</div>
+      </div>`;
+  }
+
+  els.deedLearnPanel.querySelectorAll('[data-learn-arch]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.selectedLearnArchipelago = btn.dataset.learnArch;
+      renderLearnTabPanel(node);
+    });
+  });
+}
+
+function openCreditsModal() {
+  if (!els.creditsModal || !els.creditsBody || !els.creditsSummary) return;
+  const data = state.assetLicenses || {};
+  const assets = Array.isArray(data.assets) ? data.assets : [];
+  const okCount = assets.filter((a) => a.commercialOk === true).length;
+  const pendingCount = assets.filter((a) => a.commercialOk === false).length;
+
+  els.creditsSummary.textContent =
+    assets.length > 0
+      ? `Tổng ${assets.length} tài nguyên được lập hồ sơ: ${okCount} mục đã rõ giấy phép thương mại, ${pendingCount} mục đang chờ xác minh hoặc thay thế.`
+      : 'Chưa nạp được tệp hồ sơ giấy phép tài nguyên (asset_licenses.json).';
+
+  const groups = new Map();
+  for (const item of assets) {
+    const grpKey = `${item.type}|${item.license}|${item.author}|${item.commercialOk ? '1' : '0'}|${item.source}`;
+    if (!groups.has(grpKey)) {
+      groups.set(grpKey, { ...item, files: [item.file] });
+    } else {
+      groups.get(grpKey).files.push(item.file);
+    }
+  }
+
+  els.creditsBody.innerHTML = Array.from(groups.values())
+    .map((g) => {
+      const sampleFiles = g.files.length <= 2 ? g.files.join(', ') : `${g.files[0]} … (${g.files.length} tệp)`;
+      const badgeCls = g.commercialOk ? 'is-ok' : 'is-pending';
+      const badgeTxt = g.commercialOk ? '✔ Đủ điều kiện' : '⚠ Chờ xác minh';
+      return `
+      <div class="credits-item">
+        <div class="credits-item-head">
+          <span>[${escapeHtml(String(g.type || '').toUpperCase())}] ${escapeHtml(sampleFiles)}</span>
+          <span class="license-pill ${badgeCls}">${badgeTxt}</span>
+        </div>
+        <div><strong>Tác giả / Nguồn:</strong> ${escapeHtml(g.author)} · ${escapeHtml(g.source)}</div>
+        <div><strong>Giấy phép:</strong> ${escapeHtml(g.license)}${g.attribution ? ` · <strong>Ghi công:</strong> ${escapeHtml(g.attribution)}` : ''}</div>
+        ${g.note ? `<div style="color:var(--muted)">Ghi chú: ${escapeHtml(g.note)}</div>` : ''}
+      </div>`;
+    })
+    .join('');
+
+  els.creditsModal.classList.remove('hidden');
 }
 
 function openCardLightbox(node) {
@@ -1410,9 +1784,10 @@ function renderLandingDeedModal(p) {
   const owner = own ? p.players.find((pl) => pl.id === own.o) : null;
   const manifest = scene3d?.cardManifest || {};
   const entry = manifest[node.id] || {};
-  const photoUrl = normalizeRelUrl(entry.tileUrl || entry.cardUrl) || './assets/tiles/go_khoi_hanh.webp';
+  const photoUrl = normalizeRelUrl(entry.cardUrl || entry.tileUrl) || './assets/cards/go_khoi_hanh.webp';
 
   els.deedModalPhoto.src = photoUrl;
+  els.deedModalPhoto.onclick = () => openCardLightbox(node);
   els.deedModalTitle.textContent = node.name;
   els.deedModalCluster.textContent = node.clusterName || node.type.toUpperCase();
   els.deedModalStatus.textContent = owner
@@ -1423,12 +1798,19 @@ function renderLandingDeedModal(p) {
         ? 'Ô An Toàn'
         : 'Chức năng';
 
-  els.btnDeedLightbox.onclick = () => openCardLightbox(node);
   els.btnCloseDeedModal.onclick = () => {
     state.deedModalManual = false;
     state.deedModalNodeId = null;
     els.landingDeedModal.classList.add('hidden');
   };
+  if (els.deedTabPostcard) {
+    els.deedTabPostcard.onclick = () => setDeedTabUi('postcard');
+  }
+  if (els.deedTabLearn) {
+    els.deedTabLearn.onclick = () => setDeedTabUi('learn');
+  }
+  setDeedTabUi(state.deedActiveTab || 'postcard');
+  renderLearnTabPanel(node);
 
   if (isPaymentDueMe) {
     const pay = p.pendingPayment;
@@ -1444,41 +1826,25 @@ function renderLandingDeedModal(p) {
   }
 
   if (node.type === 'province') {
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Đất tỉnh (S0) · Mua ${fmtMoney(node.price || 0)}</span>
-        <strong>Thu ${fmtMoney(node.baseToll || 10)}</strong>
-      </div>
-      ${(node.stages || [])
-        .map(
-          (st) => `
-        <div class="stage-row ${own && own.s >= st.stage ? 'unlocked' : ''}">
-          <span>S${st.stage}: ${st.title} (+${fmtMoney(st.upgradeCost)})</span>
-          <strong>Thu ${fmtMoney(st.toll)}</strong>
-        </div>`
-        )
-        .join('')}`;
+    const pills = [
+      `<span class="deed-stage-pill ${own ? 'unlocked' : ''}">S0: Đất nền (${fmtMoney(node.baseToll || 10)})</span>`,
+      ...(node.stages || []).map(
+        (st) => `<span class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}">S${st.stage}: ${st.title} (${fmtMoney(st.toll)})</span>`
+      )
+    ].join('');
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills">${pills}</div>`;
   } else if (node.type === 'airport') {
-    const eco = state.boardGraph?.meta?.economy || {};
-    const tolls = eco.airportTolls || [0, 25, 50, 100, 200];
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Giá Sân Bay · Mua ${fmtMoney(node.price || 200)}</span>
-        <strong>Phí đỗ: ${tolls.slice(1).map((t) => fmtMoney(t)).join(' / ')}</strong>
-      </div>
-      <div class="stage-row">
-        <span>Vé bay khoảng cách</span>
-        <strong>${fmtMoney(eco.airportFarePerTile || 5)}/ô (Tối thiểu ${fmtMoney(eco.airportMinFare || 40)})</strong>
-      </div>`;
+    const ownedAirports = owner
+      ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'airport').length
+      : 0;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đang kích hoạt mạng ${ownedAirports}/4 Sân bay` : `Sẵn sàng mở đấu giá / mua ${fmtMoney(node.price || 200)}`}</span></div>`;
   } else if (node.type === 'extreme_point') {
-    const eco = state.boardGraph?.meta?.economy || {};
-    els.deedModalTable.innerHTML = `
-      <div class="stage-row ${own ? 'unlocked' : ''}">
-        <span>Giá Địa Cực · Mua ${fmtMoney(node.price || 150)}</span>
-        <strong>${fmtMoney(eco.extremePointRollMultiplierPerOwned || 10)} × bước × số Cực</strong>
-      </div>`;
+    const ownedExt = owner
+      ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'extreme_point').length
+      : 0;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đã chinh phục ${ownedExt}/4 Điểm Cực` : `Chưa có chủ · Giá ${fmtMoney(node.price || 150)}`}</span></div>`;
   } else {
-    els.deedModalTable.innerHTML = `<div style="font-size:12.5px;color:var(--text-soft)">${node.desc || ''}</div>`;
+    els.deedModalTable.innerHTML = '';
   }
 
   const me = p.players.find((pl) => pl.id === state.playerId);
@@ -1505,8 +1871,11 @@ function renderLandingDeedModal(p) {
   }
   els.deedModalActions.innerHTML = actions;
 
-  document.getElementById('btn-deed-pay')?.addEventListener('click', () => sendAction('turn:pay_fee'));
+  document.getElementById('btn-deed-pay')?.addEventListener('click', (e) => {
+    sendAction('turn:pay_fee', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
+  });
   document.getElementById('btn-deed-manage')?.addEventListener('click', () => {
+    scene3d?.soundFx?.playWoodTap?.();
     state.deedModalManual = false;
     els.landingDeedModal.classList.add('hidden');
     state.drawerPlayerId = state.playerId;
@@ -1514,31 +1883,28 @@ function renderLandingDeedModal(p) {
     renderLeftAssetDrawer(p);
   });
   document.getElementById('btn-deed-bankrupt')?.addEventListener('click', () => {
+    scene3d?.soundFx?.playWoodTap?.();
     els.confirmBankruptModal?.classList.remove('hidden');
   });
-  document.getElementById('btn-deed-buy')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:buy');
+  document.getElementById('btn-deed-buy')?.addEventListener('click', (e) => {
+    sendAction('turn:buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-auc')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:decline_buy');
+  document.getElementById('btn-deed-auc')?.addEventListener('click', (e) => {
+    sendAction('turn:decline_buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-upg')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:upgrade');
+  document.getElementById('btn-deed-upg')?.addEventListener('click', (e) => {
+    sendAction('turn:upgrade', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
-  document.getElementById('btn-deed-pass')?.addEventListener('click', () => {
-    state.deedModalManual = false;
-    sendAction('turn:end');
+  document.getElementById('btn-deed-pass')?.addEventListener('click', (e) => {
+    sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
 
   els.landingDeedModal.classList.remove('hidden');
 }
 
-function renderAuctionModal(p) {
+function renderAuctionModal(p, allowWhileBusy = false) {
   if (!els.auctionModal) return;
-  if (!p || state.animStage === 'busy' || p.phase !== 'AUCTION' || !p.auction) {
+  if (!p || (!allowWhileBusy && state.animStage === 'busy') || p.phase !== 'AUCTION' || !p.auction) {
     els.auctionModal.classList.add('hidden');
     return;
   }
@@ -1547,7 +1913,7 @@ function renderAuctionModal(p) {
   const node = state.nodeById.get(auc.nodeId);
   const manifest = scene3d?.cardManifest || {};
   const entry = manifest[auc.nodeId] || {};
-  const photoUrl = normalizeRelUrl(entry.tileUrl || entry.cardUrl) || './assets/tiles/go_khoi_hanh.webp';
+  const photoUrl = normalizeRelUrl(entry.cardUrl || entry.tileUrl) || './assets/cards/go_khoi_hanh.webp';
   const curBidderId = auc.activeBidders?.[auc.currentBidderIdx];
   const curBidder = p.players.find((pl) => pl.id === curBidderId);
   const highestPl = p.players.find((pl) => pl.id === auc.highestBidderId);
@@ -1589,8 +1955,8 @@ function renderAuctionModal(p) {
     const bid100 = Math.max(bid50 + minInc, baseBid + 100);
     const bids = [
       { label: `Trả ${fmtMoney(minNextBid)}`, amt: minNextBid, cls: 'btn-emerald' },
-      { label: `+50k (${fmtMoney(bid50)})`, amt: bid50, cls: 'btn-primary' },
-      { label: `+100k (${fmtMoney(bid100)})`, amt: bid100, cls: 'btn-cyan' }
+      { label: `+50 ${CURRENCY_SHORT} (${fmtMoney(bid50)})`, amt: bid50, cls: 'btn-primary' },
+      { label: `+100 ${CURRENCY_SHORT} (${fmtMoney(bid100)})`, amt: bid100, cls: 'btn-cyan' }
     ];
     els.auctionActions.innerHTML =
       bids
@@ -1601,12 +1967,14 @@ function renderAuctionModal(p) {
         .join('') + `<button id="btn-auc-pass" class="btn btn-ghost">✖️ Bỏ Lượt</button>`;
 
     els.auctionActions.querySelectorAll('[data-auc-bid]').forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
         scene3d?.soundFx?.playGavel?.();
-        sendAction('auction:bid', { amount: Number(btn.dataset.aucBid) });
+        sendAction('auction:bid', { amount: Number(btn.dataset.aucBid) }, { triggerBtn: e.currentTarget });
       };
     });
-    document.getElementById('btn-auc-pass')?.addEventListener('click', () => sendAction('auction:pass'));
+    document.getElementById('btn-auc-pass')?.addEventListener('click', (e) => {
+      sendAction('auction:pass', {}, { triggerBtn: e.currentTarget });
+    });
   } else {
     els.auctionActions.innerHTML = `<span class="turn-banner">⏳ Vui lòng chờ lượt trả giá của ${curBidder?.name || 'đối thủ'}...</span>`;
   }
@@ -1681,9 +2049,9 @@ function renderCardPickModal(p, isMyTurn) {
   const key = `${p.turn}:${p.currentPlayerId}:${deck}`;
 
   els.cardPickShell.className = `modal-card card-pick-panel ${isChest ? 'is-chest' : 'is-chance'}`;
-  els.cardPickBadge.textContent = isChest ? '♦ THẺ KHÍ VẬN' : '? THẺ CƠ HỘI';
-  els.deckTopTag.textContent = isChest ? 'KHÍ VẬN' : 'CƠ HỘI';
-  els.deckTopEmblem.textContent = isChest ? '♦' : '?';
+  els.cardPickBadge.textContent = isChest ? '🏮 THẺ LỄ HỘI' : '🎒 THẺ HÀNH TRÌNH';
+  els.deckTopTag.textContent = isChest ? 'LỄ HỘI' : 'HÀNH TRÌNH';
+  els.deckTopEmblem.textContent = isChest ? '🏮' : '🎒';
 
   const stackEl = els.cardPickDeckWrap?.querySelector('.shuffle-stack');
 
@@ -1700,7 +2068,7 @@ function renderCardPickModal(p, isMyTurn) {
       stackEl?.classList.remove('is-shuffling');
       els.cardPickDeckBtn.disabled = false;
       els.cardPickDeckBtn.classList.add('is-ready');
-      els.cardPickTitle.textContent = `Xào xong ${isChest ? 'xấp Khí Vận' : 'xấp Cơ Hội'}!`;
+      els.cardPickTitle.textContent = `Xào xong ${isChest ? 'xấp Thẻ Lễ Hội' : 'xấp Thẻ Hành Trình'}!`;
       els.cardPickSubtitle.textContent = 'Chạm vào lá bài trên cùng để rút ngẫu nhiên.';
       els.deckTopHint.textContent = '✨ Chạm để rút ngay!';
     }, shuffleMs);
@@ -1710,13 +2078,13 @@ function renderCardPickModal(p, isMyTurn) {
   if (!state.cardShuffleReady) {
     stackEl?.classList.add('is-shuffling');
     els.cardPickDeckBtn.disabled = true;
-    els.cardPickTitle.textContent = `Đang xào ${isChest ? 'xấp Khí Vận' : 'xấp Cơ Hội'}...`;
+    els.cardPickTitle.textContent = `Đang xào ${isChest ? 'xấp Thẻ Lễ Hội' : 'xấp Thẻ Hành Trình'}...`;
     els.cardPickSubtitle.textContent = 'Xấp bài đang được trộn ngẫu nhiên...';
     els.deckTopHint.textContent = 'Đang xào bài...';
   } else {
     stackEl?.classList.remove('is-shuffling');
     els.cardPickDeckBtn.disabled = state.cardPickSubmitting;
-    els.cardPickTitle.textContent = `Rút 1 lá ${isChest ? 'Khí Vận' : 'Cơ Hội'}`;
+    els.cardPickTitle.textContent = `Rút 1 lá ${isChest ? 'Thẻ Lễ Hội' : 'Thẻ Hành Trình'}`;
     els.cardPickSubtitle.textContent = 'Chạm vào lá bài trên cùng đang phát sáng.';
     els.deckTopHint.textContent = '✨ Chạm để rút ngay!';
   }
@@ -1784,8 +2152,8 @@ function renderActionBar() {
       els.actionBar.innerHTML = `
         <button id="act-bid" class="btn btn-emerald">🔨 Trả giá ${fmtMoney(nextBid)}</button>
         <button id="act-pass-bid" class="btn btn-ghost">✖️ Bỏ Đấu Giá</button>`;
-      document.getElementById('act-bid').onclick = () => sendAction('auction:bid', { amount: nextBid });
-      document.getElementById('act-pass-bid').onclick = () => sendAction('auction:pass');
+      document.getElementById('act-bid').onclick = (e) => sendAction('auction:bid', { amount: nextBid }, { triggerBtn: e.currentTarget });
+      document.getElementById('act-pass-bid').onclick = (e) => sendAction('auction:pass', {}, { triggerBtn: e.currentTarget });
     } else {
       const bidderName = p.players.find((pl) => pl.id === curBidderId)?.name || '...';
       els.actionBar.innerHTML = `<span class="turn-banner">🔨 Đợi ${bidderName} trả giá...</span>`;
@@ -1799,7 +2167,7 @@ function renderActionBar() {
       els.phaseGuide.textContent = `👁️ Lượt của ${active ? active.name : '...'} (${p.phase})`;
     } else if (p.phase === 'PRE_ROLL') {
       els.phaseGuide.textContent = me.inJail
-        ? `⛓️ Đang ở Nhà Tù Côn Đảo (${me.jailTurns}/3): Quay trúng 12⭐ hoặc đóng 50k bảo lãnh`
+        ? `⛵ Đang ở Bến Phà Chờ Gió (${me.jailTurns}/3): Quay trúng 12⭐ hoặc đóng ${fmtMoney(state.boardGraph?.meta?.economy?.jailBailFee || 50)} vé phà đêm`
         : '🎡 Lượt của bạn: Bấm Quay Vòng Quay Di Sản';
     } else if (p.phase === 'CARD_PICK') {
       els.phaseGuide.textContent = '🃏 Xào bài & chạm lá trên cùng để rút thẻ!';
@@ -1839,12 +2207,12 @@ function renderActionBar() {
       <button id="act-open-bill" class="btn btn-cyan">📋 Xem Phiếu</button>
       <button id="act-bankrupt" class="btn btn-danger">🏳️ Phá Sản</button>`;
   } else if (p.phase === 'PRE_ROLL') {
-    const rollLabel = me.inJail ? '⛓️ Quay Vòng Quay (Tìm 12⭐ Ra Tù)' : '🎡 Quay Vòng Quay Di Sản';
+    const rollLabel = me.inJail ? '⛵ Quay Vòng Quay (Tìm 12⭐ Rời Bến)' : '🎡 Quay Vòng Quay Di Sản';
     html = `<button id="act-roll" class="btn btn-primary">${rollLabel}</button>`;
     if (me.inJail) {
-      html += `<button id="act-bail" class="btn btn-cyan">🔓 Bảo Lãnh (${fmtMoney(state.boardGraph?.meta?.economy?.jailBailFee || 50)})</button>`;
+      html += `<button id="act-bail" class="btn btn-cyan">🎫 Vé Phà Đêm (${fmtMoney(state.boardGraph?.meta?.economy?.jailBailFee || 50)})</button>`;
       if (me.cards?.includes('get_out_of_jail_free')) {
-        html += `<button id="act-jail-card" class="btn btn-emerald">📜 Dùng Lệnh Đặc Xá</button>`;
+        html += `<button id="act-jail-card" class="btn btn-emerald">🎫 Dùng Vé Ưu Tiên Qua Phà</button>`;
       }
     }
   } else if (p.phase === 'JUNCTION_CHOICE') {
@@ -1915,49 +2283,81 @@ function renderActionBar() {
 
   const byId = (id) => document.getElementById(id);
   byId('act-open-deck')?.addEventListener('click', () => handlePickCardSlot(Math.floor(Math.random() * 5)));
-  byId('act-pay-fee')?.addEventListener('click', () => sendAction('turn:pay_fee'));
+  byId('act-pay-fee')?.addEventListener('click', (e) => sendAction('turn:pay_fee', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
   byId('act-open-bill')?.addEventListener('click', () => renderLandingDeedModal(p));
   byId('act-inspect-cur')?.addEventListener('click', () => openDeedModalForNode(me.nodeId));
-  byId('act-roll')?.addEventListener('click', () => sendAction('turn:roll'));
-  byId('act-bail')?.addEventListener('click', () => sendAction('jail:pay_bail'));
-  byId('act-jail-card')?.addEventListener('click', () => sendAction('jail:use_card'));
-  byId('act-buy')?.addEventListener('click', () => sendAction('turn:buy'));
-  byId('act-decline-buy')?.addEventListener('click', () => sendAction('turn:decline_buy'));
-  byId('act-upgrade')?.addEventListener('click', () => sendAction('turn:upgrade'));
-  byId('act-takeover')?.addEventListener('click', () => sendAction('turn:takeover'));
+  byId('act-roll')?.addEventListener('click', (e) => sendAction('turn:roll', {}, { triggerBtn: e.currentTarget }));
+  byId('act-bail')?.addEventListener('click', (e) => sendAction('jail:pay_bail', {}, { triggerBtn: e.currentTarget }));
+  byId('act-jail-card')?.addEventListener('click', (e) => sendAction('jail:use_card', {}, { triggerBtn: e.currentTarget }));
+  byId('act-buy')?.addEventListener('click', (e) => sendAction('turn:buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-decline-buy')?.addEventListener('click', (e) => sendAction('turn:decline_buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-upgrade')?.addEventListener('click', (e) => sendAction('turn:upgrade', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
+  byId('act-takeover')?.addEventListener('click', (e) => sendAction('turn:takeover', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
   if (byId('act-sell-lm')) {
     const n = state.boardGraph.nodes.find((nd) => p.ownership?.[nd.id]?.o === me.id && nd.type === 'province' && p.ownership[nd.id].s > 0);
-    if (n) byId('act-sell-lm').onclick = () => sendAction('property:sell_landmark', { nodeId: n.id });
+    if (n) byId('act-sell-lm').onclick = (e) => sendAction('property:sell_landmark', { nodeId: n.id }, { triggerBtn: e.currentTarget });
   }
   if (byId('act-mortgage')) {
     const n = state.boardGraph.nodes.find((nd) => p.ownership?.[nd.id]?.o === me.id && (nd.type !== 'province' || p.ownership[nd.id].s === 0) && !p.ownership[nd.id].m);
-    if (n) byId('act-mortgage').onclick = () => sendAction('property:mortgage', { nodeId: n.id });
+    if (n) byId('act-mortgage').onclick = (e) => sendAction('property:mortgage', { nodeId: n.id }, { triggerBtn: e.currentTarget });
   }
   byId('act-bankrupt')?.addEventListener('click', () => els.confirmBankruptModal?.classList.remove('hidden'));
-  byId('act-end')?.addEventListener('click', () => sendAction('turn:end'));
+  byId('act-end')?.addEventListener('click', (e) => sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
 
   els.actionBar.querySelectorAll('[data-branch]').forEach((btn) => {
     btn.onclick = () => handleChooseBranch(btn.dataset.branch);
   });
   els.actionBar.querySelectorAll('[data-fly]').forEach((btn) => {
-    btn.onclick = () => sendAction('turn:fly', { targetAirportId: btn.dataset.fly });
+    btn.onclick = (e) => sendAction('turn:fly', { targetAirportId: btn.dataset.fly }, { triggerBtn: e.currentTarget });
   });
   els.actionBar.querySelectorAll('[data-remote]').forEach((btn) => {
-    btn.onclick = () => sendAction('turn:remote_upgrade', { nodeId: btn.dataset.remote });
+    btn.onclick = (e) => sendAction('turn:remote_upgrade', { nodeId: btn.dataset.remote }, { triggerBtn: e.currentTarget });
   });
 }
 
-async function sendAction(event, payload = {}) {
+async function sendAction(event, payload = {}, opts = {}) {
+  if (state.actionInFlight) return { ok: false, ignored: true };
   scene3d?.soundFx?.unlock();
+  scene3d?.soundFx?.playWoodTap?.();
+  if (opts.closeDeedModal) {
+    state.deedModalManual = false;
+    els.landingDeedModal?.classList.add('hidden');
+  }
+
+  const pendingBtns = [];
+  if (!isLocalMode) {
+    state.actionInFlight = true;
+    const candidates = new Set();
+    if (opts.triggerBtn) candidates.add(opts.triggerBtn);
+    els.actionBar?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    els.auctionActions?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    els.deedModalActions?.querySelectorAll('button:not(:disabled)')?.forEach((b) => candidates.add(b));
+    for (const b of candidates) {
+      b.disabled = true;
+      b.classList.add('is-pending');
+      pendingBtns.push(b);
+    }
+  }
+
   try {
     const res = await netClient.emit(event, payload);
     if (res && res.ok === false) {
       showToast(res.error || 'Thao tác không hợp lệ.');
+      if (opts.closeDeedModal) renderAll();
     }
     return res;
   } catch (err) {
     showToast(err.message || 'Lỗi kết nối máy chủ.');
+    if (opts.closeDeedModal) renderAll();
     return { ok: false, error: err.message };
+  } finally {
+    state.actionInFlight = false;
+    for (const b of pendingBtns) {
+      if (b.isConnected) {
+        b.disabled = false;
+        b.classList.remove('is-pending');
+      }
+    }
   }
 }
 
@@ -1981,9 +2381,22 @@ if (els.btnQuickPlay) {
   els.btnQuickPlay.onclick = async () => {
     if (state.quickPlayBusy) return;
     state.quickPlayBusy = true;
+    const origText = els.btnQuickPlay.textContent;
     els.btnQuickPlay.disabled = true;
+    els.btnQuickPlay.classList.add('is-pending');
+    els.btnQuickPlay.textContent = '⏳ Đang vào bàn cục bộ...';
     scene3d?.soundFx?.unlock();
+    scene3d?.soundFx?.playWoodTap?.();
     try {
+      // Chơi Ngay (1 Người + 3 Bot AI) luôn chạy cục bộ ngay trên trình duyệt để đạt 0ms độ trễ
+      if (!(netClient instanceof LocalMonopolyClient)) {
+        netClient?.clearSession?.();
+        netClient?.close?.();
+        netClient = new LocalMonopolyClient();
+        bindNetClientEvents(netClient);
+        await netClient.connect();
+        setConnectionModeUi('local');
+      }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
       const cRes = await netClient.emit('room:create', { name });
       if (!cRes?.ok) {
@@ -2003,35 +2416,63 @@ if (els.btnQuickPlay) {
     } finally {
       state.quickPlayBusy = false;
       els.btnQuickPlay.disabled = false;
+      els.btnQuickPlay.classList.remove('is-pending');
+      els.btnQuickPlay.textContent = origText;
     }
   };
 }
 
 els.btnCreateRoom.onclick = async () => {
+  if (els.btnCreateRoom.disabled) return;
   scene3d?.soundFx?.unlock();
-  const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-  const res = await netClient.emit('room:create', { name });
-  if (!res.ok) return showToast(res.error);
-  await applyFullSync(res);
+  scene3d?.soundFx?.playWoodTap?.();
+  els.btnCreateRoom.disabled = true;
+  els.btnCreateRoom.classList.add('is-pending');
+  try {
+    const name = els.playerNameInput.value.trim() || 'Thầy Linh';
+    const res = await netClient.emit('room:create', { name });
+    if (!res.ok) return showToast(res.error);
+    await applyFullSync(res);
+  } finally {
+    els.btnCreateRoom.disabled = false;
+    els.btnCreateRoom.classList.remove('is-pending');
+  }
 };
 
 els.btnJoinRoom.onclick = async () => {
+  if (els.btnJoinRoom.disabled) return;
   scene3d?.soundFx?.unlock();
+  scene3d?.soundFx?.playWoodTap?.();
   const name = els.playerNameInput.value.trim() || 'Người chơi';
   const roomCode = els.roomCodeInput.value.trim().toUpperCase();
   if (roomCode.length !== 4) return showToast('Vui lòng nhập đủ 4 ký tự mã phòng.');
-  const res = await netClient.emit('room:join', { roomCode, name });
-  if (!res.ok) return showToast(res.error);
-  await applyFullSync(res);
+  els.btnJoinRoom.disabled = true;
+  els.btnJoinRoom.classList.add('is-pending');
+  try {
+    const res = await netClient.emit('room:join', { roomCode, name });
+    if (!res.ok) return showToast(res.error);
+    await applyFullSync(res);
+  } finally {
+    els.btnJoinRoom.disabled = false;
+    els.btnJoinRoom.classList.remove('is-pending');
+  }
 };
 
-els.btnAddBot.onclick = () => sendAction('room:add_bot');
-els.btnStartGame.onclick = () => sendAction('game:start');
+els.btnAddBot.onclick = (e) => sendAction('room:add_bot', {}, { triggerBtn: e.currentTarget });
+els.btnStartGame.onclick = (e) => sendAction('game:start', {}, { triggerBtn: e.currentTarget });
 els.btnCopyCode.onclick = async () => {
   if (!state.roomCode) return;
+  const inviteUrl =
+    connectionMode === 'online'
+      ? `${window.location.origin}${window.location.pathname}?room=${state.roomCode}`
+      : state.roomCode;
   try {
-    await navigator.clipboard.writeText(state.roomCode);
-    showToast(`Đã sao chép mã phòng: ${state.roomCode}`);
+    await navigator.clipboard.writeText(inviteUrl);
+    showToast(
+      connectionMode === 'online'
+        ? `Đã sao chép link mời & mã phòng ${state.roomCode}!`
+        : `Đã sao chép mã phòng: ${state.roomCode}`
+    );
   } catch {
     showToast(`Mã phòng của bạn: ${state.roomCode}`);
   }
@@ -2044,15 +2485,21 @@ document.querySelectorAll('[data-speed]').forEach((btn) => {
 document.querySelectorAll('[data-cam-mode]').forEach((btn) => {
   btn.onclick = () => {
     const mode = btn.dataset.camMode || 'overview';
+    if (els.qaStatusPill) delete els.qaStatusPill.dataset.holdText;
     scene3d?.setCameraMode(mode, true);
     updateCameraModeUi(mode);
+    setTimeout(refreshQaSovereigntyStatus, 250);
+    setTimeout(refreshQaSovereigntyStatus, 800);
   };
 });
 
 els.btnCameraPov?.addEventListener('click', () => {
   const next = state.cameraMode === 'pov' ? 'overview' : 'pov';
+  if (els.qaStatusPill) delete els.qaStatusPill.dataset.holdText;
   scene3d?.setCameraMode(next, true);
   updateCameraModeUi(next);
+  setTimeout(refreshQaSovereigntyStatus, 250);
+  setTimeout(refreshQaSovereigntyStatus, 800);
 });
 
 els.btnSettings?.addEventListener('click', () => {
@@ -2138,6 +2585,28 @@ els.cardLightbox?.addEventListener('click', (e) => {
   if (e.target === els.cardLightbox) els.cardLightbox.classList.add('hidden');
 });
 
+els.btnOpenCredits?.addEventListener('click', () => {
+  state.settingsOpen = false;
+  els.settingsPopover?.classList.add('hidden');
+  openCreditsModal();
+});
+els.btnOpenCreditsLobby?.addEventListener('click', () => openCreditsModal());
+els.btnCloseCredits?.addEventListener('click', () => els.creditsModal?.classList.add('hidden'));
+els.creditsModal?.addEventListener('click', (e) => {
+  if (e.target === els.creditsModal) els.creditsModal.classList.add('hidden');
+});
+
+els.btnSovereigntyLearn?.addEventListener('click', () => {
+  openDeedModalForNode('da_nang', 'learn', 'hoang_sa');
+});
+els.sovereigntyInset?.querySelectorAll('[data-inset-arch]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const archId = btn.dataset.insetArch;
+    const nodeId = archId === 'truong_sa' ? 'khanh_hoa' : 'da_nang';
+    openDeedModalForNode(nodeId, 'learn', archId);
+  });
+});
+
 els.btnQuality?.addEventListener('click', () => {
   state.qualityIdx = (state.qualityIdx + 1) % QUALITY_LEVELS.length;
   const q = QUALITY_LEVELS[state.qualityIdx];
@@ -2176,11 +2645,26 @@ async function bootstrap() {
 
   let preset = null;
   try {
-    const pRes = await fetch('./art/preset.json');
+    const [pRes, bRes, licRes, loRes] = await Promise.all([
+      fetch('./art/preset.json?v=56'),
+      fetch('./data/brand.json?v=56'),
+      fetch('./data/asset_licenses.json?v=56'),
+      fetch('./data/learning_objectives.json?v=56')
+    ]);
     if (pRes.ok) {
       preset = await pRes.json();
       if (preset.palette?.players?.length) PLAYER_COLORS = preset.palette.players;
       if (preset.currency?.multiplier) CURRENCY_MULT = preset.currency.multiplier;
+    }
+    if (bRes.ok) {
+      const brand = await bRes.json();
+      applyBrandDataUi(brand);
+    }
+    if (licRes.ok) {
+      state.assetLicenses = await licRes.json();
+    }
+    if (loRes.ok) {
+      state.learningObjectives = await loRes.json();
     }
   } catch {
     preset = null;
@@ -2188,6 +2672,7 @@ async function bootstrap() {
 
   scene3d = new MonopolyLivingScene(els.viewport, {
     preset: preset || undefined,
+    brand: BRAND_INFO,
     getLocalPlayerId: () => state.playerId,
     onBranchPick: (nextNodeId) => handleChooseBranch(nextNodeId),
     onNodeInspect: (nodeId) => openDeedModalForNode(nodeId),
@@ -2195,7 +2680,7 @@ async function bootstrap() {
     onPlaymatMoneyClick: (playerId, denom, count) => {
       const pl = state.patch?.players?.find((x) => x.id === playerId);
       if (pl) {
-        showToast(`💵 ${pl.name}: Tổng ${fmtMoney(pl.money)} · Cọc ${denom}k × ${count} lá`);
+        showToast(`💵 ${pl.name}: Tổng ${fmtMoney(pl.money)} · Cọc ${denom} ${CURRENCY_SHORT} × ${count} lá`);
       }
     },
     onPlaymatHeldClick: (playerId, label) => {
@@ -2208,12 +2693,17 @@ async function bootstrap() {
       const sign = deltaAmt > 0 ? '+' : '-';
       const txt = `${sign}${fmtMoney(Math.abs(deltaAmt))}`;
       spawnFloatingDom(worldPos, txt, deltaAmt > 0 ? 'gain' : 'loss');
-    }
+    },
+    onSovereigntyStatus: (status) => updateSovereigntyInsetUi(status)
   });
   scene3d.setCameraMode('overview', true);
   window.__monopolyScene = scene3d;
 
   const urlParams = new URLSearchParams(window.location.search);
+  const prefillRoom = (urlParams.get('room') || '').trim().toUpperCase();
+  if (prefillRoom && els.roomCodeInput) {
+    els.roomCodeInput.value = prefillRoom.slice(0, 4);
+  }
   const initCam = urlParams.get('cam');
   if (initCam) {
     scene3d.setDebugCameraView(initCam);
@@ -2221,14 +2711,37 @@ async function bootstrap() {
   if (urlParams.get('qa') === '1' && els.qaCameraBar) {
     els.qaCameraBar.classList.remove('hidden');
     els.qaCameraBar.style.display = 'flex';
+    const syncQaPill = () => {
+      if (els.qaStatusPill) delete els.qaStatusPill.dataset.holdText;
+      refreshQaSovereigntyStatus();
+    };
     const camBtns = Array.from(els.qaCameraBar.querySelectorAll('[data-qa-cam]'));
     camBtns.forEach((btn) => {
       btn.onclick = () => {
         const camName = btn.dataset.qaCam;
         scene3d.setDebugCameraView(camName);
         camBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+        setTimeout(syncQaPill, 200);
       };
     });
+    if (els.btnQaSpread) {
+      els.btnQaSpread.onclick = () => {
+        const sampleIds = [
+          'ha_noi', 'bac_ninh', 'hung_yen', 'hai_phong', 'ninh_binh', 'phu_tho',
+          'an_giang', 'can_tho', 'vinh_long', 'dong_thap', 'ca_mau', 'tp_hcm'
+        ];
+        const stats = scene3d.previewOwnedProvincesForQa(sampleIds);
+        if (els.qaStatusPill) {
+          els.qaStatusPill.dataset.holdText = '1';
+          els.qaStatusPill.textContent = `Tách ${stats.count} tỉnh · dist ${stats.minBaseDist.toFixed(2)}->${stats.minLiftDist.toFixed(2)} (shift<=${stats.maxShift.toFixed(2)})`;
+        }
+      };
+    }
+    if (els.btnQaDanang) {
+      els.btnQaDanang.onclick = () => {
+        openDeedModalForNode('da_nang', 'learn', 'hoang_sa');
+      };
+    }
     if (els.btnQaToggleHud) {
       let qaHudHidden = false;
       els.btnQaToggleHud.onclick = () => {
@@ -2245,21 +2758,57 @@ async function bootstrap() {
   const forceMode = urlParams.get('mode');
   const customWsUrl = urlParams.get('ws');
   const isGithubPagesHost = window.location.hostname.endsWith('github.io');
+  const isLocalHost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
   const preferLocal = forceMode === 'local' || (isGithubPagesHost && !customWsUrl);
+
+  const tryRestoreSession = async () => {
+    const saved = netClient.loadSession();
+    if (saved && saved.roomCode && saved.reconnectToken) {
+      const rec = await netClient.emit('room:reconnect', {
+        roomCode: saved.roomCode,
+        reconnectToken: saved.reconnectToken
+      });
+      if (rec?.ok) {
+        await applyFullSync(rec);
+        return true;
+      }
+      netClient.clearSession();
+    }
+    return false;
+  };
 
   if (preferLocal) {
     netClient = new LocalMonopolyClient();
     bindNetClientEvents(netClient);
     try {
       await netClient.connect();
-      setConnectionModeUi(true);
+      setConnectionModeUi('local');
     } catch {
       showToast('Không thể khởi tạo dữ liệu bàn cờ cục bộ.');
+    }
+  } else if (!customWsUrl && forceMode !== 'ws' && (forceMode === 'online' || !isLocalHost)) {
+    const apiClient = new OnlineApiMonopolyClient();
+    try {
+      await apiClient.connect(5000);
+      netClient = apiClient;
+      bindNetClientEvents(netClient);
+      setConnectionModeUi('online');
+      if (await tryRestoreSession()) return;
+    } catch {
+      netClient = new LocalMonopolyClient();
+      bindNetClientEvents(netClient);
+      try {
+        await netClient.connect();
+        setConnectionModeUi('local');
+        showToast('Chưa thấy máy chủ Online — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
+      } catch {
+        showToast('Không thể kết nối máy chủ hoặc tải dữ liệu cục bộ.');
+      }
     }
   } else {
     netClient = new MonopolyWsClient();
     bindNetClientEvents(netClient);
-    const isRemoteWs = Boolean(customWsUrl) || !['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+    const isRemoteWs = Boolean(customWsUrl) || !isLocalHost;
     try {
       if (isRemoteWs) {
         if (els.lobbyModeBadge) {
@@ -2277,29 +2826,18 @@ async function bootstrap() {
       } else {
         await netClient.connect(customWsUrl || null, 3500);
       }
-      setConnectionModeUi(false);
-      const saved = netClient.loadSession();
-      if (saved && saved.roomCode && saved.reconnectToken) {
-        const rec = await netClient.emit('room:reconnect', {
-          roomCode: saved.roomCode,
-          reconnectToken: saved.reconnectToken
-        });
-        if (rec.ok) {
-          await applyFullSync(rec);
-          return;
-        }
-        netClient.clearSession();
-      }
+      setConnectionModeUi('ws');
+      if (await tryRestoreSession()) return;
     } catch {
       if (forceMode === 'ws') {
-        setConnectionModeUi(false);
+        setConnectionModeUi('ws');
         showToast('Không thể kết nối WebSocket tới máy chủ.');
       } else {
         netClient = new LocalMonopolyClient();
         bindNetClientEvents(netClient);
         try {
           await netClient.connect();
-          setConnectionModeUi(true);
+          setConnectionModeUi('local');
           showToast('Chưa thấy máy chủ WebSocket — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
         } catch {
           showToast('Không thể kết nối máy chủ hoặc tải dữ liệu cục bộ.');

@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-18",
+  "curriculumBasis": "Chương trình GDPT 2018 (Thông tư 32/2018/TT-BGDĐT), sửa đổi bổ sung theo Thông tư 17/2025/TT-BGDĐT ngày 12/9/2025 và sắp xếp 34 tỉnh, thành phố trực thuộc Trung ương từ 01/7/2025.",
+  "note": "Bộ khung chuẩn hóa + dữ liệu mẫu 3 tỉnh (Lào Cai, Đà Nẵng, An Giang) và 2 quần đảo Hoàng Sa – Trường Sa. Học sinh đối chiếu số trang SGK đang dùng để hoàn thiện 31 tỉnh còn lại và gửi giáo viên Lịch sử – Địa lí duyệt trước phát hành.",
+  "objectives": [
+    {
+      "ma": "LSDL4-VUNG-01",
+      "lop": "Lớp 4",
+      "mon": "Lịch sử và Địa lí",
+      "noiDung": "Xác định vị trí địa lí, thiên nhiên, nét văn hóa tiêu biểu của địa phương em (tỉnh, thành phố) và các vùng Trung du và miền núi phía Bắc, Bắc Trung Bộ và Nam Trung Bộ, Nam Bộ.",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục I (Lịch sử và Địa lí tiểu học); cần HS đối chiếu số trang SGK lớp 4 đang dùng.",
+      "nodes": ["lao_cai", "da_nang", "an_giang"],
+      "cards": ["ch_05", "ch_06", "kv_01"]
+    },
+    {
+      "ma": "LSDL5-BD-01",
+      "lop": "Lớp 5",
+      "mon": "Lịch sử và Địa lí",
+      "noiDung": "Trình bày được vị trí địa lí, lãnh thổ, vùng biển và khẳng định chủ quyền đối với hai quần đảo Hoàng Sa, Trường Sa của Việt Nam.",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục I (Lịch sử và Địa lí lớp 5); cần HS đối chiếu số trang SGK lớp 5 đang dùng.",
+      "nodes": ["da_nang", "khanh_hoa"],
+      "cards": ["ch_07", "kv_02"]
+    },
+    {
+      "ma": "LSDL5-VN-01",
+      "lop": "Lớp 5",
+      "mon": "Lịch sử và Địa lí",
+      "noiDung": "Nêu được nét chính về các quốc gia đầu tiên trên lãnh thổ Việt Nam (Văn Lang – Âu Lạc, Phù Nam, Champa) gắn với di tích tiêu biểu.",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục I (Lịch sử và Địa lí lớp 5); cần HS đối chiếu số trang SGK lớp 5 đang dùng.",
+      "nodes": ["da_nang", "an_giang"],
+      "cards": ["ch_08", "kv_03"]
+    },
+    {
+      "ma": "LSDL8-DL-01",
+      "lop": "Lớp 8",
+      "mon": "Lịch sử và Địa lí (Địa lí)",
+      "noiDung": "Phân tích phạm vi lãnh thổ 34 tỉnh, thành phố, đặc điểm địa hình, khí hậu, sông ngòi và tiếp giáp của các vùng địa lí tự nhiên Việt Nam.",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục II (Lịch sử và Địa lí THCS, lớp 8); cần HS đối chiếu số trang SGK Địa lí 8 đang dùng.",
+      "nodes": ["lao_cai", "da_nang", "an_giang"],
+      "cards": ["ch_09", "kv_04"]
+    },
+    {
+      "ma": "LSDL9-KT-01",
+      "lop": "Lớp 9",
+      "mon": "Lịch sử và Địa lí (Địa lí)",
+      "noiDung": "Trình bày thế mạnh phát triển kinh tế – du lịch của các vùng kinh tế theo phân vùng mới (Vùng Trung du và miền núi phía Bắc, Vùng Nam Trung Bộ, Vùng Đồng bằng sông Cửu Long).",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục II (Lịch sử và Địa lí THCS, lớp 9); cần HS đối chiếu số trang SGK Địa lí 9 đang dùng.",
+      "nodes": ["lao_cai", "da_nang", "an_giang"],
+      "cards": ["ch_10", "kv_05"]
+    },
+    {
+      "ma": "THCS-CHUQUYEN-01",
+      "lop": "THCS (Chủ đề chung)",
+      "mon": "Lịch sử và Địa lí",
+      "noiDung": "Hiểu ý nghĩa chiến lược và lịch sử xác lập, thực thi chủ quyền liên tục của Việt Nam tại Biển Đông, quần đảo Hoàng Sa và quần đảo Trường Sa.",
+      "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục II (Chủ đề chung: Bảo vệ chủ quyền của Việt Nam ở Biển Đông); cần HS đối chiếu số trang tài liệu GDĐP.",
+      "nodes": ["da_nang", "khanh_hoa"],
+      "cards": ["ch_07", "kv_06"]
+    },
+    {
+      "ma": "LS11-BD-01",
+      "lop": "Lớp 11",
+      "mon": "Lịch sử",
+      "noiDung": "Phân tích tư liệu lịch sử và cơ sở pháp lý khẳng định chủ quyền của Việt Nam đối với quần đảo Hoàng Sa và quần đảo Trường Sa.",
+      "nguon": "Thông tư 32/2018/TT-BGDĐT & Thông tư 17/2025/TT-BGDĐT (Lịch sử 11 — chuyên đề Biển Đông); cần HS đối chiếu số trang SGK Lịch sử 11.",
+      "nodes": ["da_nang", "khanh_hoa"],
+      "cards": ["ch_07"]
+    }
+  ],
+  "archipelagos": [
+    {
+      "id": "hoang_sa",
+      "name": "Q.đ. Hoàng Sa (Việt Nam)",
+      "title": "Quần đảo Hoàng Sa (Việt Nam)",
+      "adminUnit": "Đặc khu Hoàng Sa, trực thuộc thành phố Đà Nẵng",
+      "summary": "Quần đảo san hô nằm ở phía bắc Biển Đông, giữ vị trí trọng yếu về hàng hải, tài nguyên biển và quốc phòng – an ninh quốc gia.",
+      "sovereigntyNote": "Nhà nước Việt Nam qua các thời kỳ (từ chúa Nguyễn, triều Tây Sơn, triều Nguyễn với đội Hoàng Sa đến nay) đã xác lập và thực thi chủ quyền liên tục, hòa bình.",
+      "objectiveCodes": ["LSDL5-BD-01", "THCS-CHUQUYEN-01", "LS11-BD-01"]
+    },
+    {
+      "id": "truong_sa",
+      "name": "Q.đ. Trường Sa (Việt Nam)",
+      "title": "Quần đảo Trường Sa (Việt Nam)",
+      "adminUnit": "Đặc khu Trường Sa, trực thuộc tỉnh Khánh Hòa",
+      "summary": "Quần đảo nằm ở trung tâm và phía nam Biển Đông, gồm nhiều đảo nổi, bãi đá và rạn san hô có vai trò chiến lược đối với kinh tế biển và an ninh khu vực.",
+      "sovereigntyNote": "Việt Nam có đầy đủ bằng chứng lịch sử và cơ sở pháp lý quốc tế khẳng định chủ quyền không thể tranh cãi đối với quần đảo Trường Sa.",
+      "objectiveCodes": ["LSDL5-BD-01", "THCS-CHUQUYEN-01", "LS11-BD-01"]
+    }
+  ],
+  "provinces": {
+    "lao_cai": {
+      "name": "Lào Cai",
+      "sapNhap": "Hợp nhất từ tỉnh Lào Cai và tỉnh Yên Bái (từ 01/7/2025).",
+      "vung": "Trung du và miền núi phía Bắc",
+      "vungKinhTe": "Vùng Trung du và miền núi phía Bắc (trục kinh tế biên mậu – du lịch sinh thái Tây Bắc)",
+      "trungTamHanhChinh": "Thành phố Yên Bái cũ (trung tâm điều phối hành chính tỉnh mới)",
+      "giapRanh": "Giáp Lai Châu, Sơn La, Phú Thọ, Tuyên Quang và Trung Quốc.",
+      "diTich": "Đền Thượng (Lào Cai) và Căng – Đồn Nghĩa Lộ (di tích lịch sử kháng chiến vùng Tây Bắc).",
+      "dacDiemDiaLi": "Địa hình núi cao chia cắt mạnh thuộc dãy Hoàng Liên Sơn có đỉnh Fansipan (3.143 m), hệ thống sông Hồng – sông Chảy và thung lũng Mường Lò, ruộng bậc thang Mù Cang Chải – Sa Pa.",
+      "objectiveCodes": ["LSDL4-VUNG-01", "LSDL8-DL-01", "LSDL9-KT-01"],
+      "cauHoiNhanh": {
+        "objectiveCode": "LSDL4-VUNG-01",
+        "question": "Theo sắp xếp 34 tỉnh thành từ 01/7/2025, tỉnh Lào Cai mới được hợp nhất từ hai địa phương nào?",
+        "options": [
+          "Lào Cai và Yên Bái",
+          "Lào Cai và Lai Châu",
+          "Lào Cai và Tuyên Quang",
+          "Lào Cai và Điện Biên"
+        ],
+        "answerIndex": 0,
+        "explanation": "Tỉnh Lào Cai mới được hợp nhất từ tỉnh Lào Cai và tỉnh Yên Bái, thuộc vùng Trung du và miền núi phía Bắc.",
+        "nguon": "Thông tư 17/2025/TT-BGDĐT (tên vùng Trung du và miền núi phía Bắc) + Nghị quyết sắp xếp ĐVHC 2025; HS bổ sung số trang SGK."
+      }
+    },
+    "da_nang": {
+      "name": "Đà Nẵng",
+      "sapNhap": "Hợp nhất từ thành phố Đà Nẵng và tỉnh Quảng Nam (từ 01/7/2025).",
+      "vung": "Bắc Trung Bộ và Nam Trung Bộ",
+      "vungKinhTe": "Vùng Nam Trung Bộ (cực tăng trưởng công nghiệp – cảng biển – dịch vụ di sản miền Trung)",
+      "trungTamHanhChinh": "Thành phố Đà Nẵng (trung tâm đô thị ven sông Hàn)",
+      "giapRanh": "Giáp thành phố Huế, tỉnh Quảng Ngãi, nước bạn Lào và Biển Đông (bao gồm Quần đảo Hoàng Sa).",
+      "diTich": "Khu đền tháp Mỹ Sơn (di sản văn hóa Champa) và Đô thị cổ Hội An, cùng danh thắng Ngũ Hành Sơn.",
+      "dacDiemDiaLi": "Có đèo Hải Vân nối liền Bắc – Nam, sông Thu Bồn – Vu Gia và sông Hàn đổ ra vịnh Đà Nẵng nước sâu, đồng thời quản lý hành chính Quần đảo Hoàng Sa trên Biển Đông.",
+      "objectiveCodes": ["LSDL4-VUNG-01", "LSDL5-BD-01", "LSDL5-VN-01", "THCS-CHUQUYEN-01"],
+      "cauHoiNhanh": {
+        "objectiveCode": "LSDL5-BD-01",
+        "question": "Quần đảo Hoàng Sa của Việt Nam hiện thuộc phạm vi quản lý hành chính của tỉnh/thành phố nào?",
+        "options": [
+          "Thành phố Huế",
+          "Thành phố Đà Nẵng",
+          "Tỉnh Quảng Ngãi",
+          "Tỉnh Khánh Hòa"
+        ],
+        "answerIndex": 1,
+        "explanation": "Quần đảo Hoàng Sa thuộc thành phố Đà Nẵng (Quần đảo Trường Sa thuộc tỉnh Khánh Hòa). Sau sáp nhập 2025, Mỹ Sơn và Hội An cũng thuộc Đà Nẵng.",
+        "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục I–II (Lịch sử và Địa lí lớp 5, chủ đề chung Biển Đông); HS bổ sung số trang SGK."
+      }
+    },
+    "an_giang": {
+      "name": "An Giang",
+      "sapNhap": "Hợp nhất từ tỉnh An Giang và tỉnh Kiên Giang (từ 01/7/2025).",
+      "vung": "Nam Bộ",
+      "vungKinhTe": "Vùng Đồng bằng sông Cửu Long (trọng điểm lúa gạo, thủy sản và kinh tế biển – đảo Tây Nam)",
+      "trungTamHanhChinh": "Thành phố Rạch Giá cũ (kết nối trục Long Xuyên – Châu Đốc – Hà Tiên – Phú Quốc)",
+      "giapRanh": "Giáp tỉnh Đồng Tháp, thành phố Cần Thơ, tỉnh Cà Mau, Campuchia và Vịnh Thái Lan.",
+      "diTich": "Khu di tích khảo cổ Óc Eo – Ba Thê (nền văn hóa Phù Nam cổ) và Miếu Bà Chúa Xứ Núi Sam.",
+      "dacDiemDiaLi": "Kết hợp đồng bằng phù sa đầu nguồn sông Tiền – sông Hậu, vùng núi Thất Sơn (núi Cấm) và vùng biển đảo Tây Nam rộng lớn với đảo ngọc Phú Quốc.",
+      "objectiveCodes": ["LSDL4-VUNG-01", "LSDL5-VN-01", "LSDL8-DL-01", "LSDL9-KT-01"],
+      "cauHoiNhanh": {
+        "objectiveCode": "LSDL5-VN-01",
+        "question": "Di tích khảo cổ Óc Eo – Ba Thê trên địa bàn tỉnh An Giang mới gắn liền với quốc gia cổ đại nào trên lãnh thổ Việt Nam?",
+        "options": [
+          "Văn Lang",
+          "Âu Lạc",
+          "Champa",
+          "Phù Nam"
+        ],
+        "answerIndex": 3,
+        "explanation": "Văn hóa Óc Eo là dấu tích rực rỡ của vương quốc Phù Nam ở vùng đồng bằng sông Cửu Long cổ đại.",
+        "nguon": "Thông tư 17/2025/TT-BGDĐT, Phụ lục I (Lịch sử và Địa lí lớp 5 — Quốc gia đầu tiên); HS bổ sung số trang SGK."
+      }
+    }
+  }
+}

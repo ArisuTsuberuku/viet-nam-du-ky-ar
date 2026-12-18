@@ -1,10 +1,11 @@
 {
-  "name": "Monopoly Việt 3D — Sa Bàn Đa Nhánh Chữ S",
-  "short_name": "Monopoly Việt 3D",
-  "description": "Cờ Tỷ Phú 3D Bản Sắc Việt Nam trên Sa Bàn Đa Nhánh Chữ S",
+  "name": "Việt Nam Du Ký",
+  "short_name": "Việt Nam Du Ký",
+  "description": "Trò chơi sa bàn Lịch sử, Địa lí 3D tương tác 34 tỉnh thành Việt Nam — phiên bản Web và thực tế tăng cường AR.",
   "start_url": "./",
   "display": "standalone",
-  "orientation": "landscape",
-  "background_color": "#090d16",
-  "theme_color": "#f59e0b"
+  "background_color": "#111827",
+  "theme_color": "#f5b82e",
+  "orientation": "any",
+  "lang": "vi"
 }

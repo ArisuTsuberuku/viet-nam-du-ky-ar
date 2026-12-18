@@ -237,38 +237,60 @@ textarea {
 
 /* Modal lật lá bài 3D CSS */
 .event-card-3d {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  max-width: 390px;
-  border-radius: 20px;
-  padding: 22px;
+  max-width: 405px;
+  border-radius: 22px;
+  padding: 24px 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 250, 235, 0.18);
   transform-style: preserve-3d;
-  animation: cardFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cardFlipIn 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-card-3d::after {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 250, 220, 0.24) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: cardSheen 1.15s ease-out 0.18s forwards;
+  pointer-events: none;
 }
 
 .event-card-3d.is-chance {
-  background: linear-gradient(160deg, #5c1020, #1f1219);
+  background: linear-gradient(160deg, #641122, #1f1219);
   border: 2.5px solid #f59e0b;
 }
 
 .event-card-3d.is-chest {
-  background: linear-gradient(160deg, #163d57, #111c2b);
+  background: linear-gradient(160deg, #13465f, #111c2b);
   border: 2.5px solid #38bdf8;
 }
 
 @keyframes cardFlipIn {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateY(92deg) scale(0.72) translateY(20px);
+    transform: perspective(1000px) rotateY(-165deg) scale(0.55) translateY(28px);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(10deg) scale(1.04) translateY(-4px);
   }
   100% {
     opacity: 1;
-    transform: perspective(900px) rotateY(0deg) scale(1) translateY(0);
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes cardSheen {
+  to {
+    transform: translateX(100%);
   }
 }
 
@@ -470,16 +492,16 @@ textarea {
   padding: 6px 10px;
 }
 
-/* Left Column <= 218px */
+/* Left Column <= 204px (tránh che góc bàn trên cùng bên trái ở chế độ Đỉnh) */
 .left-column {
   position: fixed;
-  top: 48px;
+  top: 46px;
   left: 8px;
-  width: 218px;
+  width: 204px;
   max-height: calc(100vh - 140px);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   z-index: 18;
   pointer-events: none;
 }
@@ -582,12 +604,12 @@ textarea {
   backdrop-filter: blur(10px);
   border: 1.5px solid var(--border);
   border-radius: 12px;
-  padding: 6px 9px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
+  gap: 6px;
+  font-size: 11.5px;
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
@@ -1074,6 +1096,22 @@ textarea {
   padding: 16px;
 }
 
+#landing-deed-modal {
+  z-index: 44;
+}
+
+#auction-modal {
+  z-index: 46;
+}
+
+#card-lightbox {
+  z-index: 55;
+}
+
+#confirm-bankrupt-modal {
+  z-index: 80;
+}
+
 .modal-card {
   width: 100%;
   max-width: 520px;
@@ -1441,7 +1479,7 @@ textarea {
 }
 
 .deed-modal-card {
-  max-width: 470px;
+  max-width: 600px;
   padding: 0;
   overflow: hidden;
   gap: 0;
@@ -1449,22 +1487,50 @@ textarea {
 
 .deed-modal-hero {
   position: relative;
-  height: 152px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   background: #0f172a;
 }
 
 .deed-modal-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  cursor: zoom-in;
   display: block;
 }
 
-.deed-modal-hero-badges {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
+.deed-stage-pills {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.deed-stage-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--muted);
+}
+
+.deed-stage-pill.unlocked {
+  background: rgba(63, 174, 106, 0.18);
+  border-color: #3fae6a;
+  color: #86efac;
+}
+
+:root[data-theme="light"] .deed-stage-pill.unlocked {
+  color: #15803d;
+}
+
+.deed-modal-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
   gap: 6px;
 }
 
@@ -1485,6 +1551,7 @@ textarea {
 
 .deed-modal-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1535,10 +1602,11 @@ textarea {
 }
 
 .auction-photo {
-  width: 112px;
-  height: 82px;
+  width: 152px;
+  height: 86px;
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #0f172a;
   border: 1.5px solid var(--border);
   flex-shrink: 0;
 }
@@ -1627,4 +1695,263 @@ textarea {
   .row-2 {
     grid-template-columns: 1fr;
   }
+}
+
+.btn.is-pending {
+  opacity: 0.7;
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+/* Nhãn chủ quyền biển đảo Việt Nam (CSS2DObject) */
+.sovereignty-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fef3c7;
+  background: rgba(12, 34, 58, 0.88);
+  border: 1.5px solid #f5b82e;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+}
+
+/* Khung bản đồ chủ quyền thu gọn góc dưới-phải khi camera ở góc cận cảnh */
+.sovereignty-inset {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  width: 214px;
+  z-index: 21;
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(245, 184, 46, 0.68);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+}
+
+.sovereignty-inset-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.sovereignty-inset-map {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.sovereignty-inset-map svg {
+  display: block;
+}
+
+.sovereignty-inset-chip {
+  position: absolute;
+  border: 1px solid #f5b82e;
+  background: rgba(10, 28, 50, 0.9);
+  color: #fef3c7;
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sovereignty-inset-chip.is-hs {
+  top: 6px;
+  right: 6px;
+}
+
+.sovereignty-inset-chip.is-ts {
+  bottom: 6px;
+  right: 6px;
+}
+
+@media (max-width: 900px) {
+  .hud-top {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .hud-center-controls {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .left-column {
+    top: 84px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .sovereignty-inset {
+    bottom: 92px;
+    right: 8px;
+    width: 196px;
+  }
+}
+
+/* Tab Bưu thiếp | Học trong Inspector (RV-032) */
+.deed-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.deed-tab-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.deed-tab-btn.is-on {
+  background: linear-gradient(135deg, rgba(245, 184, 46, 0.24), rgba(217, 119, 6, 0.18));
+  color: #fef3c7;
+  border-color: var(--gold);
+}
+
+.learn-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.learn-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.learn-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.learn-box strong {
+  color: var(--text);
+}
+
+.learn-quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.learn-quiz-opt:hover {
+  border-color: var(--gold);
+}
+
+.learn-quiz-opt.is-correct {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
+}
+
+.learn-quiz-opt.is-wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+}
+
+.learn-archipelago-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Modal Ghi công & Giấy phép (RV-023) */
+.credits-modal-card {
+  max-width: 720px;
+  max-height: min(86vh, 720px);
+  display: flex;
+  flex-direction: column;
+}
+
+.credits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: min(60vh, 500px);
+  padding-right: 4px;
+}
+
+.credits-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.credits-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.license-pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.license-pill.is-ok {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.license-pill.is-pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
 }

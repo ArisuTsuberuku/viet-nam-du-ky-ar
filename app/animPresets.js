@@ -1377,26 +1377,145 @@ export class AirplaneFlightRig3D {
 }
 
 // ============================================================================
-// LÁ BÀI 3D BAY LÊN TỪ CHỒNG BÀI CƠ HỘI / KHÍ VẬN & LẬT MỞ
+// LÁ BÀI 3D BAY LÊN TỪ CHỒNG BÀI HÀNH TRÌNH / LỄ HỘI & LẬT MỞ
 // ============================================================================
 
-function makeDeckCardTexture(title, symbol, bgHex) {
+export function drawDeckEmblemVector(ctx, kind, cx, cy, r = 46) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (kind === 'backpack') {
+    // Biểu tượng Ba lô Du hành (Thẻ Hành Trình)
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.fillStyle = '#FDE68A';
+    ctx.lineWidth = Math.max(3, r * 0.11);
+    // Quai xách trên
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.52, r * 0.22, Math.PI, 0, false);
+    ctx.stroke();
+
+    // Thân ba lô bo tròn
+    const bw = r * 1.04;
+    const bh = r * 1.18;
+    const x = -bw * 0.5;
+    const y = -bh * 0.38;
+    const rr = r * 0.22;
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + bw, y, x + bw, y + bh, rr);
+    ctx.arcTo(x + bw, y + bh, x, y + bh, rr);
+    ctx.arcTo(x, y + bh, x, y, rr);
+    ctx.arcTo(x, y, x + bw, y, rr);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Đường nắp & túi trước
+    ctx.beginPath();
+    ctx.moveTo(x + 2, -r * 0.02);
+    ctx.quadraticCurveTo(0, r * 0.12, x + bw - 2, -r * 0.02);
+    ctx.stroke();
+
+    ctx.fillStyle = '#B91C1C';
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.fillRect(-r * 0.30, r * 0.14, r * 0.60, r * 0.34);
+    ctx.strokeRect(-r * 0.30, r * 0.14, r * 0.60, r * 0.34);
+
+    // Khóa đồng giữa nắp
+    ctx.fillStyle = '#FFFDF5';
+    ctx.fillRect(-r * 0.08, -r * 0.02, r * 0.16, r * 0.20);
+  } else {
+    // Biểu tượng Đèn lồng Hội An (Thẻ Lễ Hội)
+    ctx.strokeStyle = '#FEF3C7';
+    ctx.lineWidth = Math.max(3, r * 0.09);
+    // Dây treo trên
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.85);
+    ctx.lineTo(0, -r * 0.54);
+    ctx.stroke();
+
+    // Chụp đèn trên
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(-r * 0.24, -r * 0.56, r * 0.48, r * 0.12);
+
+    // Bầu đèn lồng phát sáng
+    ctx.fillStyle = '#FDE68A';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.52, r * 0.48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.stroke();
+
+    // Nan đèn cong dọc
+    ctx.strokeStyle = '#0E7490';
+    ctx.lineWidth = Math.max(2, r * 0.06);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.24, r * 0.46, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.46);
+    ctx.lineTo(0, r * 0.46);
+    ctx.stroke();
+
+    // Chụp đèn dưới & tua rua
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(-r * 0.20, r * 0.44, r * 0.40, r * 0.11);
+    ctx.strokeStyle = '#FDE68A';
+    ctx.lineWidth = Math.max(2, r * 0.07);
+    for (const dx of [-0.12, 0, 0.12]) {
+      ctx.beginPath();
+      ctx.moveTo(r * dx, r * 0.55);
+      ctx.lineTo(r * dx, r * 0.84);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function makeDeckCardTexture(title, emblemKind, bgHex, accentHex = '#F2C14E') {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 360;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = bgHex;
+  const grad = ctx.createLinearGradient(0, 0, 256, 360);
+  grad.addColorStop(0, bgHex);
+  grad.addColorStop(1, '#121a2a');
+  ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 360);
-  ctx.strokeStyle = '#F2C14E';
+
+  ctx.strokeStyle = accentHex;
   ctx.lineWidth = 10;
   ctx.strokeRect(12, 12, 232, 336);
-  ctx.fillStyle = '#FFFDF5';
+  ctx.strokeStyle = 'rgba(255, 251, 235, 0.55)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(24, 24, 208, 312);
+
+  // Vòng huy hiệu trung tâm
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+  ctx.beginPath();
+  ctx.arc(128, 148, 74, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  if (emblemKind === 'backpack' || emblemKind === 'lantern') {
+    drawDeckEmblemVector(ctx, emblemKind, 128, 148, 50);
+  } else {
+    ctx.fillStyle = '#FFFDF5';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = "800 96px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
+    ctx.fillText(emblemKind, 128, 150);
+  }
+
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = "800 124px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
-  ctx.fillText(symbol, 128, 150);
-  ctx.font = "800 32px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
-  ctx.fillText(title, 128, 280);
+  ctx.font = "800 28px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
+  ctx.fillStyle = '#FEF3C7';
+  ctx.fillText(title, 128, 282);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -1408,13 +1527,13 @@ export class CardDrawRig3D {
     this.particlePool = particlePool;
     this.soundFx = soundFx;
 
-    this.frontTexChance = makeDeckCardTexture('CƠ HỘI', '?', '#C8102E');
-    this.frontTexChest = makeDeckCardTexture('KHÍ VẬN', '♦', '#2D6C8F');
-    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.45 });
-    const faceMat = new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.35 });
+    this.frontTexChance = makeDeckCardTexture('HÀNH TRÌNH', 'backpack', '#B91C1C', '#FBBF24');
+    this.frontTexChest = makeDeckCardTexture('LỄ HỘI', 'lantern', '#0E7490', '#38BDF8');
+    const edgeMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.72, metalness: 0.05 });
+    const faceMat = new THREE.MeshStandardMaterial({ color: 0xfef8ec, roughness: 0.75, metalness: 0.02 });
 
-    this.topMat = new THREE.MeshStandardMaterial({ map: this.frontTexChance, roughness: 0.35 });
-    const geo = new THREE.BoxGeometry(2.85, 0.06, 3.95);
+    this.topMat = new THREE.MeshStandardMaterial({ map: this.frontTexChance, roughness: 0.72, metalness: 0.02 });
+    const geo = new THREE.BoxGeometry(2.85, 0.08, 3.95);
     this.cardMesh = new THREE.Mesh(geo, [edgeMat, edgeMat, this.topMat, faceMat, edgeMat, edgeMat]);
     this.cardMesh.castShadow = true;
     this.cardMesh.visible = false;
@@ -1422,6 +1541,12 @@ export class CardDrawRig3D {
 
     this._state = null;
     this._camDir = new THREE.Vector3();
+    this._tmpPos = new THREE.Vector3();
+    this._startQuat = new THREE.Quaternion();
+    this._endQuat = new THREE.Quaternion();
+    this._spinQuat = new THREE.Quaternion();
+    this._flipEuler = new THREE.Euler();
+    this._upAxis = new THREE.Vector3(0, 1, 0);
   }
 
   setSpeedMultiplier(mult = 1.0) {
@@ -1435,27 +1560,46 @@ export class CardDrawRig3D {
     this.topMat.map = isChance ? this.frontTexChance : this.frontTexChest;
     this.topMat.needsUpdate = true;
 
-    const startPos = isChance ? new THREE.Vector3(-14.2, 1.12, 8.2) : new THREE.Vector3(-8.2, 1.12, 14.2);
-    const targetPos = startPos.clone().add(new THREE.Vector3(0, 6.2, 0));
+    const startPos = isChance ? new THREE.Vector3(-14.2, 1.16, 8.2) : new THREE.Vector3(-8.2, 1.16, 14.2);
+    const liftPos = startPos.clone().add(new THREE.Vector3(0, 4.4, 0));
+    const targetPos = startPos.clone().add(new THREE.Vector3(0, 8.4, 0));
+    const startEuler = new THREE.Euler(0, Math.PI / 4, 0);
+    const startQuat = new THREE.Quaternion().setFromEuler(startEuler);
+    const endQuat = startQuat.clone();
+
     if (camera) {
       camera.getWorldDirection(this._camDir);
-      targetPos.copy(camera.position).add(this._camDir.multiplyScalar(14.5));
-      targetPos.y = Math.max(6.2, targetPos.y);
+      const camDist = Math.max(11.5, Math.min(24.0, camera.position.distanceTo(new THREE.Vector3(0, 1.5, 0)) * 0.25));
+      targetPos.copy(camera.position).add(this._camDir.multiplyScalar(camDist));
+      targetPos.y = Math.max(7.2, targetPos.y);
+      const alignQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
+      endQuat.copy(camera.quaternion).multiply(alignQ);
     }
+
+    const midPos = liftPos.clone().lerp(targetPos, 0.5);
+    midPos.y = Math.max(liftPos.y, targetPos.y) + 2.6;
+    const sweepCurve = new THREE.QuadraticBezierCurve3(liftPos, midPos, targetPos);
 
     this.cardMesh.visible = true;
     this.cardMesh.position.copy(startPos);
-    this.cardMesh.rotation.set(0, Math.PI / 4, 0);
+    this.cardMesh.quaternion.copy(startQuat);
     this.cardMesh.scale.setScalar(1.0);
     this.soundFx?.playCardFlip();
-    this.particlePool?.spawnBurstRing(startPos, isChance ? 0xf43f5e : 0x38bdf8, 14);
+    this.particlePool?.spawnBurstRing(startPos, isChance ? 0xf59e0b : 0x38bdf8, 18);
 
     this._state = {
       t: 0,
-      duration: 0.68,
+      duration: 1.04,
       speedMult: Math.max(0.5, speedMult),
+      isChance,
       startPos,
+      liftPos,
       targetPos,
+      sweepCurve,
+      startQuat,
+      endQuat,
+      lastSparkT: 0,
+      burstAtCenter: false,
       onDone
     };
   }
@@ -1465,14 +1609,39 @@ export class CardDrawRig3D {
     const st = this._state;
     st.t += dt * st.speedMult;
     const p = Math.min(1, st.t / st.duration);
-    const ease = easeInOutCubic(p);
 
-    this.cardMesh.position.lerpVectors(st.startPos, st.targetPos, ease);
-    this.cardMesh.position.y += Math.sin(p * Math.PI) * 1.4;
-    this.cardMesh.rotation.x = ease * Math.PI * 0.48;
-    this.cardMesh.rotation.z = ease * Math.PI;
-    const s = p < 0.8 ? 1 + ease * 0.42 : 1.42 * (1 - (p - 0.8) / 0.2);
-    this.cardMesh.scale.setScalar(Math.max(0.05, s));
+    if (p < 0.26) {
+      // Nhịp 1: Bốc lên khỏi chồng bài, nghiêng nhẹ khoe mặt lưng thẻ
+      const k = easeInOutCubic(p / 0.26);
+      this.cardMesh.position.lerpVectors(st.startPos, st.liftPos, k);
+      this.cardMesh.quaternion.slerpQuaternions(st.startQuat, st.endQuat, k * 0.28);
+      this.cardMesh.scale.setScalar(1.0 + 0.14 * k);
+    } else if (p < 0.78) {
+      // Nhịp 2: Lướt cong mềm ra giữa khung nhìn + lật xoay 360° khoe thẻ
+      const k = easeInOutCubic((p - 0.26) / 0.52);
+      st.sweepCurve.getPoint(k, this._tmpPos);
+      this.cardMesh.position.copy(this._tmpPos);
+      this.cardMesh.quaternion.slerpQuaternions(st.startQuat, st.endQuat, 0.28 + 0.72 * k);
+      this._flipEuler.set(0, k * Math.PI * 2, 0);
+      this._spinQuat.setFromAxisAngle(this._upAxis, this._flipEuler.y);
+      this.cardMesh.quaternion.multiply(this._spinQuat);
+      this.cardMesh.scale.setScalar(1.14 + 0.44 * k);
+      if (st.t - st.lastSparkT >= 0.055) {
+        st.lastSparkT = st.t;
+        this.particlePool?.spawnDust(this._tmpPos, 3, st.isChance ? 0xfbbf24 : 0x38bdf8);
+      }
+    } else {
+      // Nhịp 3: Khựng sáng giữa màn hình rồi thu gọn nhường cho Modal thẻ
+      const k = (p - 0.78) / 0.22;
+      this.cardMesh.position.copy(st.targetPos);
+      this.cardMesh.quaternion.copy(st.endQuat);
+      if (!st.burstAtCenter) {
+        st.burstAtCenter = true;
+        this.particlePool?.spawnBurstRing(st.targetPos, st.isChance ? 0xf59e0b : 0x38bdf8, 16);
+      }
+      const scaleOut = k < 0.45 ? 1.58 + 0.12 * Math.sin((k / 0.45) * Math.PI) : 1.58 * (1 - (k - 0.45) / 0.55);
+      this.cardMesh.scale.setScalar(Math.max(0.05, scaleOut));
+    }
 
     if (p >= 1) {
       this.cardMesh.visible = false;

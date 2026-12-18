@@ -1,0 +1,15 @@
+{
+  "name": "Việt Nam Du Ký",
+  "arName": "Việt Nam Du Ký AR",
+  "shortName": "Việt Nam Du Ký",
+  "neutralCode": "vn34-ar-board",
+  "fullProjectName": "Việt Nam Du Ký AR – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam",
+  "tagline": "Mỗi ô một trang sử, mỗi tỉnh một trang địa",
+  "description": "Trò chơi sa bàn Lịch sử, Địa lí 3D tương tác 34 tỉnh thành Việt Nam — phiên bản Web và thực tế tăng cường AR.",
+  "currencyName": "Xu Đông Sơn",
+  "currencyShort": "Xu",
+  "currencyUnit": "Xu",
+  "issuerLabel": "KHO BẠC DI SẢN",
+  "banknoteBanner": "TIỀN TRÒ CHƠI · XU ĐÔNG SƠN",
+  "banknotes": [10, 20, 50, 100, 500]
+}

@@ -16,8 +16,9 @@ import {
   SoundFX,
   computeHopSquashScale,
   dampFactor,
+  drawDeckEmblemVector,
   easeOutBack
-} from './animPresets.js?v=49';
+} from './animPresets.js?v=55';
 
 const DEFAULT_PRESET = {
   currency: { multiplier: 1 },
@@ -38,11 +39,11 @@ const DEFAULT_PRESET = {
     players: ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D']
   },
   light: {
-    day: { sunColor: '#FFE2B8', sunIntensity: 1.65, hemiSky: '#CFE6FF', hemiGround: '#8A6E4B', hemiIntensity: 0.65, envIntensity: 0.72, exposure: 0.98 },
-    night: { sunColor: '#4E6AA8', sunIntensity: 0.55, hemiSky: '#283A66', hemiGround: '#1B140E', hemiIntensity: 0.36, envIntensity: 0.32, exposure: 0.92 },
-    storm: { sunColor: '#B7CBE0', sunIntensity: 1.0, hemiSky: '#8FA6BC', hemiGround: '#46515C', hemiIntensity: 0.7, envIntensity: 0.65, exposure: 0.95 }
+    day: { sunColor: '#FFE6C4', sunIntensity: 0.96, hemiSky: '#FFF6E8', hemiGround: '#7A634A', hemiIntensity: 0.84, envIntensity: 0.24, exposure: 0.94 },
+    night: { sunColor: '#4E6AA8', sunIntensity: 0.42, hemiSky: '#1E2B4D', hemiGround: '#120E0B', hemiIntensity: 0.30, envIntensity: 0.16, exposure: 0.88 },
+    storm: { sunColor: '#B7CBE0', sunIntensity: 0.88, hemiSky: '#9CB0C4', hemiGround: '#46515C', hemiIntensity: 0.72, envIntensity: 0.22, exposure: 0.90 }
   },
-  post: { bloomThreshold: 0.95, bloomStrength: 0.34, bloomRadius: 0.32 },
+  post: { bloomThreshold: 1.35, bloomStrength: 0.14, bloomRadius: 0.24 },
   camera: {
     fov: 35,
     overviewPos: [42, 42, 42],
@@ -66,14 +67,14 @@ const TYPE_ACCENT = {
 
 const TYPE_ICON = {
   go: '★',
-  chance: '?',
-  chest: '♦',
+  chance: '🎒',
+  chest: '🏮',
   airport: '✈',
   extreme_point: '⚑',
   parking: 'P',
-  jail: '⚖',
-  go_to_jail: '!',
-  tax: '$'
+  jail: '⛵',
+  go_to_jail: '⚓',
+  tax: '🪙'
 };
 
 const DRUM_CENTER = { x: 12.6, y: 0.62, z: -12.6 };
@@ -89,11 +90,11 @@ function shortTileName(name) {
     .replace('Trạm Dừng Nghỉ Cao Tốc', 'Trạm Nghỉ')
     .replace('Trạm Quỹ Lễ Hội', 'Quỹ Lễ Hội')
     .replace('Trạm Dừng Chân ', 'Trạm ')
-    .replace('Nhà Tù Côn Đảo', 'Tù Côn Đảo')
-    .replace('Vào Tù Côn Đảo', 'Vào Tù')
-    .replace(' — Hello Việt Nam', '')
-    .replace(/^Cơ Hội.*$/, 'Cơ Hội')
-    .replace(/^Khí Vận.*$/, 'Khí Vận')
+    .replace('Bến Phà Chờ Gió', 'Bến Phà')
+    .replace('Lỡ Chuyến Phà', 'Lỡ Phà')
+    .replace(' — Cột Mốc Km 0', '')
+    .replace(/^Thẻ Hành Trình.*$/, 'Hành Trình')
+    .replace(/^Thẻ Lễ Hội.*$/, 'Lễ Hội')
     .replace(/ \(.*\)/, '')
     .trim();
 }
@@ -346,12 +347,26 @@ function createCardFaceTexture(title, symbol, bgHex) {
     drawRoundedRect(ctx, 34, 34, w - 68, h - 68, 12);
     ctx.stroke();
 
+    if (symbol === 'backpack' || symbol === 'lantern') {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.beginPath();
+      ctx.arc(w / 2, h * 0.42, 102, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#F2C14E';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      drawDeckEmblemVector(ctx, symbol, w / 2, h * 0.42, 74);
+    } else {
+      ctx.fillStyle = '#FFFDF5';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `800 175px ${FONT_STACK}`;
+      ctx.fillText(symbol, w / 2, h * 0.42);
+    }
     ctx.fillStyle = '#FFFDF5';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `800 175px ${FONT_STACK}`;
-    ctx.fillText(symbol, w / 2, h * 0.42);
-    ctx.font = `800 48px ${FONT_STACK}`;
+    ctx.font = `800 44px ${FONT_STACK}`;
     ctx.fillText(title, w / 2, h * 0.78);
   });
 }
@@ -425,7 +440,7 @@ function createOakTableTexture() {
   });
 }
 
-function createPlaymatTexture() {
+function createPlaymatTexture(currencyLabel = 'Xu Đông Sơn') {
   return makeGlbCanvasTexture(512, 256, (ctx, w, h) => {
     const grad = ctx.createLinearGradient(0, 0, 0, h);
     grad.addColorStop(0, '#1E2C36');
@@ -455,7 +470,7 @@ function createPlaymatTexture() {
     ctx.textBaseline = 'middle';
     ctx.font = `800 13px ${FONT_STACK}`;
     ctx.fillText('SỔ BẤT ĐỘNG SẢN', w * 0.195, h * 0.17);
-    ctx.fillText('TIỀN MẶT (k VNĐ)', w * 0.542, h * 0.17);
+    ctx.fillText(`NGÂN QUỸ (${String(currencyLabel || 'XU ĐÔNG SƠN').toUpperCase()})`, w * 0.542, h * 0.17);
     ctx.fillText('THẺ GIỮ TAY', w * 0.848, h * 0.17);
   });
 }
@@ -506,18 +521,29 @@ function drawTileVectorEmblem(ctx, type, cx, cy, r, accentHex) {
     }
     ctx.closePath();
     ctx.fill();
+  } else if (type === 'chance') {
+    drawDeckEmblemVector(ctx, 'backpack', cx, cy, r * 0.62);
   } else if (type === 'chest') {
-    // Kim cương / Rương Khí Vận
+    drawDeckEmblemVector(ctx, 'lantern', cx, cy, r * 0.62);
+  } else if (type === 'jail' || type === 'go_to_jail') {
+    // Thuyền phà qua sông (Bến Phà Chờ Gió / Lỡ Chuyến Phà)
     ctx.translate(cx, cy);
     ctx.beginPath();
-    ctx.moveTo(0, -r * 0.58);
-    ctx.lineTo(r * 0.48, 0);
-    ctx.lineTo(0, r * 0.58);
-    ctx.lineTo(-r * 0.48, 0);
+    ctx.moveTo(-r * 0.58, r * 0.12);
+    ctx.lineTo(r * 0.58, r * 0.12);
+    ctx.lineTo(r * 0.40, r * 0.40);
+    ctx.lineTo(-r * 0.40, r * 0.40);
     ctx.closePath();
     ctx.fill();
+    ctx.fillRect(-r * 0.32, -r * 0.24, r * 0.64, r * 0.30);
+    ctx.strokeStyle = '#FACC15';
+    ctx.lineWidth = Math.max(2, r * 0.09);
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.54, r * 0.54);
+    ctx.quadraticCurveTo(0, r * 0.44, r * 0.54, r * 0.54);
+    ctx.stroke();
   } else {
-    const ch = TYPE_ICON[type] || '?';
+    const ch = TYPE_ICON[type] || '★';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = `900 ${Math.round(r * 1.25)}px ${FONT_STACK}`;
@@ -570,7 +596,7 @@ function createOuterTextStripTexture(node, accentHex, priceLabel) {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Dải màu cụm Monopoly đơn duy nhất, đậm nét phía trên Dải Ngoài
+    // Dải màu cụm vùng đơn duy nhất, đậm nét phía trên Dải Ngoài
     const barH = 56;
     ctx.fillStyle = accentHex;
     ctx.fillRect(0, 0, w, barH);
@@ -689,43 +715,44 @@ function createCornerFaceTexture56(node, accentHex) {
     ctx.textBaseline = 'middle';
 
     if (node.type === 'jail') {
-      // Khu Giam Côn Đảo nằm ở góc phần tư Trên-Phải (khớp JAIL_CELL_PAD & JAIL_BARS_MESH trong Blender)
+      // Khu Neo Phà nằm ở góc phần tư Trên-Phải
       const cx0 = 205;
       const cy1 = 305;
-      ctx.fillStyle = '#D97724';
+      ctx.fillStyle = '#0E7490';
       ctx.fillRect(cx0, 26, w - cx0 - 26, cy1 - 26);
       ctx.strokeStyle = '#23150A';
       ctx.lineWidth = 6;
       ctx.strokeRect(cx0, 26, w - cx0 - 26, cy1 - 26);
+      drawTileVectorEmblem(ctx, 'jail', (cx0 + w - 26) * 0.5, 152, 46, '#0F4C5C');
 
-      // Làn chữ L Thăm Tù bên Trái & Dưới (ghi đầy đủ THĂM TÙ, nằm hoàn toàn ngoài khu song sắt)
+      // Làn chữ L Dạo Bến bên Trái
       ctx.save();
       ctx.translate(108, 174);
       ctx.rotate(-Math.PI / 2);
       ctx.fillStyle = '#23150A';
-      ctx.font = `800 38px ${FONT_STACK}`;
-      ctx.fillText('THĂM TÙ', 0, 0);
+      ctx.font = `800 36px ${FONT_STACK}`;
+      ctx.fillText('DẠO BẾN', 0, 0);
       ctx.restore();
 
-      ctx.fillStyle = '#9A3412';
+      ctx.fillStyle = '#0E7490';
       ctx.font = `800 22px ${FONT_STACK}`;
-      ctx.fillText('KHU GIAM CÔN ĐẢO', 340, 336);
+      ctx.fillText('CHỜ CHUYẾN PHÀ', 340, 336);
 
       ctx.fillStyle = '#23150A';
-      ctx.font = `800 36px ${FONT_STACK}`;
-      ctx.fillText('DI TÍCH CÔN ĐẢO', 298, 384);
+      ctx.font = `800 34px ${FONT_STACK}`;
+      ctx.fillText('BẾN PHÀ CHỜ GIÓ', 298, 384);
 
       drawRoundedRect(ctx, 168, 424, 260, 48, 12);
       ctx.fillStyle = '#15803D';
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 24px ${FONT_STACK}`;
-      ctx.fillText('AN TOÀN (0 PHÍ)', 298, 449);
+      ctx.font = `800 23px ${FONT_STACK}`;
+      ctx.fillText('AN TOÀN (0 XU)', 298, 449);
       return;
     }
 
     if (node.type === 'go') {
-      // Góc Khởi Hành: xoay chéo -45° hướng ra ngoài góc Đông-Nam chuẩn bàn Monopoly
+      // Góc Khởi Hành: xoay chéo -45° hướng ra ngoài góc Đông-Nam
       ctx.save();
       ctx.translate(256, 256);
       ctx.rotate(-Math.PI / 4);
@@ -740,26 +767,27 @@ function createCornerFaceTexture56(node, accentHex) {
 
       ctx.fillStyle = '#5C3A16';
       ctx.font = `800 25px ${FONT_STACK}`;
-      ctx.fillText('HELLO VIỆT NAM', 256, 248);
+      ctx.fillText('CỘT MỐC KM 0', 256, 248);
 
-      ctx.fillStyle = '#C8102E';
+      // Họa tiết sóng gợn & la bàn dẫn hướng bản sắc (thay mũi tên đỏ cổ điển)
+      ctx.strokeStyle = '#B45309';
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(78, 326);
-      ctx.lineTo(160, 290);
-      ctx.lineTo(160, 312);
-      ctx.lineTo(426, 312);
-      ctx.lineTo(426, 340);
-      ctx.lineTo(160, 340);
-      ctx.lineTo(160, 362);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(116, 324);
+      ctx.quadraticCurveTo(186, 302, 256, 324);
+      ctx.quadraticCurveTo(326, 346, 396, 324);
+      ctx.stroke();
+      ctx.fillStyle = '#0F766E';
+      ctx.font = `800 21px ${FONT_STACK}`;
+      ctx.fillText('← HÀNH TRÌNH 34 TỈNH', 256, 358);
 
-      drawRoundedRect(ctx, 96, 396, 320, 48, 12);
+      drawRoundedRect(ctx, 88, 396, 336, 48, 12);
       ctx.fillStyle = '#23150A';
       ctx.fill();
       ctx.fillStyle = '#FACC15';
-      ctx.font = `800 23px ${FONT_STACK}`;
-      ctx.fillText('LƯƠNG +200k • NÂNG S1', 256, 421);
+      ctx.font = `800 22px ${FONT_STACK}`;
+      ctx.fillText('LƯƠNG +200 XU • NÂNG S1', 256, 421);
       ctx.restore();
       return;
     }
@@ -787,7 +815,7 @@ function createCornerFaceTexture56(node, accentHex) {
       return;
     }
 
-    // go_to_jail: xoay +45° hướng ra ngoài góc Đông-Bắc + mở rộng pill để 'ÁP GIẢI (KHÔNG LƯƠNG)' vừa gọn
+    // go_to_jail -> Lỡ Chuyến Phà: xoay +45° hướng ra ngoài góc Đông-Bắc
     ctx.save();
     ctx.translate(256, 256);
     ctx.rotate(Math.PI / 4);
@@ -795,30 +823,33 @@ function createCornerFaceTexture56(node, accentHex) {
     ctx.translate(-256, -256);
     drawTileVectorEmblem(ctx, 'go_to_jail', w * 0.5, 136, 56, accentHex);
     ctx.fillStyle = '#7F1D1D';
-    ctx.font = `800 50px ${FONT_STACK}`;
-    ctx.fillText('VÀO TÙ!', w * 0.5, 256);
+    ctx.font = `800 44px ${FONT_STACK}`;
+    ctx.fillText('LỠ CHUYẾN PHÀ', w * 0.5, 256);
     ctx.fillStyle = '#5C3A16';
-    ctx.font = `800 26px ${FONT_STACK}`;
-    ctx.fillText('ĐẾN NHÀ TÙ CÔN ĐẢO', w * 0.5, 310);
+    ctx.font = `800 25px ${FONT_STACK}`;
+    ctx.fillText('VỀ BẾN PHÀ CHỜ GIÓ', w * 0.5, 310);
     drawRoundedRect(ctx, 76, 368, 360, 52, 14);
     ctx.fillStyle = accentHex;
     ctx.fill();
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = `800 21px ${FONT_STACK}`;
-    ctx.fillText('ÁP GIẢI (KHÔNG LƯƠNG)', w * 0.5, 395);
+    ctx.font = `800 22px ${FONT_STACK}`;
+    ctx.fillText('CHỜ PHÀ (0 LƯƠNG)', w * 0.5, 395);
     ctx.restore();
   });
 }
 
 /**
- * Cảnh 3D Bàn Cờ 48 Ô Phong Cách ROKR Fortune Quest + Sa Bàn Việt Nam 34 Tỉnh Lơ Lửng + Trống Đồng 14 Ô.
+ * Cảnh 3D Bàn Cờ 56 Ô Thủ Công Mỹ Nghệ + Sa Bàn Việt Nam 34 Tỉnh Lơ Lửng + Trống Đồng 14 Ô.
  */
 export class MonopolyLivingScene {
   constructor(container, callbacks = {}) {
     this.container = container;
     this.callbacks = callbacks;
     this.preset = callbacks.preset || DEFAULT_PRESET;
+    this.brand = callbacks.brand || {};
     this.currencyMult = this.preset.currency?.multiplier ?? 1;
+    this.currencyShort = this.brand.currencyShort || 'Xu';
+    this.currencyLabel = this.brand.currencyName || this.preset.currency?.label || 'Xu Đông Sơn';
     this.playerHex = (this.preset.palette?.players || DEFAULT_PRESET.palette.players).map(
       (hex) => new THREE.Color(hex).getHex()
     );
@@ -865,7 +896,7 @@ export class MonopolyLivingScene {
     this.controls.maxPolarAngle = Math.PI / 2.15;
     this.controls.minPolarAngle = 0.04;
     this.controls.minDistance = 4.2;
-    this.controls.maxDistance = 115;
+    this.controls.maxDistance = 165;
     this.controls.target.set(...(camCfg.overviewTarget || [0, 0.5, 1.0]));
 
     this.gltfLoader = new GLTFLoader();
@@ -891,6 +922,8 @@ export class MonopolyLivingScene {
     this.boardNodes = [];
     this.inspectedNodeId = 'go_khoi_hanh';
     this.cardManifest = {};
+    this.sovereigntyLabels = [];
+    this.archipelagoAnchors = new Map();
 
     this.cameraMode = 'overview';
     this._userCameraMode = 'overview';
@@ -919,10 +952,15 @@ export class MonopolyLivingScene {
     this._playmatInteractiveTargets = [];
     this._playmatMoneyTexCache = new Map();
     this._playmatCardTexCache = new Map();
+    this._playmatCardImgCache = new Map();
     this._playmatStateSignature = '';
     this._playmatPulseAnims = [];
     this._userCameraHoldUntil = 0;
     this._actionHoldUntil = 0;
+    this._preFocusState = null;
+    this._preFocusHoldUntil = 0;
+    this._preFocusTarget = new THREE.Vector3();
+    this._preFocusCamPos = new THREE.Vector3();
     this.followTargetPos = new THREE.Vector3(0, 2.0, 21.1);
     this._shakeTime = 0;
 
@@ -1002,7 +1040,7 @@ export class MonopolyLivingScene {
     this.scene.add(this.hemiLight);
 
     this.dirLight = new THREE.DirectionalLight(new THREE.Color(day.sunColor), day.sunIntensity);
-    this.dirLight.position.set(-28, 56, 30);
+    this.dirLight.position.set(-42, 48, -26);
     this.dirLight.castShadow = true;
     this.dirLight.shadow.mapSize.set(2048, 2048);
     this.dirLight.shadow.bias = -0.00045;
@@ -1015,6 +1053,10 @@ export class MonopolyLivingScene {
     this.dirLight.shadow.camera.top = d;
     this.dirLight.shadow.camera.bottom = -d;
     this.scene.add(this.dirLight);
+
+    this.fillLight = new THREE.DirectionalLight(0xfff1dc, 0.26);
+    this.fillLight.position.set(32, 32, 34);
+    this.scene.add(this.fillLight);
 
     // Đèn vàng ấm rọi Sa bàn Việt Nam & Trống đồng vào ban đêm
     this.nightLights = [
@@ -1036,7 +1078,7 @@ export class MonopolyLivingScene {
     woodTex.repeat.set(5, 5);
     const table = new THREE.Mesh(
       new THREE.PlaneGeometry(240, 240),
-      new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.56, metalness: 0.04 })
+      new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.84, metalness: 0.01, envMapIntensity: 0.22 })
     );
     table.rotation.x = -Math.PI / 2;
     table.position.y = -4.50;
@@ -1102,6 +1144,14 @@ export class MonopolyLivingScene {
     };
   }
 
+  _getProvinceLiftY(stage = 0) {
+    const tileTopY = this._getLayoutHeights().tileTopY ?? 2.45;
+    if (stage >= 3) return tileTopY + 3.0;
+    if (stage === 2) return tileTopY + 2.3;
+    if (stage === 1) return tileTopY + 1.7;
+    return tileTopY + 1.1;
+  }
+
   _applyLayoutHeightsToLoadedModels() {
     const h = this._getLayoutHeights();
     this._drumCamTarget.set(DRUM_CENTER.x, h.drumCenterY + 0.8, DRUM_CENTER.z);
@@ -1114,13 +1164,13 @@ export class MonopolyLivingScene {
 
     for (const d of this.provinceDiorama.values()) {
       d.restY = h.provinceRestY;
+      d.seaWellY = h.seaWellY;
       if (!d.owned) {
         d.currentY = h.provinceRestY;
         d.targetY = h.provinceRestY;
         d.mesh.position.y = h.provinceRestY;
       } else {
-        const lift = d.stage >= 3 ? 1.85 : d.stage === 2 ? 1.45 : d.stage === 1 ? 1.05 : 0.65;
-        d.targetY = h.provinceRestY + lift;
+        d.targetY = this._getProvinceLiftY(d.stage);
       }
       if (d.shadowPlane) d.shadowPlane.position.y = h.seaWellY + 0.03;
       if (d.haloPlane) d.haloPlane.position.y = h.seaWellY + 0.055;
@@ -1159,6 +1209,38 @@ export class MonopolyLivingScene {
     return new THREE.Vector3(-1, 0, 0);
   }
 
+  _computeOverviewCamera() {
+    const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
+    const basePos = camCfg.overviewPos || [42, 42, 42];
+    const baseTarget = camCfg.overviewTarget || [0, 1.0, 0];
+    const w = this.container?.clientWidth || window.innerWidth || 1280;
+    const h = this.container?.clientHeight || window.innerHeight || 720;
+    const aspect = w / Math.max(1, h);
+    const scale = aspect < 1.15 ? Math.min(1.56, 1.18 / Math.max(0.56, aspect)) : 1.0;
+    return {
+      pos: [basePos[0] * scale, basePos[1] * scale, basePos[2] * scale],
+      target: baseTarget
+    };
+  }
+
+  _computeTopDownCamera() {
+    const w = this.container?.clientWidth || window.innerWidth || 1280;
+    const h = this.container?.clientHeight || window.innerHeight || 720;
+    const aspect = w / Math.max(1, h);
+    const halfFov = THREE.MathUtils.degToRad((this.camera?.fov || 35) * 0.5);
+    const tanHalf = Math.tan(halfFov);
+    const needYVert = 35.8 / tanHalf;
+    const needYHoriz = 31.0 / (tanHalf * Math.max(0.55, aspect));
+    const camY = Math.max(108, Math.min(152, Math.max(needYVert, needYHoriz)));
+    const tx = aspect >= 1.2 ? -2.8 : 0;
+    const tz = aspect >= 1.0 ? 2.2 : 1.2;
+    const zOff = Math.max(5.8, (camY - 1.5) * 0.052);
+    return {
+      pos: [tx, camY, tz + zOff],
+      target: [tx, 1.5, tz]
+    };
+  }
+
   setCameraMode(mode, isUserClick = true) {
     this.cameraMode = mode;
     if (isUserClick) {
@@ -1167,16 +1249,25 @@ export class MonopolyLivingScene {
       this._wasDrumZooming = false;
       this._savedCamBeforeDrum = null;
       this._drumZoomReturnAt = 0;
+      this._preFocusState = null;
+      this._preFocusHoldUntil = 0;
     }
-    const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
     if (mode === 'topdown') {
+      const td = this._computeTopDownCamera();
       this._desiredStaticCam = true;
-      this._staticCamTarget.set(0, 1.5, 0);
-      this._staticCamPos.set(0, 86, 4);
+      this._provinceFocusUntil = 0;
+      this._smoothFocusUntil = 0;
+      this._actionHoldUntil = 0;
+      this._staticCamTarget.set(...td.target);
+      this._staticCamPos.set(...td.pos);
     } else if (mode === 'overview') {
+      const ov = this._computeOverviewCamera();
       this._desiredStaticCam = true;
-      this._staticCamTarget.set(...(camCfg.overviewTarget || [0, 1.0, 0]));
-      this._staticCamPos.set(...(camCfg.overviewPos || [42, 42, 42]));
+      this._provinceFocusUntil = 0;
+      this._smoothFocusUntil = 0;
+      this._actionHoldUntil = 0;
+      this._staticCamTarget.set(...ov.target);
+      this._staticCamPos.set(...ov.pos);
     } else {
       this._desiredStaticCam = false;
       if (mode === 'pov') {
@@ -1194,9 +1285,11 @@ export class MonopolyLivingScene {
    * Đặt nhanh góc camera chuẩn để kiểm thử trực quan bàn 56 ô từ nhiều góc.
    */
   setDebugCameraView(view = 'topdown') {
+    const td = this._computeTopDownCamera();
+    const ov = this._computeOverviewCamera();
     const views = {
-      topdown: { pos: [0, 86, 4], target: [0, 1.5, 0] },
-      overview: { pos: [42, 42, 42], target: [0, 1.0, 0] },
+      topdown: td,
+      overview: ov,
       drum: { pos: [DRUM_CENTER.x, 19.4, DRUM_CENTER.z + 0.9], target: [DRUM_CENTER.x, 1.4, DRUM_CENTER.z] },
       south: { pos: [0, 21, 41], target: [0, 1.8, 22] },
       west: { pos: [-41, 21, 0], target: [-22, 1.8, 0] },
@@ -1205,13 +1298,15 @@ export class MonopolyLivingScene {
       jail: { pos: [-29, 13, 29], target: [-22.2, 2.4, 22.2] }
     };
     const v = views[view] || views.topdown;
-    this.cameraMode = 'overview';
+    this.cameraMode = view === 'topdown' ? 'topdown' : 'overview';
+    this._userCameraMode = this.cameraMode;
     this._desiredStaticCam = false;
     this._wasDrumZooming = false;
     this._savedCamBeforeDrum = null;
     this._drumZoomReturnAt = 0;
     this._actionHoldUntil = 0;
     this._provinceFocusUntil = 0;
+    this._preFocusState = null;
     this._userCameraHoldUntil = performance.now() + 60000;
     this.camera.position.set(...v.pos);
     this.controls.target.set(...v.target);
@@ -1315,6 +1410,9 @@ export class MonopolyLivingScene {
     this.scene.environmentIntensity = lCfg.envIntensity;
     this.renderer.toneMappingExposure = lCfg.exposure;
 
+    if (this.fillLight) {
+      this.fillLight.intensity = isNight ? 0.08 : (weather === 'storm' ? 0.18 : 0.26);
+    }
     if (this.nightLights) {
       this.nightLights.forEach((pl) => {
         pl.intensity = isNight ? 13.5 : 0;
@@ -1327,17 +1425,21 @@ export class MonopolyLivingScene {
       mat.emissiveIntensity = isNight ? 1.9 : 0.95;
     });
     if (this.bloomPass) {
-      this.bloomPass.strength = isNight ? 0.56 : (this.preset.post?.bloomStrength ?? 0.34);
+      this.bloomPass.strength = isNight ? 0.42 : (this.preset.post?.bloomStrength ?? 0.14);
     }
   }
 
   async _loadCardManifest() {
     if (Object.keys(this.cardManifest).length > 0) return;
     try {
-      const res = await fetch('./assets/card_manifest.json?v=45');
+      const res = await fetch('./assets/card_manifest.json?v=56');
       if (res.ok) {
         const raw = await res.json();
-        const norm = (u) => (typeof u === 'string' && u.startsWith('/') ? `.${u}` : u);
+        const norm = (u) => {
+          if (typeof u !== 'string' || !u) return u;
+          const rel = u.startsWith('/') ? `.${u}` : u;
+          return rel.includes('?') ? rel : `${rel}?v=56`;
+        };
         const normalized = {};
         for (const [k, v] of Object.entries(raw || {})) {
           normalized[k] = {
@@ -1391,7 +1493,7 @@ export class MonopolyLivingScene {
     if (this._terrainPromise) return this._terrainPromise;
     this._terrainLoaded = true;
     this._terrainPromise = Promise.all([
-      this._loadRokrBoardBase(),
+      this._loadBoardTableBase(),
       this._loadVietnamDioramaGlb(),
       this._loadBronzeDrumGlb()
     ]);
@@ -1402,13 +1504,13 @@ export class MonopolyLivingScene {
     if (!this._reliefColorTex) {
       const loader = new THREE.TextureLoader();
       const maxAniso = this.renderer?.capabilities?.getMaxAnisotropy?.() || 4;
-      const colorTex = loader.load('./assets/vietnam_relief_2048.webp?v=50');
+      const colorTex = loader.load('./assets/vietnam_relief_2048.webp?v=56');
       colorTex.flipY = false;
       colorTex.colorSpace = THREE.SRGBColorSpace;
       colorTex.anisotropy = Math.min(8, maxAniso);
       this._reliefColorTex = colorTex;
 
-      const bumpTex = loader.load('./assets/vietnam_relief_bump_1024.webp?v=49');
+      const bumpTex = loader.load('./assets/vietnam_relief_bump_1024.webp?v=56');
       bumpTex.flipY = false;
       bumpTex.anisotropy = Math.min(4, maxAniso);
       this._reliefBumpTex = bumpTex;
@@ -1416,49 +1518,149 @@ export class MonopolyLivingScene {
     return { colorTex: this._reliefColorTex, bumpTex: this._reliefBumpTex };
   }
 
-  async _loadRokrBoardBase() {
+  _attachSovereigntyLabels(archipelagoMeshes) {
+    for (const item of this.sovereigntyLabels) {
+      item.anchor?.parent?.remove(item.anchor);
+    }
+    this.sovereigntyLabels = [];
+    this.archipelagoAnchors.clear();
+
+    const defs = [
+      { key: 'HOANG_SA_ISLANDS', text: 'Q.đ. Hoàng Sa (Việt Nam)' },
+      { key: 'TRUONG_SA_ISLANDS', text: 'Q.đ. Trường Sa (Việt Nam)' }
+    ];
+    for (const d of defs) {
+      const mesh = archipelagoMeshes.get(d.key);
+      if (!mesh) continue;
+      mesh.updateWorldMatrix(true, false);
+      const box = new THREE.Box3().setFromObject(mesh);
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+
+      const div = document.createElement('div');
+      div.className = 'sovereignty-label';
+      div.textContent = d.text;
+      const obj = new CSS2DObject(div);
+      obj.position.set(center.x, Math.max(center.y + 0.55, 1.1), center.z);
+      this.scene.add(obj);
+      this.archipelagoAnchors.set(d.key, { mesh, anchor: obj, div, text: d.text });
+      this.sovereigntyLabels.push({ key: d.key, anchor: obj, div, text: d.text });
+    }
+  }
+
+  getSovereigntyMarkersStatus() {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const minTop = 54;
+    const maxBottom = Math.max(minTop + 40, rect.height - 130);
+    const insetEl = document.getElementById('sovereignty-inset');
+    const insetVisible = Boolean(insetEl && !insetEl.classList.contains('hidden'));
+    const hudZones = [];
+    for (const sel of ['.hud-top', '#players-dock', '#ticker-dock', '#action-bar']) {
+      const el = document.querySelector(sel);
+      if (!el || el.classList.contains('hidden')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) hudZones.push(r);
+    }
+    const intersectsHud = (r) =>
+      hudZones.some((hz) => r.left < hz.right && r.right > hz.left && r.top < hz.bottom && r.bottom > hz.top);
+
+    return this.sovereigntyLabels.map((item) => {
+      const wp = item.anchor.position.clone();
+      const proj = wp.project(this.camera);
+      const sx = (proj.x * 0.5 + 0.5) * rect.width;
+      const sy = (-proj.y * 0.5 + 0.5) * rect.height;
+      const divRect = item.div ? item.div.getBoundingClientRect() : null;
+      const hudOverlap = divRect ? intersectsHud(divRect) : false;
+      const in3dView =
+        proj.z >= -1 &&
+        proj.z <= 1 &&
+        sx >= 16 &&
+        sx <= rect.width - 16 &&
+        sy >= minTop &&
+        sy <= maxBottom &&
+        !hudOverlap;
+      const chipSelector =
+        item.key === 'HOANG_SA_ISLANDS' ? '[data-inset-arch="hoang_sa"]' : '[data-inset-arch="truong_sa"]';
+      const chipEl = insetVisible && insetEl ? insetEl.querySelector(chipSelector) : null;
+      const chipOk = Boolean(chipEl && chipEl.textContent?.trim() === item.text);
+      return {
+        key: item.key,
+        text: item.text,
+        inView: in3dView,
+        in3dView,
+        insetVisible: chipOk,
+        visible: in3dView || chipOk,
+        hudOverlap,
+        x: Math.round(sx),
+        y: Math.round(sy)
+      };
+    });
+  }
+
+  _updateSovereigntyOverlay() {
+    if (!this.sovereigntyLabels.length) return;
+    const status = this.getSovereigntyMarkersStatus();
+    const bothIn3d = status.length >= 2 && status.every((s) => s.in3dView);
+    const forceInset = ['cinematic', 'pov'].includes(this.cameraMode);
+    const showInset = forceInset || !bothIn3d;
+    if (this._lastInsetShown !== showInset) {
+      this._lastInsetShown = showInset;
+      this.callbacks.onSovereigntyStatus?.({ showInset, bothIn3d, markers: status });
+    }
+  }
+
+  async _loadBoardTableBase() {
     const seaTex = createSeaWellTexture();
     const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
     const oakTex = createOakTableTexture();
     oakTex.wrapS = THREE.RepeatWrapping;
     oakTex.wrapT = THREE.RepeatWrapping;
     oakTex.repeat.set(4, 4);
-    const playmatTex = createPlaymatTexture();
-    const chanceTex = createCardFaceTexture('CƠ HỘI', '?', '#C8102E');
-    const chestTex = createCardFaceTexture('KHÍ VẬN', '♦', '#2D6C8F');
+    const playmatTex = createPlaymatTexture(this.currencyLabel);
+    const chanceTex = createCardFaceTexture('HÀNH TRÌNH', 'backpack', '#C8102E');
+    const chestTex = createCardFaceTexture('LỄ HỘI', 'lantern', '#2D6C8F');
 
     try {
-      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=49');
+      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=56');
+      const archipelagoMeshes = new Map();
       gltf.scene.traverse((obj) => {
         if (!obj.isMesh) return;
         obj.castShadow = true;
         obj.receiveShadow = true;
 
+        if (obj.name === 'JAIL_BARS_MESH') {
+          obj.visible = false;
+          obj.castShadow = false;
+          obj.receiveShadow = false;
+          return;
+        }
+
         if (obj.name === 'TABLETOP_SLAB') {
           obj.castShadow = false;
           obj.material = new THREE.MeshStandardMaterial({
             map: oakTex,
-            roughness: 0.56,
-            metalness: 0.03
+            roughness: 0.82,
+            metalness: 0.01,
+            envMapIntensity: 0.24
           });
         } else if (obj.name === 'PLAYMATS_FELT_PAD') {
           obj.castShadow = false;
           obj.material = new THREE.MeshStandardMaterial({
             map: playmatTex,
-            roughness: 0.82,
-            metalness: 0.02
+            roughness: 0.94,
+            metalness: 0.0,
+            envMapIntensity: 0.14
           });
         } else if (obj.name === 'CENTER_SEA_WELL') {
           obj.castShadow = false;
-          obj.material = new THREE.MeshPhysicalMaterial({
+          obj.material = new THREE.MeshStandardMaterial({
             map: reliefColor || seaTex,
             bumpMap: reliefBump,
             bumpScale: 0.14,
             color: 0xffffff,
-            roughness: 0.56,
-            metalness: 0.03,
-            clearcoat: 0.14,
-            clearcoatRoughness: 0.48,
+            roughness: 0.88,
+            metalness: 0.01,
+            envMapIntensity: 0.22,
             side: THREE.DoubleSide
           });
         } else if (obj.name === 'INDOCHINA_LAND' || obj.name === 'INDOCHINA_PLATEAU') {
@@ -1468,8 +1670,9 @@ export class MonopolyLivingScene {
             bumpMap: reliefBump,
             bumpScale: 0.12,
             color: 0xffffff,
-            roughness: 0.78,
-            metalness: 0.02,
+            roughness: 0.88,
+            metalness: 0.01,
+            envMapIntensity: 0.24,
             side: THREE.DoubleSide
           });
         } else if (obj.name === 'HOANG_SA_ISLANDS' || obj.name === 'TRUONG_SA_ISLANDS') {
@@ -1478,22 +1681,37 @@ export class MonopolyLivingScene {
             bumpMap: reliefBump,
             bumpScale: 0.10,
             color: 0xffffff,
-            roughness: 0.65,
-            metalness: 0.02
+            roughness: 0.86,
+            metalness: 0.01,
+            envMapIntensity: 0.24
           });
+          archipelagoMeshes.set(obj.name, obj);
         } else if (obj.name === 'CARD_CHANCE_TOP') {
-          obj.material = new THREE.MeshStandardMaterial({ map: chanceTex, roughness: 0.48, side: THREE.DoubleSide });
+          obj.material = new THREE.MeshStandardMaterial({ map: chanceTex, roughness: 0.84, metalness: 0.0, envMapIntensity: 0.20, side: THREE.DoubleSide });
         } else if (obj.name === 'CARD_CHEST_TOP') {
-          obj.material = new THREE.MeshStandardMaterial({ map: chestTex, roughness: 0.48, side: THREE.DoubleSide });
+          obj.material = new THREE.MeshStandardMaterial({ map: chestTex, roughness: 0.84, metalness: 0.0, envMapIntensity: 0.20, side: THREE.DoubleSide });
         } else if (obj.material?.name === 'MAT_LED_WARM') {
           obj.material = obj.material.clone();
           obj.castShadow = false;
           this.cabinetLedMats.push(obj.material);
-        } else if (obj.name === 'JAIL_CELL_PAD') {
-          obj.castShadow = false;
+        } else if (obj.material) {
+          obj.material = obj.material.clone();
+          if ((obj.material.metalness || 0) >= 0.45) {
+            obj.material.roughness = Math.max(obj.material.roughness ?? 0.35, 0.44);
+            obj.material.envMapIntensity = 0.48;
+          } else {
+            obj.material.roughness = Math.max(obj.material.roughness ?? 0.70, 0.80);
+            obj.material.metalness = Math.min(obj.material.metalness ?? 0.0, 0.03);
+            obj.material.envMapIntensity = 0.24;
+          }
+          if (obj.name === 'JAIL_CELL_PAD') {
+            obj.material.color.setHex(0x6495ab);
+            obj.castShadow = false;
+          }
         }
       });
       this.scene.add(gltf.scene);
+      this._attachSovereigntyLabels(archipelagoMeshes);
     } catch {
       // Fallback an toàn giữ cấu trúc hộp bàn 52.8 x 52.8
       const fallback = new THREE.Mesh(
@@ -1509,14 +1727,10 @@ export class MonopolyLivingScene {
   async _loadVietnamDioramaGlb() {
     if (this.provinceGroup) return;
     try {
-      const gltf = await this._loadGlb('./models/vietnam_provinces_34.glb?v=49');
+      const gltf = await this._loadGlb('./models/vietnam_provinces_34.glb?v=56');
       const root = gltf.scene;
       this.provinceGroup = root;
       const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
-
-      const C_BASE_X = -1.2;
-      const C_BASE_Z = 0.8;
-      const LIFT_SCALE = 1.25;
 
       let phaseIdx = 0;
       root.traverse((obj) => {
@@ -1530,15 +1744,15 @@ export class MonopolyLivingScene {
           bumpMap: reliefBump,
           bumpScale: 0.18,
           color: 0xffffff,
-          roughness: 0.62,
-          metalness: 0.03,
+          roughness: 0.86,
+          metalness: 0.01,
+          envMapIntensity: 0.24,
           emissive: 0x000000,
           emissiveIntensity: 0
         });
         obj.material = mat;
         obj.userData.nodeId = pid;
 
-        // Viền mảnh hỗ trợ khi tỉnh nhô lên (địa hình đã có sẵn viền đôi vàng-nâu rõ)
         const edgesGeo = new THREE.EdgesGeometry(obj.geometry, 28);
         const edgeMat = new THREE.LineBasicMaterial({ color: 0xfff0c2, transparent: true, opacity: 0.45 });
         const edges = new THREE.LineSegments(edgesGeo, edgeMat);
@@ -1547,13 +1761,14 @@ export class MonopolyLivingScene {
         obj.geometry.computeBoundingBox();
         const bb = obj.geometry.boundingBox;
         const topY = bb ? bb.max.y : 0.38;
-        const spanW = bb ? Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) : 1.0;
+        const halfW = bb ? (bb.max.x - bb.min.x) * 0.5 : 0.8;
+        const halfD = bb ? (bb.max.z - bb.min.z) * 0.5 : 0.8;
+        const spanW = Math.min(halfW * 2, halfD * 2);
+        const spreadRadius = Math.max(0.75, Math.hypot(halfW, halfD) * 0.68);
 
-        // Bóng đổ mềm + Vòng hào quang sáng đặt trên mặt nền dưới mảnh tỉnh khi phóng đại vị tự
+        // Nổi lên và tách nhẹ khoảng cách khỏi các tỉnh lân cận để dễ quan sát
         const baseX = obj.position.x;
         const baseZ = obj.position.z;
-        const liftX = LIFT_SCALE * (baseX - C_BASE_X);
-        const liftZ = LIFT_SCALE * (baseZ - C_BASE_Z);
         const ringSize = Math.max(1.25, Math.min(2.6, spanW * 1.15));
 
         const hSpec = this._getLayoutHeights();
@@ -1588,6 +1803,22 @@ export class MonopolyLivingScene {
         haloPlane.visible = false;
         this.scene.add(haloPlane);
 
+        // Trụ hào quang dọc/nghiêng nối vị trí địa lý gốc với mảnh tỉnh nhô cao tách lớp
+        const pillarMat = new THREE.MeshBasicMaterial({
+          color: 0xf5b82e,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const pillarMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(ringSize * 0.2, ringSize * 0.3, 1, 16, 1, true),
+          pillarMat
+        );
+        pillarMesh.position.set(baseX, hSpec.seaWellY + 0.5, baseZ);
+        pillarMesh.visible = false;
+        this.scene.add(pillarMesh);
+
         const restY = hSpec.provinceRestY;
         obj.position.y = restY;
 
@@ -1600,10 +1831,18 @@ export class MonopolyLivingScene {
           shadowMat,
           haloPlane,
           haloMat,
+          pillarMesh,
+          pillarMat,
+          seaWellY: hSpec.seaWellY,
           baseX,
           baseZ,
-          liftX,
-          liftZ,
+          curX: baseX,
+          curZ: baseZ,
+          liftX: baseX,
+          liftZ: baseZ,
+          halfW,
+          halfD,
+          spreadRadius,
           liftT: 0,
           restY,
           currentY: restY,
@@ -1619,10 +1858,139 @@ export class MonopolyLivingScene {
         });
       });
 
+      this._computeLiftedProvinceLayout();
       this.scene.add(root);
     } catch {
       this.provinceGroup = null;
     }
+  }
+
+  _computeLiftedProvinceLayout() {
+    const list = Array.from(this.provinceDiorama.values());
+    if (!list.length) return;
+
+    const cx = list.reduce((s, d) => s + d.baseX, 0) / list.length;
+    const cz = list.reduce((s, d) => s + d.baseZ, 0) / list.length;
+    const spread = 1.15;
+    const states = list.map((d) => {
+      const tx = cx + (d.baseX - cx) * spread;
+      const tz = cz + (d.baseZ - cz) * spread;
+      return { d, tx, tz, lx: tx, lz: tz };
+    });
+
+    const obstacles = [
+      { x: DRUM_CENTER.x, z: DRUM_CENTER.z, r: 5.5 },
+      { x: 4.2, z: -12.2, r: 2.6 },
+      { x: 15.6, z: -4.8, r: 2.8 },
+      { x: -14.2, z: 8.2, r: 2.8 },
+      { x: -8.2, z: 14.2, r: 2.8 }
+    ];
+
+    for (let iter = 0; iter < 32; iter++) {
+      for (let i = 0; i < states.length; i++) {
+        for (let j = i + 1; j < states.length; j++) {
+          const a = states[i];
+          const b = states[j];
+          let dx = b.lx - a.lx;
+          let dz = b.lz - a.lz;
+          let dist = Math.hypot(dx, dz);
+          if (dist < 1e-4) {
+            dx = b.d.baseX - a.d.baseX || 0.1;
+            dz = b.d.baseZ - a.d.baseZ || 0.1;
+            dist = Math.hypot(dx, dz);
+          }
+          const minGap = (a.d.spreadRadius + b.d.spreadRadius) * 0.96 + 0.35;
+          if (dist < minGap) {
+            const push = (minGap - dist) * 0.5;
+            const nx = dx / dist;
+            const nz = dz / dist;
+            a.lx -= nx * push;
+            a.lz -= nz * push;
+            b.lx += nx * push;
+            b.lz += nz * push;
+          }
+        }
+      }
+
+      for (const s of states) {
+        s.lx += (s.tx - s.lx) * 0.1;
+        s.lz += (s.tz - s.lz) * 0.1;
+        for (const ob of obstacles) {
+          const dx = s.lx - ob.x;
+          const dz = s.lz - ob.z;
+          const dist = Math.hypot(dx, dz) || 0.01;
+          const need = ob.r + s.d.spreadRadius * 0.65;
+          if (dist < need) {
+            const push = need - dist;
+            s.lx += (dx / dist) * push;
+            s.lz += (dz / dist) * push;
+          }
+        }
+        const maxX = Math.max(8, 17.8 - s.d.halfW * 1.08);
+        const maxZ = Math.max(8, 17.8 - s.d.halfD * 1.08);
+        s.lx = Math.max(-maxX, Math.min(maxX, s.lx));
+        s.lz = Math.max(-maxZ, Math.min(maxZ, s.lz));
+      }
+    }
+
+    for (const s of states) {
+      s.d.liftX = s.lx;
+      s.d.liftZ = s.lz;
+    }
+  }
+
+  getLiftedProvinceSpreadStats() {
+    const list = Array.from(this.provinceDiorama.values());
+    if (list.length < 2) return { count: list.length, minBaseDist: 0, minLiftDist: 0, maxShift: 0 };
+    let minBaseDist = Infinity;
+    let minLiftDist = Infinity;
+    let maxShift = 0;
+    let minPair = '';
+    for (let i = 0; i < list.length; i++) {
+      const sh = Math.hypot(list[i].liftX - list[i].baseX, list[i].liftZ - list[i].baseZ);
+      if (sh > maxShift) maxShift = sh;
+      for (let j = i + 1; j < list.length; j++) {
+        const db = Math.hypot(list[i].baseX - list[j].baseX, list[i].baseZ - list[j].baseZ);
+        const dl = Math.hypot(list[i].liftX - list[j].liftX, list[i].liftZ - list[j].liftZ);
+        if (db < minBaseDist) minBaseDist = db;
+        if (dl < minLiftDist) {
+          minLiftDist = dl;
+          minPair = `${list[i].id}<->${list[j].id}`;
+        }
+      }
+    }
+    return {
+      count: list.length,
+      minBaseDist: +minBaseDist.toFixed(2),
+      minLiftDist: +minLiftDist.toFixed(2),
+      maxShift: +maxShift.toFixed(2),
+      minPair
+    };
+  }
+
+  previewOwnedProvincesForQa(provinceIds = []) {
+    const idSet = new Set(Array.isArray(provinceIds) ? provinceIds : []);
+    const ownership = {};
+    const players = [
+      { id: 'p1', colorIdx: 0 },
+      { id: 'p2', colorIdx: 1 },
+      { id: 'p3', colorIdx: 2 },
+      { id: 'p4', colorIdx: 3 }
+    ];
+    let idx = 0;
+    for (const id of idSet) {
+      ownership[id] = { o: `p${(idx % 4) + 1}`, s: (idx % 3) + 1, m: false };
+      idx += 1;
+    }
+    this.syncOwnership(ownership, players, { animateNew: false });
+    for (const d of this.provinceDiorama.values()) {
+      d.liftT = d.owned ? 1 : 0;
+      d.currentY = d.owned ? d.targetY : d.restY;
+      d.curX = d.owned ? d.liftX : d.baseX;
+      d.curZ = d.owned ? d.liftZ : d.baseZ;
+      d.mesh.position.set(d.curX, d.currentY, d.curZ);
+    }
+    return this.getLiftedProvinceSpreadStats();
   }
 
   async _loadBronzeDrumGlb() {
@@ -1802,7 +2170,7 @@ export class MonopolyLivingScene {
     }
     this.nodeVisuals.clear();
 
-    const sideMatTemplate = new THREE.MeshStandardMaterial({ color: 0xeadac0, roughness: 0.6 });
+    const sideMatTemplate = new THREE.MeshStandardMaterial({ color: 0xeadac0, roughness: 0.84, metalness: 0.01, envMapIntensity: 0.22 });
     const hSpec = this._getLayoutHeights();
     const { ringRaise, tileTopY, socketFloorY } = hSpec;
 
@@ -1816,7 +2184,7 @@ export class MonopolyLivingScene {
       const clusterCol = node.cluster && this.boardMeta?.clusters?.[node.cluster]
         ? this.boardMeta.clusters[node.cluster].color
         : TYPE_ACCENT[node.type] || '#8A5A34';
-      const priceLabel = node.price ? `${(node.price * this.currencyMult).toLocaleString('vi-VN')}k` : '';
+      const priceLabel = node.price ? `${(node.price * this.currencyMult).toLocaleString('vi-VN')} ${this.currencyShort}` : '';
 
       let ledMat = null;
       let selectRing = null;
@@ -1824,7 +2192,7 @@ export class MonopolyLivingScene {
       let ownerChipSideMat = null;
 
       if (lay.isCorner) {
-        // Ô góc vuông 6.4 x 6.4 chuẩn Monopoly (tách cao độ sạch khỏi khay gỗ 2.27 và JAIL_CELL_PAD 2.40)
+        // Ô góc vuông 6.4 x 6.4 (tách cao độ sạch khỏi khay gỗ 2.27 và JAIL_CELL_PAD 2.40)
         const plateSize = (lay.width || 6.4) - 0.34;
         const tex = createCornerFaceTexture56(node, clusterCol);
         const plate = new THREE.Mesh(
@@ -1834,8 +2202,9 @@ export class MonopolyLivingScene {
             sideMatTemplate,
             new THREE.MeshStandardMaterial({
               map: tex,
-              roughness: 0.78,
-              metalness: 0.02,
+              roughness: 0.90,
+              metalness: 0.0,
+              envMapIntensity: 0.20,
               polygonOffset: true,
               polygonOffsetFactor: -1,
               polygonOffsetUnits: -1
@@ -1874,8 +2243,9 @@ export class MonopolyLivingScene {
             sideMatTemplate,
             new THREE.MeshStandardMaterial({
               map: trackTex,
-              roughness: 0.76,
-              metalness: 0.02,
+              roughness: 0.90,
+              metalness: 0.0,
+              envMapIntensity: 0.20,
               polygonOffset: true,
               polygonOffsetFactor: -1,
               polygonOffsetUnits: -1
@@ -1911,8 +2281,9 @@ export class MonopolyLivingScene {
             sideMatTemplate,
             new THREE.MeshStandardMaterial({
               map: textTex,
-              roughness: 0.78,
-              metalness: 0.02,
+              roughness: 0.90,
+              metalness: 0.0,
+              envMapIntensity: 0.20,
               polygonOffset: true,
               polygonOffsetFactor: -1,
               polygonOffsetUnits: -1
@@ -2047,7 +2418,7 @@ export class MonopolyLivingScene {
     });
     this.houseLedMats.push(ledMat);
 
-    // Hai trụ cổng chào ROKR + bệ đá + mái vòm đồng-đỏ
+    // Hai trụ cổng chào + bệ đá + mái vòm đồng-đỏ
     for (const px of [-0.72, 0.72]) {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 1.32, 8), brassMat);
       col.position.set(px, 0.66, 0);
@@ -2169,7 +2540,7 @@ export class MonopolyLivingScene {
   /**
    * Đồng bộ sở hữu nhà 3 cấp & 34 mảnh tỉnh nổi lơ lửng trên Sa bàn Việt Nam.
    */
-  syncOwnership(ownership = {}, players = [], { animateNew = true, focusPlayerId = null } = {}) {
+  syncOwnership(ownership = {}, players = [], { animateNew = true, focusPlayerId = null, skipCoinArc = false } = {}) {
     this._ensurePlayerTokens(players);
 
     for (const [nodeId, vis] of this.nodeVisuals.entries()) {
@@ -2203,6 +2574,7 @@ export class MonopolyLivingScene {
           d.ownerIdx = -1;
           d.stage = 0;
           d.targetY = d.restY;
+          if (d.pillarMesh) d.pillarMesh.visible = false;
           if (d.miniHouse) d.miniHouse.visible = false;
         }
         continue;
@@ -2248,11 +2620,11 @@ export class MonopolyLivingScene {
         vis.glassDome.userData.rimMat?.color.setHex(own.m ? 0x64748b : colorHex);
       }
 
-      // Đồng bộ mảnh tỉnh nổi lơ lửng trên Sa bàn Việt Nam (Stage 0 = Chỉ có đất, Stage 1..3 = Có Địa danh)
+      // Đồng bộ mảnh tỉnh nổi cao thẳng đứng trên Sa bàn Việt Nam (không dịch ngang)
       if (d) {
         const hSpec = this._getLayoutHeights();
         const justUnlockedOrUpgraded = !d.owned || d.ownerIdx !== pIdx || own.s > d.stage;
-        const targetLift = d.restY + (own.s >= 3 ? 1.85 : own.s === 2 ? 1.45 : own.s === 1 ? 1.05 : 0.65);
+        const targetLift = this._getProvinceLiftY(own.s);
         d.owned = true;
         d.ownerIdx = pIdx;
         d.stage = own.s;
@@ -2260,6 +2632,10 @@ export class MonopolyLivingScene {
         d.shadowPlane.visible = true;
         d.haloPlane.visible = true;
         d.haloMat.color.setHex(colorHex);
+        if (d.pillarMesh) {
+          d.pillarMesh.visible = true;
+          d.pillarMat.color.setHex(colorHex);
+        }
 
         // Chỉ gắn mô hình địa danh khi đã nâng cấp từ Stage 1 trở lên (Stage 0 là đất trống)
         if (own.s >= 1) {
@@ -2281,14 +2657,17 @@ export class MonopolyLivingScene {
 
         if (justUnlockedOrUpgraded && animateNew && this._hasInitialSynced) {
           const tilePos = new THREE.Vector3(vis.node.coords.x, hSpec.tileTopY + 0.15, vis.node.coords.z);
-          const provWorld = d.mesh.position.clone().setY(targetLift + 0.3);
-          this.particlePool.spawnCoinArc(tilePos, provWorld, 10);
+          const provWorld = new THREE.Vector3(d.liftX ?? d.baseX, targetLift + 0.3, d.liftZ ?? d.baseZ);
+          if (!skipCoinArc) {
+            this.particlePool.spawnCoinArc(tilePos, provWorld, 10);
+          }
           this.soundFx.playProvinceLift();
-          this._spawnRipple(new THREE.Vector3(d.mesh.position.x, hSpec.seaWellY + 0.06, d.mesh.position.z), colorHex);
+          this._spawnRipple(new THREE.Vector3(d.baseX, hSpec.seaWellY + 0.06, d.baseZ), colorHex);
           const followPid = focusPlayerId || players[pIdx]?.id;
-          if (this._shouldFollowPlayer(followPid)) {
+          const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+          if (!isStaticCam && this._shouldFollowPlayer(followPid)) {
             this._provinceFocusTarget.copy(provWorld);
-            this._provinceFocusUntil = performance.now() + 1050;
+            this._provinceFocusUntil = performance.now() + 1150;
           }
         }
       }
@@ -2371,11 +2750,151 @@ export class MonopolyLivingScene {
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return;
     this.followTargetPos.copy(tv.mesh.position);
-    if (!['overview', 'topdown'].includes(this._userCameraMode) && performance.now() > this._userCameraHoldUntil) {
+    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+    if (!isStaticCam && performance.now() > this._userCameraHoldUntil) {
       this._desiredStaticCam = false;
       this._provinceFocusUntil = 0;
       this._smoothFocusUntil = performance.now() + 1100;
     }
+  }
+
+  getDrumWorldPos() {
+    return this._drumCamTarget.clone();
+  }
+
+  getDeckWorldPos(deck = 'chance') {
+    const seaY = this._getLayoutHeights().seaWellY ?? 0.55;
+    return deck === 'chest' ? new THREE.Vector3(-8.2, seaY + 0.6, 14.2) : new THREE.Vector3(-14.2, seaY + 0.6, 8.2);
+  }
+
+  getTileWorldPos(nodeId) {
+    const vis = this.nodeVisuals.get(nodeId);
+    const tileY = this._getLayoutHeights().tileTopY ?? 2.45;
+    if (!vis) return new THREE.Vector3(0, tileY, 0);
+    return new THREE.Vector3(vis.node.coords.x, tileY + 0.2, vis.node.coords.z);
+  }
+
+  getProvinceWorldPos(nodeId) {
+    const d = this.provinceDiorama.get(nodeId);
+    if (!d) return this.getTileWorldPos(nodeId);
+    const px = d.owned ? (d.curX ?? d.liftX ?? d.baseX) : d.baseX;
+    const pz = d.owned ? (d.curZ ?? d.liftZ ?? d.baseZ) : d.baseZ;
+    return new THREE.Vector3(px, d.owned ? d.targetY : d.restY + 0.5, pz);
+  }
+
+  getPlayerPlaymatMoneyPos(playerId) {
+    const seatSpecs = [
+      { x: 0.0, z: 34.4 },
+      { x: -34.4, z: 0.0 },
+      { x: 0.0, z: -34.4 },
+      { x: 34.4, z: 0.0 }
+    ];
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    if (tv) {
+      const sp = seatSpecs[tv.idx % 4];
+      return new THREE.Vector3(sp.x, 0.55, sp.z);
+    }
+    return null;
+  }
+
+  panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 300 } = {}) {
+    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+    if (
+      !worldTarget ||
+      isStaticCam ||
+      performance.now() <= this._userCameraHoldUntil ||
+      (playerId && !this._shouldFollowPlayer(playerId))
+    ) {
+      return Promise.resolve();
+    }
+
+    if (this._preFocusState?.resolve) {
+      this._preFocusState.resolve();
+      this._preFocusState = null;
+    }
+
+    this._desiredStaticCam = false;
+    this._provinceFocusUntil = 0;
+
+    if (mode === 'drum') {
+      this._preFocusTarget.copy(this._drumCamTarget);
+      this._preFocusCamPos.copy(this._drumCamPos);
+    } else if (mode === 'deck') {
+      this._preFocusTarget.set(worldTarget.x, worldTarget.y + 0.6, worldTarget.z);
+      this._preFocusCamPos.set(worldTarget.x + 8.5, 16.5, worldTarget.z + 9.5);
+    } else if (mode === 'province') {
+      this._preFocusTarget.copy(worldTarget);
+      this._preFocusCamPos.set(worldTarget.x - 1.5, Math.max(15.2, worldTarget.y + 10.2), worldTarget.z + 14.5);
+    } else {
+      this.followTargetPos.copy(worldTarget);
+      this._preFocusTarget.copy(worldTarget);
+      const outDir = new THREE.Vector3(worldTarget.x, 0, worldTarget.z);
+      if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+      else outDir.normalize();
+      if (this.cameraMode === 'pov') {
+        const fwd = this._povForwardDir.clone().setY(0);
+        if (fwd.lengthSq() < 0.01) fwd.set(-1, 0, 0);
+        else fwd.normalize();
+        this._preFocusCamPos.copy(worldTarget).addScaledVector(fwd, -7.2).addScaledVector(outDir, 2.2);
+        this._preFocusCamPos.y = Math.max(6.2, worldTarget.y + 4.2);
+      } else {
+        this._preFocusCamPos.set(
+          worldTarget.x + outDir.x * 11.2,
+          Math.max(12.2, worldTarget.y + 11.0),
+          worldTarget.z + outDir.z * 11.2 + 4.2
+        );
+      }
+    }
+
+    if (
+      this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
+      this.camera.position.distanceTo(this._preFocusCamPos) < 3.5
+    ) {
+      this._preFocusHoldUntil = performance.now() + 160;
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      this._preFocusState = {
+        t: 0,
+        maxSec: Math.max(0.14, maxWaitMs / 1000 / Math.max(0.5, speedMult)),
+        resolve
+      };
+    });
+  }
+
+  playPurchasePaymentFx(playerId, nodeId, amount = 0, speedMult = 1.0) {
+    const absAmt = Math.abs(Math.round(Number(amount) || 0));
+    const vis = nodeId ? this.nodeVisuals.get(nodeId) : null;
+    const hSpec = this._getLayoutHeights();
+    const socketTarget = vis
+      ? new THREE.Vector3(
+          vis.node.socketPos?.x ?? vis.node.coords.x,
+          hSpec.tileTopY + 0.35,
+          vis.node.socketPos?.z ?? vis.node.coords.z
+        )
+      : new THREE.Vector3(0, hSpec.tileTopY + 0.35, 0);
+    const tv = playerId ? this.tokenVisuals.get(playerId) : null;
+    const playmatPos = this.getPlayerPlaymatMoneyPos(playerId);
+    const fromPos = tv ? tv.mesh.position.clone() : (playmatPos || socketTarget.clone().add(new THREE.Vector3(0, 0.5, 4)));
+
+    if (absAmt > 0) {
+      this.soundFx.playCashRegister();
+      this.particlePool.spawnBillStream(fromPos, socketTarget, 12, 0xfacc15);
+      this.particlePool.spawnCoinArc(fromPos, socketTarget, 8);
+      if (playmatPos) {
+        this.particlePool.spawnBillStream(playmatPos, socketTarget, 8, 0x22c55e);
+      }
+      const d = nodeId ? this.provinceDiorama.get(nodeId) : null;
+      if (d) {
+        const provStart = new THREE.Vector3(d.baseX, d.restY + 0.8, d.baseZ);
+        this.particlePool.spawnCoinArc(socketTarget, provStart, 8);
+      }
+      this.callbacks.onMoneyFloat?.(socketTarget.clone().add(new THREE.Vector3(0, 1.4, 0)), -absAmt);
+    }
+
+    const waitMs = Math.max(150, Math.round(560 / Math.max(0.5, speedMult)));
+    return new Promise((resolve) => setTimeout(resolve, waitMs));
   }
 
   setSpeedMultiplier(mult = 1.0) {
@@ -2450,7 +2969,7 @@ export class MonopolyLivingScene {
     });
   }
 
-  playGoToJail(playerId, fromNodeId, jailNodeId = 'nha_tu_con_dao', speedMult = 1.0) {
+  playGoToJail(playerId, fromNodeId, jailNodeId = 'ben_pha_cho_gio', speedMult = 1.0) {
     this.setSpeedMultiplier(speedMult);
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return Promise.resolve();
@@ -2706,7 +3225,7 @@ export class MonopolyLivingScene {
       return this._playmatMoneyTexCache.get(denom);
     }
     const loader = new THREE.TextureLoader();
-    const tex = loader.load(`./assets/money_temp/money_${denom}.webp?v=47`);
+    const tex = loader.load(`./assets/money/money_${denom}.webp?v=55`);
     tex.colorSpace = THREE.SRGBColorSpace;
     this._playmatMoneyTexCache.set(denom, tex);
     return tex;
@@ -2718,39 +3237,76 @@ export class MonopolyLivingScene {
       return this._playmatCardTexCache.get(key);
     }
     const accent = node.color || TYPE_ACCENT[node.type] || '#334155';
-    const tex = makeCanvasTexture(192, 268, (ctx, w, h) => {
-      ctx.fillStyle = mortgaged ? '#D6CFC2' : '#FAF1DE';
+    const manifestEntry = this.cardManifest?.[node.id] || {};
+    const imgUrl = manifestEntry.cardUrl || manifestEntry.tileUrl || '';
+
+    const tex = makeCanvasTexture(384, 216, (ctx, w, h) => {
+      const drawOverlay = () => {
+        ctx.strokeStyle = mortgaged ? '#64748B' : '#E7D6B8';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(2.5, 2.5, w - 5, h - 5);
+
+        if (mortgaged) {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.50)';
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        const badge = mortgaged
+          ? 'CẦM CỐ'
+          : level > 0
+            ? `S${level}`
+            : node.type === 'airport'
+              ? 'SB'
+              : node.type === 'extreme_point'
+                ? 'CỰC'
+                : '';
+        if (badge) {
+          ctx.font = `800 18px ${FONT_STACK}`;
+          const tw = Math.ceil(ctx.measureText(badge).width) + 18;
+          drawRoundedRect(ctx, w - tw - 10, 10, tw, 28, 7);
+          ctx.fillStyle = mortgaged ? 'rgba(153, 27, 27, 0.92)' : 'rgba(15, 23, 42, 0.88)';
+          ctx.fill();
+          ctx.strokeStyle = mortgaged ? '#FCA5A5' : '#FACC15';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = mortgaged ? '#FEE2E2' : '#FDE68A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(badge, w - tw * 0.5 - 10, 24);
+        }
+      };
+
+      // Vẽ tạm trong lúc ảnh bưu thiếp tải xong
+      ctx.fillStyle = mortgaged ? '#334155' : '#FAF1DE';
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = accent;
-      ctx.fillRect(0, 0, w, 54);
-      ctx.strokeStyle = '#7A4E24';
-      ctx.lineWidth = 6;
-      drawRoundedRect(ctx, 5, 5, w - 10, h - 10, 10);
-      ctx.stroke();
-
-      ctx.fillStyle = '#FFFDF5';
+      ctx.fillRect(0, 0, w, 46);
+      ctx.fillStyle = '#1E140B';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `800 18px ${FONT_STACK}`;
-      const badge = mortgaged ? 'CẦM CỐ' : level > 0 ? `S${level}` : node.type === 'airport' ? 'SÂN BAY' : node.type === 'extreme_point' ? 'ĐỊA CỰC' : 'ĐẤT';
-      ctx.fillText(badge, w * 0.5, 28);
+      ctx.font = `800 22px ${FONT_STACK}`;
+      ctx.fillText(shortTileName(node.name), w * 0.5, h * 0.52);
+      drawOverlay();
 
-      ctx.fillStyle = '#1E140B';
-      const title = shortTileName(node.name);
-      const lines = wrapTextLines(ctx, title, w - 26).slice(0, 2);
-      ctx.font = `800 ${lines.length > 1 ? 22 : 26}px ${FONT_STACK}`;
-      lines.forEach((ln, idx) => {
-        ctx.fillText(ln, w * 0.5, (lines.length === 1 ? 124 : 108 + idx * 30));
-      });
-
-      const price = node.basePrice || node.price || 0;
-      if (price > 0) {
-        drawRoundedRect(ctx, 28, h - 64, w - 56, 38, 8);
-        ctx.fillStyle = mortgaged ? '#78716C' : '#23150A';
-        ctx.fill();
-        ctx.fillStyle = '#FACC15';
-        ctx.font = `800 20px ${FONT_STACK}`;
-        ctx.fillText(`${price}k`, w * 0.5, h - 45);
+      if (imgUrl && typeof Image !== 'undefined') {
+        let img = this._playmatCardImgCache.get(imgUrl);
+        if (!img) {
+          img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.src = imgUrl;
+          this._playmatCardImgCache.set(imgUrl, img);
+        }
+        const paintImg = () => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 3, 3, w - 6, h - 6);
+          drawOverlay();
+          tex.needsUpdate = true;
+        };
+        if (img.complete && img.naturalWidth > 0) {
+          paintImg();
+        } else {
+          img.addEventListener('load', paintImg, { once: true });
+        }
       }
     });
     this._playmatCardTexCache.set(key, tex);
@@ -2859,36 +3415,38 @@ export class MonopolyLivingScene {
       matRoot.rotation.y = spec.rotY;
       this._playmatGroup.add(matRoot);
 
-      const edgeMat = new THREE.MeshStandardMaterial({ color: woodEdgeColor, roughness: 0.58 });
+      const edgeMat = new THREE.MeshStandardMaterial({ color: woodEdgeColor, roughness: 0.84, metalness: 0.0, envMapIntensity: 0.20 });
 
-      // 1. Khay Trái (lu ∈ [-15.9 .. -4.9]): Sổ Bất Động Sản bằng thẻ gỗ 3D tương tác
+      // 1. Khay Trái (lu ∈ [-15.9 .. -4.9]): Sổ Bất Động Sản dưới dạng Bưu Thiếp ngang 16:9 thật
       const ownedList = Object.entries(ownership)
         .filter(([, own]) => own && own.o === p.id)
         .map(([nodeId, own]) => ({ node: this.nodeVisuals.get(nodeId)?.node, nodeId, own }))
         .filter((item) => item.node);
 
-      const cols = ownedList.length > 10 ? 6 : 5;
-      const rows = Math.max(1, Math.ceil(ownedList.length / cols));
-      const colStep = cols >= 6 ? 1.62 : 1.92;
-      const rowStep = rows >= 3 ? 2.15 : 2.75;
-      const cardW = cols >= 6 ? 1.42 : 1.65;
-      const cardD = rows >= 3 ? 1.95 : 2.32;
+      const dense = ownedList.length > 12;
+      const cols = dense ? 5 : 4;
+      const rows = Math.max(1, Math.ceil(Math.min(20, ownedList.length) / cols));
+      const colStep = dense ? 2.08 : 2.58;
+      const rowStep = dense ? 1.26 : 1.54;
+      const cardW = dense ? 1.92 : 2.36;
+      const cardD = dense ? 1.10 : 1.34;
+      const startU = dense ? -14.56 : -14.27;
 
-      ownedList.slice(0, 18).forEach((item, ci) => {
+      ownedList.slice(0, 20).forEach((item, ci) => {
         const col = ci % cols;
         const row = Math.floor(ci / cols);
-        const lu = -14.8 + col * colStep;
-        const ld = (row - (rows - 1) * 0.5) * rowStep;
-        const cardH = 0.05;
+        const lu = startU + col * colStep;
+        const ld = 0.72 + (row - (rows - 1) * 0.5) * rowStep;
+        const cardH = 0.045;
         const faceTex = this._getPlaymatDeedTexture(item.node, item.own.s, item.own.m);
-        const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.45 });
+        const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.18 });
         const cardMesh = new THREE.Mesh(
           new THREE.BoxGeometry(cardW, cardH, cardD),
           [edgeMat.clone(), edgeMat.clone(), faceMat, edgeMat.clone(), edgeMat.clone(), edgeMat.clone()]
         );
         const baseY = cardH * 0.5;
         cardMesh.position.set(lu, baseY, ld);
-        cardMesh.rotation.y = ((ci % 3) - 1) * 0.025;
+        cardMesh.rotation.y = ((ci % 3) - 1) * 0.015;
         cardMesh.castShadow = true;
         cardMesh.receiveShadow = true;
         cardMesh.userData = {
@@ -2910,7 +3468,7 @@ export class MonopolyLivingScene {
         const visLayers = Math.min(12, Math.max(1, count));
         const stackH = 0.045 + visLayers * 0.032;
         const mTex = this._getPlaymatMoneyTexture(slot.denom);
-        const topMat = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.44 });
+        const topMat = new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.18 });
         const stackMesh = new THREE.Mesh(
           new THREE.BoxGeometry(2.95, stackH, 1.48),
           [edgeMat.clone(), edgeMat.clone(), topMat, edgeMat.clone(), edgeMat.clone(), edgeMat.clone()]
@@ -2933,11 +3491,11 @@ export class MonopolyLivingScene {
 
       // 3. Khay Phải (lu ∈ [+7.8 .. +15.8]): Thẻ Giữ Tay (7 thẻ đặc biệt từ journey_cards.json)
       const HELD_CARD_VISUALS = {
-        get_out_of_jail_free: { label: 'LỆNH ĐẶC XÁ', tone: '#B45309' },
+        get_out_of_jail_free: { label: 'VÉ ƯU TIÊN PHÀ', tone: '#B45309' },
         choose_destination: { label: 'CHỌN ĐÍCH ĐẾN', tone: '#0369A1' },
         remote_upgrade_stage2: { label: 'NÂNG TỪ XA S2', tone: '#15803D' },
         toll_shield_half: { label: 'GIẢM 50% PHÍ', tone: '#0E7490' },
-        free_flight_voucher: { label: 'VÉ BAY 0 ĐỒNG', tone: '#1D4ED8' },
+        free_flight_voucher: { label: 'VÉ BAY MIỄN PHÍ', tone: '#1D4ED8' },
         build_discount_50: { label: 'GIẢM 50% XÂY', tone: '#7C3AED' },
         tax_amnesty_shield: { label: 'MIỄN THUẾ', tone: '#0F766E' }
       };
@@ -3002,7 +3560,7 @@ export class MonopolyLivingScene {
     const lay = n.layout || {};
     const slot = playerIdx % 4;
 
-    if (n.id === 'nha_tu_con_dao') {
+    if (n.type === 'jail' || n.id === 'ben_pha_cho_gio') {
       if (playerObj?.inJail && n.jailCellPos) {
         const cellOff = [
           [-0.44, -0.44],
@@ -3068,7 +3626,7 @@ export class MonopolyLivingScene {
 
     dom.addEventListener('pointerup', (e) => {
       const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
-      if (dist > 8) return;
+      if (dist > 14) return;
 
       const rect = dom.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -3125,6 +3683,11 @@ export class MonopolyLivingScene {
     this.renderer.setSize(w, h);
     this.labelRenderer.setSize(w, h);
     this._updateDiceCameraLayout(w, h);
+    if (this.cameraMode === 'topdown') {
+      const td = this._computeTopDownCamera();
+      this._staticCamTarget.set(...td.target);
+      this._staticCamPos.set(...td.pos);
+    }
     if (this.composer) this.composer.setSize(w, h);
     if (this.bloomPass) this.bloomPass.setSize(w, h);
   }
@@ -3135,36 +3698,60 @@ export class MonopolyLivingScene {
     const tmpOwned = new THREE.Color();
     const tmpTint = new THREE.Color();
 
+    const upVec = new THREE.Vector3(0, 1, 0);
+    const beamVec = new THREE.Vector3();
+    const beamQuat = new THREE.Quaternion();
+
     for (const d of this.provinceDiorama.values()) {
       const targetLiftT = d.owned ? 1 : 0;
       d.liftT = THREE.MathUtils.lerp(d.liftT || 0, targetLiftT, lerpf);
-      const k = 1 + 0.25 * d.liftT;
+      const scaleBoost = 0.02 + Math.min(3, d.stage || 0) * 0.015;
+      const k = 1 + scaleBoost * d.liftT;
 
       const bob = d.owned ? Math.sin(elapsed * 2.1 + d.phase) * 0.085 : 0;
       const desiredY = d.targetY + bob + (d.isHoveredOrSelected && !d.owned ? 0.14 : 0);
       d.currentY = THREE.MathUtils.lerp(d.currentY, desiredY, lerpf);
 
-      const curX = THREE.MathUtils.lerp(d.baseX, d.liftX, d.liftT);
-      const curZ = THREE.MathUtils.lerp(d.baseZ, d.liftZ, d.liftT);
+      // Tách nhẹ vị trí X/Z theo tỷ lệ liftT để các tỉnh gần nhau có khe hở quan sát rõ
+      const curX = THREE.MathUtils.lerp(d.baseX, d.liftX ?? d.baseX, d.liftT);
+      const curZ = THREE.MathUtils.lerp(d.baseZ, d.liftZ ?? d.baseZ, d.liftT);
+      d.curX = curX;
+      d.curZ = curZ;
+
       d.mesh.position.set(curX, d.currentY, curZ);
       d.mesh.scale.setScalar(k);
 
       d.shadowPlane.position.x = curX;
       d.shadowPlane.position.z = curZ;
-      d.haloPlane.position.x = curX;
-      d.haloPlane.position.z = curZ;
+      d.haloPlane.position.x = d.baseX;
+      d.haloPlane.position.z = d.baseZ;
 
       if (d.owned || d.liftT > 0.01) {
-        const liftRatio = Math.min(1, Math.max(0, (d.currentY - d.restY) / 1.85));
+        const liftRatio = Math.min(1, Math.max(0, (d.currentY - d.restY) / 3.4));
         d.shadowPlane.visible = true;
-        d.shadowMat.opacity = 0.55 * liftRatio;
-        d.shadowPlane.scale.setScalar(k * (0.95 + liftRatio * 0.25));
+        d.shadowMat.opacity = 0.52 * liftRatio;
+        d.shadowPlane.scale.setScalar(k * (0.95 + liftRatio * 0.22));
         d.haloPlane.visible = d.owned;
-        d.haloMat.opacity = d.owned ? (0.36 + 0.14 * Math.sin(elapsed * 3.0 + d.phase)) * liftRatio : 0;
+        d.haloMat.opacity = d.owned ? (0.38 + 0.14 * Math.sin(elapsed * 3.0 + d.phase)) * liftRatio : 0;
         d.haloPlane.scale.setScalar(k);
+        if (d.pillarMesh) {
+          const seaFloor = (d.seaWellY ?? 0.55) + 0.05;
+          beamVec.set(curX - d.baseX, Math.max(0.05, d.currentY - seaFloor), curZ - d.baseZ);
+          const len = beamVec.length();
+          d.pillarMesh.visible = true;
+          d.pillarMesh.position.set((d.baseX + curX) * 0.5, (seaFloor + d.currentY) * 0.5, (d.baseZ + curZ) * 0.5);
+          if (len > 1e-4) {
+            beamVec.divideScalar(len);
+            beamQuat.setFromUnitVectors(upVec, beamVec);
+            d.pillarMesh.quaternion.copy(beamQuat);
+          }
+          d.pillarMesh.scale.set(k, len, k);
+          d.pillarMat.opacity = 0.24 * liftRatio;
+        }
       } else {
         d.shadowPlane.visible = false;
         d.haloPlane.visible = false;
+        if (d.pillarMesh) d.pillarMesh.visible = false;
       }
 
       if (d.owned) {
@@ -3249,7 +3836,7 @@ export class MonopolyLivingScene {
         const next = tv.hopQueue.shift();
         const fromPos = tv.mesh.position.clone();
         const toPos = this._getTokenWorldPos(next.targetNodeId, tv.idx, {
-          inJail: tv.inJail && next.targetNodeId === 'nha_tu_con_dao'
+          inJail: tv.inJail && (next.targetNodeId === 'ben_pha_cho_gio' || next.targetNodeId === 'nha_tu_con_dao')
         });
         tv.activeHop = { ...next, fromPos, toPos, t: 0 };
         tv.nodeId = next.targetNodeId;
@@ -3334,7 +3921,16 @@ export class MonopolyLivingScene {
     }
 
     // 5. Camera Tự Zoom Vòng Quay + 4 Chế Độ: Đỉnh / Chéo / POV / Theo dõi
+    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+
+    if (this._preFocusState && (isStaticCam || now <= this._userCameraHoldUntil)) {
+      const resolvePre = this._preFocusState.resolve;
+      this._preFocusState = null;
+      resolvePre?.();
+    }
+
     const wantDrumZoom =
+      !isStaticCam &&
       this.autoZoomDrum &&
       this.drumRig.isSpinning() &&
       now > this._userCameraHoldUntil &&
@@ -3342,14 +3938,7 @@ export class MonopolyLivingScene {
 
     if (wantDrumZoom) {
       if (!this._wasDrumZooming) {
-        if (['overview', 'topdown'].includes(this.cameraMode)) {
-          this._savedCamBeforeDrum = {
-            pos: (this._desiredStaticCam ? this._staticCamPos : this.camera.position).clone(),
-            target: (this._desiredStaticCam ? this._staticCamTarget : this.controls.target).clone()
-          };
-        } else {
-          this._savedCamBeforeDrum = null;
-        }
+        this._savedCamBeforeDrum = null;
         this._wasDrumZooming = true;
         this._drumZoomReturnAt = 0;
         this._desiredStaticCam = false;
@@ -3358,35 +3947,35 @@ export class MonopolyLivingScene {
       this.controls.target.lerp(this._drumCamTarget, fDrum);
       this.camera.position.lerp(this._drumCamPos, fDrum);
     } else if (this._wasDrumZooming) {
-      if (this._drumZoomReturnAt === 0) {
-        this._drumZoomReturnAt = now + 250;
-      }
-      if (now < this._drumZoomReturnAt && ['overview', 'topdown'].includes(this.cameraMode)) {
-        const fDrumHold = dampFactor(5.0, dt);
-        this.controls.target.lerp(this._drumCamTarget, fDrumHold);
-        this.camera.position.lerp(this._drumCamPos, fDrumHold);
-      } else {
-        this._wasDrumZooming = false;
-        this._drumZoomReturnAt = 0;
-        if (
-          this._savedCamBeforeDrum &&
-          ['overview', 'topdown'].includes(this.cameraMode) &&
-          now > this._userCameraHoldUntil
-        ) {
-          this._staticCamPos.copy(this._savedCamBeforeDrum.pos);
-          this._staticCamTarget.copy(this._savedCamBeforeDrum.target);
-          this._desiredStaticCam = true;
-        }
-        this._savedCamBeforeDrum = null;
-      }
+      this._wasDrumZooming = false;
+      this._drumZoomReturnAt = 0;
+      this._savedCamBeforeDrum = null;
     }
 
-    if (!wantDrumZoom && this._desiredStaticCam) {
-      const f = dampFactor(5.2, dt);
-      this.controls.target.lerp(this._staticCamTarget, f);
-      this.camera.position.lerp(this._staticCamPos, f);
-      if (this.camera.position.distanceTo(this._staticCamPos) < 0.25) {
-        this._desiredStaticCam = false;
+    if (isStaticCam) {
+      if (this._desiredStaticCam) {
+        const f = dampFactor(5.2, dt);
+        this.controls.target.lerp(this._staticCamTarget, f);
+        this.camera.position.lerp(this._staticCamPos, f);
+        if (this.camera.position.distanceTo(this._staticCamPos) < 0.25) {
+          this._desiredStaticCam = false;
+        }
+      }
+    } else if (!wantDrumZoom && (this._preFocusState || now < this._preFocusHoldUntil) && now > this._userCameraHoldUntil) {
+      const fPre = dampFactor(14.5, dt);
+      this.controls.target.lerp(this._preFocusTarget, fPre);
+      this.camera.position.lerp(this._preFocusCamPos, fPre);
+      if (this._preFocusState) {
+        this._preFocusState.t += dt;
+        const arrived =
+          this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
+          this.camera.position.distanceTo(this._preFocusCamPos) < 3.6;
+        if (arrived || this._preFocusState.t >= this._preFocusState.maxSec) {
+          const resolvePre = this._preFocusState.resolve;
+          this._preFocusState = null;
+          this._preFocusHoldUntil = now + 160;
+          resolvePre?.();
+        }
       }
     } else if (this.cameraMode === 'pov' && now > this._userCameraHoldUntil) {
       const focusTv = this._getFocusTokenForPov(movingPlayerId);
@@ -3469,15 +4058,18 @@ export class MonopolyLivingScene {
         );
         this.camera.position.lerp(this._desiredCam, fProv);
       } else if (now < (this._smoothFocusUntil || 0)) {
+        const aspect = (this.container?.clientWidth || window.innerWidth || 1280) / Math.max(1, this.container?.clientHeight || window.innerHeight || 720);
+        const camBack = aspect < 1.1 ? 14.5 : 11.2;
         const fTarget = dampFactor(4.8, dt);
         const outDir = new THREE.Vector3(this.followTargetPos.x, 0, this.followTargetPos.z);
         if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
         else outDir.normalize();
-        this.controls.target.lerp(this.followTargetPos, fTarget);
+        const seaAwareSmooth = this.followTargetPos.clone().lerp(new THREE.Vector3(9, 1.2, -5), 0.28);
+        this.controls.target.lerp(seaAwareSmooth, fTarget);
         this._desiredCam.set(
-          this.followTargetPos.x + outDir.x * 11.2,
-          Math.max(12.2, this.followTargetPos.y + 11.2),
-          this.followTargetPos.z + outDir.z * 11.2 + 4.2
+          this.followTargetPos.x + outDir.x * camBack,
+          Math.max(13.8, this.followTargetPos.y + camBack * 1.12),
+          this.followTargetPos.z + outDir.z * camBack + 4.2
         );
         this.camera.position.lerp(this._desiredCam, fTarget);
       } else if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
@@ -3485,12 +4077,15 @@ export class MonopolyLivingScene {
         const outDir = new THREE.Vector3(pinPos.x, 0, pinPos.z);
         if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
         else outDir.normalize();
+        const aspect = (this.container?.clientWidth || window.innerWidth || 1280) / Math.max(1, this.container?.clientHeight || window.innerHeight || 720);
+        const camBack = aspect < 1.1 ? 14.2 : 11.0;
         const fPin = dampFactor(3.4, dt);
-        this.controls.target.lerp(pinPos, fPin);
+        const seaAwareTarget = pinPos.clone().lerp(new THREE.Vector3(9, 1.2, -5), 0.30);
+        this.controls.target.lerp(seaAwareTarget, fPin);
         this._desiredCam.set(
-          pinPos.x + outDir.x * 11.0,
-          Math.max(12.2, pinPos.y + 11.4),
-          pinPos.z + outDir.z * 11.0 + 4.4
+          pinPos.x + outDir.x * camBack,
+          Math.max(13.8, pinPos.y + camBack * 1.12),
+          pinPos.z + outDir.z * camBack + 4.4
         );
         this.camera.position.lerp(this._desiredCam, fPin);
       }
@@ -3519,7 +4114,7 @@ export class MonopolyLivingScene {
     }
     this.labelRenderer.render(this.scene, this.camera);
 
-    // Kẹp vị trí nhãn CSS2D đang hiển thị không để tràn vào HUD trên (<54px) hoặc #action-bar dưới (> h-130px)
+    // Kẹp vị trí nhãn CSS2D đang hiển thị (tên tỉnh và 2 quần đảo chủ quyền) không tràn vào HUD
     const viewH = this.container.clientHeight || window.innerHeight;
     const minTop = 54;
     const maxBottom = Math.max(minTop + 40, viewH - 130);
@@ -3534,5 +4129,17 @@ export class MonopolyLivingScene {
         div.style.marginTop = `${Math.round(maxBottom - rect.bottom)}px`;
       }
     }
+    for (const sl of this.sovereigntyLabels) {
+      const div = sl.div;
+      if (!div) continue;
+      div.style.marginTop = '0px';
+      const rect = div.getBoundingClientRect();
+      if (rect.top < minTop) {
+        div.style.marginTop = `${Math.round(minTop - rect.top)}px`;
+      } else if (rect.bottom > maxBottom) {
+        div.style.marginTop = `${Math.round(maxBottom - rect.bottom)}px`;
+      }
+    }
+    this._updateSovereigntyOverlay();
   }
 }

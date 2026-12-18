@@ -480,14 +480,14 @@
       {
         "id": "son_la_l2",
         "level": 2,
-        "name": "Nhà Tù Sơn La & Cây Đào Tô Hiệu",
+        "name": "Di Tích Sơn La & Cây Đào Tô Hiệu",
         "category": "Di tích lịch sử cách mạng",
-        "summary": "Khu di tích tường đá cổ trên đồi Khau Cả gắn liền với câu chuyện cây đào do đồng chí Tô Hiệu trồng nở hoa giữa chốn ngục tù.",
+        "summary": "Khu di tích tường đá cổ trên đồi Khau Cả gắn liền với câu chuyện cây đào do đồng chí Tô Hiệu trồng nở hoa kiên trung giữa núi rừng Tây Bắc.",
         "fact": "Di tích Quốc gia đặc biệt nơi rèn luyện nhiều nhà lãnh đạo cách mạng tiền bối.",
         "localOffset": [0.10, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/son_la_l2.glb",
-        "referenceQuery": "Son La Prison historical relic"
+        "referenceQuery": "Son La Historical Relic peach blossom"
       },
       {
         "id": "son_la_l3",
@@ -1304,43 +1304,53 @@
   "specials": {
     "go_khoi_hanh": {
       "id": "go_khoi_hanh",
-      "name": "Khởi Hành — Hello Việt Nam",
+      "name": "Khởi Hành — Cột Mốc Km 0",
       "category": "Cổng Chào Trung Tâm",
-      "summary": "Cổng chào khải hoàn đầu hành trình khám phá chữ S. Mỗi lần đi qua nhận +200k VNĐ lương vòng cờ kèm thưởng Điểm Cực và công nghiệp.",
+      "summary": "Cổng chào khải hoàn đầu hành trình khám phá chữ S. Mỗi lần đi qua nhận +200 Xu lương vòng hành trình kèm thưởng Điểm Cực và công nghiệp.",
       "fact": "Ô góc số 0 (Đông Nam), điểm xuất phát toàn bộ sa bàn 56 ô.",
       "glassDomeShowcase": false,
       "modelUrl": "/models/specials/go_gate.glb",
       "referenceQuery": "Vietnamese decorative festival welcome gate"
     },
-    "nha_tu_con_dao": {
-      "id": "nha_tu_con_dao",
-      "name": "Nhà Tù Côn Đảo",
-      "category": "Di tích Lịch sử Đặc biệt — Ô Góc 14",
-      "summary": "Mô phỏng kiến trúc cổng vòm đá và dãy tường rào song sắt Côn Đảo chia làm hai khu rõ rệt: viền ngoài cho khách Thăm Di Tích và ô trong cho người đang Bị Giam.",
-      "fact": "Quay đúng ô 12⭐ trên Trống Đồng, đóng 50k bảo lãnh hoặc dùng Lệnh Đặc Xá để ra khỏi khu giam.",
+    "ben_pha_cho_gio": {
+      "id": "ben_pha_cho_gio",
+      "name": "Bến Phà Chờ Gió",
+      "category": "Bến Thủy Miền Tây — Ô Góc 14",
+      "summary": "Bến phà sông nước hữu tình chia làm hai khu rõ rệt: viền ngoài cho khách dạo bến an toàn và ô neo phà cho người chờ gió êm để qua sông.",
+      "fact": "Quay đúng ô 12⭐ trên Trống Đồng, đóng 50 Xu vé phà đêm hoặc dùng Vé Ưu Tiên Qua Phà để tiếp tục hành trình.",
       "glassDomeShowcase": false,
       "modelUrl": "/models/specials/con_dao_prison.glb",
-      "referenceQuery": "Con Dao Prison stone gate and courtyard"
+      "referenceQuery": "Mekong river wooden ferry pier at golden hour"
     },
     "tram_dung_nghi_cao_toc": {
       "id": "tram_dung_nghi_cao_toc",
       "name": "Trạm Dừng Nghỉ Cao Tốc",
       "category": "Bãi Đỗ Xe & Quỹ Lễ Hội — Ô Góc 28",
-      "summary": "Trạm dừng chân cao tốc Bắc - Nam hiện đại có mái vòm trạm nghỉ, khu đỗ xe an toàn và quỹ tích lũy từ toàn bộ tiền Thuế & Tiền phạt bảo lãnh.",
-      "fact": "Người dừng chân vào ô góc 28 được nhận toàn bộ Quỹ Thuế & Tiền phạt tích lũy hiện có.",
+      "summary": "Trạm dừng chân cao tốc Bắc - Nam hiện đại có mái vòm trạm nghỉ, khu đỗ xe an toàn và quỹ tích lũy từ toàn bộ tiền Thuế & Vé phà đêm.",
+      "fact": "Người dừng chân vào ô góc 28 được nhận toàn bộ Quỹ Lễ Hội tích lũy hiện có.",
       "glassDomeShowcase": false,
       "modelUrl": "/models/specials/highway_rest_stop.glb",
       "referenceQuery": "Modern Vietnam expressway rest stop canopy"
     },
-    "vao_tu": {
-      "id": "vao_tu",
-      "name": "Vào Tù Côn Đảo",
-      "category": "Ô Góc 42",
-      "summary": "Trạm kiểm soát áp giải thẳng người chơi về khu Trong Tù tại ô 14 Nhà Tù Côn Đảo mà không đi qua Khởi Hành.",
-      "fact": "Cũng bị áp giải vào đây nếu quay Trống Đồng trúng Đôi ⭐ 3 lần liên tiếp.",
+    "lo_chuyen_pha": {
+      "id": "lo_chuyen_pha",
+      "name": "Lỡ Chuyến Phà",
+      "category": "Bến Kiểm Soát Giao Thông — Ô Góc 42",
+      "summary": "Trạm điều phối luồng thủy đưa người chơi qua khu chờ gió tại ô 14 Bến Phà Chờ Gió mà không đi qua Khởi Hành.",
+      "fact": "Cũng tạm ghé Bến Phà Chờ Gió nếu quay Trống Đồng trúng Đôi ⭐ 3 lần liên tiếp.",
       "glassDomeShowcase": false,
       "modelUrl": "/models/specials/go_to_jail_post.glb",
-      "referenceQuery": "Vintage Vietnamese police guard post barrier"
+      "referenceQuery": "Vietnamese river ferry pier evening lanterns"
+    },
+    "con_dao_di_tich": {
+      "id": "con_dao_di_tich",
+      "name": "Khu Di Tích Lịch Sử Quốc Gia Đặc Biệt Côn Đảo",
+      "category": "Địa danh Văn hóa – Lịch sử Biển Đảo",
+      "summary": "Quần đảo tiền tiêu phía Đông Nam Tổ quốc thuộc TP. Hồ Chí Minh, lưu dấu tinh thần bất khuất, lòng yêu nước son sắt của các chiến sĩ cách mạng qua nhiều thế hệ và hệ sinh thái vườn quốc gia biển đảo phong phú.",
+      "fact": "Côn Đảo gồm 16 hòn đảo với Nghĩa trang Hàng Dương và Bảo tàng Côn Đảo là điểm đến giáo dục truyền thống thiêng liêng.",
+      "glassDomeShowcase": false,
+      "modelUrl": "/models/specials/con_dao_prison.glb",
+      "referenceQuery": "Con Dao island coastline historical heritage museum"
     },
     "cuc_nam": {
       "id": "cuc_nam",
@@ -1386,7 +1396,7 @@
       "id": "sb_tan_son_nhat",
       "name": "Sân Bay Quốc Tế Tân Sơn Nhất",
       "category": "Cảng Hàng Không Miền Nam",
-      "summary": "Nhà ga mái vòm cong hiện đại kết hợp đài kiểm soát không lưu cao vút đặt trong lồng kính ROKR ngay khi mua.",
+      "summary": "Nhà ga mái vòm cong hiện đại kết hợp đài kiểm soát không lưu cao vút đặt trong lồng kính trưng bày ngay khi mua.",
       "fact": "Cửa ngõ hàng không nhộn nhịp nhất Việt Nam kết nối cả 4 sân bay trên sa bàn.",
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
@@ -1396,7 +1406,7 @@
       "id": "sb_cam_ranh",
       "name": "Sân Bay Quốc Tế Cam Ranh",
       "category": "Cảng Hàng Không Duyên Hải",
-      "summary": "Nhà ga T2 lấy cảm hứng từ hình dáng tổ yến sào Khánh Hòa bên vịnh biển xanh ngọc đặt trong lồng kính ROKR.",
+      "summary": "Nhà ga T2 lấy cảm hứng từ hình dáng tổ yến sào Khánh Hòa bên vịnh biển xanh ngọc đặt trong lồng kính trưng bày.",
       "fact": "Cầu nối bay thẳng du lịch Nam Trung Bộ - Tây Nguyên.",
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
@@ -1406,7 +1416,7 @@
       "id": "sb_noi_bai",
       "name": "Sân Bay Quốc Tế Nội Bài",
       "category": "Cảng Hàng Không Thủ Đô",
-      "summary": "Nhà ga T2 mái cánh chim sải dài kết hợp tháp không lưu biểu tượng cửa ngõ bầu trời miền Bắc trong lồng kính ROKR.",
+      "summary": "Nhà ga T2 mái cánh chim sải dài kết hợp tháp không lưu biểu tượng cửa ngõ bầu trời miền Bắc trong lồng kính trưng bày.",
       "fact": "Cảng hàng không quốc tế lớn nhất khu vực Bắc Bộ.",
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
