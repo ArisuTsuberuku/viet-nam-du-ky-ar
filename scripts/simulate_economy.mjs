@@ -9,7 +9,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const GRAPH_PATH = path.join(ROOT_DIR, 'data', 'board_graph.json');
 const CARDS_PATH = path.join(ROOT_DIR, 'data', 'journey_cards.json');
-const LEGACY_PATH = path.join(ROOT_DIR, 'data', 'board.json');
+const LEGACY_PATH = path.join(ROOT_DIR, 'archive', 'data', 'board.json');
 
 const graph = JSON.parse(fs.readFileSync(GRAPH_PATH, 'utf8'));
 const cardsData = JSON.parse(fs.readFileSync(CARDS_PATH, 'utf8'));
@@ -28,6 +28,7 @@ for (const n of graph.nodes) {
 const eco = graph.meta.economy;
 const diceCfg = graph.meta.dice;
 const seasons = graph.meta.calendarSeasons || [];
+const JAIL_NODE_ID = graph.nodes.find((n) => n.type === 'jail')?.id || 'ben_pha_cho_gio';
 
 // ============================================================================
 // 1. KIỂM ĐỊNH TOÀN VẸN ĐỒ THỊ 56 Ô & BỘ THẺ V4.1
@@ -36,8 +37,8 @@ function assertGraphIntegrity() {
   assert.equal(graph.nodes.length, graph.meta.totalNodes, `Tổng node phải bằng ${graph.meta.totalNodes}`);
   assert.equal(graph.nodes.length, 56, 'Bàn cờ v4.1 phải có đúng 56 ô');
   assert.equal((cardsData.journeyItems || []).length, 7, 'Phải có đúng 7 thẻ đặc biệt');
-  assert.equal((cardsData.chance || []).length, 20, 'Phải có đúng 20 thẻ Cơ Hội');
-  assert.equal((cardsData.chest || []).length, 20, 'Phải có đúng 20 thẻ Khí Vận');
+  assert.equal((cardsData.chance || []).length, 20, 'Phải có đúng 20 Thẻ Hành Trình');
+  assert.equal((cardsData.chest || []).length, 20, 'Phải có đúng 20 Thẻ Lễ Hội');
 
   const provinces = graph.nodes.filter((n) => n.type === 'province');
   const extremePoints = graph.nodes.filter((n) => n.type === 'extreme_point');
@@ -447,7 +448,7 @@ function checkWinner(players, ownership, forceMaxRound = false) {
 
 function applyCard(p, card, ownership, players, month, state, rng, depth = 0) {
   if (card.action === 'go_to_jail') {
-    p.nodeId = 'nha_tu_con_dao';
+    p.nodeId = JAIL_NODE_ID;
     p.inJail = true;
     p.jailTurns = 0;
     p.consecutiveDoubles = 0;
@@ -534,7 +535,7 @@ function applyCard(p, card, ownership, players, month, state, rng, depth = 0) {
 function resolveLanding(p, ownership, players, month, state, rng, depth = 0, rollSteps = 7) {
   const node = nodeById.get(p.nodeId);
   if (node.type === 'go_to_jail') {
-    p.nodeId = 'nha_tu_con_dao';
+    p.nodeId = JAIL_NODE_ID;
     p.inJail = true;
     p.jailTurns = 0;
     p.consecutiveDoubles = 0;
@@ -802,7 +803,7 @@ function runSingleGame(gameIdx, rng) {
             if (spin.isDouble) {
               p.consecutiveDoubles += 1;
               if (p.consecutiveDoubles >= (eco.maxConsecutiveDoublesBeforeJail || 3)) {
-                p.nodeId = 'nha_tu_con_dao';
+                p.nodeId = JAIL_NODE_ID;
                 p.inJail = true;
                 p.jailTurns = 0;
                 p.consecutiveDoubles = 0;
@@ -925,12 +926,12 @@ function runSimulation(totalGames = 10000) {
 }
 
 // ============================================================================
-// 4. CHẠY KIỂM ĐỊNH & 4 CỔNG GATE-1 (V4.1.1 · 56 Ô · 1.500k ĐỒNG ĐỀU + QUAY CHỌN LƯỢT)
+// 4. CHẠY KIỂM ĐỊNH & 4 CỔNG GATE-1 (V4.1.1 · 56 Ô · 1.500 XU ĐỒNG ĐỀU + QUAY CHỌN LƯỢT)
 // ============================================================================
 const integrity = assertGraphIntegrity();
 console.log('=== [1] KIỂM ĐỊNH TOÀN VẸN ĐỒ THỊ 56 Ô & BỘ THẺ V4.1.1 ===');
 console.log(
-  `PASS: ${integrity.totalNodes} Nodes | ${integrity.provinces} Tỉnh | ${integrity.extremePoints} Điểm Cực | ${integrity.airports} Sân bay | ${integrity.functionalNodes} Ô góc & chức năng | ${integrity.clusters} Cụm màu | 7 thẻ đặc biệt + 40 Cơ Hội/Khí Vận.`
+  `PASS: ${integrity.totalNodes} Nodes | ${integrity.provinces} Tỉnh | ${integrity.extremePoints} Điểm Cực | ${integrity.airports} Sân bay | ${integrity.functionalNodes} Ô góc & chức năng | ${integrity.clusters} Cụm màu | 7 thẻ đặc biệt + 40 Thẻ Hành Trình / Lễ Hội.`
 );
 
 const sim = runSimulation(10000);

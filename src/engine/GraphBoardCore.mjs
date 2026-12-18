@@ -1,3 +1,13 @@
+export const LEGACY_NODE_ID_MAP = Object.freeze({
+  nha_tu_con_dao: 'ben_pha_cho_gio',
+  vao_tu: 'lo_chuyen_pha'
+});
+
+export function migrateNodeId(nodeId) {
+  if (!nodeId || typeof nodeId !== 'string') return nodeId;
+  return LEGACY_NODE_ID_MAP[nodeId] || nodeId;
+}
+
 /**
  * Lớp GraphBoardCore quản lý dữ liệu tĩnh của Sa bàn Đồ thị Đa nhánh (thuần ES Module, chạy được cả trình duyệt & Node.js).
  * Chỉ đọc dữ liệu thuần từ JSON object được truyền vào (Pure Data-Driven), không hardcode tên tỉnh hay giá trị kinh tế.
@@ -36,7 +46,8 @@ export class GraphBoardCore {
   }
 
   getNode(nodeId) {
-    return this.nodeMap.get(nodeId) || null;
+    const resolvedId = migrateNodeId(nodeId);
+    return this.nodeMap.get(resolvedId) || this.nodeMap.get(nodeId) || null;
   }
 
   getNextNodes(nodeId) {

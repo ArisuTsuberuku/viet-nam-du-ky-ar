@@ -1,6 +1,6 @@
 """
 Sinh texture bản đồ địa hình nổi (Shaded Relief + Bathymetry) 2048x2048 và bản đồ độ cao
-1024x1024 cho Sa bàn Monopoly Việt 3D theo góc xoay chéo -40° khớp 100% với UV Blender.
+1024x1024 cho Sa bàn 34 tỉnh thành theo góc xoay chéo -40° khớp 100% với UV Blender.
 
 Xuất ra:
   - public/assets/vietnam_relief_2048.webp
@@ -22,7 +22,7 @@ SIZE = 2048
 BUMP_SIZE = 1024
 SEED = 20261217
 
-# Hằng số hình học đồng bộ tuyệt đối với build_rokr_board_48.py & scene3d.js
+# Hằng số hình học đồng bộ tuyệt đối với board_tabletop_56.glb & scene3d.js
 SEA_HALF = 18.95
 SEA_SPAN = SEA_HALF * 2.0  # 37.90
 VN_ANGLE_DEG = -40.0
@@ -146,20 +146,22 @@ def lerp_lut(val, stops):
     return out
 
 
+FONT_DIR = os.path.join(REPO_ROOT, "art", "fonts")
+
+
 def load_font(size_px, bold=True, italic=False):
-    candidates = []
     if bold and italic:
-        candidates = ["C:\\Windows\\Fonts\\segoeuiz.ttf", "C:\\Windows\\Fonts\\arialbi.ttf"]
+        fname = "BeVietnamPro-BoldItalic.ttf"
     elif bold:
-        candidates = ["C:\\Windows\\Fonts\\segoeuib.ttf", "C:\\Windows\\Fonts\\tahomabd.ttf", "C:\\Windows\\Fonts\\arialbd.ttf"]
+        fname = "BeVietnamPro-Bold.ttf"
     elif italic:
-        candidates = ["C:\\Windows\\Fonts\\segoeuii.ttf", "C:\\Windows\\Fonts\\ariali.ttf"]
+        fname = "BeVietnamPro-Italic.ttf"
     else:
-        candidates = ["C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\tahoma.ttf", "C:\\Windows\\Fonts\\arial.ttf"]
-    for path in candidates:
-        if os.path.exists(path):
-            return ImageFont.truetype(path, size_px)
-    return ImageFont.load_default()
+        fname = "BeVietnamPro-Regular.ttf"
+    path = os.path.join(FONT_DIR, fname)
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Thiếu font OFL bắt buộc trong art/fonts: {path}")
+    return ImageFont.truetype(path, size_px)
 
 
 def draw_rotated_label(base_rgba, world_xy, lines, font, fill_rgba, stroke_rgba, stroke_w=3, angle_deg=45.0, line_spacing=4):
@@ -620,7 +622,7 @@ def main():
     draw_rotated_label(
         out_rgba,
         (4.9, -10.3),
-        ["Quần đảo Hoàng Sa", "(Việt Nam)"],
+        ["Q.đ. Hoàng Sa", "(Việt Nam)"],
         font_arch,
         fill_rgba=(245, 248, 252, 245),
         stroke_rgba=(10, 28, 48, 225),
@@ -629,7 +631,7 @@ def main():
     draw_rotated_label(
         out_rgba,
         (16.2, -2.7),
-        ["Quần đảo Trường Sa", "(Việt Nam)"],
+        ["Q.đ. Trường Sa", "(Việt Nam)"],
         font_arch,
         fill_rgba=(245, 248, 252, 245),
         stroke_rgba=(10, 28, 48, 225),

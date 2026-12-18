@@ -12,6 +12,7 @@ const ROOT_FILES = [
   'CLAUDE.md',
   'TIEN_TRINH.md',
   'README.md',
+  'THIRD_PARTY_LICENSES.md',
   'render.yaml',
   'vercel.json',
   'package.json',
@@ -20,7 +21,7 @@ const ROOT_FILES = [
 
 const CLEAN_DIRS = ['api', 'src', 'data', 'scripts', 'tests', 'tools', 'docs'];
 
-const PUBLIC_FILES = ['index.html', 'manifest.json'];
+const PUBLIC_FILES = ['index.html'];
 const PUBLIC_SUBDIRS = ['app', 'assets', 'models', 'vendor', 'proto'];
 
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
@@ -118,13 +119,14 @@ function main() {
     copyFilteredDir(path.join(REPO_ROOT, dirName), path.join(targetDir, dirName));
   }
 
-  // art/ (giữ preset.json, previews/, references/)
+  // art/ (giữ preset.json, fonts/, previews/, references/)
   const artSrc = path.join(REPO_ROOT, 'art');
   const artDst = path.join(targetDir, 'art');
   fs.mkdirSync(artDst, { recursive: true });
   if (fs.existsSync(path.join(artSrc, 'preset.json'))) {
     fs.copyFileSync(path.join(artSrc, 'preset.json'), path.join(artDst, 'preset.json'));
   }
+  copyFilteredDir(path.join(artSrc, 'fonts'), path.join(artDst, 'fonts'));
   copyFilteredDir(path.join(artSrc, 'previews'), path.join(artDst, 'previews'));
   copyFilteredDir(path.join(artSrc, 'references'), path.join(artDst, 'references'));
 

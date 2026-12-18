@@ -199,8 +199,8 @@ async function withLiveServer(socketOptions, fn) {
   }
 }
 
-describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live (M1)', () => {
-  it('1. HTTP /health và /art/preset.json trả về chuẩn v4.0 (multiplier = 1)', async () => {
+describe('VN34 AR Board — Kiểm thử WebSocket RFC-6455 & Server Live (M1)', () => {
+  it('1. HTTP /health, /manifest.json và /art/preset.json trả về chuẩn Xu Đông Sơn (multiplier = 1)', async () => {
     await withLiveServer({}, async ({ port }) => {
       const h = await httpGetJson(`http://127.0.0.1:${port}/health`);
       assert.equal(h.status, 200);
@@ -209,7 +209,7 @@ describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live
       const p = await httpGetJson(`http://127.0.0.1:${port}/art/preset.json`);
       assert.equal(p.status, 200);
       assert.equal(p.json.currency.multiplier, 1);
-      assert.equal(p.json.currency.label, 'k VNĐ');
+      assert.equal(p.json.currency.label, 'Xu Đông Sơn');
     });
   });
 
@@ -363,7 +363,7 @@ describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live
     });
   });
 
-  it('6. Luồng Nhà Tù (jail:pay_bail) qua WebSocket thật', async () => {
+  it('6. Luồng Bến Phà Chờ Gió (jail:pay_bail) qua WebSocket thật', async () => {
     await withLiveServer({}, async ({ port, roomManager }) => {
       const c1 = new TestWsClient(port);
       const c2 = new TestWsClient(port);
@@ -380,7 +380,7 @@ describe('Monopoly Việt v4.0 — Kiểm thử WebSocket RFC-6455 & Server Live
         c1.sendEvent('game:start', {});
         await c2.waitFor((m) => m.event === 'state_patch' && m.payload.phase === 'PRE_ROLL');
 
-        room.engine.players[0].nodeId = 'nha_tu_con_dao';
+        room.engine.players[0].nodeId = 'ben_pha_cho_gio';
         room.engine.players[0].inJail = true;
         c1.sendEvent('jail:pay_bail', {});
         const pFree = await c2.waitFor(

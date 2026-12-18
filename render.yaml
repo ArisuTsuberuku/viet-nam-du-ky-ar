@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: monopoly-viet-3d
+    name: vn34-ar-board
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev

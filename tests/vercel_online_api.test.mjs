@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
-describe('Monopoly Việt v4.4 — Vercel Online API & Snapshot Serialization', () => {
+describe('VN34 AR Board — Vercel Online API & Snapshot Serialization', () => {
   beforeEach(() => {
     resetMemoryStoreForTests();
   });
@@ -115,88 +115,71 @@ describe('Monopoly Việt v4.4 — Vercel Online API & Snapshot Serialization', 
     assert.equal(skipBot.ok, true);
     assert.equal(skipBot.skipped, true);
 
-    // Nếu qua mặt bước CARD_PICK / PAYMENT_DUE / LAND_RESOLVE
-    if (r1.statePatch.phase === GAME_PHASES.CARD_PICK) {
-      await handleAction({
-        event: 'turn:pick_card',
-        roomCode: c1.roomCode,
-        reconnectToken: c1.reconnectToken,
-        payload: { slotIndex: 0 }
-      });
-    }
-    const afterEnd1 = await handleAction({
-      event: 'turn:end',
-      roomCode: c1.roomCode,
-      reconnectToken: c1.reconnectToken
-    });
-    // Xử lý nốt nếu p1 vẫn còn lượt phụ (bonusTurn) hoặc đang giữ lượt
-    if (afterEnd1.statePatch.currentPlayerId === 'p1' && afterEnd1.statePatch.phase === GAME_PHASES.PRE_ROLL) {
-      const r1b = await handleAction({
-        event: 'turn:roll',
-        roomCode: c1.roomCode,
-        reconnectToken: c1.reconnectToken
-      });
-      if (r1b.statePatch.phase === GAME_PHASES.CARD_PICK) {
-        await handleAction({
-          event: 'turn:pick_card',
-          roomCode: c1.roomCode,
-          reconnectToken: c1.reconnectToken,
-          payload: { slotIndex: 0 }
-        });
+    const finishPlayerTurn = async (roomCode, reconnectToken, playerId, initialPatch) => {
+      let patch = initialPatch;
+      for (let step = 0; step < 12; step++) {
+        if (!patch || patch.currentPlayerId !== playerId || patch.phase === GAME_PHASES.GAME_OVER) {
+          break;
+        }
+        let res = null;
+        if (patch.phase === GAME_PHASES.PRE_ROLL) {
+          res = await handleAction({ event: 'turn:roll', roomCode, reconnectToken });
+        } else if (patch.phase === GAME_PHASES.CARD_PICK) {
+          res = await handleAction({
+            event: 'turn:pick_card',
+            roomCode,
+            reconnectToken,
+            payload: { slotIndex: 0 }
+          });
+        } else if (patch.phase === GAME_PHASES.PAYMENT_DUE) {
+          res = await handleAction({ event: 'turn:pay_fee', roomCode, reconnectToken });
+        } else if (patch.phase === GAME_PHASES.JUNCTION_CHOICE) {
+          res = await handleAction({
+            event: 'turn:choose_branch',
+            roomCode,
+            reconnectToken,
+            payload: { nextNodeId: patch.pendingBranches?.[0]?.id }
+          });
+        } else if (patch.phase === GAME_PHASES.LAND_RESOLVE) {
+          const me = patch.players?.find((p) => p.id === playerId);
+          const alreadyOwned = Boolean(me && patch.ownership?.[me.nodeId]);
+          if (!alreadyOwned) {
+            res = await handleAction({ event: 'turn:buy', roomCode, reconnectToken });
+          }
+          if (!res?.ok) {
+            res = await handleAction({ event: 'turn:end', roomCode, reconnectToken });
+          }
+        } else {
+          res = await handleAction({ event: 'turn:end', roomCode, reconnectToken });
+        }
+        if (res?.statePatch) {
+          patch = res.statePatch;
+        } else {
+          const fallbackDelta = await getRoomDelta({
+            roomCode,
+            reconnectToken,
+            sinceEventSeq: 0,
+            clientVersion: 0
+          });
+          patch = fallbackDelta.statePatch || patch;
+          if (!res?.ok) break;
+        }
       }
-      await handleAction({
-        event: 'turn:end',
-        roomCode: c1.roomCode,
-        reconnectToken: c1.reconnectToken
-      });
-    }
+      return patch;
+    };
+
+    // Hoàn tất lượt p1 bất kể ô dừng (thẻ bài, đất trống, nộp phí hay quay thêm)
+    await finishPlayerTurn(c1.roomCode, c1.reconnectToken, 'p1', r1.statePatch);
 
     // 6. Thử chạy p2 kết thúc lượt để tới p3 (Bot)
-    let deltaP2 = await getRoomDelta({
+    const deltaP2 = await getRoomDelta({
       roomCode: c1.roomCode,
       reconnectToken: j2.reconnectToken,
       sinceEventSeq: 0,
       clientVersion: 0
     });
-    if (deltaP2.statePatch.currentPlayerId === 'p2') {
-      const r2 = await handleAction({
-        event: 'turn:roll',
-        roomCode: c1.roomCode,
-        reconnectToken: j2.reconnectToken
-      });
-      if (r2.statePatch.phase === GAME_PHASES.CARD_PICK) {
-        await handleAction({
-          event: 'turn:pick_card',
-          roomCode: c1.roomCode,
-          reconnectToken: j2.reconnectToken,
-          payload: { slotIndex: 0 }
-        });
-      }
-      const end2 = await handleAction({
-        event: 'turn:end',
-        roomCode: c1.roomCode,
-        reconnectToken: j2.reconnectToken
-      });
-      if (end2.statePatch.currentPlayerId === 'p2' && end2.statePatch.phase === GAME_PHASES.PRE_ROLL) {
-        const r2b = await handleAction({
-          event: 'turn:roll',
-          roomCode: c1.roomCode,
-          reconnectToken: j2.reconnectToken
-        });
-        if (r2b.statePatch.phase === GAME_PHASES.CARD_PICK) {
-          await handleAction({
-            event: 'turn:pick_card',
-            roomCode: c1.roomCode,
-            reconnectToken: j2.reconnectToken,
-            payload: { slotIndex: 0 }
-          });
-        }
-        await handleAction({
-          event: 'turn:end',
-          roomCode: c1.roomCode,
-          reconnectToken: j2.reconnectToken
-        });
-      }
+    if (deltaP2.statePatch?.currentPlayerId === 'p2') {
+      await finishPlayerTurn(c1.roomCode, j2.reconnectToken, 'p2', deltaP2.statePatch);
     }
 
     // 7. Khi tới Bot (p3), test expectedVersion chống chạy trùng 2 lần

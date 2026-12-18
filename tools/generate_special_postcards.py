@@ -27,32 +27,26 @@ SRC_ART_DIR = (
     / "special_art"
 )
 
+FONT_DIR = REPO_ROOT / "art" / "fonts"
+
 # Render siêu nét 2x (1920x1080) rồi thu mượt LANCZOS xuống 960x540 WebP
 RENDER_W, RENDER_H = 1920, 1080
 OUT_W, OUT_H = 960, 540
 
 
 def load_font(size_px: int, serif: bool = True, bold: bool = False, italic: bool = False) -> ImageFont.FreeTypeFont:
-    if serif:
-        if bold and italic:
-            cands = [r"C:\Windows\Fonts\timesbi.ttf", r"C:\Windows\Fonts\georgiab.ttf"]
-        elif bold:
-            cands = [r"C:\Windows\Fonts\timesbd.ttf", r"C:\Windows\Fonts\georgiab.ttf", r"C:\Windows\Fonts\segoeuib.ttf"]
-        elif italic:
-            cands = [r"C:\Windows\Fonts\timesi.ttf", r"C:\Windows\Fonts\georgiai.ttf", r"C:\Windows\Fonts\segoeuii.ttf"]
-        else:
-            cands = [r"C:\Windows\Fonts\times.ttf", r"C:\Windows\Fonts\georgia.ttf", r"C:\Windows\Fonts\segoeui.ttf"]
+    if bold and italic:
+        fname = "BeVietnamPro-BoldItalic.ttf"
+    elif bold:
+        fname = "BeVietnamPro-ExtraBold.ttf" if not serif else "BeVietnamPro-Bold.ttf"
+    elif italic:
+        fname = "BeVietnamPro-Italic.ttf"
     else:
-        if bold:
-            cands = [r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\tahomabd.ttf", r"C:\Windows\Fonts\arialbd.ttf"]
-        elif italic:
-            cands = [r"C:\Windows\Fonts\segoeuii.ttf", r"C:\Windows\Fonts\ariali.ttf"]
-        else:
-            cands = [r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\tahoma.ttf"]
-    for p in cands:
-        if Path(p).is_file():
-            return ImageFont.truetype(p, size_px)
-    return ImageFont.load_default()
+        fname = "BeVietnamPro-SemiBold.ttf" if not serif else "BeVietnamPro-Regular.ttf"
+    font_path = FONT_DIR / fname
+    if not font_path.is_file():
+        raise FileNotFoundError(f"Thiếu font OFL bắt buộc: {font_path}")
+    return ImageFont.truetype(str(font_path), size_px)
 
 
 def wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int) -> list[str]:
@@ -132,10 +126,12 @@ def build_postcard(cfg: dict) -> Path:
     fade_layer = Image.fromarray(fade_arr, mode="RGBA")
     canvas = Image.alpha_composite(bg_photo, fade_layer)
 
-    # Tiêu đề lớn phía trên tem (đồng bộ kiểu tiêu đề vàng-đỏ hoặc chủ đề nổi bật trên ha_noi.webp)
+    # Tiêu đề lớn phía trên tem (tự động thu cỡ nhẹ nếu tiêu đề dài để nằm gọn trong khung trái)
     title_layer = Image.new("RGBA", (RENDER_W, RENDER_H), (0, 0, 0, 0))
     dt = ImageDraw.Draw(title_layer)
-    f_title = load_font(76, serif=False, bold=True)
+    title_len = len(cfg["title"])
+    title_sz = 64 if title_len >= 14 else (70 if title_len >= 11 else 76)
+    f_title = load_font(title_sz, serif=False, bold=True)
     title_cx, title_cy = 500, 102
     dt.text((title_cx + 5, title_cy + 5), cfg["title"], font=f_title, fill=(*cfg["title_shadow"], 235), anchor="mm")
     dt.text((title_cx, title_cy), cfg["title"], font=f_title, fill=(*cfg["title_color"], 255), anchor="mm")
@@ -251,7 +247,7 @@ SPECIAL_CARDS = [
     {
         "filename": "go_khoi_hanh.webp",
         "bg_file": "go_khoi_hanh_bg.jpg",
-        "title": "KHỞI HÀNH",
+        "title": "CỘT MỐC KM 0",
         "title_color": (200, 16, 46),
         "title_shadow": (245, 184, 46),
         "header_tint": (241, 224, 210),
@@ -260,8 +256,8 @@ SPECIAL_CARDS = [
         "col2_hdr": "Mốc",
         "col3_hdr": "Quyền lợi",
         "rows": [
-            ("Lương vòng cờ mỗi khi đi qua hoặc dừng lại", "Mỗi vòng", "+200k"),
-            ("Thưởng thêm theo số Điểm Cực đang giữ", "Tối đa 4", "+25k / Cực"),
+            ("Lương vòng hành trình mỗi khi đi qua hoặc dừng lại", "Mỗi vòng", "+200 Xu"),
+            ("Thưởng thêm theo số Điểm Cực đang giữ", "Tối đa 4", "+25 Xu / Cực"),
             ("Mở quyền Đầu tư từ xa cho 1 tỉnh Đất nền (S0)", "Tại ô này", "Lên Bậc 1"),
         ],
         "footer_label": "Trạng thái an toàn",
@@ -270,17 +266,17 @@ SPECIAL_CARDS = [
     {
         "filename": "co_hoi.webp",
         "bg_file": "co_hoi_bg.jpg",
-        "title": "THẺ CƠ HỘI",
+        "title": "THẺ HÀNH TRÌNH",
         "title_color": (15, 118, 86),
         "title_shadow": (235, 198, 118),
         "header_tint": (222, 237, 228),
         "accent_ink": (13, 110, 82),
-        "category": "Ô Cơ Hội · Rút Thẻ",
+        "category": "Ô Hành Trình · Rút Thẻ",
         "col2_hdr": "Nhóm",
         "col3_hdr": "Hiệu lực",
         "rows": [
-            ("Xào bộ bài Cơ Hội và lật 1 lá ngẫu nhiên", "Mở rộng", "Rút 1 thẻ"),
-            ("Cơ hội bay nhanh, nâng cấp sớm hoặc thưởng lớn", "Tức thì", "Kích hoạt"),
+            ("Xào bộ Thẻ Hành Trình và lật 1 lá ngẫu nhiên", "Mở rộng", "Rút 1 thẻ"),
+            ("Dịp bay nhanh, nâng cấp sớm hoặc thưởng lớn", "Tức thì", "Kích hoạt"),
             ("Nhận thẻ Giữ Tay (tối đa 4 lá) dùng đầu lượt", "Đặc quyền", "Lưu tối đa 4"),
         ],
         "footer_label": "Khu vực đặt thẻ",
@@ -289,18 +285,18 @@ SPECIAL_CARDS = [
     {
         "filename": "khi_van.webp",
         "bg_file": "khi_van_bg.jpg",
-        "title": "THẺ KHÍ VẬN",
+        "title": "THẺ LỄ HỘI",
         "title_color": (180, 56, 24),
         "title_shadow": (245, 195, 108),
         "header_tint": (242, 228, 212),
         "accent_ink": (166, 46, 20),
-        "category": "Ô Khí Vận · Rút Thẻ",
+        "category": "Ô Lễ Hội · Rút Thẻ",
         "col2_hdr": "Nhóm",
         "col3_hdr": "Hiệu lực",
         "rows": [
-            ("Xào bộ bài Khí Vận và mở ngay 1 lá sự kiện", "Ngẫu nhiên", "Rút 1 thẻ"),
+            ("Xào bộ Thẻ Lễ Hội và mở ngay 1 lá sự kiện", "Ngẫu nhiên", "Rút 1 thẻ"),
             ("Thu lộc từ người chơi khác hoặc đóng Quỹ Lễ Hội", "Ngân quỹ", "Cộng / Trừ"),
-            ("Có xác suất nhận Lệnh Đặc Xá miễn phí ra tù", "Giữ tay", "Thoát Côn Đảo"),
+            ("Có xác suất nhận Vé Ưu Tiên Qua Phà miễn phí", "Giữ tay", "Rời bến phà"),
         ],
         "footer_label": "Khu vực đặt thẻ",
         "footer_val": "Ô An Toàn · Không mất phí",
@@ -317,8 +313,8 @@ SPECIAL_CARDS = [
         "col2_hdr": "Mức đóng",
         "col3_hdr": "Đích đến",
         "rows": [
-            ("Đóng thuế phát triển hạ tầng giao thông quốc gia", "Cố định", "-100k"),
-            ("Tiền thuế được chuyển thẳng vào Quỹ Lễ Hội", "Tích lũy", "+100k Quỹ"),
+            ("Đóng thuế phát triển hạ tầng giao thông quốc gia", "Cố định", "-100 Xu"),
+            ("Khoản thuế được chuyển thẳng vào Quỹ Lễ Hội", "Tích lũy", "+100 Xu Quỹ"),
             ("Luật xác nhận thanh toán giúp quản trị vốn trước khi trừ", "Phiếu thu", "Xác nhận"),
         ],
         "footer_label": "Thẻ miễn trừ hợp lệ",
@@ -336,50 +332,50 @@ SPECIAL_CARDS = [
         "col2_hdr": "Mức đóng",
         "col3_hdr": "Đích đến",
         "rows": [
-            ("Đóng góp quỹ trùng tu và bảo tồn di sản Việt Nam", "Cố định", "-150k"),
-            ("Toàn bộ khoản phí dồn vào Quỹ Trạm Dừng Nghỉ", "Tích lũy", "+150k Quỹ"),
+            ("Đóng góp quỹ trùng tu và bảo tồn di sản Việt Nam", "Cố định", "-75 Xu"),
+            ("Toàn bộ khoản phí dồn vào Quỹ Trạm Dừng Nghỉ", "Tích lũy", "+75 Xu Quỹ"),
             ("Có thể thế chấp hoặc bán bớt công trình khi thiếu vốn", "Xử lý nợ", "Linh hoạt"),
         ],
         "footer_label": "Thẻ miễn trừ hợp lệ",
         "footer_val": "Dùng được thẻ Miễn Thuế",
     },
     {
-        "filename": "nha_tu_con_dao.webp",
-        "bg_file": "nha_tu_con_dao_bg.jpg",
-        "title": "NHÀ TÙ CÔN ĐẢO",
-        "title_color": (58, 72, 92),
-        "title_shadow": (228, 168, 96),
-        "header_tint": (230, 232, 236),
-        "accent_ink": (180, 83, 9),
-        "category": "Ô Góc · Di Tích Lịch Sử",
+        "filename": "ben_pha_cho_gio.webp",
+        "bg_file": "ben_pha_cho_gio_bg.jpg",
+        "title": "BẾN PHÀ CHỜ GIÓ",
+        "title_color": (30, 82, 114),
+        "title_shadow": (242, 198, 132),
+        "header_tint": (222, 234, 240),
+        "accent_ink": (25, 92, 128),
+        "category": "Ô Góc · Bến Phà Miền Tây",
         "col2_hdr": "Trạng thái",
         "col3_hdr": "Quy tắc",
         "rows": [
-            ("Đi qua hoặc dừng lượt thường ở làn Thăm Di Tích", "Tự do", "An toàn 0k"),
-            ("Nếu bị giam (tối đa 3 lượt): đóng bảo lãnh để ra ngay", "Bảo lãnh", "50k / Đặc xá"),
-            ("Quay Vòng Quay Di Sản trúng ô 12 điểm để vượt ngục", "Vượt ngục", "Ô 12 điểm"),
+            ("Đi qua hoặc dừng lượt thường ở làn Dạo Bến", "Tự do", "An toàn 0 Xu"),
+            ("Khi chờ chuyến phà (tối đa 3 lượt): mua vé phà đêm", "Vé phà đêm", "50 Xu / Vé ưu tiên"),
+            ("Quay Vòng Quay Di Sản trúng 12 điểm để qua phà sớm", "Chuyến sớm", "Ô 12 điểm"),
         ],
-        "footer_label": "Quá 3 lượt trong khu giam",
-        "footer_val": "Đóng 50k bắt buộc & đi tiếp",
+        "footer_label": "Quá 3 lượt chờ phà",
+        "footer_val": "Đóng 50 Xu vé phà & đi tiếp",
     },
     {
-        "filename": "vao_tu.webp",
-        "bg_file": "vao_tu_bg.jpg",
-        "title": "VÀO TÙ CÔN ĐẢO",
-        "title_color": (166, 22, 34),
-        "title_shadow": (232, 164, 110),
-        "header_tint": (242, 222, 222),
-        "accent_ink": (185, 28, 28),
-        "category": "Ô Góc · Lệnh Áp Giải",
+        "filename": "lo_chuyen_pha.webp",
+        "bg_file": "lo_chuyen_pha_bg.jpg",
+        "title": "LỠ CHUYẾN PHÀ",
+        "title_color": (166, 54, 30),
+        "title_shadow": (244, 188, 120),
+        "header_tint": (242, 226, 218),
+        "accent_ink": (168, 48, 28),
+        "category": "Ô Góc · Bến Thủy Bắc Nam",
         "col2_hdr": "Điều kiện",
         "col3_hdr": "Tác động",
         "rows": [
-            ("Áp giải thẳng từ góc này vào Khu Giam Nhà Tù Côn Đảo", "Tức thì", "Vào khu giam"),
-            ("Bỏ qua lộ trình thông thường, không nhận lương vòng cờ", "Qua START", "0k lương"),
-            ("Lượt sau chọn quay ô 12 điểm, đóng 50k hoặc Lệnh Đặc Xá", "Thoát giam", "Tối đa 3 lượt"),
+            ("Di chuyển thẳng từ góc này về Bến Phà Chờ Gió", "Tức thì", "Về bến phà"),
+            ("Bỏ qua lộ trình thông thường, không nhận lương vòng", "Qua START", "0 Xu lương"),
+            ("Lượt sau quay 12 điểm, đóng 50 Xu hoặc Vé Ưu Tiên", "Qua phà", "Tối đa 3 lượt"),
         ],
         "footer_label": "Lưu ý chiến thuật",
-        "footer_val": "Đất đã mua vẫn thu phí thuê",
+        "footer_val": "Đất đã sở hữu vẫn thu phí thuê",
     },
     {
         "filename": "tram_dung_nghi_cao_toc.webp",
@@ -393,9 +389,9 @@ SPECIAL_CARDS = [
         "col2_hdr": "Trạng thái",
         "col3_hdr": "Phần thưởng",
         "rows": [
-            ("Điểm dừng chân cao tốc an toàn, miễn mọi chi phí", "An toàn", "Không mất tiền"),
+            ("Điểm dừng chân cao tốc an toàn, miễn mọi chi phí", "An toàn", "Không mất Xu"),
             ("Nhận trọn vẹn Quỹ Lễ Hội tích lũy từ thuế và sự kiện", "Dừng tại ô", "+100% Quỹ"),
-            ("Quỹ Lễ Hội khởi điểm ban đầu và tự nạp lại sau khi rút", "Mặc định", "Tích lũy 100k+"),
+            ("Quỹ Lễ Hội khởi điểm ban đầu và tự nạp lại sau khi rút", "Mặc định", "Tích lũy 100+ Xu"),
         ],
         "footer_label": "Tài sản trên sa bàn",
         "footer_val": "Nghỉ dưỡng an toàn & nhận Quỹ",
@@ -414,25 +410,25 @@ SPECIAL_NODE_CARD_MAP = {
     "khi_van_dong": "/assets/cards/khi_van.webp",
     "thue_thu_nhap": "/assets/cards/thue_thu_nhap.webp",
     "thue_di_san": "/assets/cards/thue_di_san.webp",
-    "nha_tu_con_dao": "/assets/cards/nha_tu_con_dao.webp",
-    "vao_tu": "/assets/cards/vao_tu.webp",
+    "ben_pha_cho_gio": "/assets/cards/ben_pha_cho_gio.webp",
+    "lo_chuyen_pha": "/assets/cards/lo_chuyen_pha.webp",
     "tram_dung_nghi_cao_toc": "/assets/cards/tram_dung_nghi_cao_toc.webp",
 }
 
 SPECIAL_NODE_TILE_FALLBACK = {
     "go_khoi_hanh": "/assets/cards/go_khoi_hanh.webp",
-    "co_hoi_nam": "/assets/tiles/co_hoi_trung.webp",
-    "co_hoi_tay": "/assets/tiles/co_hoi_bac.webp",
-    "co_hoi_bac": "/assets/tiles/co_hoi_bac.webp",
-    "co_hoi_dong": "/assets/tiles/co_hoi_trung.webp",
-    "khi_van_nam": "/assets/tiles/khi_van_nam.webp",
-    "khi_van_tay": "/assets/tiles/khi_van_trung.webp",
-    "khi_van_bac": "/assets/tiles/khi_van_nam.webp",
-    "khi_van_dong": "/assets/tiles/khi_van_trung.webp",
+    "co_hoi_nam": "/assets/cards/co_hoi.webp",
+    "co_hoi_tay": "/assets/cards/co_hoi.webp",
+    "co_hoi_bac": "/assets/cards/co_hoi.webp",
+    "co_hoi_dong": "/assets/cards/co_hoi.webp",
+    "khi_van_nam": "/assets/cards/khi_van.webp",
+    "khi_van_tay": "/assets/cards/khi_van.webp",
+    "khi_van_bac": "/assets/cards/khi_van.webp",
+    "khi_van_dong": "/assets/cards/khi_van.webp",
     "thue_thu_nhap": "/assets/cards/thue_thu_nhap.webp",
     "thue_di_san": "/assets/cards/thue_di_san.webp",
-    "nha_tu_con_dao": "/assets/cards/nha_tu_con_dao.webp",
-    "vao_tu": "/assets/cards/vao_tu.webp",
+    "ben_pha_cho_gio": "/assets/cards/ben_pha_cho_gio.webp",
+    "lo_chuyen_pha": "/assets/cards/lo_chuyen_pha.webp",
     "tram_dung_nghi_cao_toc": "/assets/cards/tram_dung_nghi_cao_toc.webp",
 }
 
@@ -447,6 +443,8 @@ def main():
         print(f"  + {out.name}: {kb:.1f} KB")
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    for legacy_key in ("nha_tu_con_dao", "vao_tu", "tram_le_hoi_trung_tam", "khi_van_trung", "co_hoi_trung"):
+        manifest.pop(legacy_key, None)
     for node_id, card_url in SPECIAL_NODE_CARD_MAP.items():
         entry = manifest.get(node_id, {})
         entry["cardUrl"] = card_url

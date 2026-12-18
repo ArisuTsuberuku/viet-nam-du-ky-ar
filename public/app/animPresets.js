@@ -1377,10 +1377,104 @@ export class AirplaneFlightRig3D {
 }
 
 // ============================================================================
-// LÁ BÀI 3D BAY LÊN TỪ CHỒNG BÀI CƠ HỘI / KHÍ VẬN & LẬT MỞ
+// LÁ BÀI 3D BAY LÊN TỪ CHỒNG BÀI HÀNH TRÌNH / LỄ HỘI & LẬT MỞ
 // ============================================================================
 
-function makeDeckCardTexture(title, symbol, bgHex, accentHex = '#F2C14E') {
+export function drawDeckEmblemVector(ctx, kind, cx, cy, r = 46) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (kind === 'backpack') {
+    // Biểu tượng Ba lô Du hành (Thẻ Hành Trình)
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.fillStyle = '#FDE68A';
+    ctx.lineWidth = Math.max(3, r * 0.11);
+    // Quai xách trên
+    ctx.beginPath();
+    ctx.arc(0, -r * 0.52, r * 0.22, Math.PI, 0, false);
+    ctx.stroke();
+
+    // Thân ba lô bo tròn
+    const bw = r * 1.04;
+    const bh = r * 1.18;
+    const x = -bw * 0.5;
+    const y = -bh * 0.38;
+    const rr = r * 0.22;
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + bw, y, x + bw, y + bh, rr);
+    ctx.arcTo(x + bw, y + bh, x, y + bh, rr);
+    ctx.arcTo(x, y + bh, x, y, rr);
+    ctx.arcTo(x, y, x + bw, y, rr);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Đường nắp & túi trước
+    ctx.beginPath();
+    ctx.moveTo(x + 2, -r * 0.02);
+    ctx.quadraticCurveTo(0, r * 0.12, x + bw - 2, -r * 0.02);
+    ctx.stroke();
+
+    ctx.fillStyle = '#B91C1C';
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.fillRect(-r * 0.30, r * 0.14, r * 0.60, r * 0.34);
+    ctx.strokeRect(-r * 0.30, r * 0.14, r * 0.60, r * 0.34);
+
+    // Khóa đồng giữa nắp
+    ctx.fillStyle = '#FFFDF5';
+    ctx.fillRect(-r * 0.08, -r * 0.02, r * 0.16, r * 0.20);
+  } else {
+    // Biểu tượng Đèn lồng Hội An (Thẻ Lễ Hội)
+    ctx.strokeStyle = '#FEF3C7';
+    ctx.lineWidth = Math.max(3, r * 0.09);
+    // Dây treo trên
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.85);
+    ctx.lineTo(0, -r * 0.54);
+    ctx.stroke();
+
+    // Chụp đèn trên
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(-r * 0.24, -r * 0.56, r * 0.48, r * 0.12);
+
+    // Bầu đèn lồng phát sáng
+    ctx.fillStyle = '#FDE68A';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.52, r * 0.48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFDF5';
+    ctx.stroke();
+
+    // Nan đèn cong dọc
+    ctx.strokeStyle = '#0E7490';
+    ctx.lineWidth = Math.max(2, r * 0.06);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r * 0.24, r * 0.46, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.46);
+    ctx.lineTo(0, r * 0.46);
+    ctx.stroke();
+
+    // Chụp đèn dưới & tua rua
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(-r * 0.20, r * 0.44, r * 0.40, r * 0.11);
+    ctx.strokeStyle = '#FDE68A';
+    ctx.lineWidth = Math.max(2, r * 0.07);
+    for (const dx of [-0.12, 0, 0.12]) {
+      ctx.beginPath();
+      ctx.moveTo(r * dx, r * 0.55);
+      ctx.lineTo(r * dx, r * 0.84);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function makeDeckCardTexture(title, emblemKind, bgHex, accentHex = '#F2C14E') {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 360;
@@ -1401,20 +1495,27 @@ function makeDeckCardTexture(title, symbol, bgHex, accentHex = '#F2C14E') {
   // Vòng huy hiệu trung tâm
   ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
   ctx.beginPath();
-  ctx.arc(128, 152, 74, 0, Math.PI * 2);
+  ctx.arc(128, 148, 74, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = accentHex;
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  ctx.fillStyle = '#FFFDF5';
+  if (emblemKind === 'backpack' || emblemKind === 'lantern') {
+    drawDeckEmblemVector(ctx, emblemKind, 128, 148, 50);
+  } else {
+    ctx.fillStyle = '#FFFDF5';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = "800 96px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
+    ctx.fillText(emblemKind, 128, 150);
+  }
+
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = "800 108px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
-  ctx.fillText(symbol, 128, 154);
-  ctx.font = "800 30px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
+  ctx.font = "800 28px 'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
   ctx.fillStyle = '#FEF3C7';
-  ctx.fillText(title, 128, 284);
+  ctx.fillText(title, 128, 282);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -1426,8 +1527,8 @@ export class CardDrawRig3D {
     this.particlePool = particlePool;
     this.soundFx = soundFx;
 
-    this.frontTexChance = makeDeckCardTexture('CƠ HỘI', '?', '#B91C1C', '#FBBF24');
-    this.frontTexChest = makeDeckCardTexture('KHÍ VẬN', '♦', '#0E7490', '#38BDF8');
+    this.frontTexChance = makeDeckCardTexture('HÀNH TRÌNH', 'backpack', '#B91C1C', '#FBBF24');
+    this.frontTexChest = makeDeckCardTexture('LỄ HỘI', 'lantern', '#0E7490', '#38BDF8');
     const edgeMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.72, metalness: 0.05 });
     const faceMat = new THREE.MeshStandardMaterial({ color: 0xfef8ec, roughness: 0.75, metalness: 0.02 });
 

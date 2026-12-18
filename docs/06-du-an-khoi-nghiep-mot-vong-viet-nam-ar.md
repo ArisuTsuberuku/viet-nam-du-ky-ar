@@ -106,7 +106,7 @@ Mỗi mốc kết thúc theo Gate 5 (cập nhật `TIEN_TRINH.md`, báo cáo `do
 
 - **Học sinh (tác giả dự án):** thiết kế hoạ tiết bàn in và minh hoạ ô; kiểm chứng nội dung 34 tỉnh và thẻ văn hoá; tổ chức chơi thử, khảo sát giáo viên và học sinh; mô hình kinh doanh, bảng chi phí; thuyết trình và video.
 - **Thầy (người hướng dẫn) và các Agent AI:** lõi kỹ thuật, AR, quy trình in.
-- **Khai báo AI bắt buộc:** ghi rõ phần nào do AI hỗ trợ trong `docs/khoi-nghiep/khai-bao-ai.md` (`RV-027`).
+- **Khai báo AI bắt buộc:** ghi rõ phần nào do AI hỗ trợ trong [`docs/khoi-nghiep/khai-bao-ai.md`](khoi-nghiep/khai-bao-ai.md) (`RV-027`).
 
 ---
 

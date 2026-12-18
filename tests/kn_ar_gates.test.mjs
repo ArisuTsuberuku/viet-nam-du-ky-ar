@@ -1,0 +1,203 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GraphBoard } from '../src/engine/GraphBoard.mjs';
+import { GraphGameEngine } from '../src/engine/GraphGameEngine.mjs';
+import { migrateNodeId } from '../src/engine/GraphBoardCore.mjs';
+import { loadBrand, buildWebManifest, injectBrandHtml } from '../tools/generate_brand_manifest.mjs';
+import { runLicenseAudit } from '../scripts/audit_licenses.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+const FORBIDDEN_UI_RE = /monopoly|cờ tỷ phú|rokr|cơ hội|khí vận|nhà tù|vào tù|đặc xá|áp giải|vnđ|pummel/gi;
+const ALLOWED_CODE_IDENTIFIERS = [
+  'MonopolyLivingScene',
+  'MonopolyWsClient',
+  'LocalMonopolyClient',
+  'OnlineApiMonopolyClient',
+  'createMonopolyWebServer',
+  'monopoly_viet_3d_vercel_session_v1',
+  'monopoly_viet_3d_local_session_v1',
+  'monopoly_viet_3d_session_v2',
+  '__monopolyScene',
+  "'monopoly_viet'",
+  'board_rokr_48.glb'
+];
+
+function stripAllowedIdentifiers(text) {
+  let out = String(text || '');
+  for (const id of ALLOWED_CODE_IDENTIFIERS) {
+    out = out.split(id).join(' ');
+  }
+  return out;
+}
+
+function walkFiles(relDir, exts) {
+  const out = [];
+  const abs = path.join(ROOT, relDir);
+  if (!fs.existsSync(abs)) return out;
+  const st = fs.statSync(abs);
+  if (st.isFile()) return [relDir];
+  for (const ent of fs.readdirSync(abs, { withFileTypes: true })) {
+    const childRel = path.posix.join(relDir.replace(/\\/g, '/'), ent.name);
+    if (ent.isDirectory()) {
+      if (childRel === 'public/vendor') continue;
+      out.push(...walkFiles(childRel, exts));
+    } else if (ent.isFile() && exts.has(path.extname(ent.name).toLowerCase())) {
+      out.push(childRel);
+    }
+  }
+  return out;
+}
+
+describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển đảo, bản quyền & học liệu', () => {
+  it('1. [RV-029/020/021/027] brand.json là nguồn duy nhất, manifest sinh động và 0 chuỗi cấm hiển thị người dùng', () => {
+    const brand = loadBrand();
+    assert.equal(brand.name, 'Việt Nam Du Ký');
+    assert.equal(brand.arName, 'Việt Nam Du Ký AR');
+    assert.equal(brand.currencyName, 'Xu Đông Sơn');
+    assert.ok(brand.fullProjectName.includes('Việt Nam Du Ký AR'));
+    assert.equal(brand.tagline, 'Mỗi ô một trang sử, mỗi tỉnh một trang địa');
+
+    const manifest = buildWebManifest(brand);
+    assert.equal(manifest.name, brand.name);
+    assert.equal(manifest.short_name, brand.shortName);
+    const htmlIn = '<title>Old</title>';
+    assert.ok(injectBrandHtml(htmlIn, brand).includes(brand.name));
+
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+    assert.equal(pkg.name, 'viet-nam-du-ky-ar');
+
+    const boardGraph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/board_graph.json'), 'utf8'));
+    assert.equal(boardGraph.meta.boardMode, 'VN34_56_TABLETOP_DIORAMA');
+
+    const textExts = new Set(['.js', '.mjs', '.html', '.css', '.json', '.md', '.svg', '.txt']);
+    const scanDirs = ['public', 'src', 'data', 'README.md'];
+    const violations = [];
+    const brandLeakFiles = [];
+
+    for (const rootItem of scanDirs) {
+      for (const rel of walkFiles(rootItem, textExts)) {
+        const raw = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+        const cleaned = rel === 'README.md' ? raw : stripAllowedIdentifiers(raw);
+        const lines = cleaned.split(/\r?\n/);
+        lines.forEach((line, idx) => {
+          FORBIDDEN_UI_RE.lastIndex = 0;
+          const m = line.match(FORBIDDEN_UI_RE);
+          if (m) {
+            violations.push(`${rel}:${idx + 1} -> ${m.join(', ')}`);
+          }
+        });
+        if (
+          rel !== 'data/brand.json' &&
+          rel !== 'data/asset_licenses.json' &&
+          rel !== 'README.md' &&
+          (rel.startsWith('public/') || rel.startsWith('src/') || rel.startsWith('data/'))
+        ) {
+          if (raw.includes('Việt Nam Du Ký')) {
+            brandLeakFiles.push(rel);
+          }
+        }
+      }
+    }
+
+    assert.deepEqual(violations, [], `Còn chuỗi cấm hiển thị:\n${violations.join('\n')}`);
+    assert.deepEqual(brandLeakFiles, [], `Chuỗi "Việt Nam Du Ký" phải đọc từ data/brand.json, không cứng trong: ${brandLeakFiles.join(', ')}`);
+  });
+
+  it('2. [RV-022] Migration ID cũ -> Bến Phà Chờ Gió / Lỡ Chuyến Phà và giữ nguyên địa danh Côn Đảo trong landmarks_lore.json', () => {
+    assert.equal(migrateNodeId('nha_tu_con_dao'), 'ben_pha_cho_gio');
+    assert.equal(migrateNodeId('vao_tu'), 'lo_chuyen_pha');
+
+    const boardData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/board_graph.json'), 'utf8'));
+    const cardsData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/journey_cards.json'), 'utf8'));
+    const loreData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/landmarks_lore.json'), 'utf8'));
+
+    const board = new GraphBoard(boardData);
+    assert.equal(board.getNode('nha_tu_con_dao')?.id, 'ben_pha_cho_gio');
+    assert.equal(board.getNode('vao_tu')?.id, 'lo_chuyen_pha');
+
+    const engine = new GraphGameEngine(boardData, cardsData, { landmarksLore: loreData });
+    engine.importSnapshot({
+      phase: 'ROLL',
+      players: [{ id: 'p1', name: 'A', nodeId: 'nha_tu_con_dao', money: 1500, heldCards: [] }],
+      ownership: { ha_noi: { o: 'p1', s: 1, m: false } },
+      lastMove: { fromNodeId: 'vao_tu', path: ['vao_tu', 'nha_tu_con_dao'] }
+    });
+    assert.equal(engine.players[0].nodeId, 'ben_pha_cho_gio');
+    assert.equal(engine.lastMove.fromNodeId, 'lo_chuyen_pha');
+    assert.deepEqual(engine.lastMove.path, ['lo_chuyen_pha', 'ben_pha_cho_gio']);
+
+    const loreStr = JSON.stringify(loreData);
+    assert.ok(loreStr.includes('Côn Đảo'), 'Địa danh Côn Đảo phải được giữ trong landmarks_lore.json');
+  });
+
+  it('3. [RV-024] Chủ quyền Hoàng Sa & Trường Sa có đủ mesh GLB, texture bản đồ và nhãn chuẩn ở mọi chế độ', () => {
+    const glbPath = path.join(ROOT, 'public/models/board_tabletop_56.glb');
+    const buf = fs.readFileSync(glbPath);
+    const jsonLen = buf.readUInt32LE(12);
+    const gltf = JSON.parse(buf.slice(20, 20 + jsonLen).toString('utf8'));
+    const nodeNames = new Set((gltf.nodes || []).map((n) => n.name));
+    assert.ok(nodeNames.has('HOANG_SA_ISLANDS'));
+    assert.ok(nodeNames.has('TRUONG_SA_ISLANDS'));
+
+    const reliefPath = path.join(ROOT, 'public/assets/vietnam_relief_2048.webp');
+    assert.ok(fs.existsSync(reliefPath) && fs.statSync(reliefPath).size > 50000);
+
+    const reliefPy = fs.readFileSync(path.join(ROOT, 'tools/generate_vietnam_relief_map.py'), 'utf8');
+    assert.ok(reliefPy.includes('Q.đ. Hoàng Sa') && reliefPy.includes('(Việt Nam)'));
+    assert.ok(reliefPy.includes('Q.đ. Trường Sa') && reliefPy.includes('(Việt Nam)'));
+
+    const sceneJs = fs.readFileSync(path.join(ROOT, 'public/app/scene3d.js'), 'utf8');
+    assert.ok(sceneJs.includes('Q.đ. Hoàng Sa (Việt Nam)'));
+    assert.ok(sceneJs.includes('Q.đ. Trường Sa (Việt Nam)'));
+
+    const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+    assert.ok(indexHtml.includes('Q.đ. Hoàng Sa (Việt Nam)'));
+    assert.ok(indexHtml.includes('Q.đ. Trường Sa (Việt Nam)'));
+  });
+
+  it('4. [RV-030 & RV-023] Font Be Vietnam Pro (OFL) thay thế font Windows và asset_licenses.json phủ 100% tài nguyên', () => {
+    assert.ok(fs.existsSync(path.join(ROOT, 'art/fonts/OFL.txt')));
+    assert.ok(fs.existsSync(path.join(ROOT, 'art/fonts/BeVietnamPro-Bold.ttf')));
+    const reliefPy = fs.readFileSync(path.join(ROOT, 'tools/generate_vietnam_relief_map.py'), 'utf8');
+    assert.equal(/segoeui|tahoma|arial|C:\\\\Windows/i.test(reliefPy), false);
+
+    const audit = runLicenseAudit({ allowPending: true });
+    assert.equal(audit.coverageOk, true, `Thiếu/sai hồ sơ: missing=${audit.missingEntries.length}, orphan=${audit.orphanEntries.length}`);
+    assert.ok(audit.totalDiskAssets >= 120);
+  });
+
+  it('5. [RV-032] Lược đồ learning_objectives.json hợp lệ, đủ 3 tỉnh mẫu + 2 quần đảo và câu hỏi trỏ đúng mã mục tiêu', () => {
+    const lo = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/learning_objectives.json'), 'utf8'));
+    assert.ok(Array.isArray(lo.objectives) && lo.objectives.length >= 5);
+    const maSet = new Set();
+    for (const o of lo.objectives) {
+      assert.ok(o.ma && o.lop && o.mon && o.noiDung && o.nguon, `Mục tiêu thiếu trường bắt buộc: ${JSON.stringify(o)}`);
+      maSet.add(o.ma);
+    }
+
+    assert.ok(Array.isArray(lo.archipelagos));
+    const archIds = new Set(lo.archipelagos.map((a) => a.id));
+    assert.ok(archIds.has('hoang_sa') && archIds.has('truong_sa'));
+    for (const a of lo.archipelagos) {
+      assert.ok(Array.isArray(a.objectiveCodes) && a.objectiveCodes.length >= 1);
+      for (const c of a.objectiveCodes) assert.ok(maSet.has(c), `Mã không tồn tại: ${c}`);
+    }
+
+    for (const pid of ['lao_cai', 'da_nang', 'an_giang']) {
+      const p = lo.provinces?.[pid];
+      assert.ok(p, `Thiếu tỉnh mẫu ${pid}`);
+      assert.ok(p.sapNhap && p.vung && p.vungKinhTe && p.trungTamHanhChinh && p.giapRanh && p.diTich && p.dacDiemDiaLi);
+      assert.ok(Array.isArray(p.objectiveCodes) && p.objectiveCodes.length >= 1);
+      for (const c of p.objectiveCodes) assert.ok(maSet.has(c));
+      assert.ok(p.cauHoiNhanh && maSet.has(p.cauHoiNhanh.objectiveCode));
+      assert.equal(p.cauHoiNhanh.options.length, 4);
+      assert.ok(p.cauHoiNhanh.answerIndex >= 0 && p.cauHoiNhanh.answerIndex < 4);
+    }
+  });
+});

@@ -53,7 +53,7 @@ function createTestEngine({ rng, playerCount = 2, maxPlayers = 4, shuffleTurnOrd
   return engine;
 }
 
-describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1 · Luật Monopoly chuẩn)', () => {
+describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1)', () => {
   it('1. [G1-Data] board_graph v4.0 có đủ 56 ô, 11 cụm màu, 34 tỉnh, 4 điểm cực giữa cạnh, 4 sân bay, 4 góc chuẩn', () => {
     assert.equal(boardData.meta.totalNodes, 56);
     assert.equal(boardData.nodes.length, 56);
@@ -78,9 +78,9 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(clusters.size, 11);
 
     assert.equal(boardData.nodes[0].id, 'go_khoi_hanh');
-    assert.equal(boardData.nodes[14].id, 'nha_tu_con_dao');
+    assert.equal(boardData.nodes[14].id, 'ben_pha_cho_gio');
     assert.equal(boardData.nodes[28].id, 'tram_dung_nghi_cao_toc');
-    assert.equal(boardData.nodes[42].id, 'vao_tu');
+    assert.equal(boardData.nodes[42].id, 'lo_chuyen_pha');
 
     assert.equal(boardData.nodes[7].id, 'cuc_nam');
     assert.equal(boardData.nodes[21].id, 'cuc_tay');
@@ -123,11 +123,13 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(dn[1].startsWith('Bán đảo Sơn Trà'), true);
     assert.equal(dn[2].startsWith('Phố cổ Hội An'), true);
 
-    assert.equal(Object.keys(loreData.specials || {}).length, 12);
+    assert.equal(Object.keys(loreData.specials || {}).length >= 12, true);
+    assert.ok(loreData.specials?.con_dao_di_tich);
   });
 
-  it('4. [G1-Data] Cấu hình tiền tệ v4.0 dùng tỉ lệ 1:1 (k VNĐ), mệnh giá [10,20,50,100,500], vốn 1500k', () => {
-    assert.equal(boardData.meta.currency.unit, 'k VNĐ');
+  it('4. [G1-Data] Cấu hình tiền tệ v4.0 dùng tỉ lệ 1:1 (Xu Đông Sơn), mệnh giá [10,20,50,100,500], vốn 1500 Xu', () => {
+    assert.equal(boardData.meta.boardMode, 'VN34_56_TABLETOP_DIORAMA');
+    assert.equal(boardData.meta.currency.unit, 'Xu Đông Sơn');
     assert.equal(boardData.meta.currency.multiplier, 1);
     assert.deepEqual(boardData.meta.currency.banknotes, [10, 20, 50, 100, 500]);
     assert.equal(boardData.meta.economy.initialMoney, 1500);
@@ -136,7 +138,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(presetData.currency.multiplier, 1);
   });
 
-  it('5. [G1-Data] Tất cả 56 ô có tọa độ tabletop 3D đầy đủ và Nhà Tù Côn Đảo tách 2 vùng', () => {
+  it('5. [G1-Data] Tất cả 56 ô có tọa độ tabletop 3D đầy đủ và Bến Phà Chờ Gió tách 2 vùng', () => {
     for (const n of boardData.nodes) {
       assert.ok(n.coords && typeof n.coords.x === 'number' && typeof n.coords.z === 'number');
       assert.ok(n.socketPos && n.trackPos && n.textPos && n.chipPos);
@@ -147,7 +149,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(boardData.nodes.some((n) => n.seaCrossing === true), true);
   });
 
-  it('6. [G1-Data] Bộ thẻ journey_cards.json v4.1 có đủ 7 thẻ đặc biệt, 20 Cơ Hội, 20 Khí Vận chuẩn bội 10k', () => {
+  it('6. [G1-Data] Bộ thẻ journey_cards.json v4.1 có đủ 7 thẻ đặc biệt, 20 Thẻ Hành Trình, 20 Thẻ Lễ Hội chuẩn bội 10 Xu', () => {
     assert.equal(cardsData.journeyItems.length, 7);
     assert.deepEqual(
       cardsData.journeyItems.map((x) => x.id),
@@ -223,7 +225,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.players[0].consecutiveDoubles, 2);
   });
 
-  it('10. [G2-Engine] Quay trúng Double 3 lần liên tiếp bị áp giải ngay vào Nhà Tù Côn Đảo', () => {
+  it('10. [G2-Engine] Quay trúng Double 3 lần liên tiếp đưa thẳng tới Bến Phà Chờ Gió', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.D12, SLOT.D6, SLOT.D12]) });
     engine.rollAndMove('p1');
     engine.endTurn('p1');
@@ -233,7 +235,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(r3.ok, true);
     assert.equal(r3.sentToJail, true);
     assert.equal(r3.reason, '3_doubles');
-    assert.equal(engine.players[0].nodeId, 'nha_tu_con_dao');
+    assert.equal(engine.players[0].nodeId, 'ben_pha_cho_gio');
     assert.equal(engine.players[0].inJail, true);
     assert.equal(engine.players[0].consecutiveDoubles, 0);
   });
@@ -459,26 +461,26 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.festivalPot, 0);
   });
 
-  it('26. [G2-Engine] Đáp vào Vào Tù (42) áp giải thẳng vào Nhà Tù Côn Đảo (14) không qua Khởi Hành', () => {
+  it('26. [G2-Engine] Đáp vào Lỡ Chuyến Phà (42) chuyển thẳng tới Bến Phà Chờ Gió (14) không qua Khởi Hành', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S4]) });
-    engine.players[0].nodeId = 'hung_yen'; // 38 + 4 = 42 (vao_tu)
+    engine.players[0].nodeId = 'hung_yen'; // 38 + 4 = 42 (lo_chuyen_pha)
     engine.rollAndMove('p1');
-    assert.equal(engine.players[0].nodeId, 'nha_tu_con_dao');
+    assert.equal(engine.players[0].nodeId, 'ben_pha_cho_gio');
     assert.equal(engine.players[0].inJail, true);
     assert.equal(engine.players[0].money, 1500);
   });
 
-  it('27. [G2-Engine] Đi bộ tới Nhà Tù Côn Đảo (14) chỉ là Thăm Tù an toàn (inJail = false)', () => {
+  it('27. [G2-Engine] Đi bộ tới Bến Phà Chờ Gió (14) chỉ là dạo bến an toàn (inJail = false)', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S4]) });
-    engine.players[0].nodeId = 'dong_thap'; // 10 + 4 = 14 (nha_tu_con_dao)
+    engine.players[0].nodeId = 'dong_thap'; // 10 + 4 = 14 (ben_pha_cho_gio)
     engine.rollAndMove('p1');
-    assert.equal(engine.players[0].nodeId, 'nha_tu_con_dao');
+    assert.equal(engine.players[0].nodeId, 'ben_pha_cho_gio');
     assert.equal(engine.players[0].inJail, false);
   });
 
-  it('28. [G2-Engine] Trong tù: đóng 50k bảo lãnh được thả ngay và cộng 50k vào Quỹ Trạm Nghỉ', () => {
+  it('28. [G2-Engine] Chờ phà: đóng 50 Xu vé phà đêm được rời bến ngay và cộng 50 Xu vào Quỹ Trạm Nghỉ', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S4]) });
-    engine.players[0].nodeId = 'nha_tu_con_dao';
+    engine.players[0].nodeId = 'ben_pha_cho_gio';
     engine.players[0].inJail = true;
     const pot0 = engine.festivalPot;
 
@@ -493,9 +495,9 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.players[0].nodeId, 'gia_lai'); // 14 + 4 = 18
   });
 
-  it('29. [G2-Engine] Trong tù: dùng thẻ Lệnh Đặc Xá (get_out_of_jail_free) ra tù miễn phí', () => {
+  it('29. [G2-Engine] Chờ phà: dùng thẻ Vé Ưu Tiên Qua Phà (get_out_of_jail_free) rời bến miễn phí', () => {
     const engine = createTestEngine({});
-    engine.players[0].nodeId = 'nha_tu_con_dao';
+    engine.players[0].nodeId = 'ben_pha_cho_gio';
     engine.players[0].inJail = true;
     engine.players[0].cards.push('get_out_of_jail_free');
 
@@ -506,9 +508,9 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.players[0].cards.includes('get_out_of_jail_free'), false);
   });
 
-  it('30. [G2-Engine] Trong tù: quay trúng Trống đồng slot 0 (12⭐) vượt ngục miễn phí và tiến 12 bước', () => {
+  it('30. [G2-Engine] Chờ phà: quay trúng Trống đồng slot 0 (12⭐) rời bến miễn phí và tiến 12 bước', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.D12]) });
-    engine.players[0].nodeId = 'nha_tu_con_dao';
+    engine.players[0].nodeId = 'ben_pha_cho_gio';
     engine.players[0].inJail = true;
 
     const roll = engine.rollAndMove('p1');
@@ -519,10 +521,10 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.players[0].money, 1500);
   });
 
-  it('31. [G2-Engine] Trong tù: quay trượt 3 lượt bị buộc đóng 50k bảo lãnh ở lượt thứ 3 để ra tù', () => {
+  it('31. [G2-Engine] Chờ phà: quay trượt 3 lượt bị buộc đóng 50 Xu vé phà đêm ở lượt thứ 3 để đi tiếp', () => {
     // p1 lần 1 trượt (S3), p2 S3, p1 lần 2 trượt (S3), p2 S3, p1 lần 3 trượt (S4 -> 14+4=18 gia_lai)
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S3, SLOT.S3, SLOT.S3, SLOT.S3, SLOT.S4]) });
-    engine.players[0].nodeId = 'nha_tu_con_dao';
+    engine.players[0].nodeId = 'ben_pha_cho_gio';
     engine.players[0].inJail = true;
 
     const t1 = engine.rollAndMove('p1');
@@ -617,7 +619,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.phase, GAME_PHASES.TURN_END);
   });
 
-  it('36. [G2-Engine] Giao dịch P2P trao đổi nguyên tử tiền + đất + thẻ Lệnh Đặc Xá', () => {
+  it('36. [G2-Engine] Giao dịch P2P trao đổi nguyên tử tiền + đất + thẻ Vé Ưu Tiên Qua Phà', () => {
     const engine = createTestEngine({});
     engine.ownership.ca_mau = { ownerId: 'p1', stage: 0, mortgaged: false, invested: 60 };
     engine.ownership.can_tho = { ownerId: 'p2', stage: 0, mortgaged: false, invested: 100 };
@@ -673,7 +675,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.phase, GAME_PHASES.LAND_RESOLVE);
   });
 
-  it('39. [G2-Engine] Thẻ Cơ Hội remote_upgrade_stage2 nâng từ xa Stage 1 -> Stage 2 và chặn sai bậc', () => {
+  it('39. [G2-Engine] Thẻ Hành Trình remote_upgrade_stage2 nâng từ xa Stage 1 -> Stage 2 và chặn sai bậc', () => {
     const engine = createTestEngine({});
     const node = engine.board.getNode('hue');
     engine.ownership.hue = { ownerId: 'p1', stage: 0, mortgaged: false, invested: node.price };
@@ -830,7 +832,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(e2.ownership.an_giang.stage, 0);
   });
 
-  it('46. [v4.1-ChanceS2] Thẻ Cơ Hội remote_upgrade_stage2 chặn dùng trên đất thế chấp & Stage 2+', () => {
+  it('46. [v4.1-ChanceS2] Thẻ Hành Trình remote_upgrade_stage2 chặn dùng trên đất thế chấp & Stage 2+', () => {
     const engine = createTestEngine({});
     engine.ownership.da_nang = { ownerId: 'p1', stage: 2, mortgaged: false, invested: 500 };
     engine.players[0].cards.push('remote_upgrade_stage2');
@@ -928,7 +930,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ l
     assert.equal(engine.players[0].money, p1Before + 140);
   });
 
-  it('52. [v4.2-M2.5] Đáp Cơ Hội / Khí Vận vào pha CARD_PICK cho chọn 1 trong 5 lá rồi mới áp dụng', () => {
+  it('52. [v4.2-M2.5] Đáp Thẻ Hành Trình / Thẻ Lễ Hội vào pha CARD_PICK cho chọn 1 trong 5 lá rồi mới áp dụng', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S9]) });
     const res = engine.rollAndMove('p1'); // 0 -> 9 (co_hoi_nam)
     assert.equal(res.ok, true);

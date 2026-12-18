@@ -2,9 +2,9 @@
   "theme": "sa-ban-go-nang-am-va-dem-le-hoi",
   "currency": {
     "multiplier": 1,
-    "suffix": "k",
-    "millionSuffix": "Tr",
-    "label": "k VNĐ"
+    "suffix": " Xu",
+    "millionSuffix": " Tr",
+    "label": "Xu Đông Sơn"
   },
   "palette": {
     "sky_day": "#F3E6CF",

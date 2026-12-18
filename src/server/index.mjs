@@ -14,15 +14,30 @@ const DATA_DIR = path.resolve(__dirname, '../../data');
 const ENGINE_DIR = path.resolve(__dirname, '../engine');
 const PRESET_FILE = path.resolve(__dirname, '../../art/preset.json');
 const ALLOWED_DATA_FILES = new Set([
+  'brand.json',
   'board_graph.json',
   'journey_cards.json',
-  'landmarks_lore.json'
+  'landmarks_lore.json',
+  'asset_licenses.json',
+  'learning_objectives.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
   'LocalClientCore.mjs'
 ]);
+
+function readBrandMeta() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'brand.json'), 'utf8'));
+  } catch {
+    return {
+      name: 'VN34 AR Board',
+      shortName: 'VN34 AR',
+      description: 'Interactive 3D & AR Tabletop Board'
+    };
+  }
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -48,8 +63,30 @@ export function createMonopolyWebServer(options = {}) {
   const httpServer = http.createServer((req, res) => {
     const reqUrl = (req.url || '/').split('?')[0];
     if (reqUrl === '/health') {
+      const brand = readBrandMeta();
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ ok: true, engine: 'Monopoly Viet 3D Web Server v2' }));
+      res.end(JSON.stringify({ ok: true, engine: `${brand.name} Web Server v2` }));
+      return;
+    }
+
+    if (reqUrl === '/manifest.json') {
+      const brand = readBrandMeta();
+      const manifest = {
+        name: brand.name,
+        short_name: brand.shortName || brand.name,
+        description: brand.description || brand.fullProjectName,
+        start_url: './',
+        display: 'standalone',
+        background_color: '#111827',
+        theme_color: '#f5b82e',
+        orientation: 'any',
+        lang: 'vi'
+      };
+      res.writeHead(200, {
+        'Content-Type': 'application/manifest+json; charset=utf-8',
+        'Cache-Control': 'no-store'
+      });
+      res.end(JSON.stringify(manifest, null, 2));
       return;
     }
 
@@ -125,6 +162,27 @@ export function createMonopolyWebServer(options = {}) {
       return;
     }
 
+    if (relPath === 'index.html') {
+      fs.readFile(resolved, 'utf8', (err, html) => {
+        if (err) {
+          res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Not Found');
+          return;
+        }
+        const brand = readBrandMeta();
+        const rendered = html.replace(
+          /<title>[\s\S]*?<\/title>/i,
+          `<title>${brand.name} — Bàn Cờ 56 Ô & Sa Bàn 34 Tỉnh</title>`
+        );
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store'
+        });
+        res.end(rendered);
+      });
+      return;
+    }
+
     fs.stat(resolved, (err, stat) => {
       if (err || !stat.isFile()) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -171,8 +229,9 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
   const PORT = Number(process.env.PORT) || 3001;
   const { httpServer } = createMonopolyWebServer();
+  const brand = readBrandMeta();
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`\n🎲 Monopoly Việt 3D Web Server đang chạy tại:`);
+    console.log(`\n🎲 ${brand.name} Web Server đang chạy tại:`);
     console.log(`   - Máy tính này:        http://localhost:${PORT}`);
     for (const ip of getLanAddresses()) {
       console.log(`   - Điện thoại / iPad:   http://${ip}:${PORT}`);

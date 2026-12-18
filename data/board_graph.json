@@ -1,10 +1,11 @@
 {
   "meta": {
     "version": "4.2.0",
-    "boardMode": "MONOPOLY_VN_56_TABLETOP_DIORAMA",
+    "boardMode": "VN34_56_TABLETOP_DIORAMA",
     "totalNodes": 56,
     "currency": {
-      "unit": "k VNĐ",
+      "unit": "Xu Đông Sơn",
+      "shortUnit": "Xu",
       "multiplier": 1,
       "banknotes": [
         10,
@@ -253,13 +254,13 @@
   "nodes": [
     {
       "id": "go_khoi_hanh",
-      "name": "Khởi Hành — Hello Việt Nam",
+      "name": "Khởi Hành — Cột Mốc Km 0",
       "type": "go",
       "safeZone": true,
       "region": "bac",
       "trait": "metro_hub",
       "salary": 200,
-      "desc": "Nhận lương vòng cờ +200k VNĐ và mở 1 quyền Đầu tư từ xa.",
+      "desc": "Nhận lương vòng hành trình +200 Xu và mở 1 quyền Đầu tư từ xa.",
       "boardIndex": 0,
       "isJunction": false,
       "branchLabels": null,
@@ -406,12 +407,12 @@
     },
     {
       "id": "khi_van_nam",
-      "name": "Khí Vận Phương Nam",
+      "name": "Thẻ Lễ Hội Phương Nam",
       "type": "chest",
       "safeZone": true,
       "region": "nam",
       "deck": "chest",
-      "desc": "Rút 1 thẻ Khí Vận tại miền Tây Nam Bộ.",
+      "desc": "Rút 1 Thẻ Lễ Hội tại miền Tây Nam Bộ.",
       "boardIndex": 2,
       "isJunction": false,
       "branchLabels": null,
@@ -561,7 +562,7 @@
       "type": "tax",
       "region": "nam",
       "taxAmount": 100,
-      "desc": "Đóng 100k VNĐ thuế phát triển hạ tầng vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
+      "desc": "Đóng 100 Xu thuế phát triển hạ tầng vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
       "boardIndex": 4,
       "isJunction": false,
       "branchLabels": null,
@@ -623,7 +624,7 @@
       "legacyPrice": 500,
       "baseToll": 25,
       "glassDomeShowcase": true,
-      "desc": "Lồng kính Nhà ga hàng không: thu vé theo số Sân bay sở hữu hoặc trả 50k bay chuyển miền.",
+      "desc": "Lồng kính Nhà ga hàng không: thu vé theo số Sân bay sở hữu hoặc trả 50 Xu bay chuyển miền.",
       "boardIndex": 5,
       "isJunction": false,
       "branchLabels": null,
@@ -923,12 +924,12 @@
     },
     {
       "id": "co_hoi_nam",
-      "name": "Cơ Hội Phương Nam",
+      "name": "Thẻ Hành Trình Phương Nam",
       "type": "chance",
       "safeZone": true,
       "region": "nam",
       "deck": "chance",
-      "desc": "Rút 1 thẻ Cơ Hội mở rộng cơ nghiệp.",
+      "desc": "Rút 1 Thẻ Hành Trình mở rộng khám phá.",
       "boardIndex": 9,
       "isJunction": false,
       "branchLabels": null,
@@ -1360,17 +1361,17 @@
         "z": 25.85
       },
       "nextNodes": [
-        "nha_tu_con_dao"
+        "ben_pha_cho_gio"
       ]
     },
     {
-      "id": "nha_tu_con_dao",
-      "name": "Nhà Tù Côn Đảo",
+      "id": "ben_pha_cho_gio",
+      "name": "Bến Phà Chờ Gió",
       "type": "jail",
       "safeZone": true,
       "region": "nam",
       "seaCrossing": true,
-      "desc": "Ô góc 14 chia 2 khu: Viền chữ L (Thăm Di Tích an toàn) và Ô song sắt (Đang bị giam: quay đúng 12⭐, đóng 50k bảo lãnh hoặc dùng Lệnh Đặc Xá để ra tù).",
+      "desc": "Ô góc 14 chia 2 khu: Viền chữ L (Bến khách dạo chơi an toàn) và Ô chờ gió (Đang chờ chuyến phà: quay đúng 12⭐, đóng 50 Xu vé phà đêm hoặc dùng Vé Ưu Tiên Qua Phà để tiếp tục hành trình).",
       "jailCellPos": {
         "x": -21.3,
         "y": 2.48,
@@ -1624,12 +1625,12 @@
     },
     {
       "id": "khi_van_tay",
-      "name": "Khí Vận Tây Nguyên",
+      "name": "Thẻ Lễ Hội Tây Nguyên",
       "type": "chest",
       "safeZone": true,
       "region": "trung",
       "deck": "chest",
-      "desc": "Rút 1 thẻ Khí Vận cao nguyên đại ngàn.",
+      "desc": "Rút 1 Thẻ Lễ Hội cao nguyên đại ngàn.",
       "boardIndex": 17,
       "isJunction": false,
       "branchLabels": null,
@@ -2018,7 +2019,7 @@
         },
         {
           "stage": 2,
-          "title": "Nhà Tù Sơn La & Cây Đào Tô Hiệu",
+          "title": "Di Tích Sơn La & Cây Đào Tô Hiệu",
           "category": "Di tích lịch sử cách mạng",
           "upgradeCost": 85,
           "toll": 130,
@@ -2026,7 +2027,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Khu di tích tường đá cổ trên đồi Khau Cả gắn liền với câu chuyện cây đào do đồng chí Tô Hiệu trồng nở hoa giữa chốn ngục tù."
+          "desc": "Khu di tích tường đá cổ trên đồi Khau Cả gắn liền với câu chuyện cây đào do đồng chí Tô Hiệu trồng nở hoa kiên trung giữa núi rừng Tây Bắc."
         },
         {
           "stage": 3,
@@ -2088,12 +2089,12 @@
     },
     {
       "id": "co_hoi_tay",
-      "name": "Cơ Hội Tây Bắc",
+      "name": "Thẻ Hành Trình Tây Bắc",
       "type": "chance",
       "safeZone": true,
       "region": "bac",
       "deck": "chance",
-      "desc": "Rút 1 thẻ Cơ Hội vùng núi Tây Bắc.",
+      "desc": "Rút 1 Thẻ Hành Trình vùng núi Tây Bắc.",
       "boardIndex": 23,
       "isJunction": false,
       "branchLabels": null,
@@ -2779,12 +2780,12 @@
     },
     {
       "id": "co_hoi_bac",
-      "name": "Cơ Hội Kinh Bắc",
+      "name": "Thẻ Hành Trình Kinh Bắc",
       "type": "chance",
       "safeZone": true,
       "region": "bac",
       "deck": "chance",
-      "desc": "Rút 1 thẻ Cơ Hội vùng đồng bằng Bắc Bộ.",
+      "desc": "Rút 1 Thẻ Hành Trình vùng đồng bằng Bắc Bộ.",
       "boardIndex": 31,
       "isJunction": false,
       "branchLabels": null,
@@ -3242,12 +3243,12 @@
     },
     {
       "id": "khi_van_bac",
-      "name": "Khí Vận Thủ Đô",
+      "name": "Thẻ Lễ Hội Thủ Đô",
       "type": "chest",
       "safeZone": true,
       "region": "bac",
       "deck": "chest",
-      "desc": "Rút 1 thẻ Khí Vận Thủ đô ngàn năm.",
+      "desc": "Rút 1 Thẻ Lễ Hội Thủ đô ngàn năm.",
       "boardIndex": 37,
       "isJunction": false,
       "branchLabels": null,
@@ -3679,17 +3680,17 @@
         "z": -25.85
       },
       "nextNodes": [
-        "vao_tu"
+        "lo_chuyen_pha"
       ]
     },
     {
-      "id": "vao_tu",
-      "name": "Vào Tù Côn Đảo",
+      "id": "lo_chuyen_pha",
+      "name": "Lỡ Chuyến Phà",
       "type": "go_to_jail",
       "safeZone": false,
       "region": "bac",
-      "targetJailId": "nha_tu_con_dao",
-      "desc": "Áp giải thẳng tới Nhà Tù Côn Đảo (ô 14), không nhận lương Khởi Hành và kết thúc lượt.",
+      "targetJailId": "ben_pha_cho_gio",
+      "desc": "Di chuyển thẳng tới Bến Phà Chờ Gió (ô 14), không nhận lương Khởi Hành và kết thúc lượt.",
       "boardIndex": 42,
       "isJunction": false,
       "branchLabels": null,
@@ -3933,12 +3934,12 @@
     },
     {
       "id": "khi_van_dong",
-      "name": "Khí Vận Duyên Hải",
+      "name": "Thẻ Lễ Hội Duyên Hải",
       "type": "chest",
       "safeZone": true,
       "region": "trung",
       "deck": "chest",
-      "desc": "Rút 1 thẻ Khí Vận Con Đường Di Sản.",
+      "desc": "Rút 1 Thẻ Lễ Hội Con Đường Di Sản.",
       "boardIndex": 45,
       "isJunction": false,
       "branchLabels": null,
@@ -4398,12 +4399,12 @@
     },
     {
       "id": "co_hoi_dong",
-      "name": "Cơ Hội Di Sản",
+      "name": "Thẻ Hành Trình Di Sản",
       "type": "chance",
       "safeZone": true,
       "region": "trung",
       "deck": "chance",
-      "desc": "Rút 1 thẻ Cơ Hội miền Trung.",
+      "desc": "Rút 1 Thẻ Hành Trình miền Trung.",
       "boardIndex": 51,
       "isJunction": false,
       "branchLabels": null,
@@ -4553,7 +4554,7 @@
       "type": "tax",
       "region": "trung",
       "taxAmount": 75,
-      "desc": "Đóng 75k VNĐ quỹ bảo tồn Di sản vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
+      "desc": "Đóng 75 Xu quỹ bảo tồn Di sản vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
       "boardIndex": 53,
       "isJunction": false,
       "branchLabels": null,

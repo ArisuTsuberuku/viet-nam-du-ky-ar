@@ -1,0 +1,1227 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-18",
+  "policy": "Hồ sơ nguồn gốc và giấy phép tài nguyên Việt Nam Du Ký AR (RV-023, RV-030). Mọi ảnh và dữ liệu chưa xác minh được ghi trung thực source=\"chua-ro\" và commercialOk=false để nhóm học sinh bổ sung hoặc thay thế trước khi phát hành thương mại.",
+  "assets": [
+    {
+      "file": "public/assets/money/money_10.webp",
+      "type": "card",
+      "source": "tu-ve (tools/generate_money_cards.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + SIL OFL 1.1 (Be Vietnam Pro)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Font Be Vietnam Pro (OFL)",
+      "commercialOk": true,
+      "note": "Tiền trò chơi hư cấu đơn vị Xu Đông Sơn, không mô phỏng tiền thật."
+    },
+    {
+      "file": "public/assets/money/money_100.webp",
+      "type": "card",
+      "source": "tu-ve (tools/generate_money_cards.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + SIL OFL 1.1 (Be Vietnam Pro)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Font Be Vietnam Pro (OFL)",
+      "commercialOk": true,
+      "note": "Tiền trò chơi hư cấu đơn vị Xu Đông Sơn, không mô phỏng tiền thật."
+    },
+    {
+      "file": "public/assets/money/money_20.webp",
+      "type": "card",
+      "source": "tu-ve (tools/generate_money_cards.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + SIL OFL 1.1 (Be Vietnam Pro)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Font Be Vietnam Pro (OFL)",
+      "commercialOk": true,
+      "note": "Tiền trò chơi hư cấu đơn vị Xu Đông Sơn, không mô phỏng tiền thật."
+    },
+    {
+      "file": "public/assets/money/money_50.webp",
+      "type": "card",
+      "source": "tu-ve (tools/generate_money_cards.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + SIL OFL 1.1 (Be Vietnam Pro)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Font Be Vietnam Pro (OFL)",
+      "commercialOk": true,
+      "note": "Tiền trò chơi hư cấu đơn vị Xu Đông Sơn, không mô phỏng tiền thật."
+    },
+    {
+      "file": "public/assets/money/money_500.webp",
+      "type": "card",
+      "source": "tu-ve (tools/generate_money_cards.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + SIL OFL 1.1 (Be Vietnam Pro)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Font Be Vietnam Pro (OFL)",
+      "commercialOk": true,
+      "note": "Tiền trò chơi hư cấu đơn vị Xu Đông Sơn, không mô phỏng tiền thật."
+    },
+    {
+      "file": "public/assets/cards/airport_cover.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/an_giang.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/bac_ninh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/ben_pha_cho_gio.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/ca_mau.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/can_tho.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/cao_bang.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/co_hoi.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/cuc_bac.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/cuc_dong.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/cuc_nam.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/cuc_tay.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/da_nang.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/dak_lak.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/dien_bien.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/dong_nai.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/dong_thap.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/gia_lai.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/go_khoi_hanh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/ha_noi.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/ha_tinh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/hai_phong.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/hue.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/hung_yen.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/khanh_hoa.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/khi_van.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/lai_chau.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/lam_dong.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/lang_son.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/lao_cai.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/lo_chuyen_pha.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/nghe_an.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/ninh_binh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/phu_tho.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/quang_ngai.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/quang_ninh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/quang_tri.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/sb_cam_ranh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/sb_da_nang.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/sb_noi_bai.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/sb_tan_son_nhat.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/son_la.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/tay_ninh.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/thai_nguyen.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/thanh_hoa.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/thue_di_san.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/thue_thu_nhap.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/tp_hcm.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/tram_dung_nghi_cao_toc.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Chưa xác minh ảnh nền di sản (khung tem do nhóm dựng bằng tools/generate_special_postcards.py)",
+      "license": "chua-ro",
+      "attribution": "Cần xác minh hoặc thay bằng ảnh tự chụp / CC0 / CC BY",
+      "commercialOk": false,
+      "note": "Bưu thiếp ô đặc biệt dùng ảnh nền di sản cần học sinh xác minh nguồn gốc."
+    },
+    {
+      "file": "public/assets/cards/tuyen_quang.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/cards/vinh_long.webp",
+      "type": "card",
+      "source": "chua-ro",
+      "author": "Nhóm dự án (Canva DAHd9EkS1Ck) — chưa phân loại từng ảnh kho/AI/ngoài bên trong",
+      "license": "chua-ro",
+      "attribution": "Cần phân loại ảnh Canva Stock / Canva AI / ảnh tự chụp / thay thế ảnh ngoài",
+      "commercialOk": false,
+      "note": "Xuất từ thiết kế Canva DAHd9EkS1Ck; ảnh AI hoặc ảnh ngoài không thuộc Canva Content License."
+    },
+    {
+      "file": "public/assets/tiles/an_giang.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/bac_ninh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/ca_mau.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/can_tho.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/cao_bang.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/cuc_bac.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/cuc_dong.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/cuc_nam.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/cuc_tay.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/da_nang.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/dak_lak.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/dien_bien.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/dong_nai.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/dong_thap.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/gia_lai.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/ha_noi.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/ha_tinh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/hai_phong.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/hue.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/hung_yen.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/khanh_hoa.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/lai_chau.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/lam_dong.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/lang_son.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/lao_cai.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/nghe_an.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/ninh_binh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/phu_tho.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/quang_ngai.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/quang_ninh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/quang_tri.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/sb_cam_ranh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/sb_da_nang.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/sb_noi_bai.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/sb_tan_son_nhat.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/son_la.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/tay_ninh.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/thai_nguyen.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/thanh_hoa.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/tp_hcm.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/tuyen_quang.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/tiles/vinh_long.webp",
+      "type": "photo",
+      "source": "chua-ro",
+      "author": "Chưa xác minh nguồn ảnh gốc trên ô bàn cờ",
+      "license": "chua-ro",
+      "attribution": "Cần thay bằng ảnh tự chụp, vẽ minh hoạ hoặc ảnh CC0/CC BY có ghi công",
+      "commercialOk": false,
+      "note": "Ảnh minh hoạ ô vuông chưa đủ hồ sơ bản quyền thương mại."
+    },
+    {
+      "file": "public/assets/vietnam_relief_2048.webp",
+      "type": "texture",
+      "source": "phai-sinh (tools/generate_vietnam_relief_map.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Font Be Vietnam Pro (OFL); chờ xin phép tác giả ranh giới hoặc thay bằng OpenStreetMap (ODbL)",
+      "commercialOk": false,
+      "note": "Đã chuyển font sang Be Vietnam Pro (OFL); còn phụ thuộc giấy phép ranh giới tỉnh."
+    },
+    {
+      "file": "public/assets/vietnam_relief_bump_1024.webp",
+      "type": "texture",
+      "source": "phai-sinh (tools/generate_vietnam_relief_map.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Font Be Vietnam Pro (OFL); chờ xin phép tác giả ranh giới hoặc thay bằng OpenStreetMap (ODbL)",
+      "commercialOk": false,
+      "note": "Đã chuyển font sang Be Vietnam Pro (OFL); còn phụ thuộc giấy phép ranh giới tỉnh."
+    },
+    {
+      "file": "public/proto/s_map_prototype.svg",
+      "type": "vector",
+      "source": "phai-sinh (tools/proto/build_s_map_svg.mjs từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Chờ xác minh/xin phép hoặc thay nguồn ranh giới tỉnh",
+      "commercialOk": false,
+      "note": "Bản nháp SVG 2D tham chiếu phụ thuộc dữ liệu ranh giới 34 tỉnh."
+    },
+    {
+      "file": "data/vn_provinces_34_simplified.json",
+      "type": "data",
+      "source": "https://github.com/nguyenduy1133/Free-GIS-Data",
+      "author": "Cục Đo đạc, Bản đồ & Thông tin Địa lý (2025) / nguyenduy1133 (chưa gắn tệp LICENSE SPDX chuẩn)",
+      "license": "chua-ro",
+      "attribution": "Chờ email xin phép tác giả hoặc thay bằng OpenStreetMap (ODbL)",
+      "commercialOk": false,
+      "note": "Repo nguồn chưa có tệp LICENSE; tuyệt đối không dùng thương mại trước khi có phép hoặc thay nguồn."
+    },
+    {
+      "file": "public/models/board_rokr_48.glb",
+      "type": "model",
+      "source": "phai-sinh (Blender scripts/blender/*.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Chờ xin phép hoặc thay nguồn ranh giới 34 tỉnh",
+      "commercialOk": false,
+      "note": "Mô hình 3D chứa đường bao ranh giới 34 tỉnh phái sinh từ vn_provinces_34_simplified.json."
+    },
+    {
+      "file": "public/models/board_tabletop_56.glb",
+      "type": "model",
+      "source": "phai-sinh (Blender scripts/blender/*.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Chờ xin phép hoặc thay nguồn ranh giới 34 tỉnh",
+      "commercialOk": false,
+      "note": "Mô hình 3D chứa đường bao ranh giới 34 tỉnh phái sinh từ vn_provinces_34_simplified.json."
+    },
+    {
+      "file": "public/models/board_terrain_s.glb",
+      "type": "model",
+      "source": "phai-sinh (Blender scripts/blender/*.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Chờ xin phép hoặc thay nguồn ranh giới 34 tỉnh",
+      "commercialOk": false,
+      "note": "Mô hình 3D chứa đường bao ranh giới 34 tỉnh phái sinh từ vn_provinces_34_simplified.json."
+    },
+    {
+      "file": "public/models/bronze_drum_wheel.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/can_tho.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/cuc_bac.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/da_nang.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/ha_noi.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/houses_kit.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/tokens.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/tp_hcm.glb",
+      "type": "model",
+      "source": "tu-ve (Blender scripts/blender/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mô hình 3D tự dựng hoàn toàn theo mã nguồn Blender nội bộ."
+    },
+    {
+      "file": "public/models/vietnam_provinces_34.glb",
+      "type": "model",
+      "source": "phai-sinh (Blender scripts/blender/*.py từ data/vn_provinces_34_simplified.json)",
+      "author": "Nhóm dự án + nguyenduy1133/Free-GIS-Data (ranh giới chưa có LICENSE)",
+      "license": "chua-ro",
+      "attribution": "Chờ xin phép hoặc thay nguồn ranh giới 34 tỉnh",
+      "commercialOk": false,
+      "note": "Mô hình 3D chứa đường bao ranh giới 34 tỉnh phái sinh từ vn_provinces_34_simplified.json."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-Bold.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-BoldItalic.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-ExtraBold.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-Italic.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-Medium.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-Regular.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "art/fonts/BeVietnamPro-SemiBold.ttf",
+      "type": "font",
+      "source": "https://github.com/bettergui/BeVietnamPro",
+      "author": "Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI)",
+      "license": "SIL OFL 1.1",
+      "attribution": "Be Vietnam Pro — SIL Open Font License 1.1 (art/fonts/OFL.txt)",
+      "commercialOk": true,
+      "note": "Font mở SIL OFL 1.1 dùng cho giao diện, texture bản đồ và bản in."
+    },
+    {
+      "file": "public/vendor/three/",
+      "type": "library",
+      "source": "https://github.com/mrdoob/three.js (r187)",
+      "author": "Three.js Authors",
+      "license": "MIT",
+      "attribution": "Three.js r187 — The MIT License (https://threejs.org)",
+      "commercialOk": true,
+      "note": "Thư viện WebGL 3D lưu cục bộ tại public/vendor/three/."
+    }
+  ]
+}

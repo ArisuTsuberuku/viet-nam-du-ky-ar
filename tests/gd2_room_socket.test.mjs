@@ -79,7 +79,7 @@ function createStartedRoomWith2(rngSeq) {
   return { io, rm, ss, room, s1, s2 };
 }
 
-describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & SocketServer)', () => {
+describe('VN34 AR Board — Bộ kiểm thử GĐ-2 / M1 (RoomManager & SocketServer)', () => {
   it('1. RoomManager tạo mã phòng 4 ký tự, nạp đúng board 56 ô + landmarksLore', () => {
     const rm = new RoomManager();
     const c = rm.createRoom('sock_a', 'An');
@@ -166,7 +166,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
     const { ss, room, s1 } = createStartedRoomWith2([13.5 / 14]);
     try {
       const p1 = room.engine.players[0];
-      p1.nodeId = 'nha_tu_con_dao';
+      p1.nodeId = 'ben_pha_cho_gio';
       p1.inJail = true;
 
       s1.trigger('jail:pay_bail', {});
@@ -292,7 +292,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
     }
   });
 
-  it('12. Bot AI tự động đấu giá (AUCTION) và xử lý Nhà Tù Côn Đảo (inJail)', () => {
+  it('12. Bot AI tự động đấu giá (AUCTION) và xử lý Bến Phà Chờ Gió (inJail)', () => {
     const { io, rm, ss } = setupSocketTest({ autoRunBots: false });
     try {
       const s1 = io.createSocket('host');
@@ -315,7 +315,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
       assert.equal(room.engine.getCurrentAuctionBidderId() !== bot.id || room.engine.auction === null, true);
 
       room.engine.auction = null;
-      bot.nodeId = 'nha_tu_con_dao';
+      bot.nodeId = 'ben_pha_cho_gio';
       bot.inJail = true;
       room.engine.phase = GAME_PHASES.PRE_ROLL;
       room.engine.currentPlayerIdx = 1;
@@ -473,7 +473,7 @@ describe('Monopoly Việt v4.0 — Bộ kiểm thử GĐ-2 / M1 (RoomManager & S
     assert.ok(avgMs < 5, `Tốc độ ${avgMs.toFixed(3)} ms/op chậm hơn 5ms!`);
   });
 
-  it('17. Kiểm thử an toàn toàn bộ 20 thẻ Cơ Hội & 20 thẻ Khí Vận (40/40) không gây exception', () => {
+  it('17. Kiểm thử an toàn toàn bộ 20 Thẻ Hành Trình & 20 Thẻ Lễ Hội (40/40) không gây exception', () => {
     const allCards = [
       ...cardsData.chance.map((card, i) => ({ type: 'chance', idx: i, card })),
       ...cardsData.chest.map((card, i) => ({ type: 'chest', idx: i, card }))

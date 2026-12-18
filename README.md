@@ -1,38 +1,54 @@
-# Monopoly Việt 3D — Bàn Cờ Tabletop 56 Ô & Sa Bàn 34 Tỉnh
+# Việt Nam Du Ký AR — Bàn Cờ 3D & Thực Tế Tăng Cường 34 Tỉnh Thành
 
-> Trò chơi cờ tỷ phú 3D bản sắc Việt Nam (34 tỉnh thành sau sáp nhập 2025, 4 Điểm Cực Tổ Quốc, 4 Sân bay, Trống Đồng 14 ô và 102 địa danh 3 cấp kiểu *ROKR Fortune Quest* + *Monopoly 2024*).
-
-## Chơi Online Ngay (GitHub Pages)
-
-- **Link chơi trực tiếp (1 Người + 3 Bot AI chạy ngay trên trình duyệt):**
-  👉 **https://arisutsuberuku.github.io/monopoly-viet-3d/**
-- Có hỗ trợ chuyển **Giao diện Sáng / Tối**, **4 chế độ Camera** (`Bám sát`, `POV Nhân vật`, `Từ trên xuống`, `Toàn cảnh`) và chọn **1 trong 5 lá bài úp** (`CARD_PICK`).
+> **Việt Nam Du Ký AR – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam.**
+> *"Mỗi ô một trang sử, mỗi tỉnh một trang địa."*
+>
+> Trò chơi giáo dục sa bàn 3D bản sắc Việt Nam (lấy cảm hứng từ thể loại cờ kinh doanh và mô hình cơ khí lắp ráp), tích hợp 34 tỉnh thành sau sắp xếp đơn vị hành chính 2025, 4 Điểm Cực Tổ Quốc, 4 Sân bay Quốc tế, Vòng Quay Di Sản Trống Đồng 14 ô và 102 địa danh 3 cấp.
 
 ---
 
-## Chơi Đa Người Chơi Qua Mạng / LAN (WebSocket Server)
+## Chơi Online Ngay
 
-### 1. Chạy trên máy tính cá nhân / mạng LAN trường học
+- **Bản Web chính (Vercel — Chơi đơn 1 Người + 3 Bot AI hoặc Phòng Online nhiều người):**
+  👉 **https://motvongvietnam.vercel.app/** *(đang bổ sung tên miền mới `vietnamduky.vercel.app`)*
+- **Bản Web tĩnh (GitHub Pages — Chơi đơn 1 Người + 3 Bot AI ngay trên trình duyệt):**
+  👉 **https://arisutsuberuku.github.io/viet-nam-du-ky-ar/** *(đang hoàn tất đổi tên repo ở bước phát hành tiếp theo)*
+- Hỗ trợ **Giao diện Sáng / Tối**, **4 chế độ Camera** (`Chéo`, `Theo dõi`, `Đỉnh`, `POV Nhân vật`), hiển thị đầy đủ quần đảo **Hoàng Sa – Trường Sa**, tab **📚 Học** theo Chương trình GDPT 2018 (Thông tư 17/2025/TT-BGDĐT) và modal **📜 Ghi công & Giấy phép**.
+
+---
+
+## Chạy Trên Máy Cá Nhân / Mạng LAN Lớp Học
+
+### 1. Khởi chạy Node.js Web & WebSocket Server
 ```bash
-npm install
+npm install --include=dev
 npm run start:v2
 ```
-Mở trình duyệt tại `http://localhost:3001` (hoặc địa chỉ IP LAN hiển thị trong terminal cho điện thoại / iPad) rồi tạo phòng **Mã 4 ký tự** để mọi người cùng vào.
+Mở trình duyệt tại `http://localhost:3001` (hoặc địa chỉ IP LAN hiển thị trong terminal cho điện thoại / máy tính bảng) để tạo phòng **Mã 4 ký tự** hoặc chơi ngay với Bot AI.
 
-### 2. Deploy Server Đa Người Chơi Miễn Phí (Render.com)
+### 2. Deploy Server Đa Người Chơi (Render.com)
 Repo đã kèm sẵn tệp cấu hình `render.yaml`:
-1. Tạo **New Blueprint** hoặc **Web Service** trên [Render](https://render.com) trỏ tới repo `ArisuTsuberuku/monopoly-viet-3d`.
-2. Sau khi deploy xong có URL `https://<ten-app>.onrender.com`, mở link chơi đa người bằng cách nối thêm tham số `?ws=`:
+1. Tạo **New Blueprint** hoặc **Web Service** trên [Render](https://render.com) trỏ tới repo GitHub của dự án.
+2. Sau khi deploy xong có URL `https://<ten-app>.onrender.com`, mở link chơi đa người bằng cách nối tham số `?ws=`:
    ```text
-   https://arisutsuberuku.github.io/monopoly-viet-3d/?ws=wss://<ten-app>.onrender.com/ws
+   https://<pages-url>/?ws=wss://<ten-app>.onrender.com/ws
    ```
 
 ---
 
-## Kiểm thử & Đóng gói
+## Kiểm Thử, Kiểm Toán & Đóng Gói
+
 ```bash
-npm test                     # Chạy 85 unit & integration tests (Node test runner)
-node scripts/audit_glb.mjs   # Kiểm toán giới hạn poly & vật liệu 12 tệp .glb
-node scripts/simulate_economy.mjs # Mô phỏng 10.000 ván cân bằng kinh tế
-node tools/build_gh_pages.mjs --out dist-pages # Đóng gói bản web tĩnh cho GitHub Pages
+npm test                                    # Chạy toàn bộ unit, integration & KN-AR gate tests
+node scripts/audit_glb.mjs                  # Kiểm toán số đa giác, node (gồm Hoàng Sa/Trường Sa) & vật liệu .glb
+node scripts/audit_licenses.mjs --allow-pending  # Kiểm tra 100% độ phủ hồ sơ giấy phép tài nguyên
+node scripts/simulate_economy.mjs           # Mô phỏng 10.000 ván kiểm định cân bằng Gate-1
+node tools/build_gh_pages.mjs --out dist-pages   # Đóng gói bản web tĩnh (sinh manifest.json từ data/brand.json)
 ```
+
+---
+
+## Minh Bạch Bản Quyền & Khai Báo AI
+
+- Hồ sơ nguồn gốc & giấy phép thư viện, font chữ, tài nguyên: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) và [`data/asset_licenses.json`](data/asset_licenses.json).
+- Bảng khai báo sử dụng công cụ AI cho hồ sơ dự thi *SV_STARTUP-IX*: [`docs/khoi-nghiep/khai-bao-ai.md`](docs/khoi-nghiep/khai-bao-ai.md).

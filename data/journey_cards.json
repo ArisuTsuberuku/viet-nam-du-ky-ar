@@ -1,20 +1,20 @@
 {
   "meta": {
     "version": "4.1.0",
-    "description": "Bộ thẻ v4.1 chuẩn hóa thang 1.500k VNĐ (bội chẵn 10k theo mệnh giá 10/20/50/100/500k): 7 Thẻ Đặc Biệt giữ tay, 20 thẻ Cơ Hội (có 2 thẻ Nâng cấp Bậc 2 từ xa) và 20 thẻ Khí Vận mang đậm câu chuyện văn hóa Việt Nam."
+    "description": "Bộ thẻ v4.1 chuẩn hóa thang 1.500 Xu Đông Sơn (bội chẵn 10 Xu theo mệnh giá 10/20/50/100/500 Xu): 7 Thẻ Đặc Biệt giữ tay, 20 Thẻ Hành Trình (có 2 thẻ Nâng cấp Bậc 2 từ xa) và 20 Thẻ Lễ Hội mang đậm câu chuyện lịch sử – địa lí Việt Nam."
   },
   "journeyItems": [
     {
       "id": "get_out_of_jail_free",
-      "name": "Lệnh Đặc Xá — Ra Tù Miễn Phí",
+      "name": "Vé Ưu Tiên Qua Phà",
       "category": "jail",
-      "desc": "Giữ trên tay hoặc giao dịch P2P. Dùng để rời Nhà Tù Côn Đảo miễn phí bất kỳ lúc nào trước khi quay lượt."
+      "desc": "Giữ trên tay hoặc giao dịch P2P. Dùng để rời Bến Phà Chờ Gió ngay lập tức bất kỳ lúc nào trước khi quay lượt."
     },
     {
       "id": "choose_destination",
       "name": "Hộ Chiếu Di Sản — Chọn Đích Đến",
       "category": "mobility",
-      "desc": "Chọn chính xác một ô bất kỳ trên bàn cờ để đi tới đó theo chiều kim đồng hồ (nếu đi qua Khởi Hành vẫn nhận +200k VNĐ & quyền nâng Bậc 1)."
+      "desc": "Chọn chính xác một ô bất kỳ trên bàn cờ để đi tới đó theo chiều kim đồng hồ (nếu đi qua Khởi Hành vẫn nhận +200 Xu & quyền nâng Bậc 1)."
     },
     {
       "id": "remote_upgrade_stage2",
@@ -30,9 +30,9 @@
     },
     {
       "id": "free_flight_voucher",
-      "name": "Vé Máy Bay Khứ Hồi 0 Đồng",
+      "name": "Vé Máy Bay Khứ Hồi Miễn Phí",
       "category": "mobility",
-      "desc": "Dùng trước khi quay để bay thẳng 0đ tới 1 trong 4 Sân bay Quốc tế, hoặc giữ lại miễn phí vé 50k khi đáp vào Sân bay."
+      "desc": "Dùng trước khi quay để bay thẳng 0 Xu tới 1 trong 4 Sân bay Quốc tế, hoặc giữ lại miễn phí vé 50 Xu khi đáp vào Sân bay."
     },
     {
       "id": "build_discount_50",
@@ -44,21 +44,21 @@
       "id": "tax_amnesty_shield",
       "name": "Chứng Nhận Bảo Tồn Di Sản",
       "category": "defense",
-      "desc": "Miễn 100% tiền Thuế Thu Nhập hoặc Thuế Di Sản trong lượt kích hoạt; nếu đang là mùa Mưa Bão còn được +50k VNĐ trợ cấp."
+      "desc": "Miễn 100% tiền Thuế Thu Nhập hoặc Thuế Di Sản trong lượt kích hoạt; nếu đang là mùa Mưa Bão còn được +50 Xu trợ cấp."
     }
   ],
   "chance": [
     {
       "id": "ch_01",
-      "title": "Lệnh Đặc Xá Côn Đảo",
-      "desc": "Được biểu dương công tác bảo tồn lịch sử — giữ thẻ Lệnh Đặc Xá để ra Nhà Tù Côn Đảo miễn phí hoặc trao đổi.",
+      "title": "Vé Ưu Tiên Qua Phà Hậu Giang",
+      "desc": "Được ban điều phối bến thủy tặng ưu tiên — giữ thẻ Vé Ưu Tiên Qua Phà để rời Bến Phà Chờ Gió miễn phí hoặc trao đổi.",
       "action": "grant_held_card",
       "heldCardId": "get_out_of_jail_free"
     },
     {
       "id": "ch_02",
       "title": "Hộ Chiếu Di Sản — Chọn Đích Đến",
-      "desc": "Nhận thẻ Chọn Đích Đến để chủ động di chuyển tới đúng tỉnh thành chiến lược (qua Khởi Hành vẫn nhận +200k).",
+      "desc": "Nhận thẻ Chọn Đích Đến để chủ động di chuyển tới đúng tỉnh thành chiến lược (qua Khởi Hành vẫn nhận +200 Xu).",
       "action": "grant_held_card",
       "heldCardId": "choose_destination"
     },
@@ -72,14 +72,14 @@
     {
       "id": "ch_04",
       "title": "Giấy Phép Kiến Thiết Bậc 2 — Đợt 2",
-      "desc": "Chương trình kích cầu du lịch địa phương trao thẻ Nâng Cấp Từ Xa Bậc 2 — trả tiền nâng 1 tỉnh từ Bậc 1 lên Bậc 2.",
+      "desc": "Chương trình kích cầu du lịch địa phương trao thẻ Nâng Cấp Từ Xa Bậc 2 — trả chi phí nâng 1 tỉnh từ Bậc 1 lên Bậc 2.",
       "action": "grant_held_card",
       "heldCardId": "remote_upgrade_stage2"
     },
     {
       "id": "ch_05",
-      "title": "Vé Máy Bay 0 Đồng Du Lịch Quốc Nội",
-      "desc": "Hãng hàng không quốc gia tặng Vé Bay 0 Đồng — bay ngay tới 1 trong 4 Sân bay hoặc miễn vé 50k lần tới.",
+      "title": "Vé Máy Bay Miễn Phí Du Lịch Quốc Nội",
+      "desc": "Hãng hàng không trao tặng Vé Bay Miễn Phí — bay ngay tới 1 trong 4 Sân bay hoặc miễn vé 50 Xu lần tới.",
       "action": "grant_held_card",
       "heldCardId": "free_flight_voucher"
     },
@@ -99,49 +99,49 @@
     },
     {
       "id": "ch_08",
-      "title": "Vinh Quy Về Khởi Hành — Hello Việt Nam",
-      "desc": "Đoàn lữ hành về tới quảng trường trung tâm, nhận trọn lương vòng +200k VNĐ và mở quyền nâng Bậc 1.",
+      "title": "Vinh Quy Về Khởi Hành — Cột Mốc Km 0",
+      "desc": "Đoàn lữ hành về tới quảng trường trung tâm, nhận trọn lương vòng +200 Xu và mở quyền nâng Bậc 1.",
       "action": "jump_to_go_with_card",
       "targetNodeId": "go_khoi_hanh"
     },
     {
       "id": "ch_09",
       "title": "Về Thăm Thành Cổ Quảng Trị",
-      "desc": "Đi thẳng tới Quảng Trị dâng hương tri ân (nếu đi qua Khởi Hành vẫn nhận +200k VNĐ).",
+      "desc": "Đi thẳng tới Quảng Trị dâng hương tri ân (nếu đi qua Khởi Hành vẫn nhận +200 Xu).",
       "action": "jump_to_node",
       "targetNodeId": "quang_tri"
     },
     {
       "id": "ch_10",
       "title": "Trẩy Hội Mùa Xuân Thủ Đô Hà Nội",
-      "desc": "Di chuyển thẳng tới Hà Nội dạo Hồ Gươm & Văn Miếu (qua Khởi Hành nhận +200k VNĐ).",
+      "desc": "Di chuyển thẳng tới Hà Nội dạo Hồ Gươm & Văn Miếu (qua Khởi Hành nhận +200 Xu).",
       "action": "jump_to_node",
       "targetNodeId": "ha_noi"
     },
     {
       "id": "ch_11",
       "title": "Chuyến Bay Gấp Tới Sân Bay Tân Sơn Nhất",
-      "desc": "Lên đường tới TP. Hồ Chí Minh mở rộng giao thương (qua Khởi Hành nhận +200k VNĐ).",
+      "desc": "Lên đường tới TP. Hồ Chí Minh mở rộng giao thương (qua Khởi Hành nhận +200 Xu).",
       "action": "jump_to_node",
       "targetNodeId": "sb_tan_son_nhat"
     },
     {
       "id": "ch_12",
-      "title": "Lệnh Áp Giải Vào Nhà Tù Côn Đảo",
-      "desc": "Vi phạm quy định hành lang bảo tồn! Vào thẳng Nhà Tù Côn Đảo (không qua Khởi Hành, không nhận +200k).",
+      "title": "Giông Gió Ngăn Sông — Lỡ Chuyến Phà",
+      "desc": "Thủy triều lên đột ngột buộc tạm dừng hành trình! Di chuyển thẳng tới Bến Phà Chờ Gió (không qua Khởi Hành, không nhận +200 Xu).",
       "action": "go_to_jail"
     },
     {
       "id": "ch_13",
       "title": "Mùa Vải Thiều Lục Ngạn & Nhãn Lồng Hưng Yên",
-      "desc": "Xuất khẩu trái cây đặc sản Bắc Bộ thắng lớn đầu vụ. Nhận ngay +100k VNĐ.",
+      "desc": "Xuất khẩu trái cây đặc sản Bắc Bộ thắng lớn đầu vụ. Nhận ngay +100 Xu.",
       "action": "money",
       "amount": 100
     },
     {
       "id": "ch_14",
       "title": "Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng",
-      "desc": "Đoàn khách du lịch kín phòng dịp pháo hoa sông Hàn. Thu lợi nhuận ròng +150k VNĐ.",
+      "desc": "Đoàn khách du lịch kín phòng dịp pháo hoa sông Hàn. Thu lợi nhuận ròng +150 Xu.",
       "action": "money",
       "amount": 150
     },
@@ -155,7 +155,7 @@
     {
       "id": "ch_16",
       "title": "Trùng Tu Ngói Âm Dương & Đình Làng",
-      "desc": "Bảo trì công trình trước mùa lễ hội: nộp 20k cho mỗi Địa danh bậc 1–2 và 80k cho mỗi Kỳ quan bậc 3 vào Quỹ Trạm Nghỉ.",
+      "desc": "Bảo trì công trình trước mùa lễ hội: nộp 20 Xu cho mỗi Địa danh bậc 1–2 và 80 Xu cho mỗi Kỳ quan bậc 3 vào Quỹ Trạm Nghỉ.",
       "action": "repair_per_landmark",
       "landmarkCost": 20,
       "wonderCost": 80
@@ -163,14 +163,14 @@
     {
       "id": "ch_17",
       "title": "Phạt Vượt Tốc Độ Trên Cao Tốc Bắc – Nam",
-      "desc": "Camera hành trình ghi lỗi đi quá tốc độ! Nộp phạt 30k VNĐ vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
+      "desc": "Camera hành trình ghi lỗi đi quá tốc độ! Nộp phạt 30 Xu vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
       "action": "pay_to_pot",
       "amount": 30
     },
     {
       "id": "ch_18",
       "title": "Mùa Nắng Vàng Vịnh Hạ Long & Lý Sơn",
-      "desc": "Thời tiết chuyển NẮNG ĐẸP hút khách du lịch biển đảo. Nhận +50k VNĐ cổ tức du lịch.",
+      "desc": "Thời tiết chuyển NẮNG ĐẸP hút khách du lịch biển đảo. Nhận +50 Xu cổ tức du lịch.",
       "action": "weather_bonus",
       "weather": "sunny",
       "amount": 50
@@ -178,7 +178,7 @@
     {
       "id": "ch_19",
       "title": "Đón Gió Mùa & Áp Thấp Nhiệt Đới",
-      "desc": "Thời tiết chuyển MƯA BÃO; nhận gói hỗ trợ gia cố công trình ven biển +40k VNĐ.",
+      "desc": "Thời tiết chuyển MƯA BÃO; nhận gói hỗ trợ gia cố công trình ven biển +40 Xu.",
       "action": "weather_bonus",
       "weather": "storm",
       "amount": 40
@@ -186,7 +186,7 @@
     {
       "id": "ch_20",
       "title": "Đãi Tiệc Phở & Bún Chả Chiêu Đãi Đối Tác",
-      "desc": "Bạn trúng cử Chủ tịch Hiệp hội Lữ hành — mời mỗi đối thủ còn trụ bàn một phần đặc sản trị giá 30k VNĐ.",
+      "desc": "Bạn trúng cử Chủ tịch Hiệp hội Lữ hành — mời mỗi đối thủ còn trụ bàn một phần đặc sản trị giá 30 Xu.",
       "action": "pay_each_player",
       "amount": 30
     }
@@ -194,8 +194,8 @@
   "chest": [
     {
       "id": "kv_01",
-      "title": "Lệnh Đặc Xá — Ra Tù Miễn Phí",
-      "desc": "Nhận thẻ Lệnh Đặc Xá giữ trên tay để rời Nhà Tù Côn Đảo miễn phí hoặc đem thương lượng giao dịch.",
+      "title": "Vé Ưu Tiên Qua Phà — Rời Bến Ngay",
+      "desc": "Nhận thẻ Vé Ưu Tiên Qua Phà giữ trên tay để rời Bến Phà Chờ Gió miễn phí hoặc đem thương lượng giao dịch.",
       "action": "grant_held_card",
       "heldCardId": "get_out_of_jail_free"
     },
@@ -209,7 +209,7 @@
     {
       "id": "kv_03",
       "title": "Chứng Nhận Bảo Tồn Di Sản (Miễn Thuế)",
-      "desc": "Nhận thẻ Miễn 100% Thuế trong 1 lượt (kèm +50k VNĐ nếu kích hoạt vào mùa Mưa Bão).",
+      "desc": "Nhận thẻ Miễn 100% Thuế trong 1 lượt (kèm +50 Xu nếu kích hoạt vào mùa Mưa Bão).",
       "action": "grant_held_card",
       "heldCardId": "tax_amnesty_shield"
     },
@@ -223,104 +223,104 @@
     {
       "id": "kv_05",
       "title": "Phiếu Trợ Giá Kiến Thiết Địa Phương",
-      "desc": "Nhận thẻ Trợ Giá -50% giúp tiết kiệm nửa tiền khi nâng cấp Địa danh kế tiếp.",
+      "desc": "Nhận thẻ Trợ Giá -50% giúp tiết kiệm nửa chi phí khi nâng cấp Địa danh kế tiếp.",
       "action": "grant_held_card",
       "heldCardId": "build_discount_50"
     },
     {
       "id": "kv_06",
       "title": "Về Lại Quảng Trường Khởi Hành",
-      "desc": "Tiến thẳng về Khởi Hành — Hello Việt Nam, nhận +200k VNĐ và 1 lượt nâng Bậc 1.",
+      "desc": "Tiến thẳng về Khởi Hành — Cột Mốc Km 0, nhận +200 Xu và 1 lượt nâng Bậc 1.",
       "action": "jump_to_go_with_card",
       "targetNodeId": "go_khoi_hanh"
     },
     {
       "id": "kv_07",
-      "title": "Áp Giải Vào Nhà Tù Côn Đảo",
-      "desc": "Đi thẳng tới ô giam Nhà Tù Côn Đảo (không qua Khởi Hành, không nhận +200k).",
+      "title": "Sương Mù Dày Đặc — Chờ Phà Đêm",
+      "desc": "Di chuyển thẳng tới khu neo đậu Bến Phà Chờ Gió (không qua Khởi Hành, không nhận +200 Xu).",
       "action": "go_to_jail"
     },
     {
       "id": "kv_08",
       "title": "Họp Chợ Nổi Cái Răng & Sản Vật OCOP",
-      "desc": "Phiên chợ nổi tấp nập ghe xuồng, bán đặc sản đồng bằng đạt thưởng +120k VNĐ.",
+      "desc": "Phiên chợ nổi tấp nập ghe xuồng, bán đặc sản đồng bằng đạt thưởng +120 Xu.",
       "action": "money",
       "amount": 120
     },
     {
       "id": "kv_09",
       "title": "Mùa Vàng Cà Phê Tây Nguyên Buôn Ma Thuột",
-      "desc": "Cà phê robusta được giá xuất khẩu. Thu cổ tức +80k VNĐ.",
+      "desc": "Cà phê robusta được giá xuất khẩu. Thu cổ tức +80 Xu.",
       "action": "money",
       "amount": 80
     },
     {
       "id": "kv_10",
       "title": "Đấu Giá Gốm Bát Tràng & Lụa Vạn Phúc",
-      "desc": "Bộ tác phẩm thủ công mỹ nghệ truyền thống được sưu tầm với giá +100k VNĐ.",
+      "desc": "Bộ tác phẩm thủ công mỹ nghệ truyền thống được sưu tầm với giá +100 Xu.",
       "action": "money",
       "amount": 100
     },
     {
       "id": "kv_11",
       "title": "Hoàn Thuế Bảo Tồn Phố Cổ & Làng Nghề",
-      "desc": "Ngân hàng văn hóa hoàn lại +40k VNĐ chi phí chỉnh trang mặt bằng.",
+      "desc": "Kho bạc văn hóa hoàn lại +40 Xu chi phí chỉnh trang mặt bằng.",
       "action": "money",
       "amount": 40
     },
     {
       "id": "kv_12",
       "title": "Khai Quật Hũ Tiền Cổ Triều Lý – Trần",
-      "desc": "Hiến tặng hiện vật cho bảo tàng quốc gia và nhận tiền thưởng +150k VNĐ.",
+      "desc": "Hiến tặng hiện vật cho bảo tàng quốc gia và nhận tiền thưởng +150 Xu.",
       "action": "money",
       "amount": 150
     },
     {
       "id": "kv_13",
       "title": "Mừng Tuổi Đầu Xuân & Hội Đua Ghe Ngo",
-      "desc": "Mỗi đối thủ còn trụ bàn lì xì & góp vui cùng bạn +30k VNĐ.",
+      "desc": "Mỗi đối thủ còn trụ bàn lì xì & góp vui cùng bạn +30 Xu.",
       "action": "collect_from_each",
       "amount": 30
     },
     {
       "id": "kv_14",
       "title": "Ủng Hộ Quỹ Học Bổng Trẻ Em Vùng Cao",
-      "desc": "Quyên góp 50k VNĐ xây điểm trường mới (cộng trực tiếp vào Quỹ Trạm Nghỉ).",
+      "desc": "Quyên góp 50 Xu xây điểm trường mới (cộng trực tiếp vào Quỹ Trạm Nghỉ).",
       "action": "pay_to_pot",
       "amount": 50
     },
     {
       "id": "kv_15",
       "title": "Khám Sức Khỏe Đoàn Hướng Dẫn Viên",
-      "desc": "Thanh toán 40k VNĐ chi phí bảo hiểm du lịch đóng vào Quỹ Trạm Nghỉ.",
+      "desc": "Thanh toán 40 Xu chi phí bảo hiểm du lịch đóng vào Quỹ Trạm Nghỉ.",
       "action": "pay_to_pot",
       "amount": 40
     },
     {
       "id": "kv_16",
       "title": "Đóng Góp Bảo Dưỡng Cầu Phà Sông Cửu Long",
-      "desc": "Đóng 20k cho mỗi tỉnh bạn sở hữu vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
+      "desc": "Đóng 20 Xu cho mỗi tỉnh bạn sở hữu vào Quỹ Trạm Dừng Nghỉ Cao Tốc.",
       "action": "pay_per_province_to_pot",
       "amount": 20
     },
     {
       "id": "kv_17",
       "title": "Phí Tu Bổ Nhã Nhạc Cung Đình & Quan Họ",
-      "desc": "Góp 60k VNĐ bảo tồn nghệ thuật phi vật thể vào Quỹ Trạm Nghỉ.",
+      "desc": "Góp 60 Xu bảo tồn nghệ thuật phi vật thể vào Quỹ Trạm Nghỉ.",
       "action": "pay_to_pot",
       "amount": 60
     },
     {
       "id": "kv_18",
       "title": "Giải Thưởng Điểm Đến Văn Hóa Bậc 2+",
-      "desc": "Mỗi tỉnh đã mở từ Địa danh Bậc 2 trở lên mang về +40k VNĐ tài trợ quảng bá.",
+      "desc": "Mỗi tỉnh đã mở từ Địa danh Bậc 2 trở lên mang về +40 Xu tài trợ quảng bá.",
       "action": "bonus_per_upgraded_province",
       "amount": 40
     },
     {
       "id": "kv_19",
       "title": "Chia Lộc Quỹ Trạm Dừng Nghỉ Cao Tốc",
-      "desc": "Nhận trước 40% giá trị Quỹ Trạm Dừng Nghỉ hiện có (tối thiểu +60k VNĐ, làm tròn 10k).",
+      "desc": "Nhận trước 40% giá trị Quỹ Trạm Dừng Nghỉ hiện có (tối thiểu +60 Xu, làm tròn 10 Xu).",
       "action": "claim_festival_pot_share",
       "ratio": 0.4,
       "minAmount": 60
@@ -328,7 +328,7 @@
     {
       "id": "kv_20",
       "title": "Xuôi Sông Hàn Ghé Phố Cổ Hội An — Đà Nẵng",
-      "desc": "Di chuyển thẳng tới Đà Nẵng ngắm Chùa Cầu (nếu qua Khởi Hành nhận +200k VNĐ).",
+      "desc": "Di chuyển thẳng tới Đà Nẵng ngắm Chùa Cầu (nếu qua Khởi Hành nhận +200 Xu).",
       "action": "jump_to_node",
       "targetNodeId": "da_nang"
     }

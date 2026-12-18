@@ -117,7 +117,7 @@
   <g id="nodes-layer">
     <g class="node" data-id="go_khoi_hanh">
     <circle cx="-0.51" cy="-32.42" r="1.10" fill="#D97706" stroke="#FDE047" stroke-width="0.22" />
-    <text x="-0.51" y="-33.90" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Khởi Hành — Hello Việt Nam</text>
+    <text x="-0.51" y="-33.90" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Khởi Hành — Cột Mốc Km 0</text>
   </g>
     <g class="node" data-id="phu_tho">
     <circle cx="-1.64" cy="-29.32" r="1.50" fill="#10B981" stroke="#FFFDF7" stroke-width="0.22" />
@@ -145,7 +145,7 @@
   </g>
     <g class="node" data-id="co_hoi_bac">
     <circle cx="-10.42" cy="-41.33" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="-10.42" y="-42.71" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Cơ Hội Vùng Cao</text>
+    <text x="-10.42" y="-42.71" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Hành Trình Vùng Cao</text>
   </g>
     <g class="node" data-id="lao_cai">
     <circle cx="-6.20" cy="-38.46" r="1.50" fill="#059669" stroke="#FFFDF7" stroke-width="0.22" />
@@ -181,7 +181,7 @@
   </g>
     <g class="node" data-id="khi_van_bac">
     <circle cx="6.33" cy="-41.62" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="6.33" y="-43.00" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Khí Vận Đông Bắc</text>
+    <text x="6.33" y="-43.00" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Lễ Hội Đông Bắc</text>
   </g>
     <g class="node" data-id="lang_son">
     <circle cx="7.76" cy="-39.15" r="1.50" fill="#0EA5E9" stroke="#FFFDF7" stroke-width="0.22" />
@@ -217,7 +217,7 @@
   </g>
     <g class="node" data-id="co_hoi_trung">
     <circle cx="11.84" cy="-0.20" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="11.84" y="-1.58" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Cơ Hội Di Sản Miền Trung</text>
+    <text x="11.84" y="-1.58" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Hành Trình Di Sản Miền Trung</text>
   </g>
     <g class="node" data-id="sb_da_nang">
     <circle cx="17.13" cy="-0.34" r="1.10" fill="#0891B2" stroke="#FFFDF7" stroke-width="0.22" />
@@ -253,7 +253,7 @@
   </g>
     <g class="node" data-id="khi_van_trung">
     <circle cx="9.77" cy="0.91" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="9.77" y="-0.47" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Khí Vận Trường Sơn</text>
+    <text x="9.77" y="-0.47" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Lễ Hội Trường Sơn</text>
   </g>
     <g class="node" data-id="gia_lai">
     <circle cx="13.99" cy="10.98" r="1.50" fill="#3B82F6" stroke="#FFFDF7" stroke-width="0.22" />
@@ -305,7 +305,7 @@
   </g>
     <g class="node" data-id="co_hoi_nam">
     <circle cx="-0.85" cy="32.80" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="-0.85" y="31.42" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Cơ Hội Miền Tây</text>
+    <text x="-0.85" y="31.42" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Hành Trình Miền Tây</text>
   </g>
     <g class="node" data-id="can_tho">
     <circle cx="-1.16" cy="35.63" r="1.50" fill="#8B5CF6" stroke="#FFFDF7" stroke-width="0.22" />
@@ -329,7 +329,7 @@
   </g>
     <g class="node" data-id="khi_van_nam">
     <circle cx="-5.85" cy="34.79" r="1.00" fill="#334155" stroke="#FFFDF7" stroke-width="0.22" />
-    <text x="-5.85" y="33.41" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Khí Vận Phương Nam</text>
+    <text x="-5.85" y="33.41" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">Thẻ Lễ Hội Phương Nam</text>
   </g>
   </g>
 </svg>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Monopoly Việt 3D — Bàn Cờ Tabletop 56 Ô & Sa Bàn 34 Tỉnh</title>
+  <title>VN34 AR Board</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app/style.css?v=54" />
+  <link rel="stylesheet" href="./app/style.css?v=56" />
   <script type="importmap">
   {
     "imports": {
@@ -32,7 +32,7 @@
     <div class="hud-pill-group hud-left-cluster">
       <div class="pill">🎲 <span id="hud-room-code" class="room-badge">----</span></div>
       <div class="pill" id="hud-round">Vòng 1/24</div>
-      <div class="pill" id="hud-pot">🎁 Quỹ: 100k</div>
+      <div class="pill" id="hud-pot">🎁 Quỹ: 100 Xu</div>
     </div>
 
     <div class="hud-pill-group hud-center-cluster">
@@ -45,6 +45,7 @@
         <button type="button" class="seg-btn is-on" data-cam-mode="overview">📷 Chéo</button>
         <button type="button" class="seg-btn" data-cam-mode="cinematic">🎥 Theo dõi</button>
         <button type="button" class="seg-btn" data-cam-mode="topdown">🗺️ Đỉnh</button>
+        <button type="button" class="seg-btn" data-cam-mode="pov">🧭 POV</button>
       </div>
     </div>
 
@@ -68,19 +69,23 @@
       <button id="btn-theme" class="btn btn-ghost settings-item">🌙 Giao diện: Tối</button>
       <button id="btn-time" class="btn btn-ghost settings-item">🌓 Ánh sáng: Tự động</button>
       <button id="btn-quality" class="btn btn-ghost settings-item">⚙️ Đồ hoạ: Vừa</button>
+      <button id="btn-open-credits" class="btn btn-ghost settings-item">📜 Ghi công & Giấy phép</button>
       <button id="btn-lobby-reopen" class="btn btn-ghost settings-item">🚪 Đổi phòng</button>
       <button id="btn-declare-bankrupt" class="btn btn-danger settings-item">🏳️ Tuyên Bố Phá Sản</button>
     </div>
   </div>
 
   <!-- Thanh góc nhìn kiểm thử đa chiều (chỉ bật khi mở ?qa=1) -->
-  <div id="qa-camera-bar" class="hidden" style="position:fixed;top:46px;right:12px;z-index:65;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:min(620px, calc(100vw - 240px));pointer-events:auto;">
+  <div id="qa-camera-bar" class="hidden" style="position:fixed;bottom:118px;left:12px;z-index:35;gap:6px;flex-wrap:wrap;justify-content:flex-start;max-width:min(490px, calc(100vw - 260px));pointer-events:auto;">
     <button class="pill pill-btn" data-qa-cam="overview">📷 Chéo</button>
     <button class="pill pill-btn" data-qa-cam="topdown">🗺️ Top-Down</button>
     <button class="pill pill-btn" data-qa-cam="drum">🎡 Vòng Quay</button>
     <button class="pill pill-btn" data-qa-cam="south">⬇️ Cạnh Nam</button>
-    <button class="pill pill-btn" data-qa-cam="jail">🏛️ Nhà Tù Côn Đảo</button>
+    <button class="pill pill-btn" data-qa-cam="jail">⛵ Bến Phà Chờ Gió</button>
+    <button id="btn-qa-spread" class="pill pill-btn">🧩 Tách tỉnh QA</button>
+    <button id="btn-qa-danang" class="pill pill-btn">📚 Đà Nẵng QA</button>
     <button id="btn-qa-toggle-hud" class="pill pill-btn">👁️ Ẩn HUD</button>
+    <span id="qa-status-pill" class="pill" style="font-size:10.5px;background:rgba(15,23,42,0.88);color:#fde68a;">QA sẵn sàng</span>
   </div>
 
   <!-- Cột trái gọn (<= 218px) + Ngăn kéo chi tiết tài sản mở rộng khi bấm người chơi -->
@@ -110,7 +115,7 @@
       <button id="btn-close-log" class="mini-btn">✕</button>
     </div>
     <div id="event-log" class="event-log">
-      <div class="event-item">Chào mừng bạn đến với Monopoly Việt 3D!</div>
+      <div id="welcome-log-item" class="event-item">Chào mừng bạn đến với hành trình 34 tỉnh thành Việt Nam!</div>
     </div>
   </div>
 
@@ -121,15 +126,41 @@
     <div id="action-bar" class="action-bar"></div>
   </footer>
 
+  <!-- Khung bản đồ chủ quyền thu gọn góc dưới-phải (tự bật khi camera cận cảnh che khuất 2 quần đảo trên sa bàn 3D) -->
+  <aside id="sovereignty-inset" class="sovereignty-inset hidden" aria-label="Bản đồ chủ quyền Biển Đông">
+    <div class="sovereignty-inset-head">
+      <span>🇻🇳 Biển Đông · Chủ quyền</span>
+      <button id="btn-sovereignty-learn" type="button" class="mini-btn" title="Xem kiến thức Hoàng Sa & Trường Sa">📚 Học</button>
+    </div>
+    <div class="sovereignty-inset-map">
+      <svg viewBox="0 0 180 96" width="100%" height="96" aria-hidden="true">
+        <rect x="0" y="0" width="180" height="96" rx="8" fill="#0d3559" />
+        <path d="M 18,6 C 32,8 40,18 36,30 C 31,42 42,50 48,60 C 52,70 40,84 28,90 L 10,90 L 10,6 Z" fill="#4f833e" stroke="#f3e09f" stroke-width="1.2" opacity="0.92" />
+        <g fill="#e8cf72" stroke="#1e293b" stroke-width="0.6">
+          <circle cx="96" cy="28" r="2.2" />
+          <circle cx="103" cy="25" r="1.8" />
+          <circle cx="101" cy="33" r="1.8" />
+          <circle cx="136" cy="60" r="2.2" />
+          <circle cx="144" cy="56" r="1.8" />
+          <circle cx="141" cy="65" r="1.8" />
+          <circle cx="149" cy="63" r="1.6" />
+        </g>
+      </svg>
+      <button type="button" class="sovereignty-inset-chip is-hs" data-inset-arch="hoang_sa">Q.đ. Hoàng Sa (Việt Nam)</button>
+      <button type="button" class="sovereignty-inset-chip is-ts" data-inset-arch="truong_sa">Q.đ. Trường Sa (Việt Nam)</button>
+    </div>
+  </aside>
+
   <!-- Thông báo lỗi / toast -->
   <div id="toast" class="toast hidden"></div>
 
   <!-- Sảnh Tạo / Nhập Mã Phòng 4 Ký Tự -->
   <div id="lobby-modal" class="modal-backdrop">
     <div class="modal-card">
-      <h1 class="modal-title">🎡 Monopoly Việt 3D — Bàn Cờ 56 Ô Tabletop</h1>
-      <p class="modal-subtitle">
-        Bàn gỗ 56 ô chuẩn Tabletop (3 dải chống chồng chéo), quay Vòng Quay Di Sản 14 ô điều khiển bi thép và mở khóa từng mảnh tỉnh Việt Nam nhô lơ lửng trên Biển Đông (Đơn vị: k VNĐ, vốn khởi đầu 1.500k = 1,5 Triệu).
+      <h1 id="lobby-brand-title" class="modal-title" data-brand-title>🎡 Sa Bàn 34 Tỉnh Thành — Bàn Cờ 56 Ô</h1>
+      <div id="lobby-brand-tagline" data-brand-tagline style="font-size:12.5px;font-weight:700;color:var(--gold);margin-top:-2px"></div>
+      <p id="lobby-brand-subtitle" class="modal-subtitle">
+        Bàn gỗ 56 ô chuẩn Tabletop (3 dải chống chồng chéo), quay Vòng Quay Di Sản 14 ô điều khiển bi thép và mở khóa từng mảnh tỉnh Việt Nam nhô lơ lửng trên Biển Đông (Đơn vị: Xu Đông Sơn, vốn khởi đầu 1.500 Xu).
       </p>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -159,7 +190,8 @@
           </div>
         </div>
 
-        <div style="text-align:center;margin-top:2px">
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px">
+          <button id="btn-open-credits-lobby" type="button" class="mini-btn" style="font-size:12px">📜 Ghi công & Giấy phép</button>
           <a href="./proto/s-map.html" target="_blank" style="color:var(--muted);font-size:12px;text-decoration:underline">🗺️ Xem bản đồ nháp 2D (tham chiếu)</a>
         </div>
       </div>
@@ -206,7 +238,7 @@
   <!-- Modal 1: Xào 1 Xấp Bài & Rút Lá Trên Cùng -->
   <div id="card-pick-modal" class="modal-backdrop hidden">
     <div id="card-pick-shell" class="modal-card card-pick-panel is-chance">
-      <div id="card-pick-badge" class="event-card-badge">? CƠ HỘI</div>
+      <div id="card-pick-badge" class="event-card-badge">🎒 THẺ HÀNH TRÌNH</div>
       <h3 id="card-pick-title" class="modal-title" style="font-size:20px;text-align:center">Đang xào xấp bài...</h3>
       <p id="card-pick-subtitle" class="modal-subtitle" style="text-align:center">
         Chờ xào bài xong rồi chạm lá trên cùng để rút ngẫu nhiên.
@@ -216,8 +248,8 @@
           <div class="shuffle-ghost g1"></div>
           <div class="shuffle-ghost g2"></div>
           <button id="card-pick-deck-btn" type="button" class="deck-top-card is-chance">
-            <span class="pick-card-label" id="deck-top-tag">CƠ HỘI</span>
-            <span class="pick-card-emblem" id="deck-top-emblem">?</span>
+            <span class="pick-card-label" id="deck-top-tag">HÀNH TRÌNH</span>
+            <span class="pick-card-emblem" id="deck-top-emblem">🎒</span>
             <span class="pick-card-hint" id="deck-top-hint">Đang xào...</span>
           </button>
         </div>
@@ -225,10 +257,10 @@
     </div>
   </div>
 
-  <!-- Modal Lật Thẻ Cơ Hội / Khí Vận 3D -->
+  <!-- Modal Lật Thẻ Hành Trình / Thẻ Lễ Hội 3D -->
   <div id="event-card-modal" class="modal-backdrop hidden">
     <div id="event-card-shell" class="event-card-3d is-chance">
-      <div id="event-card-badge" class="event-card-badge">? CƠ HỘI</div>
+      <div id="event-card-badge" class="event-card-badge">🎒 THẺ HÀNH TRÌNH</div>
       <div id="event-card-icon" class="event-card-icon">🎴</div>
       <h3 id="event-card-title" class="event-card-title">Thẻ Sự Kiện</h3>
       <p id="event-card-desc" class="event-card-desc"></p>
@@ -237,7 +269,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: Chi Tiết Đất & Phiếu Thanh Toán (PAYMENT_DUE / LAND_RESOLVE / Playmat Inspect) -->
+  <!-- Modal 2: Chi Tiết Đất, Học Tập Lịch Sử – Địa Lí & Phiếu Thanh Toán -->
   <div id="landing-deed-modal" class="modal-backdrop hidden">
     <div id="landing-deed-shell" class="modal-card deed-modal-card">
       <div class="deed-modal-hero">
@@ -251,8 +283,15 @@
           <span id="deed-modal-status" class="badge-chip" style="border-color:var(--gold)">Chưa có chủ</span>
         </div>
       </div>
-      <div id="deed-modal-payment-box" class="deed-payment-box hidden"></div>
-      <div id="deed-modal-table" class="stage-list"></div>
+      <div id="deed-tab-bar" class="deed-tabs">
+        <button id="deed-tab-postcard" type="button" class="deed-tab-btn is-on">💌 Bưu thiếp</button>
+        <button id="deed-tab-learn" type="button" class="deed-tab-btn">📚 Học</button>
+      </div>
+      <div id="deed-postcard-panel">
+        <div id="deed-modal-payment-box" class="deed-payment-box hidden"></div>
+        <div id="deed-modal-table" class="stage-list"></div>
+      </div>
+      <div id="deed-learn-panel" class="learn-panel hidden"></div>
       <div id="deed-modal-actions" class="deed-modal-actions"></div>
     </div>
   </div>
@@ -274,7 +313,7 @@
       <div class="auction-bid-board">
         <div>
           <div style="font-size:11px;color:var(--muted)">GIÁ CAO NHẤT HIỆN TẠI</div>
-          <div id="auction-current-bid" style="font-size:24px;font-weight:800;color:var(--money-text)">0k</div>
+          <div id="auction-current-bid" style="font-size:24px;font-weight:800;color:var(--money-text)">0 Xu</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:11px;color:var(--muted)">NGƯỜI GIỮ GIÁ</div>
@@ -313,6 +352,18 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=54"></script>
+  <!-- Modal Ghi Công & Giấy Phép Tài Nguyên (RV-023) -->
+  <div id="credits-modal" class="modal-backdrop hidden">
+    <div class="modal-card credits-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h3 class="modal-title" style="font-size:19px">📜 Ghi công & Giấy phép Tài nguyên</h3>
+        <button id="btn-close-credits" class="mini-btn" style="font-size:13px;padding:4px 10px">✕ Đóng</button>
+      </div>
+      <div id="credits-summary" class="modal-subtitle"></div>
+      <div id="credits-body" class="credits-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app/main.js?v=56"></script>
 </body>
 </html>

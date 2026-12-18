@@ -1,7 +1,7 @@
 import { GAME_PHASES, GraphGameEngineCore } from './GraphGameEngineCore.mjs';
 
 const LOCAL_SESSION_KEY = 'monopoly_viet_3d_local_session_v1';
-const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Tỷ Phú'];
+const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Du Hành'];
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 function makeLocalRoomCode() {

@@ -379,7 +379,7 @@ def build_tabletop_board_56(graph_data, map_data, preset):
     # =========================================================================
     # 6. JAIL_CON_DAO_CELL — Ô SONG SẮT 3D GÓC TRONG TÁCH HẲN LÀN THĂM DI TÍCH
     # =========================================================================
-    jail_node = next((n for n in graph_data["nodes"] if n["id"] == "nha_tu_con_dao"), None)
+    jail_node = next((n for n in graph_data["nodes"] if n["id"] in ("ben_pha_cho_gio", "nha_tu_con_dao") or n.get("type") == "jail"), None)
     if jail_node and "jailCellPos" in jail_node:
         jcx, jcy = to_blender_xy(jail_node["jailCellPos"]["x"], jail_node["jailCellPos"]["z"])
         jail_parent = create_empty("JAIL_CON_DAO_CELL", (0.0, 0.0, 0.0), parent=root)

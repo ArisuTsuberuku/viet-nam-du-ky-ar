@@ -25352,7 +25352,7 @@
     },
     {
       "id": "co_hoi_bac",
-      "name": "Cơ Hội Vùng Cao",
+      "name": "Thẻ Hành Trình Vùng Cao",
       "type": "chance",
       "cluster": null,
       "color": null,
@@ -25491,7 +25491,7 @@
     },
     {
       "id": "khi_van_bac",
-      "name": "Khí Vận Đông Bắc",
+      "name": "Thẻ Lễ Hội Đông Bắc",
       "type": "chest",
       "cluster": null,
       "color": null,
@@ -25627,7 +25627,7 @@
     },
     {
       "id": "co_hoi_trung",
-      "name": "Cơ Hội Di Sản Miền Trung",
+      "name": "Thẻ Hành Trình Di Sản Miền Trung",
       "type": "chance",
       "cluster": null,
       "color": null,
@@ -25768,7 +25768,7 @@
     },
     {
       "id": "khi_van_trung",
-      "name": "Khí Vận Trường Sơn",
+      "name": "Thẻ Lễ Hội Trường Sơn",
       "type": "chest",
       "cluster": null,
       "color": null,
@@ -25966,7 +25966,7 @@
     },
     {
       "id": "co_hoi_nam",
-      "name": "Cơ Hội Miền Tây",
+      "name": "Thẻ Hành Trình Miền Tây",
       "type": "chance",
       "cluster": null,
       "color": null,
@@ -26056,7 +26056,7 @@
     },
     {
       "id": "khi_van_nam",
-      "name": "Khí Vận Phương Nam",
+      "name": "Thẻ Lễ Hội Phương Nam",
       "type": "chest",
       "cluster": null,
       "color": null,

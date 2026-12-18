@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadBrand, buildWebManifest, injectBrandHtml } from './generate_brand_manifest.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,9 +16,12 @@ const RUNTIME_MODELS = [
 ];
 
 const RUNTIME_DATA_FILES = [
+  'brand.json',
   'board_graph.json',
   'journey_cards.json',
-  'landmarks_lore.json'
+  'landmarks_lore.json',
+  'asset_licenses.json',
+  'learning_objectives.json'
 ];
 
 const RUNTIME_ENGINE_FILES = [
@@ -95,9 +99,15 @@ function main() {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  // 1. HTML, manifest & .nojekyll
-  copyFileEnsureDir(path.join(REPO_ROOT, 'public/index.html'), path.join(outDir, 'index.html'));
-  copyFileEnsureDir(path.join(REPO_ROOT, 'public/manifest.json'), path.join(outDir, 'manifest.json'));
+  // 1. HTML, manifest (sinh động từ data/brand.json) & .nojekyll
+  const brand = loadBrand();
+  const rawIndexHtml = fs.readFileSync(path.join(REPO_ROOT, 'public/index.html'), 'utf8');
+  fs.writeFileSync(path.join(outDir, 'index.html'), injectBrandHtml(rawIndexHtml, brand), 'utf8');
+  fs.writeFileSync(
+    path.join(outDir, 'manifest.json'),
+    JSON.stringify(buildWebManifest(brand), null, 2) + '\n',
+    'utf8'
+  );
   fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf8');
 
   // 2. App JS/CSS, Assets, Vendor Three.js & Proto 2D

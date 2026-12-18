@@ -1,9 +1,6 @@
 """
-Nén và ánh xạ trọn bộ thẻ & tiền Canva DAHd9EkS1Ck (56 trang) đã xuất PNG
-vào tài nguyên WebP cho Monopoly Việt 3D:
+Nén và ánh xạ trọn bộ thẻ Canva DAHd9EkS1Ck đã xuất PNG vào tài nguyên WebP:
   - public/assets/cards/<nodeId>.webp         (max width 960px, quality=84) cho 42 ô sở hữu + airport_cover.webp
-  - public/assets/money/money_<denom>.webp    (max width 768px, quality=86) cho 10k, 20k, 50k, 100k, 500k
-  - public/assets/money_temp/money_<denom>.webp (đồng bộ ghi đè bản tương thích)
   - public/assets/card_manifest.json          (cập nhật đầy đủ cardUrl, giữ nguyên tileUrl danh thắng)
 
 Chạy:
@@ -17,8 +14,6 @@ from PIL import Image, ImageOps
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_ASSETS_DIR = REPO_ROOT / "public" / "assets"
 OUT_CARDS_DIR = OUT_ASSETS_DIR / "cards"
-OUT_MONEY_DIR = OUT_ASSETS_DIR / "money"
-OUT_MONEY_TEMP_DIR = OUT_ASSETS_DIR / "money_temp"
 OUT_MANIFEST = OUT_ASSETS_DIR / "card_manifest.json"
 
 DEFAULT_SRC_DIR = (
@@ -129,8 +124,6 @@ def main():
         raise FileNotFoundError(f"Thư mục nguồn không tồn tại: {src_dir}")
 
     OUT_CARDS_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_MONEY_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_MONEY_TEMP_DIR.mkdir(parents=True, exist_ok=True)
 
     manifest = {}
     if OUT_MANIFEST.is_file():
@@ -148,22 +141,13 @@ def main():
                 entry["tileUrl"] = f"/assets/tiles/{node_id}.webp"
             manifest[node_id] = entry
 
-    money_bytes = 0
-    for page_num, name in MONEY_PAGE_MAP.items():
-        png_path = find_page_png(src_dir, page_num)
-        out_main = OUT_MONEY_DIR / f"{name}.webp"
-        out_compat = OUT_MONEY_TEMP_DIR / f"{name}.webp"
-        money_bytes += save_webp(png_path, out_main, max_w=768, quality=86)
-        save_webp(png_path, out_compat, max_w=768, quality=86)
-
     OUT_MANIFEST.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
     print(
-        f"[import_canva_cards_webp] Đã xuất {len(CARD_PAGE_MAP)} thẻ ({card_bytes/1024:.1f} KB) "
-        f"& {len(MONEY_PAGE_MAP)} tờ tiền ({money_bytes/1024:.1f} KB) từ {src_dir}"
+        f"[import_canva_cards_webp] Đã xuất {len(CARD_PAGE_MAP)} thẻ ({card_bytes/1024:.1f} KB) từ {src_dir}"
     )
 
 

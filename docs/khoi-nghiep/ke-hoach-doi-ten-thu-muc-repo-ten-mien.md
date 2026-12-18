@@ -1,6 +1,7 @@
 # Kế Hoạch Đổi Tên Thư Mục, Repo GitHub, Tên Miền Sang "Việt Nam Du Ký AR" — Không Làm Gãy Neon, GitHub, Vercel, Obsidian
 
 > **Ngày:** 2026-12-17 · **Soạn:** Claude (Cowork) · **Mục sổ cái:** `RV-033`
+> **Cập nhật:** Thầy duyệt đổi tên thư mục + repo + tên miền (mục 2).
 > **Đã làm hôm nay:** bản đăng ký chuyển sang thư mục hồ sơ riêng `05_Du_An_Code_&_EdTech\Dự án HS Startup Viet_Nam_Du_Ky_AR\Ho_so_dang_ky\Mau_dang_ky_Viet_Nam_Du_Ky_AR.docx` (ngoài repo, có `README.md` chỉ đường). Không thư mục mã nguồn nào bị đổi tên.
 
 ---
@@ -17,7 +18,11 @@
 | Obsidian | `Obsidian Vault\30-projects\20-Monopoly-Viet-3D\`, ghi chú `Monopoly-Viet-…` | `tools/sync_vault.py` (đọc đường dẫn tương đối trong repo) | Đổi tên thư mục repo **không ảnh hưởng**. Đổi tên ghi chú Obsidian sẽ làm gãy wikilink → **không đổi** |
 | Tên gói | `package.json` `name: "3d-vietnamese-monopoly"` | npm, lockfile | Đổi trong `RV-029`, chạy lại `npm install` |
 
-## 2. Khuyến Nghị
+## 2. Quyết Định Của Thầy (17/12/2026, sau khi xem bản đồ phụ thuộc)
+
+**Đổi cả tên công khai lẫn thư mục dự án.** Thư mục mới: `05_Du_An_Code_&_EdTech\Viet_Nam_Du_Ky_AR` (không dấu). Thư mục `D:\Dev\monopoly-viet-3d` → `D:\Dev\viet-nam-du-ky-ar`. Repo GitHub → `viet-nam-du-ky-ar`. **Giữ nguyên** thư mục và tên ghi chú Obsidian (chỉ đổi `project_label`). Neon làm theo [`PROMPT-NEON-phien-tiep-theo.md`](PROMPT-NEON-phien-tiep-theo.md) bản 2: Neon sửa sẵn đường dẫn và viết script `tools/doi_ten_thu_muc_du_an.ps1`; **Thầy chạy script sau khi đóng Antigravity** (không đổi tên thư mục đang mở).
+
+## 2b. Khuyến Nghị Ban Đầu (giữ để tham khảo)
 
 1. **Đổi những gì người ngoài nhìn thấy:** repo GitHub công khai, GitHub Pages, tên miền Vercel, README, `package.json`. Tên "monopoly" trong repo công khai là điểm giám khảo thấy ngay.
 2. **Giữ nguyên tên nội bộ:** thư mục OneDrive `Monopoly Việt`, thư mục `D:\Dev\…`, thư mục và tên ghi chú Obsidian. Không ai bên ngoài thấy các tên này, việc đổi gây rủi ro gãy công cụ mà không thêm giá trị cho hồ sơ. Tiêu đề hiển thị trong Obsidian đã đổi sang "Việt Nam Du Ký AR" ở các ghi chú khởi nghiệp.

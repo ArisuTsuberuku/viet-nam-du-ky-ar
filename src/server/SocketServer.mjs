@@ -3,7 +3,7 @@ import { RoomManager } from './RoomManager.mjs';
 
 /**
  * Tầng giao tiếp Socket / WebSocket tách biệt hoàn toàn khỏi GraphGameEngine (v4.0).
- * Hỗ trợ đầy đủ Đấu giá (AUCTION), Giao dịch (TRADE), Thế chấp (MORTGAGE), Nhà Tù Côn Đảo & Bot AI thông minh.
+ * Hỗ trợ đầy đủ Đấu giá (AUCTION), Giao dịch (TRADE), Thế chấp (MORTGAGE), Bến Phà Chờ Gió & Bot AI thông minh.
  */
 export class SocketServer {
   constructor(io, roomManager = new RoomManager(), options = {}) {

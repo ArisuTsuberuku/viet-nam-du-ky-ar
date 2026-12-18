@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const LEGACY_BOARD_PATH = path.join(ROOT_DIR, 'data', 'board.json');
+const LEGACY_BOARD_PATH = path.join(ROOT_DIR, 'archive', 'data', 'board.json');
 const LANDMARKS_LORE_PATH = path.join(ROOT_DIR, 'data', 'landmarks_lore.json');
 const OUTPUT_GRAPH_PATH = path.join(ROOT_DIR, 'data', 'board_graph.json');
 
@@ -24,15 +24,16 @@ const r5 = (v) => Math.max(5, Math.round(v / 5) * 5);
 const r3 = (v) => Math.round(v * 1000) / 1000;
 
 /**
- * Tham số Single Source of Truth cho Monopoly Việt 3D v4.0 (Bàn 56 Ô Chuẩn Monopoly + 102 Địa Danh).
- * Quy ước: 1 đơn vị Engine = 1k VNĐ.
+ * Tham số Single Source of Truth cho Sa Bàn 56 Ô & 34 Tỉnh Thành (102 Địa Danh).
+ * Quy ước: 1 đơn vị Engine = 1 Xu Đông Sơn.
  */
 const META_CONFIG = {
   version: '4.2.0',
-  boardMode: 'MONOPOLY_VN_56_TABLETOP_DIORAMA',
+  boardMode: 'VN34_56_TABLETOP_DIORAMA',
   totalNodes: 56,
   currency: {
-    unit: 'k VNĐ',
+    unit: 'Xu Đông Sơn',
+    shortUnit: 'Xu',
     multiplier: 1,
     banknotes: [10, 20, 50, 100, 500]
   },
@@ -206,7 +207,7 @@ function makeProvinceStages(id, price) {
 function buildProvince(spec) {
   const legacy = legacyByName.get(spec.legacyName || spec.name);
   if (!legacy) {
-    throw new Error(`Không tìm thấy tỉnh "${spec.name}" trong data/board.json gốc.`);
+    throw new Error(`Không tìm thấy tỉnh "${spec.name}" trong archive/data/board.json gốc.`);
   }
   const baseToll = Math.max(4, Math.round((spec.price * 0.1) / 2) * 2);
   return {
@@ -229,34 +230,34 @@ function buildProvince(spec) {
 }
 
 /**
- * Thứ tự 56 ô chuẩn Monopoly theo chiều kim đồng hồ quanh lưới 15x15 (13 ô/cạnh):
- * - Góc 0 (SE): Khởi Hành — Hello Việt Nam
+ * Thứ tự 56 ô bàn vuông theo chiều kim đồng hồ quanh lưới 15x15 (13 ô/cạnh):
+ * - Góc 0 (SE): Khởi Hành — Cột Mốc Km 0
  * - Cạnh Nam (1..13, 7 là Điểm Cực Nam)
- * - Góc 14 (SW): Nhà Tù Côn Đảo (Ô vuông Trong Tù + Viền L Thăm Di Tích)
+ * - Góc 14 (SW): Bến Phà Chờ Gió (Ô chờ chuyến + Viền L Bến khách dạo chơi)
  * - Cạnh Tây (15..27, 21 là Điểm Cực Tây)
  * - Góc 28 (NW): Trạm Dừng Nghỉ Cao Tốc (Bãi Đỗ Xe nhận Quỹ Thuế & Phạt)
  * - Cạnh Bắc (29..41, 35 là Điểm Cực Bắc)
- * - Góc 42 (NE): Vào Tù Côn Đảo
+ * - Góc 42 (NE): Lỡ Chuyến Phà
  * - Cạnh Đông (43..55, 49 là Điểm Cực Đông)
  */
 const orderedNodes = [
   // 0 — GÓC SE: XUẤT PHÁT
   {
     id: 'go_khoi_hanh',
-    name: 'Khởi Hành — Hello Việt Nam',
+    name: 'Khởi Hành — Cột Mốc Km 0',
     type: 'go',
     safeZone: true,
     region: 'bac',
     trait: 'metro_hub',
     salary: META_CONFIG.economy.passGoSalary,
-    desc: 'Nhận lương vòng cờ +200k VNĐ và mở 1 quyền Đầu tư từ xa.'
+    desc: 'Nhận lương vòng hành trình +200 Xu và mở 1 quyền Đầu tư từ xa.'
   },
 
   // 1..13 — CẠNH NAM (SE -> SW), Ô 7 GIỮA CẠNH LÀ ĐIỂM CỰC NAM
   buildProvince({ id: 'ca_mau', name: 'Cà Mau', cluster: 'phu_quoc_dat_mui', region: 'nam', trait: 'mekong_orchard', price: 60, seaCrossing: true }),
-  { id: 'khi_van_nam', name: 'Khí Vận Phương Nam', type: 'chest', safeZone: true, region: 'nam', deck: 'chest', desc: 'Rút 1 thẻ Khí Vận tại miền Tây Nam Bộ.' },
+  { id: 'khi_van_nam', name: 'Thẻ Lễ Hội Phương Nam', type: 'chest', safeZone: true, region: 'nam', deck: 'chest', desc: 'Rút 1 Thẻ Lễ Hội tại miền Tây Nam Bộ.' },
   buildProvince({ id: 'an_giang', name: 'An Giang', cluster: 'phu_quoc_dat_mui', region: 'nam', trait: 'coastal_heritage', price: 70, seaCrossing: true }),
-  { id: 'thue_thu_nhap', name: 'Thuế Thu Nhập', type: 'tax', region: 'nam', taxAmount: 100, desc: 'Đóng 100k VNĐ thuế phát triển hạ tầng vào Quỹ Trạm Dừng Nghỉ Cao Tốc.' },
+  { id: 'thue_thu_nhap', name: 'Thuế Thu Nhập', type: 'tax', region: 'nam', taxAmount: 100, desc: 'Đóng 100 Xu thuế phát triển hạ tầng vào Quỹ Trạm Dừng Nghỉ Cao Tốc.' },
   {
     id: 'sb_tan_son_nhat',
     name: 'Sân Bay Quốc Tế Tân Sơn Nhất',
@@ -268,7 +269,7 @@ const orderedNodes = [
     legacyPrice: 500,
     baseToll: 25,
     glassDomeShowcase: true,
-    desc: 'Lồng kính Nhà ga hàng không: thu vé theo số Sân bay sở hữu hoặc trả 50k bay chuyển miền.'
+    desc: 'Lồng kính Nhà ga hàng không: thu vé theo số Sân bay sở hữu hoặc trả 50 Xu bay chuyển miền.'
   },
   buildProvince({ id: 'can_tho', name: 'TP. Cần Thơ', cluster: 'song_tien_song_hau', region: 'nam', trait: 'metro_hub', price: 100 }),
   {
@@ -284,27 +285,27 @@ const orderedNodes = [
     desc: 'Giữa cạnh Nam: Mua 1 lần dựng ngay Con tàu & Cột cờ Mũi Cà Mau trong lồng kính.'
   },
   buildProvince({ id: 'vinh_long', name: 'Vĩnh Long', cluster: 'song_tien_song_hau', region: 'nam', trait: 'mekong_orchard', price: 110 }),
-  { id: 'co_hoi_nam', name: 'Cơ Hội Phương Nam', type: 'chance', safeZone: true, region: 'nam', deck: 'chance', desc: 'Rút 1 thẻ Cơ Hội mở rộng cơ nghiệp.' },
+  { id: 'co_hoi_nam', name: 'Thẻ Hành Trình Phương Nam', type: 'chance', safeZone: true, region: 'nam', deck: 'chance', desc: 'Rút 1 Thẻ Hành Trình mở rộng khám phá.' },
   buildProvince({ id: 'dong_thap', name: 'Đồng Tháp', cluster: 'song_tien_song_hau', region: 'nam', trait: 'mekong_orchard', price: 120 }),
   buildProvince({ id: 'tay_ninh', name: 'Tây Ninh', cluster: 'dong_nam_bo', region: 'nam', trait: 'industrial_border', price: 140 }),
   buildProvince({ id: 'dong_nai', name: 'Đồng Nai', cluster: 'dong_nam_bo', region: 'nam', trait: 'industrial_border', price: 150 }),
   buildProvince({ id: 'tp_hcm', name: 'TP. Hồ Chí Minh', cluster: 'dong_nam_bo', region: 'nam', trait: 'metro_hub', price: 180 }),
 
-  // 14 — GÓC SW: NHÀ TÙ CÔN ĐẢO (2 VÙNG: THĂM DI TÍCH / TRONG TÙ)
+  // 14 — GÓC SW: BẾN PHÀ CHỜ GIÓ (2 VÙNG: BẾN KHÁCH DẠO CHƠI / CHỜ CHUYẾN PHÀ)
   {
-    id: 'nha_tu_con_dao',
-    name: 'Nhà Tù Côn Đảo',
+    id: 'ben_pha_cho_gio',
+    name: 'Bến Phà Chờ Gió',
     type: 'jail',
     safeZone: true,
     region: 'nam',
     seaCrossing: true,
-    desc: 'Ô góc 14 chia 2 khu: Viền chữ L (Thăm Di Tích an toàn) và Ô song sắt (Đang bị giam: quay đúng 12⭐, đóng 50k bảo lãnh hoặc dùng Lệnh Đặc Xá để ra tù).'
+    desc: 'Ô góc 14 chia 2 khu: Viền chữ L (Bến khách dạo chơi an toàn) và Ô chờ gió (Đang chờ chuyến phà: quay đúng 12⭐, đóng 50 Xu vé phà đêm hoặc dùng Vé Ưu Tiên Qua Phà để tiếp tục hành trình).'
   },
 
   // 15..27 — CẠNH TÂY (SW -> NW), Ô 21 GIỮA CẠNH LÀ ĐIỂM CỰC TÂY
   buildProvince({ id: 'lam_dong', name: 'Lâm Đồng', cluster: 'tay_nguyen', region: 'trung', trait: 'highland_pass', price: 180 }),
   buildProvince({ id: 'dak_lak', name: 'Đắk Lắk', cluster: 'tay_nguyen', region: 'trung', trait: 'highland_pass', price: 160 }),
-  { id: 'khi_van_tay', name: 'Khí Vận Tây Nguyên', type: 'chest', safeZone: true, region: 'trung', deck: 'chest', desc: 'Rút 1 thẻ Khí Vận cao nguyên đại ngàn.' },
+  { id: 'khi_van_tay', name: 'Thẻ Lễ Hội Tây Nguyên', type: 'chest', safeZone: true, region: 'trung', deck: 'chest', desc: 'Rút 1 Thẻ Lễ Hội cao nguyên đại ngàn.' },
   buildProvince({ id: 'gia_lai', name: 'Gia Lai', cluster: 'tay_nguyen', region: 'trung', trait: 'highland_pass', price: 160 }),
   {
     id: 'sb_cam_ranh',
@@ -333,7 +334,7 @@ const orderedNodes = [
     desc: 'Giữa cạnh Tây: Mua 1 lần dựng ngay Cột mốc Ngã ba biên giới A Pa Chải trong lồng kính.'
   },
   buildProvince({ id: 'son_la', name: 'Sơn La', cluster: 'tay_bac', region: 'bac', trait: 'highland_pass', price: 150 }),
-  { id: 'co_hoi_tay', name: 'Cơ Hội Tây Bắc', type: 'chance', safeZone: true, region: 'bac', deck: 'chance', desc: 'Rút 1 thẻ Cơ Hội vùng núi Tây Bắc.' },
+  { id: 'co_hoi_tay', name: 'Thẻ Hành Trình Tây Bắc', type: 'chance', safeZone: true, region: 'bac', deck: 'chance', desc: 'Rút 1 Thẻ Hành Trình vùng núi Tây Bắc.' },
   buildProvince({ id: 'dien_bien', name: 'Điện Biên', cluster: 'tay_bac', region: 'bac', trait: 'highland_pass', price: 170 }),
   buildProvince({ id: 'lai_chau', name: 'Lai Châu', cluster: 'tay_bac', region: 'bac', trait: 'highland_pass', price: 170 }),
   buildProvince({ id: 'lao_cai', name: 'Lào Cai', cluster: 'viet_bac', region: 'bac', trait: 'highland_pass', price: 220 }),
@@ -353,7 +354,7 @@ const orderedNodes = [
   // 29..41 — CẠNH BẮC (NW -> NE), Ô 35 GIỮA CẠNH LÀ ĐIỂM CỰC BẮC
   buildProvince({ id: 'cao_bang', name: 'Cao Bằng', cluster: 'viet_bac', region: 'bac', trait: 'highland_pass', price: 190 }),
   buildProvince({ id: 'thai_nguyen', name: 'Thái Nguyên', cluster: 'viet_bac', region: 'bac', trait: 'highland_pass', price: 200 }),
-  { id: 'co_hoi_bac', name: 'Cơ Hội Kinh Bắc', type: 'chance', safeZone: true, region: 'bac', deck: 'chance', desc: 'Rút 1 thẻ Cơ Hội vùng đồng bằng Bắc Bộ.' },
+  { id: 'co_hoi_bac', name: 'Thẻ Hành Trình Kinh Bắc', type: 'chance', safeZone: true, region: 'bac', deck: 'chance', desc: 'Rút 1 Thẻ Hành Trình vùng đồng bằng Bắc Bộ.' },
   buildProvince({ id: 'lang_son', name: 'Lạng Sơn', cluster: 'dong_bac', region: 'bac', trait: 'industrial_border', price: 220 }),
   {
     id: 'sb_noi_bai',
@@ -381,27 +382,27 @@ const orderedNodes = [
     desc: 'Giữa cạnh Bắc: Mua 1 lần dựng ngay Cột cờ Lũng Cú trong lồng kính & trên đỉnh cực Bắc.'
   },
   buildProvince({ id: 'ha_noi', name: 'Hà Nội', cluster: 'thu_do_kinh_bac', region: 'bac', trait: 'metro_hub', price: 350 }),
-  { id: 'khi_van_bac', name: 'Khí Vận Thủ Đô', type: 'chest', safeZone: true, region: 'bac', deck: 'chest', desc: 'Rút 1 thẻ Khí Vận Thủ đô ngàn năm.' },
+  { id: 'khi_van_bac', name: 'Thẻ Lễ Hội Thủ Đô', type: 'chest', safeZone: true, region: 'bac', deck: 'chest', desc: 'Rút 1 Thẻ Lễ Hội Thủ đô ngàn năm.' },
   buildProvince({ id: 'hung_yen', name: 'Hưng Yên', cluster: 'thu_do_kinh_bac', region: 'bac', trait: 'industrial_border', price: 230 }),
   buildProvince({ id: 'hai_phong', name: 'Hải Phòng', cluster: 'dong_bac', region: 'bac', trait: 'metro_hub', price: 280, seaCrossing: true }),
   buildProvince({ id: 'quang_ninh', name: 'Quảng Ninh', cluster: 'dong_bac', region: 'bac', trait: 'coastal_heritage', price: 320, seaCrossing: true }),
   buildProvince({ id: 'ninh_binh', name: 'Ninh Bình', cluster: 'bac_trung_bo', region: 'bac', trait: 'coastal_heritage', price: 270 }),
 
-  // 42 — GÓC NE: VÀO TÙ CÔN ĐẢO
+  // 42 — GÓC NE: LỠ CHUYẾN PHÀ
   {
-    id: 'vao_tu',
-    name: 'Vào Tù Côn Đảo',
+    id: 'lo_chuyen_pha',
+    name: 'Lỡ Chuyến Phà',
     type: 'go_to_jail',
     safeZone: false,
     region: 'bac',
-    targetJailId: 'nha_tu_con_dao',
-    desc: 'Áp giải thẳng tới Nhà Tù Côn Đảo (ô 14), không nhận lương Khởi Hành và kết thúc lượt.'
+    targetJailId: 'ben_pha_cho_gio',
+    desc: 'Di chuyển thẳng tới Bến Phà Chờ Gió (ô 14), không nhận lương Khởi Hành và kết thúc lượt.'
   },
 
   // 43..55 — CẠNH ĐÔNG (NE -> SE), Ô 49 GIỮA CẠNH LÀ ĐIỂM CỰC ĐÔNG
   buildProvince({ id: 'thanh_hoa', name: 'Thanh Hóa', cluster: 'bac_trung_bo', region: 'trung', trait: 'industrial_border', price: 250 }),
   buildProvince({ id: 'nghe_an', name: 'Nghệ An', cluster: 'bac_trung_bo', region: 'trung', trait: 'industrial_border', price: 270 }),
-  { id: 'khi_van_dong', name: 'Khí Vận Duyên Hải', type: 'chest', safeZone: true, region: 'trung', deck: 'chest', desc: 'Rút 1 thẻ Khí Vận Con Đường Di Sản.' },
+  { id: 'khi_van_dong', name: 'Thẻ Lễ Hội Duyên Hải', type: 'chest', safeZone: true, region: 'trung', deck: 'chest', desc: 'Rút 1 Thẻ Lễ Hội Con Đường Di Sản.' },
   buildProvince({ id: 'ha_tinh', name: 'Hà Tĩnh', cluster: 'con_duong_di_san', region: 'trung', trait: 'industrial_border', price: 240 }),
   buildProvince({ id: 'quang_tri', name: 'Quảng Trị', cluster: 'con_duong_di_san', region: 'trung', trait: 'highland_pass', price: 290 }),
   {
@@ -431,9 +432,9 @@ const orderedNodes = [
     desc: 'Giữa cạnh Đông: Mua 1 lần dựng ngay Chóp Mũi Đôi đón bình minh trong lồng kính.'
   },
   buildProvince({ id: 'hue', name: 'Huế', cluster: 'con_duong_di_san', region: 'trung', trait: 'coastal_heritage', price: 320 }),
-  { id: 'co_hoi_dong', name: 'Cơ Hội Di Sản', type: 'chance', safeZone: true, region: 'trung', deck: 'chance', desc: 'Rút 1 thẻ Cơ Hội miền Trung.' },
+  { id: 'co_hoi_dong', name: 'Thẻ Hành Trình Di Sản', type: 'chance', safeZone: true, region: 'trung', deck: 'chance', desc: 'Rút 1 Thẻ Hành Trình miền Trung.' },
   buildProvince({ id: 'da_nang', name: 'Đà Nẵng', cluster: 'con_duong_di_san', region: 'trung', trait: 'coastal_heritage', price: 380, seaCrossing: true }),
-  { id: 'thue_di_san', name: 'Thuế Di Sản', type: 'tax', region: 'trung', taxAmount: 75, desc: 'Đóng 75k VNĐ quỹ bảo tồn Di sản vào Quỹ Trạm Dừng Nghỉ Cao Tốc.' },
+  { id: 'thue_di_san', name: 'Thuế Di Sản', type: 'tax', region: 'trung', taxAmount: 75, desc: 'Đóng 75 Xu quỹ bảo tồn Di sản vào Quỹ Trạm Dừng Nghỉ Cao Tốc.' },
   buildProvince({ id: 'quang_ngai', name: 'Quảng Ngãi', cluster: 'nam_trung_bo', region: 'trung', trait: 'coastal_heritage', price: 340, seaCrossing: true }),
   buildProvince({ id: 'khanh_hoa', name: 'Khánh Hòa', cluster: 'nam_trung_bo', region: 'trung', trait: 'coastal_heritage', price: 400, seaCrossing: true })
 ];
@@ -499,7 +500,7 @@ function applySquare56Layout(list) {
         depth: tileDepth,
         textRotY: c.textRotY
       };
-      if (node.id === 'nha_tu_con_dao') {
+      if (node.id === 'ben_pha_cho_gio' || node.type === 'jail') {
         extraFields = {
           jailCellPos: { x: r3(cx + 0.9), y: tileTopY + 0.03, z: r3(cz - 0.9) },
           jailVisitPos: { x: r3(cx - 1.5), y: tileTopY + 0.03, z: r3(cz + 1.5) }
@@ -620,4 +621,4 @@ const counts = {};
 for (const n of nodes) {
   counts[n.type] = (counts[n.type] || 0) + 1;
 }
-console.log(`[generate_board_graph] Đã xuất ${nodes.length} Node (Bàn 56 ô Monopoly Việt v4.0) vào data/board_graph.json:`, counts);
+console.log(`[generate_board_graph] Đã xuất ${nodes.length} Node (${META_CONFIG.boardMode}) vào data/board_graph.json:`, counts);
