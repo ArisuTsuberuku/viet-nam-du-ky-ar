@@ -1805,7 +1805,7 @@ textarea {
   position: fixed;
   right: calc(10px + env(safe-area-inset-right));
   bottom: calc(10px + env(safe-area-inset-bottom));
-  width: 226px;
+  width: 242px;
   z-index: 21;
   background: var(--glass-strong);
   backdrop-filter: blur(10px);
@@ -1828,6 +1828,18 @@ textarea {
   white-space: nowrap;
 }
 
+.sovereignty-inset-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vn-flag-icon {
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.28);
+}
+
 .sovereignty-inset-map {
   position: relative;
   border-radius: 8px;
@@ -1839,7 +1851,7 @@ textarea {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 220 / 132;
+  aspect-ratio: 240 / 144;
 }
 
 .sovereignty-inset-chip {
@@ -1848,7 +1860,7 @@ textarea {
   background: rgba(10, 28, 50, 0.92);
   color: #fef3c7;
   font-family: var(--font-ui);
-  font-size: 9.2px;
+  font-size: 8.9px;
   font-weight: 800;
   line-height: 1.2;
   padding: 2px 6px;
@@ -1858,7 +1870,7 @@ textarea {
 }
 
 .sovereignty-inset-chip.is-hs {
-  top: 14px;
+  top: 8px;
   right: 5px;
 }
 
@@ -1874,7 +1886,7 @@ textarea {
   .sovereignty-inset {
     bottom: calc(92px + env(safe-area-inset-bottom));
     right: calc(8px + env(safe-area-inset-right));
-    width: 204px;
+    width: 218px;
   }
 }
 
@@ -1972,12 +1984,12 @@ textarea {
     min-height: 44px;
   }
   .sovereignty-inset {
-    width: 176px;
+    width: 184px;
     padding: 4px;
     right: calc(6px + env(safe-area-inset-right));
   }
   .sovereignty-inset-chip {
-    font-size: 8.4px;
+    font-size: 8px;
     padding: 1.5px 5px;
   }
 }
@@ -2020,7 +2032,7 @@ textarea {
     display: none;
   }
   .sovereignty-inset {
-    width: 174px;
+    width: 182px;
     padding: 4px;
   }
   .deed-modal-card {
