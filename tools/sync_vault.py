@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Đồng bộ liên tục tài liệu dự án Monopoly Việt 3D sang Obsidian Vault.
+"""Đồng bộ liên tục tài liệu dự án Việt Nam Du Ký AR sang Obsidian Vault.
 
 Repo là nguồn sự thật (Single Source of Truth); Vault lưu bản sao chuẩn hóa để tra cứu liên máy.
 Script thực hiện:
@@ -9,7 +9,7 @@ Script thực hiện:
   - Chỉ ghi đè khi nội dung thực sự thay đổi (bảo toàn ngày created/updated khi không đổi),
   - Tuyệt đối không xóa, không đổi tên bất kỳ ghi chú nào khác trong Vault.
 
-Cách chạy (từ thư mục gốc Monopoly Việt):
+Cách chạy (từ thư mục gốc Viet_Nam_Du_Ky_AR):
     python tools/sync_vault.py            # Đồng bộ sang Obsidian Vault
     python tools/sync_vault.py --check    # Kiểm tra độ khớp (mã thoát 0 nếu khớp 100%)
 """
@@ -150,7 +150,7 @@ def existing_field(text: str, field: str) -> str | None:
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="Đồng bộ tài liệu Monopoly Việt 3D sang Obsidian Vault.")
+    ap = argparse.ArgumentParser(description="Đồng bộ tài liệu Việt Nam Du Ký AR sang Obsidian Vault.")
     ap.add_argument("--check", action="store_true", help="Chỉ kiểm tra độ khớp, không ghi file")
     ap.add_argument("--vault", help="Đường dẫn thư mục gốc Obsidian Vault")
     args = ap.parse_args()

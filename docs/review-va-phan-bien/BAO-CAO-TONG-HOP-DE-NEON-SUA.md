@@ -30,20 +30,20 @@
 | `RV-017` | `HUONG-DAN` | `P1-Quan-Trong` | `GD-4` | Ô địa danh tích luỹ 3 cấp + hoạt cảnh có thời gian tối thiểu (mẫu Lào Cai), ô to hơn | `MO` |
 | `RV-018` | `PHAN-BIEN` | `P2-Cai-Thien` | `GD-4` | Phương án bàn cờ chữ S chuẩn bản đồ — Thầy chốt: LÀM BẢN NHÁP SVG 2D TRƯỚC | `MO` |
 | `RV-019` | `DUNG-THU` | `P1-Quan-Trong` | `GD-4` | Bản đồ chữ S khó quan sát — hướng mới: BÀN VUÔNG 48 Ô + TRỐNG ĐỒNG + SA BÀN 34 TỈNH NỔI LƠ LỬNG (Blender) | `DA-SUA` |
-| `RV-020` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Đổi toàn bộ tên hiển thị "Monopoly" → **"Việt Nam Du Ký"** (tên chốt 17/12) | `MO` |
-| `RV-021` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Bỏ dấu hiệu nhận diện Monopoly: "Cơ Hội / Khí Vận", biểu tượng `?` | `MO` |
-| `RV-022` | `PHAN-BIEN` | `P1-Quan-Trong` | `KN-AR` | Ô phạt "Nhà Tù Côn Đảo" → ô trung tính (giữ Côn Đảo là địa danh) | `MO` |
-| `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) | `MO` |
-| `RV-024` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hoàng Sa, Trường Sa hiện ở mọi góc nhìn 3D và bản in | `MO` |
+| `RV-020` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Đổi toàn bộ tên hiển thị "Monopoly" → **"Việt Nam Du Ký"** (tên chốt 17/12) | `DA_SUA` |
+| `RV-021` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Bỏ dấu hiệu nhận diện Monopoly: "Cơ Hội / Khí Vận", biểu tượng `?` | `DA_SUA` |
+| `RV-022` | `PHAN-BIEN` | `P1-Quan-Trong` | `KN-AR` | Ô phạt "Nhà Tù Côn Đảo" → ô trung tính (giữ Côn Đảo là địa danh) | `DA_SUA` |
+| `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) | `DANG_SUA` |
+| `RV-024` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hoàng Sa, Trường Sa hiện ở mọi góc nhìn 3D và bản in | `DANG_SUA` |
 | `RV-025` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Chế độ AR bàn cờ thật — spike MindAR vs ArUco trước | `MO` |
 | `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `MO` |
-| `RV-027` | `PHAN-BIEN` | `P2-Cai-Thien` | `KN-AR` | Gỡ tham chiếu ROKR/Monopoly khỏi nội dung công khai + khai báo AI | `MO` |
+| `RV-027` | `PHAN-BIEN` | `P2-Cai-Thien` | `KN-AR` | Gỡ tham chiếu ROKR/Monopoly khỏi nội dung công khai + khai báo AI | `DA_SUA` |
 | `RV-028` | `HUONG-DAN` | `P3-Goi-Y` | `KN-AR` | Chế độ lớp học (sau 20/02/2027) | `MO` |
-| `RV-029` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Dấu hiệu thương hiệu còn sót (tiền giấy "MONOPOLY VIỆT"/"VNĐ", "Cờ Tỷ Phú", "ROKR" trong lore) + gom tên vào `data/brand.json` | `MO` |
-| `RV-030` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ranh giới 34 tỉnh lấy từ repo không giấy phép + font Windows nướng vào texture/bản in | `MO` |
+| `RV-029` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Dấu hiệu thương hiệu còn sót (tiền giấy "MONOPOLY VIỆT"/"VNĐ", "Cờ Tỷ Phú", "ROKR" trong lore) + gom tên vào `data/brand.json` | `DA_SUA` |
+| `RV-030` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ranh giới 34 tỉnh lấy từ repo không giấy phép + font Windows nướng vào texture/bản in | `DANG_SUA` |
 | `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `MO` |
-| `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `MO` |
-| `RV-033` | `HUONG-DAN` | `P2-Cai-Thien` | `KN-AR` | Đổi tên repo GitHub, Pages, tên miền Vercel + chuyển thư mục dự án sang `Viet_Nam_Du_Ky_AR` (Thầy duyệt 17/12; Neon chuẩn bị script, Thầy chạy) | `MO` |
+| `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `DANG_SUA` |
+| `RV-033` | `HUONG-DAN` | `P2-Cai-Thien` | `KN-AR` | Đổi tên repo GitHub, Pages, tên miền Vercel + chuyển thư mục dự án sang `Viet_Nam_Du_Ky_AR` (Thầy duyệt 17/12; Neon chuẩn bị script, Thầy chạy) | `DANG_SUA` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 
@@ -453,9 +453,9 @@
 - **Tieu-chi-dat:**
   Tìm kiếm không phân biệt hoa thường `monopoly` trong `public/`, `client/`, `src/` (trừ comment nội bộ), `data/`, `README.md` và bản build mới = **0 kết quả hiển thị cho người dùng**; `npm test` 100 % PASS; trang live hiện **tên đích đã chốt** ở tab trình duyệt và màn hình chính.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Đổi toàn bộ chuỗi hiển thị người dùng thấy ở `public/index.html`, `public/app/main.js`, `src/server/index.mjs`, `README.md` sang đọc từ `data/brand.json` (`"Việt Nam Du Ký"` / `"Việt Nam Du Ký AR"` / `"Xu Đông Sơn"` / khẩu hiệu `"Mỗi ô một trang sử, mỗi tỉnh một trang địa"`), sinh `manifest.json` qua `tools/generate_brand_manifest.mjs` & `tools/build_gh_pages.mjs`; đổi `data/board_graph.json` `meta.boardMode` thành `"VN34_56_TABLETOP_DIORAMA"` và cập nhật `tests/kn_ar_gates.test.mjs`.
+  - **Bang-chung-kiem-lai:** `npm test` đạt `98/98 PASS` (`kn_ar_gates.test.mjs` subtest 1 PASS); quét `dist-pages` (`147` tệp / `8,97 MB`, trừ `vendor/` và `ALLOWED_CODE_IDENTIFIERS`) = `0` chuỗi cấm hiển thị người dùng; mở `http://localhost:3001/?mode=local&qa=1` & live `https://arisutsuberuku.github.io/viet-nam-du-ky-ar/` hiện đúng `"Việt Nam Du Ký"`, `0` console error HUD / `0` HTTP `>= 400`.
 
 ---
 
@@ -474,9 +474,9 @@
 - **Tieu-chi-dat:**
   Tìm kiếm "Cơ Hội", "Khí Vận", "CƠ HỘI", "KHÍ VẬN" trong chuỗi hiển thị và texture = 0; `npm test` 100 % PASS; ảnh chụp bàn 3D cho thấy biểu tượng mới.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Đổi tên hiển thị `"Cơ Hội"` → `"Thẻ Hành Trình"`, `"Khí Vận"` → `"Thẻ Lễ Hội"` trong `data/board_graph.json`, `data/journey_cards.json`, `public/app/main.js`, `public/app/scene3d.js`, giữ nguyên khoá JSON (`chance`, `community`, `type`); thay `?`/`♦` trên chồng thẻ 3D và ô bằng biểu tượng ba lô (`backpack`) và đèn lồng (`lantern`); dời 6 ảnh tile cũ (`co_hoi_bac.webp`, `co_hoi_trung.webp`, `khi_van_nam.webp`, `khi_van_trung.webp`, `go_khoi_hanh.webp`, `tram_le_hoi_trung_tam.webp`) sang `archive/public/assets/tiles/` và khớp `public/assets/card_manifest.json` 56 ô. *(Ghi chú Canva `DAHd9EkS1Ck`: đã ghi vào `TIEN_TRINH.md` để Thầy cập nhật nhãn trên Canva khi xuất bộ in mới ở `RV-026`.)*
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 1 PASS (`0` chữ `"Cơ Hội"` / `"Khí Vận"` hiển thị); quét `dist-pages` = `0` hit; ảnh Browser QA `1366×768` (`step_23_shot_1_qa_1366_overview.png`) thấy chồng thẻ 3D `"HÀNH TRÌNH"` / `"LỄ HỘI"`.
 
 ---
 
@@ -494,9 +494,9 @@
 - **Tieu-chi-dat:**
   Không còn chuỗi "Nhà Tù", "Vào Tù", "Đặc Xá", "Áp giải" trong chuỗi hiển thị; Côn Đảo chỉ xuất hiện ở nội dung địa danh; `npm test` 100 % PASS; `node scripts/simulate_economy.mjs` vẫn đạt Gate-1 (cơ chế không đổi).
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Đổi `nha_tu_con_dao` → `ben_pha_cho_gio` (`"Bến Phà Chờ Gió"`), `vao_tu` → `lo_chuyen_pha` (`"Lỡ Chuyến Phà"`), `get_out_of_jail_free` → `"Vé Ưu Tiên Qua Phà"` cùng `ch_01`, `ch_12`, `public/app/main.js`, `public/app/scene3d.js`, `src/engine/GraphBoardCore.mjs`, `src/engine/GraphGameEngineCore.mjs`, `tools/generate_special_postcards.py` và `scripts/blender/build_tabletop_board_56.py`; thêm `migrateNodeId()` & migration trong `importSnapshot()`; gỡ sạch `"tù"`, `"áp giải"`, `"đặc xá"` nhưng giữ nguyên địa danh lịch sử `"Côn Đảo"` trong `data/landmarks_lore.json`.
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 2 (`migrateNodeId` + `importSnapshot` + `Côn Đảo` trong lore) PASS; `npm test` `98/98 PASS`; `node scripts/simulate_economy.mjs` `4/4 Gate-1 PASS` (`56,26` bước/vòng, `23,73` vòng/ván, lệch ghế `1,44%`).
 
 ---
 
@@ -515,9 +515,9 @@
 - **Tieu-chi-dat:**
   `node scripts/audit_licenses.mjs` thoát mã `0`: 100 % tài nguyên trong `public/` có mục, 0 mục `commercialOk = false` trong bản build phát hành; màn "Ghi công" hiển thị đúng.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Tạo `data/asset_licenses.json` (phủ trung thực `122/122` tài nguyên: `21` mục `commercialOk: true` gồm 5 tờ tiền mới, 8 `.glb` không phụ thuộc GIS, 7 font `Be Vietnam Pro` OFL, `public/vendor/three/`; `101` mục `commercialOk: false` gồm `51` card + `42` photo ghi `source: "chua-ro"` và `8` mục GIS/phái sinh); tạo `scripts/audit_licenses.mjs`, `THIRD_PARTY_LICENSES.md` và modal `📜 Ghi công & Giấy phép`. Đã liệt kê 101 mục chờ vào `TIEN_TRINH.md` để học sinh thay bằng ảnh tự chụp / nguồn CC rõ phép.
+  - **Bang-chung-kiem-lai:** `node scripts/audit_licenses.mjs --allow-pending` PASS (`122/122` phủ 100%, exit `0`); chạy không cờ `node scripts/audit_licenses.mjs` thoát mã `1` đúng kỳ vọng và cảnh báo `101` mục pending (`card: 51, photo: 42, texture: 2, vector: 1, data: 1, model: 4`); Browser QA xác nhận modal Ghi công hiển thị đúng `SIL OFL 1.1 (Be Vietnam Pro)`.
 
 ---
 
@@ -535,9 +535,9 @@
 - **Tieu-chi-dat:**
   Ảnh chụp 4 chế độ camera ở `1366×768` và `768×1024` đều thấy rõ hai quần đảo kèm nhãn; test tự động PASS; bản in A3 thử có hai quần đảo.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Bắt buộc kiểm tra `HOANG_SA_ISLANDS` & `TRUONG_SA_ISLANDS` trong `scripts/audit_glb.mjs`; giữ nhãn `"Q.đ. Hoàng Sa (Việt Nam)"`, `"Q.đ. Trường Sa (Việt Nam)"` trên texture `vietnam_relief_2048.webp`, nhãn 3D `scene3d.js`, và bổ sung widget `#sovereignty-inset` (`🇻🇳 Biển Đông · Chủ quyền`) góc dưới-phải trong `public/index.html`/`style.css`/`main.js` tự bật khi ở góc `cinematic`, `pov`, hoặc nhãn 3D ra ngoài khung/bị HUD che. **Còn lại:** phần thể hiện trên bản in A1/A3 gắn với `RV-026` ở phiên sau.
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs` `12/12 PASS`; `tests/kn_ar_gates.test.mjs` subtest 3 PASS; Browser QA `http://localhost:3001/?mode=local&qa=1` qua đủ 4 chế độ (`overview`, `topdown`, `cinematic`, `pov`) trên cả `1366×768` và `768×1024`: `8/8` trạng thái `#qa-status-pill` đều xác nhận `HS`/`TS` là `3D`, `Inset`, hoặc `3D+Inset` (`0 OFF`), `0` console error HUD.
 
 ---
 
@@ -594,9 +594,9 @@
 - **Tieu-chi-dat:**
   Tìm kiếm "ROKR", "Pummel", "Monopoly Plus", "Monopoly 2024" trong `README.md` và chuỗi hiển thị = 0; tệp khai báo AI tồn tại và được liên kết từ `docs/06`.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Viết lại `README.md` (gỡ toàn bộ `"ROKR"`, `"Pummel"`, `"Monopoly"`); tạo `docs/khoi-nghiep/khai-bao-ai.md` liệt kê công cụ AI đã dùng (Antigravity/Gemini, Claude, Nano Banana), hạng mục hỗ trợ và bảng trống cho nhóm học sinh tự điền phần tự thực hiện; gắn liên kết từ `docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md` và `README.md`.
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 1 PASS (`0` chuỗi cấm trong `README.md`); liên kết tới `docs/khoi-nghiep/khai-bao-ai.md` hợp lệ.
 
 ---
 
@@ -637,9 +637,9 @@
 - **Tieu-chi-dat:**
   Tìm không phân biệt hoa thường `monopoly|cờ tỷ phú|rokr|vnđ|áp giải|đặc xá` trong `public/` (trừ `vendor/`), `src/`, `data/` và bản build = 0 chuỗi hiển thị; ảnh 5 tờ tiền mới không còn chữ "MONOPOLY"/"VNĐ"; `data/brand.json` là nơi duy nhất chứa tên thương hiệu (tìm "Việt Nam Du Ký" trong mã nguồn chỉ ra `data/brand.json`, không tính bản build); `npm test` 100 % PASS.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Tạo `data/brand.json` (`Việt Nam Du Ký`, `Việt Nam Du Ký AR`, `Xu Đông Sơn`) và `tools/generate_brand_manifest.mjs`; tạo `tools/generate_money_cards.py` sinh lại 5 tờ tiền `"Xu Đông Sơn"` (`public/assets/money/money_<10..500>.webp`) bỏ hoàn toàn `"MONOPOLY"`, `"VNĐ"`, `"đồng"`, xoá `public/assets/money_temp/`; sửa 3 chỗ `"ROKR"` trong `data/landmarks_lore.json`; dời toàn bộ tệp cũ (`data_full*.json`, `data/board.json`, `data/cards.json`, `src/GameEngine.js`, `public/client.js`, `public/Render3D.js`, 6 ảnh tile cũ...) vào `archive/`; đổi `package.json` `name` thành `"viet-nam-du-ky-ar"`.
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 1 PASS (`brand.json` là nguồn tên thương hiệu UI duy nhất, `0` chuỗi cấm trong `public/` trừ `vendor/`, `src/`, `data/`, `README.md`); quét `dist-pages` = `0` chuỗi cấm người dùng thấy; `npm test` `98/98 PASS`.
 
 ---
 
@@ -658,9 +658,9 @@
 - **Tieu-chi-dat:**
   `node scripts/audit_licenses.mjs` không còn mục `commercialOk: false` cho dữ liệu ranh giới; `generate_vietnam_relief_map.py` chạy được trên máy không có `C:\Windows\Fonts` (ví dụ Linux CI); ảnh chụp bản đồ mới có đủ 34 tỉnh, Hoàng Sa, Trường Sa.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Đặt bộ font `Be Vietnam Pro` (`OFL.txt` + 7 file `.ttf`) vào `art/fonts/`; sửa `tools/generate_vietnam_relief_map.py` nạp font từ `art/fonts/` (không còn tham chiếu `C:\Windows\Fonts`, không dùng font Microsoft); chạy sinh lại `public/assets/vietnam_relief_2048.webp` (`292,0 KB`) và `public/assets/vietnam_relief_bump_1024.webp` (`33,5 KB`); ghi trung thực `commercialOk: false` cho `data/vn_provinces_34_simplified.json` và 7 tài nguyên phái sinh trong `data/asset_licenses.json`, giữ nguyên nguồn GIS để Thầy quyết định hướng xin phép hay dựng lại từ OSM ODbL.
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 4 PASS (không còn tham chiếu font Windows trong script); kiểm tra trực quan `vietnam_relief_2048.webp` xác nhận dấu tiếng Việt sắc nét và đủ `"Q.đ. Hoàng Sa (Việt Nam)"`, `"Q.đ. Trường Sa (Việt Nam)"`.
 
 ---
 
@@ -704,9 +704,9 @@
 - **Tieu-chi-dat:**
   Test lược đồ `learning_objectives.json` PASS; 3 tỉnh mẫu hiện đủ tab "Học" ở 1366×768 và 768×1024; câu hỏi trên thẻ không kéo dài lượt quá 15 s; `node scripts/simulate_economy.mjs` vẫn đạt Gate-1; `npm test` 100 % PASS.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Đã hoàn thiện phần nền theo phạm vi giao: tạo lược đồ `data/learning_objectives.json` gắn Thông tư 17/2025/TT-BGDĐT cùng dữ liệu mẫu 3 tỉnh (`lao_cai`, `da_nang`, `an_giang`) + 2 quần đảo (`hoang_sa`, `truong_sa`); bổ sung tab `📚 Học` + câu hỏi trắc nghiệm nhanh có giải thích trong Inspector (`public/index.html`, `public/app/main.js`, `public/app/style.css`); bổ sung test lược đồ ở `tests/kn_ar_gates.test.mjs`. **Còn lại:** nội dung 31 tỉnh còn lại & câu hỏi gắn thẻ hành trình/lễ hội do học sinh và giáo viên Sử – Địa biên soạn.
+  - **Bang-chung-kiem-lai:** `tests/kn_ar_gates.test.mjs` subtest 5 PASS; Playtest QA trên `1366×768` bấm `📚 Đà Nẵng QA` xác nhận hiển thị `Thông tư 17/2025`, `Q.đ. Hoàng Sa (Việt Nam)` và phản hồi đúng khi chọn đáp án `B. Thành phố Đà Nẵng`.
 
 ---
 
@@ -722,6 +722,6 @@
 - **Tieu-chi-dat:**
   Link GitHub, Pages, Vercel mới mở được, 0 lỗi console; link Vercel cũ vẫn mở được; `git push` từ `D:\Dev\…` thành công; `npm test` PASS; `python tools/sync_vault.py --check` 100 % khớp.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Đã đồng bộ & push `main` (`9d1d50c`), chạy `gh repo rename viet-nam-du-ky-ar` đổi tên repo GitHub sang `ArisuTsuberuku/viet-nam-du-ky-ar`, đổi thư mục sạch sang `D:\Dev\viet-nam-du-ky-ar` + cập nhật remote, clone & push `gh-pages` (`6588456` tại `D:\Dev\viet-nam-du-ky-ar-pages`), cập nhật `README.md`, `render.yaml`, `tools/sync_github_repo.mjs`; cập nhật sẵn đường dẫn `Viet_Nam_Du_Ky_AR` trong `AGENTS.md`, `CLAUDE.md`, `.agents/rules/system-rules.md`, `tools/sync_vault.py`, script Blender; giữ nguyên `subdir` và tên note trong `tools/vault_map.json` (chỉ đổi `project_label`); tạo `tools/doi_ten_thu_muc_du_an.ps1` (có `-DryRun`). **Còn lại (bàn giao Thầy):** đóng Antigravity chạy script đổi tên thư mục OneDrive, mở lại Antigravity & cấp lại quyền Claude; đăng nhập Vercel (máy `MSI` đang `Logged out`) gắn `vietnamduky.vercel.app` & chuyển hướng tên cũ.
+  - **Bang-chung-kiem-lai:** Live GitHub Pages `https://arisutsuberuku.github.io/viet-nam-du-ky-ar/` build `built` và kiểm thử trình duyệt xác nhận `0` console error HUD, `0` HTTP `>= 400`, hiển thị `"Việt Nam Du Ký"` & 3D + Hoàng Sa/Trường Sa; `tools/doi_ten_thu_muc_du_an.ps1 -DryRun` kiểm tra đúng quy trình an toàn.

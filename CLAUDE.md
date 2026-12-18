@@ -1,7 +1,7 @@
-# CLAUDE.md — Quy Tắc Kỹ Thuật Cốt Lõi (Monopoly Việt 3D)
+# CLAUDE.md — Quy Tắc Kỹ Thuật Cốt Lõi (Việt Nam Du Ký AR)
 
 Chủ dự án: **Thầy Vũ Hoàng Linh** (GV Vật lí / Nhà phát triển EdTech & Game 3D).
-Repo chính thức: **`Monopoly Việt`** (`..\Monopoly` chỉ giữ để đọc tham khảo).
+Repo chính thức: **`Viet_Nam_Du_Ky_AR`** (`D:\OneDrive\Công việc\04_Kho_Tai_Nguyen_Chung\05_Du_An_Code_&_EdTech\Viet_Nam_Du_Ky_AR`, `..\Monopoly` chỉ giữ để đọc tham khảo).
 Điều phối chính: **Antigravity Orchestrator (Gemini 4 Neon High)** viết nội dung, lập trình, sửa lỗi theo `docs/review-va-phan-bien/BAO-CAO-TONG-HOP-DE-NEON-SUA.md` và đồng bộ báo cáo liên tục sang Obsidian.
 Ngôn ngữ bắt buộc: **Trả lời, kế hoạch, báo cáo, giao diện game và comment giải thích code bằng tiếng Việt**; tên biến, hàm, class, kiểu dữ liệu và JSON keys viết bằng **tiếng Anh chuẩn**.
 

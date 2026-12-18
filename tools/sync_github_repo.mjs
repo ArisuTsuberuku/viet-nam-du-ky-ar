@@ -32,7 +32,7 @@ function parseTargetArg() {
   if (idx !== -1 && process.argv[idx + 1]) {
     return path.resolve(process.cwd(), process.argv[idx + 1]);
   }
-  return 'D:\\Dev\\monopoly-viet-3d';
+  return 'D:\\Dev\\viet-nam-du-ky-ar';
 }
 
 function assertSafeTarget(targetDir) {
@@ -42,7 +42,7 @@ function assertSafeTarget(targetDir) {
     throw new Error('Không được đồng bộ Git vào bên trong thư mục OneDrive gốc!');
   }
   if (normTarget.includes('onedrive')) {
-    throw new Error('Thư mục Git bắt buộc phải nằm ngoài OneDrive (ví dụ D:\\Dev\\monopoly-viet-3d).');
+    throw new Error('Thư mục Git bắt buộc phải nằm ngoài OneDrive (ví dụ D:\\Dev\\viet-nam-du-ky-ar).');
   }
 }
 

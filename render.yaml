@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: vn34-ar-board
+    name: viet-nam-du-ky-ar
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev

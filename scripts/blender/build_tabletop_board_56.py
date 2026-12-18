@@ -1,5 +1,5 @@
 """
-Dựng hoàn chỉnh bàn cờ vuông Monopoly Việt 3D 56 ô chuẩn Tabletop (Chặng M2 — Blender 5.1.2 Headless):
+Dựng hoàn chỉnh bàn cờ vuông Việt Nam Du Ký AR 56 ô chuẩn Tabletop (Chặng M2 — Blender 5.1.2 Headless):
   Xuất ra: public/models/board_tabletop_56.glb
   Gồm đầy đủ cấu trúc tham chiếu từ Ubisoft Monopoly 2024 + ROKR Fortune Quest (EGM01):
     - TABLETOP_SURFACE    : Mặt bàn gỗ sồi ấm rộng (128x128) với UV phẳng

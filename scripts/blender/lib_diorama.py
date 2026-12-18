@@ -1,6 +1,6 @@
 """
 Thư viện dựng mô hình 3D Blender 5.1.2 (Headless bpy) chuẩn Smooth Stylized Diorama
-cho Monopoly Việt 3D:
+cho Việt Nam Du Ký AR:
 - Áp dụng Bevel (1-2 segments) + Shade Smooth + Weighted Normals (tương thích Blender 5.x,
   không gọi use_auto_smooth đã bỏ từ Blender 4.1+).
 - Tạo khung node chuẩn: BASE_TERRAIN, GEAR_MECHANISM, LED_RING, SHADOW_DECAL,

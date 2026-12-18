@@ -1,7 +1,7 @@
 # AGENTS.md — Điều Phối Đa Agent & Bộ Khung Kỷ Luật (Markdown Harness)
 
-> **Dự án:** Monopoly Việt 3D — Sa Bàn Đa Nhánh Chữ S (*Web · Mobile · Máy tính bảng*)
-> **Repo chính thức (Đã chốt):** `D:\OneDrive\Công việc\04_Kho_Tai_Nguyen_Chung\05_Du_An_Code_&_EdTech\Monopoly Việt` *(thư mục `..\Monopoly` kế bên chỉ giữ ở chế độ đọc tham khảo)*
+> **Dự án:** Việt Nam Du Ký AR — Sa Bàn Đa Nhánh Chữ S (*Web · Mobile · Máy tính bảng · AR*)
+> **Repo chính thức (Đã chốt):** `D:\OneDrive\Công việc\04_Kho_Tai_Nguyen_Chung\05_Du_An_Code_&_EdTech\Viet_Nam_Du_Ky_AR` *(thư mục `..\Monopoly` kế bên chỉ giữ ở chế độ đọc tham khảo)*
 > **Chủ sở hữu & Người duyệt cuối:** Thầy Vũ Hoàng Linh
 > **Kho tri thức đồng bộ liên tục:** `D:\OneDrive\Documents\Obsidian Vault\30-projects\20-Monopoly-Viet-3D\` (qua `python tools/sync_vault.py`)
 
@@ -27,7 +27,7 @@ Trước khi thực hiện bất kỳ thay đổi nào, mọi Agent (**Antigravi
 | Vai trò | Phạm vi ghi chính | Nhiệm vụ cốt lõi |
 |---|---|---|
 | **Thầy Vũ Hoàng Linh** | Duyệt Spec, đề xuất sửa bản gốc, Gate GĐ-0..GĐ-7 | Chốt thiết kế, nghiệm thu cảm giác chơi & FPS thực tế trên Web / Máy tính bảng |
-| **Antigravity Orchestrator (Gemini 4 Neon High) — NHÂN VẬT CHÍNH** | Toàn bộ repo `Monopoly Việt` (`docs/`, `data/`, `src/`, `client/`, `scripts/`, `tools/`, `TIEN_TRINH.md`) + đồng bộ Obsidian | Trực tiếp thiết kế, lập trình Server/Client/Blender, viết toàn bộ tài liệu & báo cáo giai đoạn, tiếp nhận và sửa mọi mục `MO` từ Sổ cái Review/Phản biện, chạy `python tools/sync_vault.py` liên tục sang Obsidian |
+| **Antigravity Orchestrator (Gemini 4 Neon High) — NHÂN VẬT CHÍNH** | Toàn bộ repo `Viet_Nam_Du_Ky_AR` (`docs/`, `data/`, `src/`, `client/`, `scripts/`, `tools/`, `TIEN_TRINH.md`) + đồng bộ Obsidian | Trực tiếp thiết kế, lập trình Server/Client/Blender, viết toàn bộ tài liệu & báo cáo giai đoạn, tiếp nhận và sửa mọi mục `MO` từ Sổ cái Review/Phản biện, chạy `python tools/sync_vault.py` liên tục sang Obsidian |
 | **Các Agent Độc lập (Claude Code / Cowork / Reviewer Agent khác)** | `docs/review-va-phan-bien/BAO-CAO-TONG-HOP-DE-NEON-SUA.md` | Đóng vai **Reviewer · Tester · Phản biện · Hướng dẫn · Dùng thử**. Kiểm tra độc lập, chạy test, bắt lỗi & đề xuất cải tiến theo đúng cú pháp mẫu (`[RV-XXX]`) để Agent Neon đọc và sửa; không sửa đè kiến trúc chính nếu chưa có chỉ định của thầy |
 
 *(Lưu ý: Agent Neon là người trực tiếp xây dựng nhưng **không tự ký duyệt vượt Cổng Giai Đoạn** khi chưa qua kiểm thử định lượng, xử lý hết các mục `P0-Chan-Gate` từ Reviewer/Tester và được thầy Vũ Hoàng Linh đồng ý).*

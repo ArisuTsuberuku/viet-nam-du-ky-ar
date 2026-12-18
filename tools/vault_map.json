@@ -1,5 +1,5 @@
 {
-  "project_label": "Monopoly Việt 3D (Sa Bàn Đa Nhánh Chữ S)",
+  "project_label": "Việt Nam Du Ký AR (bàn cờ in + AR)",
   "subdir": "30-projects/20-Monopoly-Viet-3D",
   "common_related": [
     "00-Home",
@@ -693,6 +693,68 @@
         "Viet-Nam-Du-Ky-AR-Bao-Cao-Dinh-Huong-2026-12-17",
         "Viet-Nam-Du-Ky-AR-Prompt-Neon",
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/khoi-nghiep/khai-bao-ai.md",
+      "note": "Viet-Nam-Du-Ky-AR-Khai-Bao-AI",
+      "title": "Việt Nam Du Ký AR — Khai báo sử dụng AI trong dự án (SV_STARTUP-IX)",
+      "aliases": [
+        "khai-bao-ai",
+        "khai bao ai viet nam du ky ar"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/khoi-nghiep",
+        "linh-vuc/ai-agent"
+      ],
+      "status": "hoan-thanh",
+      "related": [
+        "Viet-Nam-Du-Ky-AR-06-Du-An-Khoi-Nghiep-AR",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/07-nghien-cuu-nano-banana-sa-ban-va-dia-hinh-blender.md",
+      "note": "Viet-Nam-Du-Ky-AR-07-Nghien-Cuu-Nano-Banana-Blender",
+      "title": "07 — Nghiên cứu Nano Banana cho sa bàn, texture từng tỉnh & địa hình Blender",
+      "aliases": [
+        "07-nghien-cuu-nano-banana",
+        "nano banana sa ban dia hinh blender"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/huong-dan",
+        "linh-vuc/phan-mem",
+        "cong-nghe/blender"
+      ],
+      "status": "hoan-thanh",
+      "related": [
+        "Monopoly-Viet-03-Quy-Chuan-3D-Blender-WebGL",
+        "Monopoly-Viet-Tien-Trinh"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-18-dot-sua-ban-quyen-va-doi-ten-viet-nam-du-ky.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-Ban-Quyen-Va-Doi-Ten",
+      "title": "Báo cáo 2026-12-18 — Đợt sửa bản quyền, thương hiệu, tách tỉnh nâng & đổi tên Việt Nam Du Ký AR",
+      "aliases": [
+        "2026-12-18-dot-sua-ban-quyen-va-doi-ten-viet-nam-du-ky",
+        "bao cao 18/12 viet nam du ky ar"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/khoi-nghiep",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "hoan-thanh",
+      "related": [
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Viet-Nam-Du-Ky-AR-Ke-Hoach-Doi-Ten",
+        "Viet-Nam-Du-Ky-AR-07-Nghien-Cuu-Nano-Banana-Blender"
       ]
     }
   ]
