@@ -756,6 +756,27 @@
         "Viet-Nam-Du-Ky-AR-Ke-Hoach-Doi-Ten",
         "Viet-Nam-Du-Ky-AR-07-Nghien-Cuu-Nano-Banana-Blender"
       ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-18-chot-osm-odbl-vercel-canva-va-nhan-ban-du-an.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-OSM-Canva-Vercel",
+      "title": "Báo cáo 2026-12-18 (Đợt 2) — Chốt ranh giới OSM ODbL, Canva DAHeDhD1c-4, Vercel vietnamduky & nhân bản Viet_Nam_Du_Ky_AR",
+      "aliases": [
+        "2026-12-18-chot-osm-odbl-vercel-canva-va-nhan-ban-du-an",
+        "bao cao osm canva vercel viet nam du ky ar"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/khoi-nghiep",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "hoan-thanh",
+      "related": [
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-Ban-Quyen-Va-Doi-Ten"
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@
 ## Chơi Online Ngay
 
 - **Bản Web chính (Vercel — Chơi đơn 1 Người + 3 Bot AI hoặc Phòng Online nhiều người):**
-  👉 **https://motvongvietnam.vercel.app/** *(chờ gắn thêm tên miền mới `vietnamduky.vercel.app` và chuyển hướng từ tên cũ)*
+  👉 **https://vietnamduky.vercel.app/** *(tên cũ `motvongvietnam.vercel.app` tự động chuyển hướng `308` sang tên mới)*
 - **Bản Web tĩnh (GitHub Pages — Chơi đơn 1 Người + 3 Bot AI ngay trên trình duyệt):**
   👉 **https://arisutsuberuku.github.io/viet-nam-du-ky-ar/**
 - Hỗ trợ **Giao diện Sáng / Tối**, **4 chế độ Camera** (`Chéo`, `Theo dõi`, `Đỉnh`, `POV Nhân vật`), hiển thị đầy đủ quần đảo **Hoàng Sa – Trường Sa**, tab **📚 Học** theo Chương trình GDPT 2018 (Thông tư 17/2025/TT-BGDĐT) và modal **📜 Ghi công & Giấy phép**.

@@ -5,7 +5,13 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '../..');
-const GEOJSON_PATH = 'D:/Dev_Cache/monopoly-viet/gis/Provinces_2025.geojson';
+const DEFAULT_GEOJSON_PATH = 'D:/Dev_Cache/viet-nam-du-ky-ar/osm_provinces_34_raw.geojson';
+function parseInputPath() {
+  const idx = process.argv.indexOf('--input');
+  if (idx !== -1 && process.argv[idx + 1]) return path.resolve(process.cwd(), process.argv[idx + 1]);
+  return DEFAULT_GEOJSON_PATH;
+}
+const GEOJSON_PATH = parseInputPath();
 const BOARD_GRAPH_PATH = path.join(ROOT_DIR, 'data', 'board_graph.json');
 const SIMPLIFIED_OUT_PATH = path.join(ROOT_DIR, 'data', 'vn_provinces_34_simplified.json');
 const PROTO_SVG_PATH = path.join(ROOT_DIR, 'tools', 'proto', 's_map_prototype.svg');
@@ -282,11 +288,10 @@ const islands = { hoang_sa: [], truong_sa: [] };
 for (const f of rawGeo.features) {
   const ma = String(f.properties.Ma || '');
   const rawName = f.properties.TinhThanh;
-  let id = NAME_TO_ID.get(rawName);
-  let displayName = rawName;
+  let id = f.properties.id || NAME_TO_ID.get(rawName);
+  let displayName = rawName || f.properties.osmName;
 
-  // Sửa lỗi attribute trùng tên "Lạng Sơn" cho Đồng Tháp (Ma 31) trong dữ liệu gốc
-  if (ma === '31') {
+  if (!id && ma === '31') {
     id = 'dong_thap';
     displayName = 'Đồng Tháp';
   }
@@ -321,8 +326,8 @@ for (const f of rawGeo.features) {
 
     const area = Math.abs(ringAreaSigned(outer));
     // Giữ đất liền + các đảo gần bờ đáng kể (như Phú Quốc, Cát Bà, Lý Sơn, Côn Đảo)
-    if (area >= 0.0025 || mainPolysGeo.length === 0) {
-      mainPolysGeo.push(poly.map((r) => simplifyRing(r, 0.032)));
+    if (area >= 0.0012 || mainPolysGeo.length === 0) {
+      mainPolysGeo.push(poly.map((r) => simplifyRing(r, 0.030)));
     }
   }
 
@@ -424,8 +429,10 @@ const layoutNodes = boardGraph.nodes.map((n) => {
   let fixed = false;
   if (n.type === 'province') {
     pos = [...provById.get(n.id).centerCarto];
+  } else if (specialGeoAnchors[n.id]) {
+    pos = [...specialGeoAnchors[n.id]];
   } else {
-    pos = [...(specialGeoAnchors[n.id] || [0, 0])];
+    pos = [Number(n.wx) || 0, Number(n.wz) || 0];
   }
   return {
     id: n.id,
@@ -583,7 +590,7 @@ const nodesSvg = layoutNodes.map((n) => {
   const shortName = n.name.replace('Sân Bay Quốc Tế ', 'SB ').replace('Điểm ', '').replace('Trạm Dừng Chân ', 'Trạm ');
   return `<g class="node" data-id="${n.id}">
     <circle cx="${n.x.toFixed(2)}" cy="${n.y.toFixed(2)}" r="${n.r.toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="0.22" />
-    <text x="${n.x.toFixed(2)}" y="${labelY}" font-size="1.18" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">${shortName}</text>
+    <text x="${n.x.toFixed(2)}" y="${labelY}" font-size="1.18" font-weight="700" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle" fill="#0F172A" stroke="#FFFDF7" stroke-width="0.26" paint-order="stroke">${shortName}</text>
   </g>`;
 });
 
@@ -608,11 +615,11 @@ const svgText = `<?xml version="1.0" encoding="UTF-8"?>
   <g id="islands-layer">
     <path d="${ringToSvgPath(hsCarto)}" fill="#E11D48" stroke="#881337" stroke-width="0.16" />
     <circle cx="${hsAnchor[0].toFixed(2)}" cy="${hsAnchor[1].toFixed(2)}" r="0.65" fill="#F43F5E" fill-opacity="0.2" stroke="#E11D48" stroke-dasharray="0.3 0.2" stroke-width="0.15"/>
-    <text x="${hsAnchor[0].toFixed(2)}" y="${(hsAnchor[1] - 1.1).toFixed(2)}" font-size="1.25" font-weight="800" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#9F1239">Quần đảo Hoàng Sa (Việt Nam)</text>
+    <text x="${hsAnchor[0].toFixed(2)}" y="${(hsAnchor[1] - 1.1).toFixed(2)}" font-size="1.25" font-weight="800" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle" fill="#9F1239">Q.đ. Hoàng Sa (Việt Nam)</text>
 
     <path d="${ringToSvgPath(tsCarto)}" fill="#E11D48" stroke="#881337" stroke-width="0.16" />
     <circle cx="${tsAnchor[0].toFixed(2)}" cy="${tsAnchor[1].toFixed(2)}" r="0.85" fill="#F43F5E" fill-opacity="0.2" stroke="#E11D48" stroke-dasharray="0.3 0.2" stroke-width="0.15"/>
-    <text x="${tsAnchor[0].toFixed(2)}" y="${(tsAnchor[1] - 1.3).toFixed(2)}" font-size="1.25" font-weight="800" font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#9F1239">Quần đảo Trường Sa (Việt Nam)</text>
+    <text x="${tsAnchor[0].toFixed(2)}" y="${(tsAnchor[1] - 1.3).toFixed(2)}" font-size="1.25" font-weight="800" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle" fill="#9F1239">Q.đ. Trường Sa (Việt Nam)</text>
   </g>
   <g id="routes-layer">
     ${nodeEdgesSvg.join('\n    ')}
@@ -629,8 +636,10 @@ fs.writeFileSync(PUBLIC_SVG_PATH, svgText, 'utf8');
 
 const simplifiedExport = {
   meta: {
-    version: '1.0.0',
-    source: 'Cục Đo đạc, Bản đồ & Thông tin Địa lý (2025) / nguyenduy1133/Free-GIS-Data (tham khảo ranh giới 34 tỉnh sau sáp nhập 2025, chưa gắn tệp LICENSE SPDX chuẩn trên repo gốc)',
+    version: '2.0.0',
+    source: 'OpenStreetMap contributors (ODbL 1.0, relation/49915) cắt bờ biển theo Natural Earth 1:10m Land (Public Domain) + quần đảo Hoàng Sa, Trường Sa tự biên tập',
+    license: 'ODbL-1.0',
+    attribution: '© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)',
     totalProvinces: provinces.length,
     totalCartoVertices,
     boardScale: BOARD_SCALE,
@@ -680,7 +689,7 @@ console.log(`Nhỏ nhất (diện tích): ${sortedByArea[0].name} (${sortedByAre
 console.log(`Top 5 bán kính Polylabel nhỏ nhất: ${sortedByRadius.slice(0, 5).map((p) => `${p.name} (r=${p.inscribedRadiusCarto})`).join(', ')}`);
 console.log(`Khoảng cách mép-mép nhỏ nhất giữa 54 ô: ${minGap.toFixed(3)} (${minGapPair}) [Ngưỡng >= 0.300]`);
 
-if (provinces.length !== 34 || layoutNodes.length !== 54 || minGap < 0.3) {
+if (provinces.length !== 34 || layoutNodes.length < 54 || minGap < 0.3) {
   console.error('[build_s_map_svg] KHÔNG ĐẠT RÀNG BUỘC!');
   process.exit(1);
 }

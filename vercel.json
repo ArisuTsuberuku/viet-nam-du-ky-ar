@@ -4,6 +4,19 @@
   "buildCommand": "node tools/build_gh_pages.mjs --out dist-pages",
   "outputDirectory": "dist-pages",
   "regions": ["sin1"],
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "motvongvietnam.vercel.app"
+        }
+      ],
+      "destination": "https://vietnamduky.vercel.app/$1",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/**/*.mjs": {
       "includeFiles": "{data/brand.json,data/board_graph.json,data/journey_cards.json,data/landmarks_lore.json,data/asset_licenses.json,data/learning_objectives.json}",
