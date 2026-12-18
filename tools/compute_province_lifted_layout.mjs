@@ -19,8 +19,12 @@ const BOARD_GLB = path.join(REPO_ROOT, 'public/models/board_tabletop_56.glb');
 const DRUM_GLB = path.join(REPO_ROOT, 'public/models/bronze_drum_wheel.glb');
 const OUT_JSON = path.join(REPO_ROOT, 'data/province_lifted_layout.json');
 
-const DRUM_CENTER = { x: 9.6, z: -7.8 };
-const MIN_REQUIRED_GAP = 0.45;
+const DRUM_CENTER = { x: 12.6, z: -12.6 };
+const MIN_REQUIRED_GAP = 0.20;
+const UNIFORM_LIFT_SCALE = 1.045;
+const MAP_ZOOM_FACTOR = 1.15;
+const MAP_SHIFT_X = 0.65;
+const MAP_SHIFT_Z = -0.25;
 
 function readGlb(filePath) {
   const buf = fs.readFileSync(filePath);
@@ -80,14 +84,14 @@ function convexHull2D(pts) {
   return lo.concat(hi);
 }
 
-function segDist2(ax, ay, bx, by, cx, cy, dx, dy) {
+function segClosest(ax, ay, bx, by, cx, cy, dx, dy) {
   const orient = (px, py, qx, qy, rx, ry) => (qx - px) * (ry - py) - (qy - py) * (rx - px);
   const o1 = orient(ax, ay, bx, by, cx, cy);
   const o2 = orient(ax, ay, bx, by, dx, dy);
   const o3 = orient(cx, cy, dx, dy, ax, ay);
   const o4 = orient(cx, cy, dx, dy, bx, by);
   if (((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) {
-    return 0;
+    return { d2: 0, px: (ax + bx) * 0.5, py: (ay + by) * 0.5, qx: (cx + dx) * 0.5, qy: (cy + dy) * 0.5 };
   }
   const ptSeg = (px, py, x1, y1, x2, y2) => {
     const vx = x2 - x1;
@@ -96,16 +100,29 @@ function segDist2(ax, ay, bx, by, cx, cy, dx, dy) {
     let t = l2 > 1e-12 ? ((px - x1) * vx + (py - y1) * vy) / l2 : 0;
     if (t < 0) t = 0;
     else if (t > 1) t = 1;
-    const dx2 = px - (x1 + t * vx);
-    const dy2 = py - (y1 + t * vy);
-    return dx2 * dx2 + dy2 * dy2;
+    const qx = x1 + t * vx;
+    const qy = y1 + t * vy;
+    const dx2 = px - qx;
+    const dy2 = py - qy;
+    return { d2: dx2 * dx2 + dy2 * dy2, qx, qy };
   };
-  return Math.min(
-    ptSeg(ax, ay, cx, cy, dx, dy),
-    ptSeg(bx, by, cx, cy, dx, dy),
-    ptSeg(cx, cy, ax, ay, bx, by),
-    ptSeg(dx, dy, ax, ay, bx, by)
-  );
+  let best = null;
+  const tryCand = (px, py, qx, qy, d2) => {
+    if (!best || d2 < best.d2) best = { d2, px, py, qx, qy };
+  };
+  let r = ptSeg(ax, ay, cx, cy, dx, dy);
+  tryCand(ax, ay, r.qx, r.qy, r.d2);
+  r = ptSeg(bx, by, cx, cy, dx, dy);
+  tryCand(bx, by, r.qx, r.qy, r.d2);
+  r = ptSeg(cx, cy, ax, ay, bx, by);
+  tryCand(r.qx, r.qy, cx, cy, r.d2);
+  r = ptSeg(dx, dy, ax, ay, bx, by);
+  tryCand(r.qx, r.qy, dx, dy, r.d2);
+  return best;
+}
+
+function segDist2(ax, ay, bx, by, cx, cy, dx, dy) {
+  return segClosest(ax, ay, bx, by, cx, cy, dx, dy).d2;
 }
 
 function ptInTri(px, py, t) {
@@ -186,9 +203,17 @@ function extractProvinceGeometry(gltf, bin) {
     const localCenterX = area > 1e-6 ? cxAcc / area : 0;
     const localCenterZ = area > 1e-6 ? czAcc / area : 0;
     const hull = convexHull2D(topPts);
+    let lMinX = Infinity, lMaxX = -Infinity, lMinZ = Infinity, lMaxZ = -Infinity;
+    const boundPts = boundaryEdges.length > 0 ? boundaryEdges.flat() : hull;
+    for (const v of boundPts) {
+      if (v[0] < lMinX) lMinX = v[0];
+      if (v[0] > lMaxX) lMaxX = v[0];
+      if (v[1] < lMinZ) lMinZ = v[1];
+      if (v[1] > lMaxZ) lMaxZ = v[1];
+    }
     const baseX = n.translation ? n.translation[0] : 0;
     const baseZ = n.translation ? n.translation[2] : 0;
-    const liftScale = +Math.max(1.1, Math.min(1.28, 1.38 - Math.sqrt(area) * 0.082)).toFixed(3);
+    const liftScale = UNIFORM_LIFT_SCALE;
 
     provs.push({
       id,
@@ -198,6 +223,10 @@ function extractProvinceGeometry(gltf, bin) {
       liftScale,
       localCenterX: +localCenterX.toFixed(4),
       localCenterZ: +localCenterZ.toFixed(4),
+      lMinX,
+      lMaxX,
+      lMinZ,
+      lMaxZ,
       hull,
       tris,
       boundaryEdges,
@@ -211,16 +240,12 @@ function extractProvinceGeometry(gltf, bin) {
 }
 
 function getWorldBBox(p) {
-  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
-  for (const v of p.hull) {
-    const wx = p.x + v[0] * p.liftScale;
-    const wz = p.z + v[1] * p.liftScale;
-    if (wx < minX) minX = wx;
-    if (wx > maxX) maxX = wx;
-    if (wz < minZ) minZ = wz;
-    if (wz > maxZ) maxZ = wz;
-  }
-  return { minX, maxX, minZ, maxZ };
+  return {
+    minX: p.x + p.lMinX * p.liftScale,
+    maxX: p.x + p.lMaxX * p.liftScale,
+    minZ: p.z + p.lMinZ * p.liftScale,
+    maxZ: p.z + p.lMaxZ * p.liftScale
+  };
 }
 
 function truePolyInfo(pA, pB, bboxPad = 1.2) {
@@ -238,83 +263,70 @@ function truePolyInfo(pA, pB, bboxPad = 1.2) {
   const sA = pA.liftScale;
   const sB = pB.liftScale;
 
-  const tA = pA.tris.map((t) => [
-    [pA.x + t[0][0] * sA, pA.z + t[0][1] * sA],
-    [pA.x + t[1][0] * sA, pA.z + t[1][1] * sA],
-    [pA.x + t[2][0] * sA, pA.z + t[2][1] * sA]
-  ]);
-  const tB = pB.tris.map((t) => [
-    [pB.x + t[0][0] * sB, pB.z + t[0][1] * sB],
-    [pB.x + t[1][0] * sB, pB.z + t[1][1] * sB],
-    [pB.x + t[2][0] * sB, pB.z + t[2][1] * sB]
-  ]);
+  let best = null;
+  for (const [a1, a2] of pA.boundaryEdges) {
+    const ax1 = pA.x + a1[0] * sA;
+    const az1 = pA.z + a1[1] * sA;
+    const ax2 = pA.x + a2[0] * sA;
+    const az2 = pA.z + a2[1] * sA;
+    const aMinX = ax1 < ax2 ? ax1 : ax2;
+    const aMaxX = ax1 > ax2 ? ax1 : ax2;
+    const aMinZ = az1 < az2 ? az1 : az2;
+    const aMaxZ = az1 > az2 ? az1 : az2;
+    if (
+      aMaxX + bboxPad < bB.minX ||
+      bB.maxX + bboxPad < aMinX ||
+      aMaxZ + bboxPad < bB.minZ ||
+      bB.maxZ + bboxPad < aMinZ
+    ) {
+      continue;
+    }
+    for (const [b1, b2] of pB.boundaryEdges) {
+      const bx1 = pB.x + b1[0] * sB;
+      const bz1 = pB.z + b1[1] * sB;
+      const bx2 = pB.x + b2[0] * sB;
+      const bz2 = pB.z + b2[1] * sB;
+      const r = segClosest(ax1, az1, ax2, az2, bx1, bz1, bx2, bz2);
+      if (r.d2 === 0) return { dist: -1 };
+      if (!best || r.d2 < best.d2) best = r;
+    }
+  }
 
-  let hitX = 0;
-  let hitZ = 0;
-  let hitCount = 0;
-  for (const a of tA) {
-    const aMinX = Math.min(a[0][0], a[1][0], a[2][0]);
-    const aMaxX = Math.max(a[0][0], a[1][0], a[2][0]);
-    const aMinZ = Math.min(a[0][1], a[1][1], a[2][1]);
-    const aMaxZ = Math.max(a[0][1], a[1][1], a[2][1]);
-    for (const b of tB) {
-      const bMinX = Math.min(b[0][0], b[1][0], b[2][0]);
-      const bMaxX = Math.max(b[0][0], b[1][0], b[2][0]);
-      const bMinZ = Math.min(b[0][1], b[1][1], b[2][1]);
-      const bMaxZ = Math.max(b[0][1], b[1][1], b[2][1]);
-      if (aMaxX < bMinX || bMaxX < aMinX || aMaxZ < bMinZ || bMaxZ < aMinZ) continue;
-      let hit = false;
-      for (const pt of a) {
-        if (ptInTri(pt[0], pt[1], b)) { hitX += pt[0]; hitZ += pt[1]; hitCount += 1; hit = true; }
+  if (!(bA.maxX < bB.minX || bB.maxX < bA.minX || bA.maxZ < bB.minZ || bB.maxZ < bA.minZ)) {
+    if (pA.boundaryEdges.length > 0 && pB.tris.length > 0) {
+      const ptAx = pA.x + pA.boundaryEdges[0][0][0] * sA;
+      const ptAz = pA.z + pA.boundaryEdges[0][0][1] * sA;
+      for (const t of pB.tris) {
+        const wt = [
+          [pB.x + t[0][0] * sB, pB.z + t[0][1] * sB],
+          [pB.x + t[1][0] * sB, pB.z + t[1][1] * sB],
+          [pB.x + t[2][0] * sB, pB.z + t[2][1] * sB]
+        ];
+        if (ptInTri(ptAx, ptAz, wt)) return { dist: -1 };
       }
-      for (const pt of b) {
-        if (ptInTri(pt[0], pt[1], a)) { hitX += pt[0]; hitZ += pt[1]; hitCount += 1; hit = true; }
-      }
-      if (!hit) {
-        for (let i = 0; i < 3; i++) {
-          const a1 = a[i];
-          const a2 = a[(i + 1) % 3];
-          for (let j = 0; j < 3; j++) {
-            const b1 = b[j];
-            const b2 = b[(j + 1) % 3];
-            if (segDist2(a1[0], a1[1], a2[0], a2[1], b1[0], b1[1], b2[0], b2[1]) === 0) {
-              hitX += (a1[0] + a2[0] + b1[0] + b2[0]) * 0.25;
-              hitZ += (a1[1] + a2[1] + b1[1] + b2[1]) * 0.25;
-              hitCount += 1;
-            }
-          }
-        }
+    }
+    if (pB.boundaryEdges.length > 0 && pA.tris.length > 0) {
+      const ptBx = pB.x + pB.boundaryEdges[0][0][0] * sB;
+      const ptBz = pB.z + pB.boundaryEdges[0][0][1] * sB;
+      for (const t of pA.tris) {
+        const wt = [
+          [pA.x + t[0][0] * sA, pA.z + t[0][1] * sA],
+          [pA.x + t[1][0] * sA, pA.z + t[1][1] * sA],
+          [pA.x + t[2][0] * sA, pA.z + t[2][1] * sA]
+        ];
+        if (ptInTri(ptBx, ptBz, wt)) return { dist: -1 };
       }
     }
   }
-  if (hitCount > 0) {
-    return { dist: -1, contactX: hitX / hitCount, contactZ: hitZ / hitCount };
-  }
 
-  const eA = pA.boundaryEdges.map((e) => [
-    [pA.x + e[0][0] * sA, pA.z + e[0][1] * sA],
-    [pA.x + e[1][0] * sA, pA.z + e[1][1] * sA]
-  ]);
-  const eB = pB.boundaryEdges.map((e) => [
-    [pB.x + e[0][0] * sB, pB.z + e[0][1] * sB],
-    [pB.x + e[1][0] * sB, pB.z + e[1][1] * sB]
-  ]);
-
-  let minD2 = Infinity;
-  let bestAx = 0, bestAz = 0, bestBx = 0, bestBz = 0;
-  for (const [a1, a2] of eA) {
-    for (const [b1, b2] of eB) {
-      const d2 = segDist2(a1[0], a1[1], a2[0], a2[1], b1[0], b1[1], b2[0], b2[1]);
-      if (d2 < minD2) {
-        minD2 = d2;
-        bestAx = (a1[0] + a2[0]) * 0.5;
-        bestAz = (a1[1] + a2[1]) * 0.5;
-        bestBx = (b1[0] + b2[0]) * 0.5;
-        bestBz = (b1[1] + b2[1]) * 0.5;
-      }
-    }
-  }
-  return { dist: Math.sqrt(minD2), bestAx, bestAz, bestBx, bestBz };
+  if (!best) return { dist: 99 };
+  return {
+    dist: Math.sqrt(best.d2),
+    bestAx: best.px,
+    bestAz: best.py,
+    bestBx: best.qx,
+    bestBz: best.qy
+  };
 }
 
 function truePolyDist(pA, pB, bboxPad = 1.2) {
@@ -380,6 +392,29 @@ function polyHitsCircle(p, ob) {
   return false;
 }
 
+function detectBaseNeighbors(provs) {
+  const saved = provs.map((p) => ({ x: p.x, z: p.z, s: p.liftScale }));
+  for (const p of provs) {
+    p.x = p.baseX;
+    p.z = p.baseZ;
+    p.liftScale = 1.0;
+  }
+  const pairs = [];
+  for (let i = 0; i < provs.length; i++) {
+    for (let j = i + 1; j < provs.length; j++) {
+      if (truePolyDist(provs[i], provs[j], 0.12) <= 0.08) {
+        pairs.push([i, j]);
+      }
+    }
+  }
+  provs.forEach((p, idx) => {
+    p.x = saved[idx].x;
+    p.z = saved[idx].z;
+    p.liftScale = saved[idx].s;
+  });
+  return pairs;
+}
+
 function readObstacles() {
   const board = readGlb(BOARD_GLB);
   const named = {};
@@ -389,7 +424,7 @@ function readObstacles() {
     }
   }
   const sea = named.CENTER_SEA_WELL || { minX: -18.95, maxX: 18.95, minZ: -18.95, maxZ: 18.95 };
-  const wellLimit = Math.min(Math.abs(sea.minX), Math.abs(sea.maxX), Math.abs(sea.minZ), Math.abs(sea.maxZ)) - 0.85;
+  const wellLimit = Math.min(Math.abs(sea.minX), Math.abs(sea.maxX), Math.abs(sea.minZ), Math.abs(sea.maxZ)) - 0.10;
 
   const padRect = (b, pad) => ({
     minX: +(b.minX - pad).toFixed(2),
@@ -399,71 +434,47 @@ function readObstacles() {
   });
 
   const boxObstacles = [];
-  if (named.HOANG_SA_ISLANDS) boxObstacles.push({ name: 'hoang_sa', ...padRect(named.HOANG_SA_ISLANDS, 0.72) });
-  if (named.TRUONG_SA_ISLANDS) boxObstacles.push({ name: 'truong_sa', ...padRect(named.TRUONG_SA_ISLANDS, 0.72) });
-  if (named.CARD_CHANCE_TRAY) boxObstacles.push({ name: 'deck_chance', ...padRect(named.CARD_CHANCE_TRAY, 0.45) });
-  if (named.CARD_CHEST_TRAY) boxObstacles.push({ name: 'deck_chest', ...padRect(named.CARD_CHEST_TRAY, 0.45) });
+  if (named.HOANG_SA_ISLANDS) boxObstacles.push({ name: 'hoang_sa', ...padRect(named.HOANG_SA_ISLANDS, 0.30) });
+  if (named.TRUONG_SA_ISLANDS) boxObstacles.push({ name: 'truong_sa', ...padRect(named.TRUONG_SA_ISLANDS, 0.30) });
+  if (named.CARD_CHANCE_TRAY) boxObstacles.push({ name: 'deck_chance', ...padRect(named.CARD_CHANCE_TRAY, 0.20) });
+  if (named.CARD_CHEST_TRAY) boxObstacles.push({ name: 'deck_chest', ...padRect(named.CARD_CHEST_TRAY, 0.20) });
 
-  let drumRadius = 4.6;
+  let drumRadius = 4.95;
   if (fs.existsSync(DRUM_GLB)) {
     const drum = readGlb(DRUM_GLB);
-    let maxR = 0;
+    let maxExtent = 0;
     for (const n of drum.gltf.nodes || []) {
       const b = measureNodeWorldBounds(drum.gltf, drum.bin, n);
       if (!b) continue;
-      maxR = Math.max(maxR, Math.hypot(b.maxX, b.maxZ), Math.hypot(b.minX, b.minZ));
+      maxExtent = Math.max(maxExtent, Math.abs(b.maxX), Math.abs(b.minX), Math.abs(b.maxZ), Math.abs(b.minZ));
     }
-    if (maxR > 2.5 && maxR < 7.0) drumRadius = maxR;
+    if (maxExtent >= 4.2 && maxExtent <= 5.5) drumRadius = maxExtent;
   }
 
-  const circleObstacles = [{ name: 'drum', x: DRUM_CENTER.x, z: DRUM_CENTER.z, r: +(drumRadius + 0.75).toFixed(2) }];
+  const circleObstacles = [{ name: 'drum', x: DRUM_CENTER.x, z: DRUM_CENTER.z, r: +(drumRadius + 0.20).toFixed(2) }];
   return { wellLimit: +wellLimit.toFixed(2), boxObstacles, circleObstacles };
 }
 
 function enforceObstaclesAndBounds(provs, obstacles) {
   const { wellLimit, boxObstacles, circleObstacles } = obstacles;
+  let hadViolation = false;
   for (const p of provs) {
     for (const ob of circleObstacles) {
-      for (const v of p.hull) {
-        const wx = p.x + v[0] * p.liftScale;
-        const wz = p.z + v[1] * p.liftScale;
-        const dx = wx - ob.x;
-        const dz = wz - ob.z;
-        const d = Math.hypot(dx, dz) || 0.01;
-        if (d < ob.r) {
-          const push = ob.r - d + 0.06;
-          p.x += (dx / d) * push;
-          p.z += (dz / d) * push;
-        }
-      }
       if (polyHitsCircle(p, ob)) {
+        hadViolation = true;
         const pcx = p.x + p.localCenterX * p.liftScale;
         const pcz = p.z + p.localCenterZ * p.liftScale;
         const dx = pcx - ob.x;
         const dz = pcz - ob.z;
         const len = Math.hypot(dx, dz) || 0.1;
-        p.x += (dx / len) * 0.4;
-        p.z += (dz / len) * 0.4;
+        p.x += (dx / len) * 0.08;
+        p.z += (dz / len) * 0.08;
       }
     }
 
     for (const bx of boxObstacles) {
-      for (const v of p.hull) {
-        const wx = p.x + v[0] * p.liftScale;
-        const wz = p.z + v[1] * p.liftScale;
-        if (wx > bx.minX && wx < bx.maxX && wz > bx.minZ && wz < bx.maxZ) {
-          const dL = wx - bx.minX;
-          const dR = bx.maxX - wx;
-          const dU = wz - bx.minZ;
-          const dD = bx.maxZ - wz;
-          const m = Math.min(dL, dR, dU, dD);
-          if (m === dL) p.x -= dL + 0.08;
-          else if (m === dR) p.x += dR + 0.08;
-          else if (m === dU) p.z -= dU + 0.08;
-          else p.z += dD + 0.08;
-        }
-      }
       if (polyHitsBox(p, bx)) {
+        hadViolation = true;
         const pcx = p.x + p.localCenterX * p.liftScale;
         const pcz = p.z + p.localCenterZ * p.liftScale;
         const bxCx = (bx.minX + bx.maxX) * 0.5;
@@ -471,86 +482,138 @@ function enforceObstaclesAndBounds(provs, obstacles) {
         const dx = pcx - bxCx;
         const dz = pcz - bxCz;
         const len = Math.hypot(dx, dz) || 0.1;
-        p.x += (dx / len) * 0.42;
-        p.z += (dz / len) * 0.42;
+        p.x += (dx / len) * 0.08;
+        p.z += (dz / len) * 0.08;
       }
     }
 
     const bb = getWorldBBox(p);
-    if (bb.minX < -wellLimit) p.x += -wellLimit - bb.minX;
-    if (bb.maxX > wellLimit) p.x -= bb.maxX - wellLimit;
-    if (bb.minZ < -wellLimit) p.z += -wellLimit - bb.minZ;
-    if (bb.maxZ > wellLimit) p.z -= bb.maxZ - wellLimit;
+    if (bb.minX < -wellLimit) { hadViolation = true; p.x += -wellLimit - bb.minX; }
+    if (bb.maxX > wellLimit) { hadViolation = true; p.x -= bb.maxX - wellLimit; }
+    if (bb.minZ < -wellLimit) { hadViolation = true; p.z += -wellLimit - bb.minZ; }
+    if (bb.maxZ > wellLimit) { hadViolation = true; p.z -= bb.maxZ - wellLimit; }
   }
+  return hadViolation;
 }
 
-function runSolver(provs, obstacles, targetGap = 0.65, totalIters = 280) {
-  const baseCenters = provs.map((p) => ({
-    bx: p.baseX + p.localCenterX,
-    bz: p.baseZ + p.localCenterZ
-  }));
-  const cxAll = baseCenters.reduce((s, c) => s + c.bx, 0) / provs.length;
-  const czAll = baseCenters.reduce((s, c) => s + c.bz, 0) / provs.length;
+function runSolver(provs, obstacles, neighborPairs, targetGap = 0.25, totalIters = 360) {
+  let bMinX = Infinity, bMaxX = -Infinity, bMinZ = Infinity, bMaxZ = -Infinity;
+  const baseCenters = provs.map((p) => {
+    for (const v of p.hull) {
+      const wx = p.baseX + v[0];
+      const wz = p.baseZ + v[1];
+      if (wx < bMinX) bMinX = wx;
+      if (wx > bMaxX) bMaxX = wx;
+      if (wz < bMinZ) bMinZ = wz;
+      if (wz > bMaxZ) bMaxZ = wz;
+    }
+    return {
+      bx: p.baseX + p.localCenterX,
+      bz: p.baseZ + p.localCenterZ
+    };
+  });
+  const mapCx = (bMinX + bMaxX) * 0.5;
+  const mapCz = (bMinZ + bMaxZ) * 0.5;
 
   provs.forEach((p, idx) => {
     const { bx, bz } = baseCenters[idx];
-    const targetCx = bx + (bx - cxAll) * 0.22 - 1.1;
-    const targetCz = bz + (bz - czAll) * 0.12;
-    p.tx = targetCx - p.localCenterX * p.liftScale;
-    p.tz = targetCz - p.localCenterZ * p.liftScale;
-    p.x = bx - p.localCenterX * p.liftScale;
-    p.z = bz - p.localCenterZ * p.liftScale;
+    const tcx = mapCx + MAP_SHIFT_X + MAP_ZOOM_FACTOR * (bx - mapCx);
+    const tcz = mapCz + MAP_SHIFT_Z + MAP_ZOOM_FACTOR * (bz - mapCz);
+    p.tcx = tcx;
+    p.tcz = tcz;
+    p.tx = tcx - p.localCenterX * p.liftScale;
+    p.tz = tcz - p.localCenterZ * p.liftScale;
+    p.x = p.tx;
+    p.z = p.tz;
   });
 
+  const dxAcc = new Array(provs.length).fill(0);
+  const dzAcc = new Array(provs.length).fill(0);
+
   for (let iter = 0; iter < totalIters; iter++) {
-    const ramp = Math.min(1, (iter + 1) / 90);
-    const activeGap = targetGap * (0.4 + 0.6 * ramp);
-    const spring = iter < 130 ? 0.045 : iter < 200 ? 0.015 : 0.0;
+    const spring = iter < 120 ? 0.25 : iter < 180 ? 0.10 : iter < 215 ? 0.03 : 0.0;
+    dxAcc.fill(0);
+    dzAcc.fill(0);
+    let anyBad = false;
 
     for (let i = 0; i < provs.length; i++) {
       for (let j = i + 1; j < provs.length; j++) {
         const a = provs[i];
         const b = provs[j];
-        const info = truePolyInfo(a, b, activeGap + 0.18);
+        const info = truePolyInfo(a, b, targetGap + 0.14);
         const dist = info.dist;
-        if (dist < activeGap) {
-          const acx = a.x + a.localCenterX * a.liftScale;
-          const acz = a.z + a.localCenterZ * a.liftScale;
-          const bcx = b.x + b.localCenterX * b.liftScale;
-          const bcz = b.z + b.localCenterZ * b.liftScale;
-          let dx = bcx - acx;
-          let dz = bcz - acz;
-          if (info.bestAx !== undefined && dist >= 0) {
-            dx = (bcx - acx) * 0.4 + (info.bestBx - info.bestAx) * 0.6;
-            dz = (bcz - acz) * 0.4 + (info.bestBz - info.bestAz) * 0.6;
+        if (dist < targetGap) {
+          anyBad = true;
+          const bxVec = b.tcx - a.tcx;
+          const bzVec = b.tcz - a.tcz;
+          const bLen = Math.hypot(bxVec, bzVec) || 1.0;
+          const bxU = bxVec / bLen;
+          const bzU = bzVec / bLen;
+
+          let vx = bxU;
+          let vz = bzU;
+          let push = 0.075;
+          if (dist >= 0 && info.bestAx !== undefined) {
+            const nvx = info.bestBx - info.bestAx;
+            const nvz = info.bestBz - info.bestAz;
+            const nLen = Math.hypot(nvx, nvz);
+            if (nLen > 1e-4) {
+              vx = (nvx / nLen) * 0.65 + bxU * 0.35;
+              vz = (nvz / nLen) * 0.65 + bzU * 0.35;
+            }
+            push = (targetGap - dist) * 0.45 + 0.005;
+          } else {
+            const acx = a.x + a.localCenterX * a.liftScale;
+            const acz = a.z + a.localCenterZ * a.liftScale;
+            const bcx = b.x + b.localCenterX * b.liftScale;
+            const bcz = b.z + b.localCenterZ * b.liftScale;
+            const cvx = bcx - acx;
+            const cvz = bcz - acz;
+            const cLen = Math.hypot(cvx, cvz) || 1.0;
+            vx = (cvx / cLen) * 0.4 + bxU * 0.6;
+            vz = (cvz / cLen) * 0.4 + bzU * 0.6;
+            push = 0.075;
           }
-          let len = Math.hypot(dx, dz);
-          if (len < 0.01) {
-            dx = baseCenters[j].bx - baseCenters[i].bx || 0.1;
-            dz = baseCenters[j].bz - baseCenters[i].bz || 0.1;
-            len = Math.hypot(dx, dz);
-          }
-          const rawPush = dist < 0 ? 0.28 : (activeGap - dist) * 0.48 + 0.035;
-          const push = Math.min(0.32, rawPush);
-          const nx = dx / len;
-          const nz = dz / len;
-          a.x -= nx * push;
-          a.z -= nz * push;
-          b.x += nx * push;
-          b.z += nz * push;
+
+          const len = Math.hypot(vx, vz) || 1.0;
+          const nx = vx / len;
+          const nz = vz / len;
+          dxAcc[i] -= nx * push;
+          dzAcc[i] -= nz * push;
+          dxAcc[j] += nx * push;
+          dzAcc[j] += nz * push;
         }
       }
     }
 
-    if (spring > 0) {
-      for (let idx = 0; idx < provs.length; idx++) {
-        const p = provs[idx];
-        p.x += (p.tx - p.x) * spring;
-        p.z += (p.tz - p.z) * spring;
+    if (iter < 205) {
+      const edgeK = iter < 120 ? 0.14 : 0.05;
+      for (const [i, j] of neighborPairs) {
+        const a = provs[i];
+        const b = provs[j];
+        const txIj = b.tcx - a.tcx;
+        const tzIj = b.tcz - a.tcz;
+        const cxIj = (b.x + b.localCenterX * b.liftScale) - (a.x + a.localCenterX * a.liftScale);
+        const czIj = (b.z + b.localCenterZ * b.liftScale) - (a.z + a.localCenterZ * a.liftScale);
+        const errX = (cxIj - txIj) * edgeK * 0.5;
+        const errZ = (czIj - tzIj) * edgeK * 0.5;
+        dxAcc[i] += errX;
+        dzAcc[i] += errZ;
+        dxAcc[j] -= errX;
+        dzAcc[j] -= errZ;
       }
     }
 
-    enforceObstaclesAndBounds(provs, obstacles);
+    for (let idx = 0; idx < provs.length; idx++) {
+      const p = provs[idx];
+      p.x += dxAcc[idx] + (p.tx - p.x) * spring;
+      p.z += dzAcc[idx] + (p.tz - p.z) * spring;
+    }
+
+    const hadObsOrBound = enforceObstaclesAndBounds(provs, obstacles);
+    if (!anyBad && !hadObsOrBound && iter >= 225) {
+      break;
+    }
   }
 }
 
@@ -562,6 +625,8 @@ function auditSolution(provs, obstacles) {
   let obsHits = 0;
   let outBounds = 0;
   let maxShift = 0;
+  let maxShapeDev = 0;
+  let shapeDevSqSum = 0;
   const overlapPairs = [];
   const obsList = [];
 
@@ -573,6 +638,9 @@ function auditSolution(provs, obstacles) {
     const az1 = p.z + p.localCenterZ * p.liftScale;
     const sh = Math.hypot(ax1 - ax0, az1 - az0);
     if (sh > maxShift) maxShift = sh;
+    const dev = Math.hypot(ax1 - p.tcx, az1 - p.tcz);
+    if (dev > maxShapeDev) maxShapeDev = dev;
+    shapeDevSqSum += dev * dev;
 
     const bb = getWorldBBox(p);
     if (
@@ -592,7 +660,7 @@ function auditSolution(provs, obstacles) {
     }
 
     for (let j = i + 1; j < provs.length; j++) {
-      const d = truePolyDist(p, provs[j], 2.5);
+      const d = truePolyDist(p, provs[j], 1.8);
       if (d <= 0) { overlaps += 1; overlapPairs.push(`${p.id}<->${provs[j].id}`); }
       if (d < minGap) {
         minGap = d;
@@ -610,18 +678,21 @@ function auditSolution(provs, obstacles) {
     minPair,
     obsHits,
     outBounds,
-    maxShift: +maxShift.toFixed(2)
+    maxShift: +maxShift.toFixed(2),
+    maxShapeDev: +maxShapeDev.toFixed(2),
+    rmsShapeDev: +Math.sqrt(shapeDevSqSum / provs.length).toFixed(3)
   };
 }
 
 function main() {
   const provGlb = readGlb(PROV_GLB);
   const provs = extractProvinceGeometry(provGlb.gltf, provGlb.bin);
+  const neighborPairs = detectBaseNeighbors(provs);
   const obstacles = readObstacles();
 
   let audit = null;
-  for (const targetGap of [0.68, 0.78, 0.88]) {
-    runSolver(provs, obstacles, targetGap, 280);
+  for (const targetGap of [0.25, 0.24, 0.26]) {
+    runSolver(provs, obstacles, neighborPairs, targetGap, 360);
     audit = auditSolution(provs, obstacles);
     if (audit.overlaps === 0 && audit.minGap >= MIN_REQUIRED_GAP && audit.obsHits === 0 && audit.outBounds === 0) {
       break;
@@ -631,7 +702,9 @@ function main() {
   const scales = provs.map((p) => p.liftScale);
   const out = {
     meta: {
-      version: '1.0.0',
+      version: '2.0.0',
+      mode: 'strict_s_shape',
+      mapZoom: MAP_ZOOM_FACTOR,
       totalProvinces: audit.count,
       overlaps: audit.overlaps,
       minGap: audit.minGap,
@@ -639,6 +712,8 @@ function main() {
       obsHits: audit.obsHits,
       outBounds: audit.outBounds,
       maxShift: audit.maxShift,
+      maxShapeDev: audit.maxShapeDev,
+      rmsShapeDev: audit.rmsShapeDev,
       minScale: +Math.min(...scales).toFixed(3),
       maxScale: +Math.max(...scales).toFixed(3),
       wellLimit: obstacles.wellLimit

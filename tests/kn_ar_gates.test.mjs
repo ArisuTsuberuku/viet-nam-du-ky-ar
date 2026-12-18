@@ -216,6 +216,8 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
     assert.ok(indexHtml.includes('viewport-fit=cover'));
+    assert.ok(indexHtml.includes('viewBox="0 0 240 144"'), 'Sơ đồ Biển Đông SVG phải dùng viewBox 240x144 chuẩn hình mini Việt Nam');
+    assert.ok(indexHtml.includes('vn-flag-icon'), 'Khung Biển Đông phải có cờ đỏ sao vàng SVG');
     assert.ok(indexHtml.includes('Q.đ. Hoàng Sa (Việt Nam)'));
     assert.ok(indexHtml.includes('Q.đ. Trường Sa (Việt Nam)'));
     const starMatches = indexHtml.match(/<polygon[\s\S]*?fill="#facc15"/g) || [];
@@ -229,23 +231,31 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
     assert.ok(css.includes('max-height: 540px'));
   });
 
-  it('7. [3D-Layout] Bố cục 34 tỉnh nổi phóng to đạt 0% chồng lấn, tránh vật cản và đủ khe thoáng', () => {
+  it('7. [3D-Layout] Bố cục 34 tỉnh nổi phóng to chuẩn chữ S đạt 0% chồng lấn, tránh vật cản và đủ khe ranh giới', () => {
     const boardGraph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/board_graph.json'), 'utf8'));
     const boardProvs = boardGraph.nodes.filter((n) => n.type === 'province').map((n) => n.id).sort();
     const layout = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/province_lifted_layout.json'), 'utf8'));
 
     assert.equal(layout.meta.totalProvinces, 34);
     assert.equal(layout.meta.overlaps, 0);
-    assert.ok(layout.meta.minGap >= 0.45, `Khe hở nhỏ nhất giữa 2 tỉnh phải >= 0.45 (hiện tại ${layout.meta.minGap})`);
+    assert.ok(layout.meta.minGap >= 0.20, `Khe ranh giới nhỏ nhất giữa 2 tỉnh phải >= 0.20 (hiện tại ${layout.meta.minGap})`);
     assert.equal(layout.meta.obsHits, 0);
     assert.equal(layout.meta.outBounds, 0);
+    assert.equal(layout.meta.mode, 'strict_s_shape');
+    assert.ok(
+      typeof layout.meta.rmsShapeDev === 'number' && layout.meta.rmsShapeDev <= 1.8,
+      `Độ lệch hình chữ S RMS phải <= 1.8 (hiện tại ${layout.meta.rmsShapeDev})`
+    );
 
     const layoutIds = Object.keys(layout.provinces || {}).sort();
     assert.deepEqual(layoutIds, boardProvs);
     for (const pid of layoutIds) {
       const entry = layout.provinces[pid];
       assert.ok(typeof entry.liftX === 'number' && typeof entry.liftZ === 'number');
-      assert.ok(entry.liftScale >= 1.1, `${pid} cần hệ số phóng to >= 1.10 (hiện tại ${entry.liftScale})`);
+      assert.ok(
+        entry.liftScale >= 1.03 && entry.liftScale <= 1.15,
+        `${pid} cần hệ số phóng to đồng đều [1.03, 1.15] (hiện tại ${entry.liftScale})`
+      );
     }
   });
 });

@@ -37,4 +37,16 @@
 ## 3. Đề Xuất Thay Đổi So Với Bản Gốc Để Thầy Nắm
 
 1. **Bỏ thu phí quá cảnh 15 Xu khi đi ngang (`hubTransitFee: 15 -> 0`):** Theo phản hồi trực tiếp từ quá trình chơi thử của Thầy, các ô Đô thị Đầu tàu (`metro_hub`: `can_tho`, `tp_hcm`, `ha_noi`, `hai_phong`) không trừ 15 Xu khi người chơi chỉ đi lướt qua mà chỉ thu phí tham quan khi người chơi dừng chân đúng ô đó. Mô phỏng 10.000 ván xác nhận ván đấu vẫn giữ trọn độ cân bằng `4/4 Gate-1` (`1,44%` chênh lệch giữa 4 ghế).
-2. **Phóng to & tách rời 34 mảnh tỉnh nổi trên sa bàn (`data/province_lifted_layout.json`):** Các tỉnh được phóng đại có kiểm soát (`1,10×` cho tỉnh lớn đến `1,277×` cho tỉnh đồng bằng nhỏ) và giải tách khỏi mặt tiếp xúc để dù toàn bộ 34/34 tỉnh cùng nhô lên vẫn giữ khe thoáng tối thiểu `0,681` đơn vị, không cắt hay đè model 3D lên nhau hay lên Trống Đồng / Hoàng Sa / Trường Sa.
+2. **Phóng to & tách rời 34 mảnh tỉnh nổi trên sa bàn (`data/province_lifted_layout.json`):** Các tỉnh được phóng đại đồng đều (`1,045×`, phóng to toàn bản đồ `1,15×`, `strict_s_shape`) và giải tách khỏi mặt tiếp xúc để dù toàn bộ 34/34 tỉnh cùng nhô lên vẫn giữ đúng hình chữ S Việt Nam và khe thoáng tối thiểu `0,24` đơn vị, không cắt hay đè model 3D lên nhau hay lên Trống Đồng / Hoàng Sa / Trường Sa.
+
+---
+
+## 4. Bổ Sung Đợt 3.1 (`v4.6.3`) — Khung Bản Đồ Nhỏ Chuẩn Mini Việt Nam & Bố Cục 34 Tỉnh Nổi Chuẩn Chữ S
+
+- **Chuẩn hóa khung Biển Đông mini (`#sovereignty-inset`, `viewBox="0 0 240 144"`):**
+  - Trích trực tiếp đường bờ biển đất liền Việt Nam (`155` đỉnh) cùng Phú Quốc, Côn Đảo, Cát Bà, Cô Tô từ `data/vn_provinces_34_simplified.json` (`rawPolys` nguồn OSM + Natural Earth) thay cho nét vẽ tay trước đó (`public/index.html`).
+  - Thay ký tự emoji cờ (dễ hiện chữ `VN` trên Windows/Edge) bằng icon cờ đỏ sao vàng SVG (`vn-flag-icon`), đặt 2 ngôi sao vàng 5 cánh và 2 nút `Q.đ. Hoàng Sa (Việt Nam)` / `Q.đ. Trường Sa (Việt Nam)` tách hoàn toàn sang vùng biển mở bên phải để không chạm đất liền ở cả desktop (`242px`), tablet (`218px`) lẫn mobile (`184px` / `182px` ngang) (`public/app/style.css`, nâng `?v=58`).
+- **Tối ưu bố cục nổi 34 tỉnh giữ nguyên hình chữ S (`tools/compute_province_lifted_layout.mjs` v2.0.0):**
+  - Sửa đúng tâm Trống Đồng `DRUM_CENTER = { x: 12.6, z: -12.6 }` khớp `public/app/scene3d.js`, nâng cấp hàm `segClosest` tìm khoảng cách cạnh–cạnh chính xác và thêm lực giữ vector cặp tỉnh láng giềng (`detectBaseNeighbors`) quanh tâm phóng đồng dạng `mapZoom = 1.15`, `liftScale = 1.045`.
+  - Kết quả kiểm toán mới nhất: `totalProvinces = 34`, `mode = "strict_s_shape"`, `overlaps = 0`, `minGap = 0.24` (`dak_lak<->gia_lai`), `obsHits = 0`, `outBounds = 0`, `rmsShapeDev = 1.318`, `maxShift = 4.15`, `wellLimit = 18.85` (nằm trọn trong giếng biển `±18.95`).
+  - Kiểm chứng lại sau chỉnh sửa cuối: `npm test` đạt **`101 / 101 PASS`** (`887,19 ms`), `audit_licenses.mjs --allow-pending` đạt **`122 / 122 PASS`**, `build_gh_pages.mjs --out dist-pages` xuất **`148` tệp (`8,87 MB`)**.
