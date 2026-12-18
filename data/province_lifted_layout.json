@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "totalProvinces": 34,
+    "overlaps": 0,
+    "minGap": 0.681,
+    "minPair": "ha_tinh<->hue",
+    "obsHits": 0,
+    "outBounds": 0,
+    "maxShift": 7.92,
+    "minScale": 1.1,
+    "maxScale": 1.277,
+    "wellLimit": 18.1
+  },
+  "provinces": {
+    "an_giang": {
+      "baseX": 9.007,
+      "baseZ": 12.4008,
+      "liftX": 3.621,
+      "liftZ": 14.328,
+      "liftScale": 1.182,
+      "localCenterX": 0.2489,
+      "localCenterZ": 0.7617,
+      "area": 5.8193
+    },
+    "bac_ninh": {
+      "baseX": -6.8705,
+      "baseZ": -12.6875,
+      "liftX": -3.903,
+      "liftZ": -11.853,
+      "liftScale": 1.238,
+      "localCenterX": -0.436,
+      "localCenterZ": 0.5453,
+      "area": 3.0198
+    },
+    "ca_mau": {
+      "baseX": 11.267,
+      "baseZ": 15.1781,
+      "liftX": 8.116,
+      "liftZ": 15.949,
+      "liftScale": 1.205,
+      "localCenterX": 0.124,
+      "localCenterZ": -0.1168,
+      "area": 4.5476
+    },
+    "can_tho": {
+      "baseX": 11.6854,
+      "baseZ": 12.9801,
+      "liftX": 12.912,
+      "liftZ": 14.635,
+      "liftScale": 1.221,
+      "localCenterX": -0.2311,
+      "localCenterZ": -0.0963,
+      "area": 3.7558
+    },
+    "cao_bang": {
+      "baseX": -9.6869,
+      "baseZ": -14.8427,
+      "liftX": -9.894,
+      "liftZ": -16.751,
+      "liftScale": 1.209,
+      "localCenterX": -0.7426,
+      "localCenterZ": 0.2878,
+      "area": 4.3429
+    },
+    "da_nang": {
+      "baseX": 5.8031,
+      "baseZ": -3.0695,
+      "liftX": 4.102,
+      "liftZ": -2.441,
+      "liftScale": 1.162,
+      "localCenterX": -0.1306,
+      "localCenterZ": 0.0574,
+      "area": 7.0924
+    },
+    "dak_lak": {
+      "baseX": 11.5419,
+      "baseZ": 2.4844,
+      "liftX": 5.302,
+      "liftZ": 7.412,
+      "liftScale": 1.111,
+      "localCenterX": -0.209,
+      "localCenterZ": -0.6882,
+      "area": 10.7389
+    },
+    "dien_bien": {
+      "baseX": -14.2884,
+      "baseZ": -7.7672,
+      "liftX": -14.088,
+      "liftZ": -5.883,
+      "liftScale": 1.178,
+      "localCenterX": -0.4445,
+      "localCenterZ": 0.4499,
+      "area": 6.0711
+    },
+    "dong_nai": {
+      "baseX": 10.3704,
+      "baseZ": 6.6748,
+      "liftX": 9.157,
+      "liftZ": 6.955,
+      "liftScale": 1.154,
+      "localCenterX": 0.7094,
+      "localCenterZ": 0.5622,
+      "area": 7.5823
+    },
+    "dong_thap": {
+      "baseX": 10.3307,
+      "baseZ": 11.4664,
+      "liftX": 7.54,
+      "liftZ": 12.379,
+      "liftScale": 1.23,
+      "localCenterX": 0.0871,
+      "localCenterZ": -0.3631,
+      "area": 3.3611
+    },
+    "gia_lai": {
+      "baseX": 9.813,
+      "baseZ": -0.8866,
+      "liftX": 11.973,
+      "liftZ": -0.717,
+      "liftScale": 1.1,
+      "localCenterX": -0.1778,
+      "localCenterZ": 0.7032,
+      "area": 13.0068
+    },
+    "ha_noi": {
+      "baseX": -8.1468,
+      "baseZ": -10.4534,
+      "liftX": -7.466,
+      "liftZ": -9.51,
+      "liftScale": 1.259,
+      "localCenterX": -0.0217,
+      "localCenterZ": 0.1411,
+      "area": 2.1661
+    },
+    "ha_tinh": {
+      "baseX": -3.3893,
+      "baseZ": -4.7668,
+      "liftX": 0.154,
+      "liftZ": -7.972,
+      "liftScale": 1.222,
+      "localCenterX": 0.0092,
+      "localCenterZ": -0.0022,
+      "area": 3.6905
+    },
+    "hai_phong": {
+      "baseX": -6.3566,
+      "baseZ": -11.4198,
+      "liftX": -0.951,
+      "liftZ": -11.801,
+      "liftScale": 1.268,
+      "localCenterX": -0.0264,
+      "localCenterZ": 0.0423,
+      "area": 1.8649
+    },
+    "hue": {
+      "baseX": 3.3413,
+      "baseZ": -3.5839,
+      "liftX": 2.057,
+      "liftZ": -5.578,
+      "liftScale": 1.237,
+      "localCenterX": 0.2023,
+      "localCenterZ": -0.1075,
+      "area": 3.0264
+    },
+    "hung_yen": {
+      "baseX": -6.1375,
+      "baseZ": -10.4194,
+      "liftX": -6.979,
+      "liftZ": -6.578,
+      "liftScale": 1.277,
+      "localCenterX": -0.2747,
+      "localCenterZ": -0.0481,
+      "area": 1.5674
+    },
+    "khanh_hoa": {
+      "baseX": 13.8627,
+      "baseZ": 2.8139,
+      "liftX": 16.47,
+      "liftZ": 2.073,
+      "liftScale": 1.237,
+      "localCenterX": -0.3217,
+      "localCenterZ": -0.7884,
+      "area": 3.051
+    },
+    "lai_chau": {
+      "baseX": -15.2613,
+      "baseZ": -9.2207,
+      "liftX": -15.213,
+      "liftZ": -9.011,
+      "liftScale": 1.183,
+      "localCenterX": -0.1797,
+      "localCenterZ": 0.3704,
+      "area": 5.7579
+    },
+    "lam_dong": {
+      "baseX": 12.6262,
+      "baseZ": 5.1627,
+      "liftX": 15.559,
+      "liftZ": 7.214,
+      "liftScale": 1.1,
+      "localCenterX": -0.088,
+      "localCenterZ": 0.035,
+      "area": 14.4351
+    },
+    "lang_son": {
+      "baseX": -8.3803,
+      "baseZ": -13.4367,
+      "liftX": -6.663,
+      "liftZ": -16.563,
+      "liftScale": 1.193,
+      "localCenterX": 0.5884,
+      "localCenterZ": -0.1512,
+      "area": 5.1763
+    },
+    "lao_cai": {
+      "baseX": -11.8189,
+      "baseZ": -10.2764,
+      "liftX": -10.544,
+      "liftZ": -11.243,
+      "liftScale": 1.143,
+      "localCenterX": -0.8862,
+      "localCenterZ": 0.0195,
+      "area": 8.3844
+    },
+    "nghe_an": {
+      "baseX": -6.7399,
+      "baseZ": -5.3743,
+      "liftX": -9.15,
+      "liftZ": -1.216,
+      "liftScale": 1.119,
+      "localCenterX": 0.1363,
+      "localCenterZ": -0.043,
+      "area": 10.1632
+    },
+    "ninh_binh": {
+      "baseX": -6.2736,
+      "baseZ": -9.3888,
+      "liftX": -3.76,
+      "liftZ": -7.758,
+      "liftScale": 1.254,
+      "localCenterX": -0.0371,
+      "localCenterZ": -0.0834,
+      "area": 2.3526
+    },
+    "phu_tho": {
+      "baseX": -8.5737,
+      "baseZ": -9.1224,
+      "liftX": -9.781,
+      "liftZ": -5.006,
+      "liftScale": 1.181,
+      "localCenterX": -0.4524,
+      "localCenterZ": -0.5407,
+      "area": 5.915
+    },
+    "quang_ngai": {
+      "baseX": 7.2569,
+      "baseZ": -0.8917,
+      "liftX": 6.904,
+      "liftZ": 1.047,
+      "liftScale": 1.134,
+      "localCenterX": 0.2633,
+      "localCenterZ": -0.6335,
+      "area": 8.9644
+    },
+    "quang_ninh": {
+      "baseX": -5.5993,
+      "baseZ": -13.1972,
+      "liftX": -2.332,
+      "liftZ": -15.277,
+      "liftScale": 1.227,
+      "localCenterX": 0.087,
+      "localCenterZ": -0.2618,
+      "area": 3.4771
+    },
+    "quang_tri": {
+      "baseX": 1.1925,
+      "baseZ": -3.7757,
+      "liftX": -0.516,
+      "liftZ": -0.644,
+      "liftScale": 1.149,
+      "localCenterX": -1.1656,
+      "localCenterZ": -0.1535,
+      "area": 7.9132
+    },
+    "son_la": {
+      "baseX": -12.3437,
+      "baseZ": -7.827,
+      "liftX": -15.925,
+      "liftZ": -1.059,
+      "liftScale": 1.135,
+      "localCenterX": 0.5997,
+      "localCenterZ": -0.1636,
+      "area": 8.9198
+    },
+    "tay_ninh": {
+      "baseX": 9.203,
+      "baseZ": 8.6272,
+      "liftX": 1.543,
+      "liftZ": 9.626,
+      "liftScale": 1.195,
+      "localCenterX": 0.814,
+      "localCenterZ": 0.8646,
+      "area": 5.0947
+    },
+    "thai_nguyen": {
+      "baseX": -10.0298,
+      "baseZ": -12.9831,
+      "liftX": -8.439,
+      "liftZ": -13.72,
+      "liftScale": 1.192,
+      "localCenterX": 0.3398,
+      "localCenterZ": 0.3479,
+      "area": 5.2735
+    },
+    "thanh_hoa": {
+      "baseX": -6.6035,
+      "baseZ": -7.7656,
+      "liftX": -3.059,
+      "liftZ": -4.761,
+      "liftScale": 1.165,
+      "localCenterX": -0.6834,
+      "localCenterZ": 0.0637,
+      "area": 6.8669
+    },
+    "tp_hcm": {
+      "baseX": 10.7809,
+      "baseZ": 8.4662,
+      "liftX": 12.804,
+      "liftZ": 11.612,
+      "liftScale": 1.219,
+      "localCenterX": 0.8857,
+      "localCenterZ": 0.2427,
+      "area": 3.8463
+    },
+    "tuyen_quang": {
+      "baseX": -11.9963,
+      "baseZ": -12.4115,
+      "liftX": -16.003,
+      "liftZ": -15.527,
+      "liftScale": 1.138,
+      "localCenterX": 0.047,
+      "localCenterZ": 0.0089,
+      "area": 8.6809
+    },
+    "vinh_long": {
+      "baseX": 11.4787,
+      "baseZ": 11.7508,
+      "liftX": 15.818,
+      "liftZ": 15.519,
+      "liftScale": 1.23,
+      "localCenterX": 0.5735,
+      "localCenterZ": -0.2714,
+      "area": 3.3649
+    }
+  }
+}

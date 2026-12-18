@@ -784,21 +784,9 @@ export class GraphGameEngineCore {
       return;
     }
 
-    if (!isFinalStep && node.trait === 'metro_hub') {
+    if (!isFinalStep && node.trait === 'metro_hub' && this.eco.remoteUpgradeOnHubVisit) {
       const st = this.ownership[node.id];
-      if (st && st.ownerId !== player.id && !st.mortgaged) {
-        const owner = this.getPlayer(st.ownerId);
-        if (owner && !owner.bankrupt) {
-          const fee = this.eco.hubTransitFee || 15;
-          player.money -= fee;
-          owner.money += fee;
-          this._pushEvent(
-            `${player.name} quá cảnh ${node.name}, trả ${formatXu(fee)} cho ${owner.name}.`,
-            'hub_transit',
-            { playerId: player.id, ownerId: owner.id, nodeId: node.id, fee, amount: -fee }
-          );
-        }
-      } else if (st && st.ownerId === player.id && !st.mortgaged && this.eco.remoteUpgradeOnHubVisit) {
+      if (st && st.ownerId === player.id && !st.mortgaged) {
         player.pendingRemoteUpgrades += 1;
       }
     }

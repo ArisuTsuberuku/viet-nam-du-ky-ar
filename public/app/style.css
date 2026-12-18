@@ -56,7 +56,8 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--bg-deep);
   color: var(--text);
@@ -75,7 +76,8 @@ textarea {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   touch-action: none;
 }
 
@@ -118,39 +120,51 @@ textarea {
 
 .float-money {
   position: absolute;
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 800;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 18, 32, 0.88);
+  border: 1.5px solid rgba(245, 184, 46, 0.72);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  animation: floatUpFade 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: floatUpFade 2.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .float-money.gain {
   color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.75);
 }
 
 .float-money.loss {
-  color: #fb7185;
+  color: #fda4af;
+  border-color: rgba(251, 113, 133, 0.8);
 }
 
 .float-money.popup {
   color: #fde047;
+  border-color: rgba(250, 204, 21, 0.85);
   font-size: 15px;
 }
 
 @keyframes floatUpFade {
   0% {
     opacity: 0;
-    transform: translate(-50%, -20%) scale(0.75);
+    transform: translate(-50%, -18%) scale(0.76);
   }
-  18% {
+  14% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.12);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -120%) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -175%) scale(0.95);
+    transform: translate(-50%, -155%) scale(0.94);
   }
 }
 
@@ -384,9 +398,9 @@ textarea {
 /* Top HUD Bar — 3 cụm gọn <= 38px */
 .hud-top {
   position: fixed;
-  top: 6px;
-  left: 8px;
-  right: 8px;
+  top: calc(6px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
+  right: calc(8px + env(safe-area-inset-right));
   height: 36px;
   display: flex;
   align-items: center;
@@ -495,10 +509,10 @@ textarea {
 /* Left Column <= 204px (tránh che góc bàn trên cùng bên trái ở chế độ Đỉnh) */
 .left-column {
   position: fixed;
-  top: 46px;
-  left: 8px;
+  top: calc(46px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
   width: 204px;
-  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -941,9 +955,9 @@ textarea {
 /* Bottom Touch Action Bar */
 .hud-bottom {
   position: fixed;
-  bottom: 8px;
-  left: 10px;
-  right: 10px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  left: calc(10px + env(safe-area-inset-left));
+  right: calc(10px + env(safe-area-inset-right));
   z-index: 22;
   display: flex;
   flex-direction: column;
@@ -1093,7 +1107,24 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+}
+
+@keyframes modalCardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-card:not(.deed-modal-card):not(.credits-modal-card),
+.event-card-3d {
+  max-height: 92dvh;
+  overflow-y: auto;
 }
 
 #landing-deed-modal {
@@ -1234,6 +1265,7 @@ textarea {
 
 .lightbox-card {
   max-width: 780px;
+  animation: modalCardPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightbox-body {
@@ -1480,9 +1512,13 @@ textarea {
 
 .deed-modal-card {
   max-width: 600px;
+  max-height: min(90dvh, 720px);
   padding: 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   gap: 0;
+  animation: modalCardPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .deed-modal-hero {
@@ -1490,6 +1526,7 @@ textarea {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #0f172a;
+  flex-shrink: 0;
 }
 
 .deed-modal-photo {
@@ -1498,6 +1535,45 @@ textarea {
   object-fit: contain;
   cursor: zoom-in;
   display: block;
+  transition: opacity 0.18s ease;
+}
+
+.deed-modal-photo.is-loading {
+  opacity: 0.32;
+}
+
+.deed-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(245, 184, 46, 0.55);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deed-nav-btn.is-prev {
+  left: 10px;
+}
+
+.deed-nav-btn.is-next {
+  right: 10px;
+}
+
+.deed-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
 }
 
 .deed-stage-pills {
@@ -1569,11 +1645,20 @@ textarea {
 }
 
 .deed-modal-actions {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
-  margin-bottom: 14px;
+  margin: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--glass-strong);
+}
+
+.deed-modal-actions:empty {
+  display: none;
+  padding: 0;
+  border-top: none;
 }
 
 .deed-modal-actions .btn {
@@ -1583,6 +1668,7 @@ textarea {
 
 .auction-modal-card {
   max-width: 500px;
+  animation: modalCardPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .auction-bankrupt-banner {
@@ -1671,16 +1757,11 @@ textarea {
 
 /* Responsive adjustments for Mobile & Narrow Tablets */
 @media (max-width: 768px) {
-  .left-column {
-    top: 48px;
-    left: 6px;
-    width: 175px;
-  }
   .left-asset-drawer {
     left: 6px;
     width: calc(100vw - 12px);
-    max-width: 320px;
-    top: 52px;
+    max-width: 340px;
+    top: calc(52px + env(safe-area-inset-top));
   }
   .ticker-dock {
     display: none;
@@ -1722,9 +1803,9 @@ textarea {
 /* Khung bản đồ chủ quyền thu gọn góc dưới-phải khi camera ở góc cận cảnh */
 .sovereignty-inset {
   position: fixed;
-  right: 10px;
-  bottom: 10px;
-  width: 214px;
+  right: calc(10px + env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: 226px;
   z-index: 21;
   background: var(--glass-strong);
   backdrop-filter: blur(10px);
@@ -1744,6 +1825,7 @@ textarea {
   font-weight: 800;
   color: var(--gold);
   margin-bottom: 4px;
+  white-space: nowrap;
 }
 
 .sovereignty-inset-map {
@@ -1755,15 +1837,18 @@ textarea {
 
 .sovereignty-inset-map svg {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 220 / 132;
 }
 
 .sovereignty-inset-chip {
   position: absolute;
   border: 1px solid #f5b82e;
-  background: rgba(10, 28, 50, 0.9);
+  background: rgba(10, 28, 50, 0.92);
   color: #fef3c7;
   font-family: var(--font-ui);
-  font-size: 9.5px;
+  font-size: 9.2px;
   font-weight: 800;
   line-height: 1.2;
   padding: 2px 6px;
@@ -1773,13 +1858,24 @@ textarea {
 }
 
 .sovereignty-inset-chip.is-hs {
-  top: 6px;
-  right: 6px;
+  top: 14px;
+  right: 5px;
 }
 
 .sovereignty-inset-chip.is-ts {
   bottom: 6px;
-  right: 6px;
+  right: 5px;
+}
+
+@media (max-width: 1024px) {
+  .action-bar {
+    max-width: calc(100vw - 24px);
+  }
+  .sovereignty-inset {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+    right: calc(8px + env(safe-area-inset-right));
+    width: 204px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1788,21 +1884,167 @@ textarea {
     flex-wrap: wrap;
     row-gap: 4px;
   }
-  .hud-center-controls {
+  .hud-center-cluster {
     order: 3;
     width: 100%;
     justify-content: center;
   }
   .left-column {
-    top: 84px;
+    top: calc(82px + env(safe-area-inset-top));
+    left: calc(6px + env(safe-area-inset-left));
+    width: 182px;
   }
 }
 
-@media (max-width: 1024px) {
-  .sovereignty-inset {
-    bottom: 92px;
+@media (max-width: 640px) {
+  .hud-top {
+    top: calc(4px + env(safe-area-inset-top));
+    left: calc(6px + env(safe-area-inset-left));
+    right: calc(6px + env(safe-area-inset-right));
+    gap: 4px;
+  }
+  .pill {
+    font-size: 11px;
+    padding: 3px 7px;
+    height: 29px;
+  }
+  .pill-btn {
+    min-height: 29px;
+  }
+  .seg-btn {
+    font-size: 10.5px;
+    padding: 3px 6px;
+  }
+  .left-column {
+    top: calc(74px + env(safe-area-inset-top));
+    left: calc(6px + env(safe-area-inset-left));
+    right: calc(6px + env(safe-area-inset-right));
+    width: auto;
+    max-height: none;
+  }
+  .players-dock {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .player-card {
+    padding: 4px 7px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+  .player-card.active {
+    transform: none;
+  }
+  .left-asset-drawer,
+  .event-log-drawer {
+    left: 8px;
     right: 8px;
-    width: 196px;
+    width: auto;
+    max-width: none;
+    max-height: 60dvh;
+    top: calc(82px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+  .hud-bottom {
+    left: 6px;
+    right: 6px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+  .phase-guide {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    max-width: calc(100vw - 16px);
+    text-align: center;
+  }
+  .action-bar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .deed-modal-hero {
+    max-height: 28dvh;
+  }
+  .deed-modal-actions .btn {
+    min-height: 44px;
+  }
+  .sovereignty-inset {
+    width: 176px;
+    padding: 4px;
+    right: calc(6px + env(safe-area-inset-right));
+  }
+  .sovereignty-inset-chip {
+    font-size: 8.4px;
+    padding: 1.5px 5px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .hud-top {
+    top: 4px;
+    flex-wrap: nowrap;
+    height: 32px;
+  }
+  .hud-center-cluster {
+    order: 0;
+    width: auto;
+  }
+  .pill {
+    height: 28px;
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+  .seg-btn {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .left-column {
+    top: 40px;
+    left: 6px;
+    right: auto;
+    width: 156px;
+  }
+  .players-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .player-card {
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+  .ticker-dock {
+    display: none;
+  }
+  .sovereignty-inset {
+    width: 174px;
+    padding: 4px;
+  }
+  .deed-modal-card {
+    max-width: min(94vw, 680px);
+    max-height: 92dvh;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .deed-modal-hero {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .deed-modal-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+  .deed-modal-actions {
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 
@@ -1811,7 +2053,7 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin-top: 4px;
+  margin: 6px 16px 4px;
 }
 
 .deed-tab-btn {
@@ -1828,7 +2070,7 @@ textarea {
 
 .deed-tab-btn.is-on {
   background: linear-gradient(135deg, rgba(245, 184, 46, 0.24), rgba(217, 119, 6, 0.18));
-  color: #fef3c7;
+  color: var(--pill-on-text);
   border-color: var(--gold);
 }
 
@@ -1836,9 +2078,9 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 290px;
-  overflow-y: auto;
-  padding-right: 4px;
+  margin: 8px 16px;
+  max-height: none;
+  overflow: visible;
 }
 
 .learn-meta-grid {
@@ -1890,6 +2132,16 @@ textarea {
   border-color: #ef4444;
   background: rgba(239, 68, 68, 0.18);
   color: #fecaca;
+}
+
+:root[data-theme="light"] .learn-quiz-opt.is-correct {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+:root[data-theme="light"] .learn-quiz-opt.is-wrong {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.14);
 }
 
 .learn-archipelago-pills {

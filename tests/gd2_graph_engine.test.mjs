@@ -945,4 +945,44 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.notEqual(engine.phase, GAME_PHASES.CARD_PICK);
     assert.equal(engine.events.some((e) => e.type === 'draw_card' && e.data.chosenSlot === 2), true);
   });
+
+  it('53. [Rule-Transit] Đi ngang qua Đô thị Đầu tàu (metro_hub) KHÔNG mất 15 Xu; chỉ trả phí khi dừng đúng ô', () => {
+    const engine = createTestEngine({ rng: makeSeqRng([SLOT.S4, SLOT.S3]) });
+    const tpHcm = engine.board.getNode('tp_hcm');
+    engine.ownership.tp_hcm = { ownerId: 'p2', stage: 1, mortgaged: false, invested: tpHcm.price };
+
+    // Tìm ô nằm đúng 2 bước trước tp_hcm để quay 4 bước sẽ đi ngang qua tp_hcm mà không dừng ở đó
+    const back1 = engine.board.nodes.find((n) => n.nextNodes?.includes('tp_hcm'));
+    const back2 = engine.board.nodes.find((n) => n.nextNodes?.includes(back1.id));
+    engine.players[0].nodeId = back2.id;
+    const p1Start = engine.players[0].money;
+    const p2Start = engine.players[1].money;
+
+    const passRes = engine.rollAndMove('p1'); // bước 4 ô: đi qua back1 -> tp_hcm -> hai ô sau
+    assert.equal(passRes.ok, true);
+    assert.notEqual(engine.players[0].nodeId, 'tp_hcm');
+    assert.equal(engine.players[0].money, p1Start);
+    assert.equal(engine.players[1].money, p2Start);
+    assert.equal(engine.events.some((e) => e.type === 'hub_transit'), false);
+
+    // Kiểm tra khi dừng ĐÚNG ô tp_hcm -> mới thu phí tham quan chuẩn (chế độ direct hay PAYMENT_DUE đều thu đúng toll)
+    const eStop = new GraphGameEngine(boardData, cardsData, {
+      rng: makeSeqRng([SLOT.S3]),
+      landmarksLore: loreData,
+      maxPlayers: 4,
+      shuffleTurnOrder: false,
+      confirmPaymentBeforeDeduct: true
+    });
+    eStop.addPlayer('p1', 'Người chơi 1');
+    eStop.addPlayer('p2', 'Người chơi 2');
+    eStop.startGame();
+    eStop.ownership.tp_hcm = { ownerId: 'p2', stage: 1, mortgaged: false, invested: tpHcm.price };
+    const back3 = eStop.board.nodes.find((n) => n.nextNodes?.includes(back2.id));
+    eStop.players[0].nodeId = back3.id; // tiến 3 bước -> đáp đúng tp_hcm
+    const stopRes = eStop.rollAndMove('p1');
+    assert.equal(stopRes.ok, true);
+    assert.equal(eStop.players[0].nodeId, 'tp_hcm');
+    assert.equal(eStop.phase, GAME_PHASES.PAYMENT_DUE);
+    assert.equal(eStop.pendingPayment?.nodeId, 'tp_hcm');
+  });
 });

@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=56';
+import { MonopolyLivingScene } from './scene3d.js?v=57';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -50,6 +50,7 @@ const els = {
   btnThemeLobby: document.getElementById('btn-theme-lobby'),
   btnTime: document.getElementById('btn-time'),
   btnQuality: document.getElementById('btn-quality'),
+  btnOpenLogSettings: document.getElementById('btn-open-log-settings'),
   btnOpenCredits: document.getElementById('btn-open-credits'),
   btnOpenCreditsLobby: document.getElementById('btn-open-credits-lobby'),
   btnLobbyReopen: document.getElementById('btn-lobby-reopen'),
@@ -114,7 +115,10 @@ const els = {
   btnEventCardOk: document.getElementById('btn-event-card-ok'),
 
   landingDeedModal: document.getElementById('landing-deed-modal'),
+  landingDeedShell: document.getElementById('landing-deed-shell'),
   deedModalPhoto: document.getElementById('deed-modal-photo'),
+  btnDeedPrev: document.getElementById('btn-deed-prev'),
+  btnDeedNext: document.getElementById('btn-deed-next'),
   deedModalCluster: document.getElementById('deed-modal-cluster'),
   deedModalStatus: document.getElementById('deed-modal-status'),
   deedModalTitle: document.getElementById('deed-modal-title'),
@@ -186,6 +190,7 @@ const state = {
   deedModalNodeId: null,
   deedModalManual: false,
   deedActiveTab: 'postcard',
+  _deedPhotoSeq: 0,
   selectedLearnArchipelago: null,
   brand: null,
   assetLicenses: null,
@@ -266,8 +271,10 @@ function updateSovereigntyInsetUi(status) {
     if (hudBottom) {
       const bRect = hudBottom.getBoundingClientRect();
       const w = window.innerWidth || 1280;
-      const overlapX = bRect.width > 0 && bRect.right > w - 236;
-      inset.style.bottom = overlapX || w <= 1024 ? `${Math.max(96, Math.round(bRect.height + 16))}px` : '10px';
+      const h = window.innerHeight || 720;
+      const insetW = w <= 640 || h <= 540 ? 184 : w <= 1024 ? 214 : 238;
+      const overlapX = bRect.width > 0 && bRect.right > w - insetW;
+      inset.style.bottom = overlapX || w <= 1024 ? `${Math.max(88, Math.round(bRect.height + 16))}px` : '10px';
     }
   }
   refreshQaSovereigntyStatus();
@@ -346,13 +353,18 @@ function spawnFloatingDom(worldPos, text, kind = 'gain') {
   const screen = scene3d.projectWorldToScreen(worldPos);
   if (!screen) return;
 
+  const vw = window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
+  const clampedX = Math.max(56, Math.min(vw - 56, screen.x));
+  const clampedY = Math.max(68, Math.min(vh - 96, screen.y));
+
   const el = document.createElement('div');
   el.className = `float-money ${kind}`;
   el.textContent = text;
-  el.style.left = `${screen.x}px`;
-  el.style.top = `${screen.y}px`;
+  el.style.left = `${clampedX}px`;
+  el.style.top = `${clampedY}px`;
   els.fxLayer.appendChild(el);
-  setTimeout(() => el.remove(), 1500);
+  setTimeout(() => el.remove(), 2150);
 }
 
 function showDiceBanner(dice) {
@@ -453,7 +465,7 @@ function animateDisplayMoney(playerId, targetMoney, explicitDelta = null) {
     }
     setTimeout(() => {
       const b = state.moneyDeltaBadges.get(playerId);
-      if (b && performance.now() - b.ts >= 1150) {
+      if (b && performance.now() - b.ts >= 2450) {
         state.moneyDeltaBadges.delete(playerId);
         const curBadgeEl = els.playersDock?.querySelector(`[data-money-badge="${playerId}"]`);
         if (curBadgeEl) {
@@ -461,10 +473,10 @@ function animateDisplayMoney(playerId, targetMoney, explicitDelta = null) {
           curBadgeEl.className = 'money-delta-flash hidden';
         }
       }
-    }, 1250);
+    }, 2600);
   }
 
-  const duration = state.skipRequested ? 90 : 380;
+  const duration = state.skipRequested ? 100 : 680;
   const startTime = performance.now();
   const step = (now) => {
     const p = Math.min(1, (now - startTime) / duration);
@@ -474,8 +486,10 @@ function animateDisplayMoney(playerId, targetMoney, explicitDelta = null) {
 
     const moneyEl = els.playersDock?.querySelector(`[data-money-player="${playerId}"]`);
     const shortEl = els.playersDock?.querySelector(`[data-money-short="${playerId}"]`);
-    if (moneyEl) moneyEl.textContent = fmtMoney(val);
-    if (shortEl) shortEl.textContent = fmtMoneyShort(val);
+    const fullStr = fmtMoney(val);
+    const shortStr = fmtMoneyShort(val);
+    if (moneyEl) moneyEl.textContent = fullStr;
+    if (shortEl) shortEl.textContent = shortStr !== fullStr ? shortStr : '';
 
     if (p < 1) {
       state.moneyAnimFrames.set(playerId, requestAnimationFrame(step));
@@ -772,7 +786,7 @@ function renderEventLogOnly() {
 
 function updateHudPotOnly(patch) {
   if (els.hudPot && patch) {
-    els.hudPot.textContent = `🎁 Quỹ: ${fmtMoney(patch.festivalPot)} (${fmtMoneyShort(patch.festivalPot)})`;
+    els.hudPot.textContent = `🎁 Quỹ: ${fmtMoney(patch.festivalPot)}`;
   }
 }
 
@@ -855,7 +869,12 @@ async function presentPatchTransition(prevPatch, nextPatch) {
   ) {
     state.animStage = 'busy';
     renderCardPickModal(null, false);
-    renderLandingDeedModal(null);
+    if (!state.deedModalManual || isHumanActor) {
+      state.deedModalManual = false;
+      renderLandingDeedModal(null);
+    } else {
+      renderLandingDeedModal(workingPatch);
+    }
     renderAuctionModal(null);
     renderActionBar();
   }
@@ -869,7 +888,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.panCameraBeforeAction(scene3d.getDrumWorldPos(), {
         playerId: actorId,
         mode: 'drum',
-        speedMult: getSpeed()
+        speedMult: getSpeed(),
+        maxWaitMs: 360
       });
     }
     await scene3d.playDiceRoll(nextPatch.lastDice, actorId, getSpeed());
@@ -884,7 +904,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       appendLogEntry(rollEv);
     }
-    await waitPresentationMs(Math.round(320 / getSpeed()));
+    await waitPresentationMs(Math.round(420 / getSpeed()));
   }
 
   // NHỊP 2: Di chuyển trên sa bàn (Bay Máy bay 3D hoặc Nhảy từng ô) -> trừ phí & ghi log SAU KHI hạ cánh
@@ -904,7 +924,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(fromId), {
         playerId: move.playerId,
         mode: 'tile',
-        speedMult: getSpeed()
+        speedMult: getSpeed(),
+        maxWaitMs: 340
       });
       await scene3d.playAirportFlight(move.playerId, fromId, landedNodeId, getSpeed());
 
@@ -932,7 +953,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
         playerId: move.playerId,
         mode: 'tile',
-        speedMult: getSpeed()
+        speedMult: getSpeed(),
+        maxWaitMs: 340
       });
       await scene3d.playTokenWalk(move.playerId, path, {
         speedMult: getSpeed(),
@@ -970,16 +992,17 @@ async function presentPatchTransition(prevPatch, nextPatch) {
             paused = true;
           }
           if (paused) {
-            await waitPresentationMs(Math.round(340 / getSpeed()));
+            await waitPresentationMs(Math.round(560 / getSpeed()));
           }
         }
       });
     }
 
-    // NHỊP 3: Vừa đặt chân xuống ô mới highlight ô đích
+    // NHỊP 3: Vừa đặt chân xuống ô mới highlight ô đích & nghỉ nhẹ trước sự kiện
     if (landedNodeId && nextPatch.lastMove?.mode !== 'jail') {
       state.inspectedNodeId = landedNodeId;
       scene3d?.setInspectedNode(landedNodeId);
+      await waitPresentationMs(Math.round(240 / getSpeed()));
     }
   } else if (nextPatch.currentPlayerId !== prevPatch?.currentPlayerId) {
     const curPl = nextPatch.players?.find((p) => p.id === nextPatch.currentPlayerId);
@@ -1007,6 +1030,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.playCardDraw(deck, getSpeed());
       await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor);
 
+      let cardHadMoneyTx = false;
       if (cardDef?.action === 'collect_from_each' && cardDef.amount) {
         let totalCollected = 0;
         for (const op of workingPatch.players || []) {
@@ -1019,10 +1043,12 @@ async function presentPatchTransition(prevPatch, nextPatch) {
             });
             stepCreditMoney(op.id, -cardDef.amount);
             totalCollected += cardDef.amount;
+            cardHadMoneyTx = true;
           }
         }
         if (totalCollected > 0) stepCreditMoney(ev.data.playerId, totalCollected);
       } else if (typeof ev.data?.delta === 'number' && ev.data.delta !== 0) {
+        cardHadMoneyTx = true;
         const isPotAction =
           cardDef?.action === 'pay_to_pot' ||
           cardDef?.action === 'pay_per_province_to_pot' ||
@@ -1069,10 +1095,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
           stepCreditMoney(ev.data.playerId, gain);
           appendLogEntry(pgAfterJump);
           showTxBanner(`🎉 ${pgAfterJump.text}`, 'is-gain');
+          cardHadMoneyTx = true;
         }
       }
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(320 / getSpeed()));
+      await waitPresentationMs(Math.round((cardHadMoneyTx ? 960 : 320) / getSpeed()));
     } else if (ev.type === 'go_to_jail') {
       const jailNodeId = getJailNodeIdFromBoard();
       setAnimStatus(`⛵ ${actorName} ghé Bến Phà Chờ Gió...`);
@@ -1081,7 +1108,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       scene3d?.setInspectedNode(jailNodeId);
       showTxBanner(`⛵ ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(480 / getSpeed()));
+      await waitPresentationMs(Math.round(520 / getSpeed()));
     } else if (ev.type === 'pay_toll') {
       const toll = Math.abs(ev.data?.toll || ev.data?.amount || 0);
       setAnimStatus(`💸 ${actorName} thanh toán phí ${fmtMoney(toll)}...`);
@@ -1093,10 +1120,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         colorHex: 0xef4444
       });
       stepCreditMoney(ev.data?.playerId, -toll);
-      if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll);
       showTxBanner(`💸 ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(580 / getSpeed()));
+      await waitPresentationMs(Math.round(380 / getSpeed()));
+      if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll);
+      await waitPresentationMs(Math.round(670 / getSpeed()));
     } else if (ev.type === 'parking') {
       const gain = Math.abs(ev.data?.gain || ev.data?.amount || 0);
       scene3d.playFestivalPotFx(ev.data?.playerId, gain, true);
@@ -1105,7 +1133,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       updateHudPotOnly(workingPatch);
       showTxBanner(`🎁 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(540 / getSpeed()));
+      await waitPresentationMs(Math.round(960 / getSpeed()));
     } else if (ev.type === 'tax') {
       const taxAmt = Math.abs(ev.data?.taxAmt || ev.data?.amount || 0);
       scene3d.playFestivalPotFx(ev.data?.playerId, taxAmt, false);
@@ -1114,7 +1142,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       updateHudPotOnly(workingPatch);
       showTxBanner(`🏛️ ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(520 / getSpeed()));
+      await waitPresentationMs(Math.round(960 / getSpeed()));
     } else if (['buy', 'upgrade', 'remote_upgrade', 'free_upgrade'].includes(ev.type)) {
       const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
       const targetNode = ev.data?.nodeId ? state.nodeById.get(ev.data.nodeId) : null;
@@ -1128,6 +1156,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       if (cost > 0) {
         stepCreditMoney(ev.data?.playerId, -cost);
         await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed());
+        await waitPresentationMs(Math.round(880 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
@@ -1141,7 +1170,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       showTxBanner(`🏛️ ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      const holdMs = targetNode?.type === 'province' ? 780 : 600;
+      const holdMs = targetNode?.type === 'province' ? 820 : 640;
       await waitPresentationMs(Math.round(holdMs / getSpeed()));
     } else if (ev.type === 'takeover') {
       const tk = Math.abs(ev.data?.takeoverPrice || ev.data?.amount || 0);
@@ -1154,8 +1183,9 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
       stepCreditMoney(ev.data?.playerId, -tk);
+      await waitPresentationMs(Math.round(380 / getSpeed()));
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, tk);
-      await waitPresentationMs(Math.round(520 / getSpeed()));
+      await waitPresentationMs(Math.round(540 / getSpeed()));
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: true,
@@ -1164,7 +1194,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       });
       showTxBanner(`⚡ ${ev.text}`, 'is-special');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(680 / getSpeed()));
+      await waitPresentationMs(Math.round(720 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, { animateNew: false });
@@ -1173,7 +1203,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         showTxBanner(`⚠️ ${ev.text}`, 'is-loss');
       } else if (ev.type === 'unmortgage') {
         const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
-        scene3d.soundFx?.playCashRegister?.();
+        scene3d.playUnmortgageFx?.(ev.data?.nodeId, ev.data?.playerId, cost);
         if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
         showTxBanner(`🔓 ${ev.text}`, 'is-gain');
       } else {
@@ -1183,14 +1213,14 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         showTxBanner(`🏦 ${ev.text}`, 'is-special');
       }
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(580 / getSpeed()));
+      await waitPresentationMs(Math.round(780 / getSpeed()));
     } else if (ev.type === 'pass_go') {
       const gain = ev.data?.totalGain || ev.data?.amount || 0;
       scene3d.playPassGoFx(ev.data?.playerId, gain);
       stepCreditMoney(ev.data?.playerId, gain);
       showTxBanner(`🎉 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(460 / getSpeed()));
+      await waitPresentationMs(Math.round(820 / getSpeed()));
     } else if (ev.type === 'auction_bid' || ev.type === 'auction_pass') {
       if (ev.type === 'auction_bid') scene3d?.soundFx?.playGavel?.();
       else scene3d?.soundFx?.playWoodTap?.();
@@ -1214,6 +1244,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         const winPrice = Math.abs(ev.data.price);
         stepCreditMoney(ev.data?.playerId, -winPrice);
         await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed());
+        await waitPresentationMs(Math.round(880 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
@@ -1223,7 +1254,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       });
       showTxBanner(`🔨 ${ev.text}`, isWon ? 'is-gain' : 'is-special', 2000);
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round((isWon ? 780 : 420) / getSpeed()));
+      await waitPresentationMs(Math.round((isWon ? 760 : 420) / getSpeed()));
     } else {
       if (ev.type === 'journey_card') scene3d.soundFx?.playCardFlip();
       if (ev.data?.overflowBonus) stepCreditMoney(ev.data?.playerId, ev.data.overflowBonus);
@@ -1237,7 +1268,10 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     }
   }
 
-  // NHỊP 5: Chốt trạng thái hoàn chỉnh -> Đồng bộ tiền, 4 Playmat 3D và Render HUD
+  // NHỊP 5: Chốt trạng thái hoàn chỉnh -> Nghỉ thở nhẹ rồi đồng bộ tiền, 4 Playmat 3D và Render HUD
+  if (newEvents.some((e) => !['join', 'game_start'].includes(e.type))) {
+    await waitPresentationMs(Math.round(220 / getSpeed()));
+  }
   state.patch = nextPatch;
   if (state.patchQueue.length === 0) {
     state.animStage = 'idle';
@@ -1323,6 +1357,8 @@ function renderPlayersDock(p) {
       const badge = state.moneyDeltaBadges.get(pl.id);
       const isDrawerOpen = state.drawerPlayerId === pl.id;
 
+      const fullMoneyText = fmtMoney(shownMoney);
+      const shortMoneyText = fmtMoneyShort(shownMoney);
       return `
       <div class="player-card ${isActive ? 'active' : ''} ${isDrawerOpen ? 'pinned' : ''} ${pl.bankrupt ? 'bankrupt' : ''}" data-open-drawer="${pl.id}" title="Bấm để mở ngăn kéo tài sản & ghim camera">
         <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
@@ -1336,8 +1372,8 @@ function renderPlayersDock(p) {
           </div>
         </div>
         <div style="text-align:right;flex-shrink:0">
-          <div class="player-money"><span data-money-player="${pl.id}">${fmtMoney(shownMoney)}</span><span data-money-badge="${pl.id}" class="money-delta-flash ${badge ? badge.kind : 'hidden'}">${badge ? badge.text : ''}</span></div>
-          <div style="font-size:10px;color:var(--muted)" data-money-short="${pl.id}">${fmtMoneyShort(shownMoney)}</div>
+          <div class="player-money"><span data-money-player="${pl.id}">${fullMoneyText}</span><span data-money-badge="${pl.id}" class="money-delta-flash ${badge ? badge.kind : 'hidden'}">${badge ? badge.text : ''}</span></div>
+          <div style="font-size:10px;color:var(--muted)" data-money-short="${pl.id}">${shortMoneyText !== fullMoneyText ? shortMoneyText : ''}</div>
         </div>
       </div>`;
     })
@@ -1753,16 +1789,56 @@ function openCardLightbox(node) {
   els.cardLightbox.classList.remove('hidden');
 }
 
+function stepDeedModalNode(delta) {
+  const nodes = (state.boardGraph?.nodes || []).slice().sort((a, b) => (a.boardIndex ?? 0) - (b.boardIndex ?? 0));
+  if (nodes.length < 2) return;
+  const curId = state.deedModalNodeId || state.inspectedNodeId || nodes[0].id;
+  const curIdx = Math.max(0, nodes.findIndex((n) => n.id === curId));
+  const nextIdx = (curIdx + delta + nodes.length) % nodes.length;
+  scene3d?.soundFx?.playWoodTap?.();
+  openDeedModalForNode(nodes[nextIdx].id, state.deedActiveTab || 'postcard');
+}
+
+function setDeedPhotoSmooth(photoUrl) {
+  const imgEl = els.deedModalPhoto;
+  if (!imgEl) return;
+  const seq = ++state._deedPhotoSeq;
+  if (imgEl.dataset.loadedUrl === photoUrl) {
+    imgEl.classList.remove('is-loading');
+    return;
+  }
+  imgEl.classList.add('is-loading');
+  const pre = new Image();
+  pre.onload = () => {
+    if (seq !== state._deedPhotoSeq) return;
+    imgEl.src = photoUrl;
+    imgEl.dataset.loadedUrl = photoUrl;
+    imgEl.classList.remove('is-loading');
+  };
+  pre.onerror = () => {
+    if (seq !== state._deedPhotoSeq) return;
+    imgEl.src = photoUrl;
+    imgEl.dataset.loadedUrl = photoUrl;
+    imgEl.classList.remove('is-loading');
+  };
+  pre.src = photoUrl;
+}
+
 function renderLandingDeedModal(p) {
   if (!els.landingDeedModal) return;
-  if (!p || state.animStage === 'busy' || p.phase === 'WAITING' || p.phase === 'GAME_OVER') {
+  if (!p || p.phase === 'WAITING' || p.phase === 'GAME_OVER' || p.phase === 'AUCTION') {
     els.landingDeedModal.classList.add('hidden');
     return;
   }
 
   const isPaymentDueMe = Boolean(
-    p.phase === 'PAYMENT_DUE' && p.pendingPayment && p.pendingPayment.playerId === state.playerId
+    p.phase === 'PAYMENT_DUE' && p.pendingPayment && p.pendingPayment.playerId === state.playerId && state.animStage === 'idle'
   );
+  if (state.animStage === 'busy' && !state.deedModalManual) {
+    els.landingDeedModal.classList.add('hidden');
+    return;
+  }
+
   const targetNodeId = isPaymentDueMe
     ? p.pendingPayment.nodeId
     : state.deedModalManual
@@ -1786,7 +1862,7 @@ function renderLandingDeedModal(p) {
   const entry = manifest[node.id] || {};
   const photoUrl = normalizeRelUrl(entry.cardUrl || entry.tileUrl) || './assets/cards/go_khoi_hanh.webp';
 
-  els.deedModalPhoto.src = photoUrl;
+  setDeedPhotoSmooth(photoUrl);
   els.deedModalPhoto.onclick = () => openCardLightbox(node);
   els.deedModalTitle.textContent = node.name;
   els.deedModalCluster.textContent = node.clusterName || node.type.toUpperCase();
@@ -1798,11 +1874,23 @@ function renderLandingDeedModal(p) {
         ? 'Ô An Toàn'
         : 'Chức năng';
 
-  els.btnCloseDeedModal.onclick = () => {
+  const closeDeedModal = () => {
     state.deedModalManual = false;
     state.deedModalNodeId = null;
     els.landingDeedModal.classList.add('hidden');
   };
+  els.btnCloseDeedModal.onclick = closeDeedModal;
+  els.landingDeedModal.onclick = (e) => {
+    if (e.target === els.landingDeedModal && !isPaymentDueMe) {
+      closeDeedModal();
+    }
+  };
+  const showNav = !isPaymentDueMe && (state.boardGraph?.nodes?.length || 0) > 1;
+  els.btnDeedPrev?.classList.toggle('hidden', !showNav);
+  els.btnDeedNext?.classList.toggle('hidden', !showNav);
+  if (els.btnDeedPrev) els.btnDeedPrev.onclick = (e) => { e.stopPropagation(); stepDeedModalNode(-1); };
+  if (els.btnDeedNext) els.btnDeedNext.onclick = (e) => { e.stopPropagation(); stepDeedModalNode(1); };
+
   if (els.deedTabPostcard) {
     els.deedTabPostcard.onclick = () => setDeedTabUi('postcard');
   }
@@ -1856,7 +1944,7 @@ function renderLandingDeedModal(p) {
       <button id="btn-deed-pay" class="btn btn-primary">💸 Thanh Toán (${fmtMoney(pay.amount)})</button>
       <button id="btn-deed-manage" class="btn btn-cyan">🏦 Quản Lý Tài Sản</button>
       <button id="btn-deed-bankrupt" class="btn btn-danger">🏳️ Phá Sản</button>`;
-  } else if (p.phase === 'LAND_RESOLVE' && isMyTurn && me?.nodeId === node.id) {
+  } else if (state.animStage === 'idle' && p.phase === 'LAND_RESOLVE' && isMyTurn && me?.nodeId === node.id) {
     if (!own && ['province', 'extreme_point', 'airport'].includes(node.type)) {
       actions = `
         <button id="btn-deed-buy" class="btn btn-emerald">🏛️ Mua (${fmtMoney(node.price)})</button>
@@ -2313,6 +2401,7 @@ function renderActionBar() {
   els.actionBar.querySelectorAll('[data-remote]').forEach((btn) => {
     btn.onclick = (e) => sendAction('turn:remote_upgrade', { nodeId: btn.dataset.remote }, { triggerBtn: e.currentTarget });
   });
+  updateSovereigntyInsetUi({ showInset: scene3d?._lastInsetShown });
 }
 
 async function sendAction(event, payload = {}, opts = {}) {
@@ -2585,6 +2674,13 @@ els.cardLightbox?.addEventListener('click', (e) => {
   if (e.target === els.cardLightbox) els.cardLightbox.classList.add('hidden');
 });
 
+els.btnOpenLogSettings?.addEventListener('click', () => {
+  state.settingsOpen = false;
+  els.settingsPopover?.classList.add('hidden');
+  state.logDrawerOpen = true;
+  els.eventLogDrawer?.classList.remove('hidden');
+});
+
 els.btnOpenCredits?.addEventListener('click', () => {
   state.settingsOpen = false;
   els.settingsPopover?.classList.add('hidden');
@@ -2595,6 +2691,58 @@ els.btnCloseCredits?.addEventListener('click', () => els.creditsModal?.classList
 els.creditsModal?.addEventListener('click', (e) => {
   if (e.target === els.creditsModal) els.creditsModal.classList.add('hidden');
 });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (els.cardLightbox && !els.cardLightbox.classList.contains('hidden')) {
+    els.cardLightbox.classList.add('hidden');
+    return;
+  }
+  if (els.creditsModal && !els.creditsModal.classList.contains('hidden')) {
+    els.creditsModal.classList.add('hidden');
+    return;
+  }
+  if (els.confirmBankruptModal && !els.confirmBankruptModal.classList.contains('hidden')) {
+    els.confirmBankruptModal.classList.add('hidden');
+    return;
+  }
+  if (els.landingDeedModal && !els.landingDeedModal.classList.contains('hidden')) {
+    const p = state.patch;
+    const isPaymentDueMe = Boolean(
+      p?.phase === 'PAYMENT_DUE' && p?.pendingPayment?.playerId === state.playerId && state.animStage === 'idle'
+    );
+    if (!isPaymentDueMe) {
+      state.deedModalManual = false;
+      state.deedModalNodeId = null;
+      els.landingDeedModal.classList.add('hidden');
+    }
+    return;
+  }
+  if (state.settingsOpen) {
+    state.settingsOpen = false;
+    els.settingsPopover?.classList.add('hidden');
+    return;
+  }
+  if (state.drawerPlayerId) {
+    state.drawerPlayerId = null;
+    els.leftAssetDrawer?.classList.add('hidden');
+    if (state.patch) renderPlayersDock(state.patch);
+    return;
+  }
+  if (state.logDrawerOpen) {
+    state.logDrawerOpen = false;
+    els.eventLogDrawer?.classList.add('hidden');
+  }
+});
+
+const syncViewportResponsiveUi = () => {
+  scene3d?.onResize();
+  if (scene3d?._lastInsetShown !== undefined) {
+    updateSovereigntyInsetUi({ showInset: scene3d._lastInsetShown });
+  }
+};
+window.addEventListener('resize', syncViewportResponsiveUi);
+window.addEventListener('orientationchange', () => setTimeout(syncViewportResponsiveUi, 180));
 
 els.btnSovereigntyLearn?.addEventListener('click', () => {
   openDeedModalForNode('da_nang', 'learn', 'hoang_sa');
@@ -2691,7 +2839,7 @@ async function bootstrap() {
     onFloatingText: (worldPos, txt, kind) => spawnFloatingDom(worldPos, txt, kind),
     onMoneyFloat: (worldPos, deltaAmt) => {
       const sign = deltaAmt > 0 ? '+' : '-';
-      const txt = `${sign}${fmtMoney(Math.abs(deltaAmt))}`;
+      const txt = `🪙 ${sign}${fmtMoney(Math.abs(deltaAmt))}`;
       spawnFloatingDom(worldPos, txt, deltaAmt > 0 ? 'gain' : 'loss');
     },
     onSovereigntyStatus: (status) => updateSovereigntyInsetUi(status)
@@ -2726,14 +2874,11 @@ async function bootstrap() {
     });
     if (els.btnQaSpread) {
       els.btnQaSpread.onclick = () => {
-        const sampleIds = [
-          'ha_noi', 'bac_ninh', 'hung_yen', 'hai_phong', 'ninh_binh', 'phu_tho',
-          'an_giang', 'can_tho', 'vinh_long', 'dong_thap', 'ca_mau', 'tp_hcm'
-        ];
-        const stats = scene3d.previewOwnedProvincesForQa(sampleIds);
+        const allIds = Array.from(scene3d.provinceDiorama.keys());
+        const stats = scene3d.previewOwnedProvincesForQa(allIds);
         if (els.qaStatusPill) {
           els.qaStatusPill.dataset.holdText = '1';
-          els.qaStatusPill.textContent = `Tách ${stats.count} tỉnh · dist ${stats.minBaseDist.toFixed(2)}->${stats.minLiftDist.toFixed(2)} (shift<=${stats.maxShift.toFixed(2)})`;
+          els.qaStatusPill.textContent = `Tách ${stats.count} tỉnh · gap=${stats.minTrueGap ?? stats.minLiftDist} · overlaps=${stats.overlaps ?? 0} · scale ${stats.minScale ?? 1.1}–${stats.maxScale ?? 1.28}×`;
         }
       };
     }

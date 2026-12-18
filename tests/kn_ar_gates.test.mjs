@@ -200,4 +200,52 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
       assert.ok(p.cauHoiNhanh.answerIndex >= 0 && p.cauHoiNhanh.answerIndex < 4);
     }
   });
+
+  it('6. [UX-Polish] Tách hitbox click ô 3D chính xác, đồng xu Đông Sơn 3D chậm rõ, Biển Đông chữ S + 2 sao & CSS đa thiết bị', () => {
+    const sceneJs = fs.readFileSync(path.join(ROOT, 'public/app/scene3d.js'), 'utf8');
+    assert.ok(sceneJs.includes('_tileHitMeshes'));
+    assert.ok(sceneJs.includes('_provinceHitMeshes'));
+    assert.ok(sceneJs.includes('_pickBoardTarget'));
+    assert.ok(sceneJs.includes('CoinTransferRig3D'));
+    assert.ok(sceneJs.includes('_createGoldStarBeacon'));
+    assert.ok(sceneJs.includes('province_lifted_layout.json'));
+
+    const animJs = fs.readFileSync(path.join(ROOT, 'public/app/animPresets.js'), 'utf8');
+    assert.ok(animJs.includes('export class CoinTransferRig3D'));
+    assert.ok(/duration\s*\?\?\s*1\.1[0-9]/.test(animJs), 'Đồng xu Đông Sơn 3D phải bay chậm rõ >= 1.1s');
+
+    const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+    assert.ok(indexHtml.includes('viewport-fit=cover'));
+    assert.ok(indexHtml.includes('Q.đ. Hoàng Sa (Việt Nam)'));
+    assert.ok(indexHtml.includes('Q.đ. Trường Sa (Việt Nam)'));
+    const starMatches = indexHtml.match(/<polygon[\s\S]*?fill="#facc15"/g) || [];
+    assert.equal(starMatches.length, 2, 'Sơ đồ Biển Đông SVG phải có đúng 2 ngôi sao vàng Hoàng Sa & Trường Sa');
+
+    const css = fs.readFileSync(path.join(ROOT, 'public/app/style.css'), 'utf8');
+    assert.equal(css.includes('.hud-center-controls'), false, 'Không còn selector chết .hud-center-controls');
+    assert.ok(css.includes('.hud-center-cluster'));
+    assert.ok(css.includes('100dvh'));
+    assert.ok(css.includes('max-width: 640px'));
+    assert.ok(css.includes('max-height: 540px'));
+  });
+
+  it('7. [3D-Layout] Bố cục 34 tỉnh nổi phóng to đạt 0% chồng lấn, tránh vật cản và đủ khe thoáng', () => {
+    const boardGraph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/board_graph.json'), 'utf8'));
+    const boardProvs = boardGraph.nodes.filter((n) => n.type === 'province').map((n) => n.id).sort();
+    const layout = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/province_lifted_layout.json'), 'utf8'));
+
+    assert.equal(layout.meta.totalProvinces, 34);
+    assert.equal(layout.meta.overlaps, 0);
+    assert.ok(layout.meta.minGap >= 0.45, `Khe hở nhỏ nhất giữa 2 tỉnh phải >= 0.45 (hiện tại ${layout.meta.minGap})`);
+    assert.equal(layout.meta.obsHits, 0);
+    assert.equal(layout.meta.outBounds, 0);
+
+    const layoutIds = Object.keys(layout.provinces || {}).sort();
+    assert.deepEqual(layoutIds, boardProvs);
+    for (const pid of layoutIds) {
+      const entry = layout.provinces[pid];
+      assert.ok(typeof entry.liftX === 'number' && typeof entry.liftZ === 'number');
+      assert.ok(entry.liftScale >= 1.1, `${pid} cần hệ số phóng to >= 1.10 (hiện tại ${entry.liftScale})`);
+    }
+  });
 });

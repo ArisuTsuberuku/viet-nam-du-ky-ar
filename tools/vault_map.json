@@ -42,7 +42,8 @@
         "Monopoly-Viet-Bao-Cao-2026-12-17-Trien-Khai-Dot-1",
         "Monopoly-Viet-Bao-Cao-2026-12-17-Ban-Do-Dia-Hinh-Roulette",
         "Monopoly-Viet-Bao-Cao-2026-12-17-Canva-Online-Vercel",
-        "Monopoly-Viet-Bao-Cao-2026-12-17-Firebase-RTDB-Va-Tinh-Chinh-3D-Buu-Thiep"
+        "Monopoly-Viet-Bao-Cao-2026-12-17-Firebase-RTDB-Va-Tinh-Chinh-3D-Buu-Thiep",
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-Toi-Uu-UX-Dong-Xu-Bien-Dong-34-Tinh"
       ]
     },
     {
@@ -776,6 +777,27 @@
         "Monopoly-Viet-Tien-Trinh",
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
         "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-Ban-Quyen-Va-Doi-Ten"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-18-toi-uu-click-o-dong-xu-bien-dong-va-da-thiet-bi.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-Toi-Uu-UX-Dong-Xu-Bien-Dong-34-Tinh",
+      "title": "Báo cáo 2026-12-18 (Đợt 3) — Tối ưu click ô, đồng xu 3D, Biển Đông 2 sao, bố cục 34 tỉnh nổi 0 chồng lấn & đa thiết bị",
+      "aliases": [
+        "2026-12-18-toi-uu-click-o-dong-xu-bien-dong-va-da-thiet-bi",
+        "bao cao toi uu click o dong xu bien dong 34 tinh"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem",
+        "cong-nghe/threejs"
+      ],
+      "status": "hoan-thanh",
+      "related": [
+        "Monopoly-Viet-Tien-Trinh",
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua",
+        "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-18-OSM-Canva-Vercel"
       ]
     }
   ]

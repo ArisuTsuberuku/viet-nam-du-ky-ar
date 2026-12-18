@@ -21,7 +21,8 @@ const RUNTIME_DATA_FILES = [
   'journey_cards.json',
   'landmarks_lore.json',
   'asset_licenses.json',
-  'learning_objectives.json'
+  'learning_objectives.json',
+  'province_lifted_layout.json'
 ];
 
 const RUNTIME_ENGINE_FILES = [

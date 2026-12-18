@@ -19,7 +19,8 @@ const ALLOWED_DATA_FILES = new Set([
   'journey_cards.json',
   'landmarks_lore.json',
   'asset_licenses.json',
-  'learning_objectives.json'
+  'learning_objectives.json',
+  'province_lifted_layout.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',

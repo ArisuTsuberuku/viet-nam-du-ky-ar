@@ -58,7 +58,7 @@ const META_CONFIG = {
     remoteUpgradeAllowanceOnGo: 1,
     remoteUpgradeMaxStageOnGo: 1,
     remoteUpgradeOnHubVisit: false,
-    hubTransitFee: 15,
+    hubTransitFee: 0,
     airportFlightEnabledOnlyWhenOwned: true,
     airportFlightGrantsPassGo: false,
     airportFarePerTile: 5,
@@ -166,7 +166,7 @@ const META_CONFIG = {
   traits: {
     coastal_heritage: 'Biển & Di sản (Hè +30% / Thu Bão -25%)',
     highland_pass: 'Cao nguyên & Đỉnh đèo (Xuân/Đông +20–25%, nhận Thẻ khi xây Kỳ quan)',
-    metro_hub: 'Đô thị Đầu tàu (Thu phí quá cảnh + Mở đầu tư từ xa)',
+    metro_hub: 'Đô thị Đầu tàu (Thu phí khi dừng đúng ô · Không thu phí đi ngang)',
     industrial_border: 'Công nghiệp & Cửa khẩu (Sinh lợi tức xuất khẩu mỗi vòng)',
     mekong_orchard: 'Miệt vườn Sông nước (Nâng cấp -20%, cộng hưởng +20%/tỉnh, miễn bão)',
     extreme_point: 'Điểm Cực Tổ Quốc (Cột cờ Lồng kính ngay khi mua, đủ 4 Cực thắng ngay)'
