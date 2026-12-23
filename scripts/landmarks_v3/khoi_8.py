@@ -74,6 +74,14 @@ def ha_noi_l3(s):
     s.sea('#4f8060','#8fae7c',lambda X,Z:np.clip(np.maximum(bo(X,Z),da(X,Z))*2.6+.5,0,1)*.8,'#3a6350',nx=22,nz=18)
     s.terrain(lambda X,Z:np.where(da(X,Z)<=0,-1.2,np.clip(da(X,Z)*7,0,1)*2.2),lambda X,Z,Y,sl:hx('#6fa045')*np.ones(X.shape+(1,))*(1-np.clip(sl-.3,0,1)[...,None]*.5),20,18,x0=4,x1=64,z0=-12,z1=40,sides='',m='co')
     s.terrain(lambda X,Z:np.where(bo(X,Z)<=0,-1.2,np.clip(bo(X,Z)*7,0,1)*3.6),lambda X,Z,Y,sl:hx('#659a42')*np.ones(X.shape+(1,))*(1-np.clip(sl-.3,0,1)[...,None]*.5),18,16,x0=-HX,x1=-14,z0=-HZ,z1=0,sides='lb',base=0,m='co',skirt='#84765c')
+    # bo ho phia Dinh Tien Hoang: cau The Huc noi vao day, co Thap But
+    be_=lambda X,Z:1.16-np.hypot((X-14)/38,(Z-68)/25)+.05*np.sin(X*.33)
+    s.terrain(lambda X,Z:np.where(be_(X,Z)<=0,-1.2,np.clip(be_(X,Z)*7,0,1)*3.4),lambda X,Z,Y,sl:hx('#6b9c43')*np.ones(X.shape+(1,))*(1-np.clip(sl-.3,0,1)[...,None]*.5),24,12,x0=-34,x1=62,z0=40,z1=HZ,sides='f',base=0,m='co',skirt='#84765c')
+    s.box('lat',13,3.1,57,26,.7,9.8,'#cbbfa8',sub=9)
+    with s.at(38,3.2,56):
+        s.loft('datho',s.rect(11,9.6),[(.8,0),(0,2.2),(-1.,2.6)],'#8f897c',sub=8,cap=True); y=2.6
+        for w_ in(6.2,5.4,4.6,3.8,3.1): s.loft('vuacu',s.rect(w_,w_),[(0,0),(-.2,3.2),(.7,3.7),(.7,4.2),(-.3,4.6)],'#c4bca9',0,y,0,sub=9,cap=True); y+=4.4
+        s.lathe('datho',[(.9,0),(1.3,1.6),(1.0,3.2),(0,5.6)],0,y,0,8,'#7f796d')
     # thap Rua
     with s.at(34,1.8,14):
         s.loft('da',s.rect(31,24),[(.8,0),(.8,1),(0,1.6),(0,3)],'#a7a193',sub=8,cap=True); y=3.
@@ -87,7 +95,7 @@ def ha_noi_l3(s):
     # den Ngoc Son tren dao nho
     with s.at(-54,3.6,-38,18): den(s,34,15,8.4,8.4,M,n=5,noc=21,lift=2.2,r=.8,hien=3.4)
     # cau The Huc
-    n=17; t=np.linspace(0,1,n); a=A([-34.,-20]); b=A([10.,48]); P=np.stack([a[0]+(b[0]-a[0])*t,3.6+7.4*np.sin(t*pi)**.9,a[1]+(b[1]-a[1])*t],1); D=nrm(P[-1]-P[0]); Nn=np.cross([0,1,0],D); w=3.6
+    n=17; t=np.linspace(0,1,n); a=A([-34.,-20]); b=A([10.,52.5]); P=np.stack([a[0]+(b[0]-a[0])*t,3.6+7.4*np.sin(t*pi)**.9,a[1]+(b[1]-a[1])*t],1); D=nrm(P[-1]-P[0]); Nn=np.cross([0,1,0],D); w=3.6
     s.grid('go',np.stack([P-Nn*w,P+Nn*w],1),'#b5432f',np.stack([np.stack([t*90,t*0],1),np.stack([t*90,t*0+7],1)],1)); lo=np.stack([P+Nn*w,P-Nn*w],1); lo[...,1]-=.8; s.grid('go',lo,'#7a2a1e')
     for sg in(-1,1):
         e=P+Nn*w*sg; d_=e.copy(); d_[:,1]-=.8; s.grid('son',np.stack([d_,e],1),R_,flip=sg>0); [s.tube('son',e+A([0,h,0]),.26,R_,seg=4) for h in(1.6,3.2)]; [s.bar('son',e[i],e[i]+A([0,3.8,0]),.5,'#d84a34') for i in range(0,n,2)]; [s.lathe('den',[(.3,0),(.6,.4),(.6,1),(0,1.4)],e[i][0],e[i][1]+3.8,e[i][2],6,'#ffe0a0',ao=0) for i in range(2,n,4)]
@@ -95,7 +103,7 @@ def ha_noi_l3(s):
     s.box('da',12,-1,51,12,3.4,9,'#b5ab9b',sub=9,topm='gach',topc='#c08d70') if 0 else None
     with s.env():
         canh(s,[(-70,-20,.9),(-70,-54,1.1),(-34,-54,1.),(-30,-34,.7)],30,13,y=3.2); s.tree(54,20,17,8,'#5f8f3d',seed=4,k=2,y=1.8); s.tree(16,8,13,6,'#6d9c42',seed=5,k=2,y=1.8)
-        [s.poly('la',[(x+a,z+b) for a,b in s.ngon(2.2,8)],.14,'#5f9a48',ao=.2) for x,z in((62,-30),(56,-36),(66,-42),(-60,30),(-66,38),(-54,42),(40,-48))]; s.boat(-44,24,15,30,.1,'#7a4a2c',None); s.boat(40,-34,14,-20,.1,'#7a4a2c')
+        [s.poly('la',[(x+a,z+b) for a,b in s.ngon(2.2,8)],.14,'#5f9a48',ao=.2) for x,z in((62,-30),(56,-36),(66,-42),(-60,30),(-66,38),(-60,46),(40,-48))]; s.boat(-44,24,15,30,.1,'#7a4a2c',None); s.boat(40,-34,14,-20,.1,'#7a4a2c')
 def ha_tinh_l1(s):
     """Khu luu niem Nguyen Du: nha tho ngoi nau thap, nha bia, cong tam quan nho, vuon cay co thu, ao sen, sach da"""
     M='#96543a'; s.cell('cua',5,8,cua_ban(4,'#5f3a26','#452818','#7d5236'),8); s.cell('bien1',14,2.6,bien('NGUYỄN DU','#6a2418','#f0d28a'),12); s.cell('trang',7,8,bien('Trăm năm\ntrong cõi\nngười ta','#efe9da','#5a4632','#c9b98f',lh=.26),16)
