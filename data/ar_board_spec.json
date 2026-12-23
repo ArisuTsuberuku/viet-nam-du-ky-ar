@@ -10,7 +10,6 @@
   },
   "tile": { "insetUnits": 0.091, "minGapMmA1": 2 },
   "sceneTransform": { "scale": 1, "originUnits": [0, 0], "boardTopYUnits": 2.45 },
-  "printScaleCorrection": { "x": 1, "y": 1 },
   "markers": {
     "family": "ArUco 4x4 (bộ mã riêng của bàn in)",
     "gridBits": 4,

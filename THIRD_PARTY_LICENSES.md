@@ -13,6 +13,8 @@ Tệp này tổng hợp các thư viện, font chữ, dữ liệu và tài nguy�
 | **Express** | `^4.19.2` | `package.json` | TJ Holowaychuk & Express Contributors | **MIT License** |
 | **CORS** | `^2.8.5` | `package.json` | Troy Goode & Contributors | **MIT License** |
 | **Socket.IO** | `^4.7.5` | `package.json` | Guillermo Rauch & Socket.IO Contributors | **MIT License** |
+| **js-aruco2** | `2.0.0` | `public/ar/vendor/js-aruco2/` (chỉ trang thử `/ar`) | Damiano Falcioni, Juan Mellado | **MIT License** |
+| **qrcode-generator** | `2.0.4` | `tools/print/vendor/qrcode.mjs` (chỉ dùng khi xuất bản in) | Kazuhiko Arase | **MIT License** |
 | **@vercel/functions** | `^4.0.3` | `package.json` | Vercel Inc. | **Apache-2.0** |
 
 > **Công cụ phát triển (chỉ chạy ở môi trường dựng ngoại tuyến, không đóng gói vào client):** Blender (GPL-3.0, xuất `.glb`), Python Pillow (MIT-CMU / HPND), NumPy (BSD-3-Clause).
@@ -22,6 +24,7 @@ Tệp này tổng hợp các thư viện, font chữ, dữ liệu và tài nguy�
 ## 2. Dữ liệu địa lý & Tài nguyên đạt điều kiện thương mại
 
 - **Ranh giới 34 tỉnh thành Việt Nam (ODbL 1.0 + Public Domain):** `data/vn_provinces_34_simplified.json`, `public/proto/s_map_prototype.svg`, `public/assets/vietnam_relief_2048.webp`, `public/assets/vietnam_relief_bump_1024.webp`, `public/models/{board_tabletop_56,board_rokr_48,vietnam_provinces_34}.glb` — trích ranh giới nội tỉnh từ **OpenStreetMap (`relation/49915`, ODbL 1.0)** cắt theo đường bờ biển thực tế của **Natural Earth 1:10m Land & Minor Islands (Public Domain)** qua `tools/fetch_osm_provinces_34.py` + `tools/proto/build_s_map_svg.mjs`, phối hợp tọa độ công khai quần đảo Hoàng Sa & Trường Sa. **Ghi công bắt buộc:** `© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)`.
+- **Bản đồ giữa bàn in (`art/print/ban_do_nen.jpg`, `ban_do_net.json`, `public/ar/ban_in.webp`):** độ cao và độ sâu từ **Terrain Tiles** của Mapzen trên AWS (SRTM, GMTED2010 của USGS; ETOPO1 của NOAA; phạm vi công cộng), đường bờ biển, sông, hồ **Natural Earth 1:10m (Public Domain)**, ranh giới tỉnh **OpenStreetMap (ODbL 1.0)**. Dựng bằng `tools/print/build_print_map.py`. Ghi công được in ở mép dưới tờ bàn và mặt sau thẻ hướng dẫn.
 - **5 tờ tiền trò chơi hư cấu (`Xu Đông Sơn`):** `public/assets/money/money_{10,20,50,100,500}.webp` — sinh hoàn toàn bằng script [`tools/generate_money_cards.py`](tools/generate_money_cards.py) dùng font `Be Vietnam Pro (OFL)`, không dùng hình tiền thật hay đơn vị `VNĐ`.
 - **9 mô hình 3D lõi tự dựng:** `board_terrain_s.glb` (sinh từ `data/board_graph.json` qua `build_sample_landmarks.py`), `bronze_drum_wheel.glb`, `houses_kit.glb`, `tokens.glb`, `cuc_bac.glb`, `ha_noi.glb`, `da_nang.glb`, `can_tho.glb`, `tp_hcm.glb` — dựng hoàn toàn bằng script Blender nội bộ.
 - **3 công trình Đợt 1 tự dựng sạch hoàn toàn bằng Blender 5.1.2 (`Internal-Project`, `commercialOk: true`):** `public/models/specials/cuc_bac.glb` (Cột Cờ Lũng Cú), `public/models/landmarks/da_nang_l3.glb` (Chùa Cầu Hội An), `public/models/landmarks/tp_hcm_l1.glb` (Chợ Bến Thành).

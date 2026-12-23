@@ -48,7 +48,7 @@ export function qr(url, x, y, size, dark = INK) {
   const s = size / (c + 4);
   let d = '';
   for (let r = 0; r < c; r++) for (let i = 0; i < c; i++) if (q.isDark(r, i)) d += `M${n(x + (i + 2) * s)} ${n(y + (r + 2) * s)}h${n(s)}v${n(s)}h${n(-s)}z`;
-  return rect(x, y, size, size, { fill: '#fff', r: s }) + `<path d="${d}" fill="${dark}"/>`;
+  return rect(x, y, size, size, { fill: '#fff', r: s }) + `<path d="${d}" fill="${dark}" stroke="${dark}" stroke-width="${n(s * 0.03)}"/>`;
 }
 
 /** Ma trận 6x6 của một mốc (1 = đen), gồm viền đen một ô. */
@@ -65,10 +65,18 @@ export function marker(m, k = K) {
   const x = m.x * k - s / 2;
   const y = m.z * k - s / 2;
   const q = cell * spec.markers.quietCells;
-  let d = `M${n(x)} ${n(y)}h${n(s)}v${n(s)}h${n(-s)}z`;
-  markerCells(m.code).forEach((row, r) => row.forEach((b, c) => { if (!b) d += `M${n(x + c * cell)} ${n(y + r * cell)}v${n(cell)}h${n(cell)}v${n(-cell)}z`; }));
+  // Vẽ ô trắng theo cả dải ngang lẫn dải dọc chồng lên nhau để máy in không lộ kẽ tóc giữa hai ô liền kề.
+  const cells = markerCells(m.code);
+  let d = '';
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    if (cells[r][c]) continue;
+    const right = c < 5 && !cells[r][c + 1] ? 2 : 1;
+    const down = r < 5 && !cells[r + 1][c] ? 2 : 1;
+    d += `M${n(x + c * cell)} ${n(y + r * cell)}h${n(right * cell)}v${n(cell)}h${n(-right * cell)}z`;
+    if (down === 2) d += `M${n(x + c * cell)} ${n(y + r * cell)}h${n(cell)}v${n(2 * cell)}h${n(-cell)}z`;
+  }
   return rect(x - q - 0.9, y - q - 0.9, s + 2 * q + 1.8, s + 2 * q + 1.8, { fill: GOLD, r: 2.2 })
-    + rect(x - q, y - q, s + 2 * q, s + 2 * q, { fill: '#fff', r: 1.4 }) + `<path d="${d}" fill="#000" fill-rule="evenodd"/>`;
+    + rect(x - q, y - q, s + 2 * q, s + 2 * q, { fill: '#fff', r: 1.4 }) + rect(x, y, s, s, { fill: '#000' }) + `<path d="${d}" fill="#fff"/>`;
 }
 
 const TYPE_TEXT = {
@@ -183,7 +191,7 @@ function centerMap() {
   s += rect(b.x * K, b.z * K, b.w * K, b.h * K, { fill: '#2F7FA6', r: 2, stroke: '#fff', sw: 0.6 });
   s += islet(ts, (q) => [b.x + b.w / 2 + (q[0] - cx) * ks, b.z + 0.45 + (b.h - 2.7) / 2 + (q[1] - cz) * ks]);
   const tx = b.x + b.w / 2;
-  s += mapText('QUẦN ĐẢO TRƯỜNG SA', tx, b.z + b.h - 1.45, { size: 4.55, weight: 800, fill: '#fff' }) + mapText('(Việt Nam)', tx, b.z + b.h - 0.95, { size: 4.4, weight: 700, fill: '#fff' }) + mapText('Đặc khu Trường Sa, Khánh Hòa', tx, b.z + b.h - 0.45, { size: 3.55, weight: 500, fill: '#E3F3FA' });
+  s += mapText('QUẦN ĐẢO TRƯỜNG SA', tx, b.z + b.h - 1.45, { size: 4.2, weight: 800, fill: '#fff' }) + mapText('(Việt Nam)', tx, b.z + b.h - 0.95, { size: 4.4, weight: 700, fill: '#fff' }) + mapText('Đặc khu Trường Sa, Khánh Hòa', tx, b.z + b.h - 0.45, { size: 3.4, weight: 500, fill: '#E3F3FA' });
   s += compass();
   s += '</g>';
   // Viền vàng hoa văn quanh bản đồ
@@ -201,7 +209,7 @@ function compass() {
   return `<g transform="translate(${n(x)} ${n(y)})">${circle(0, 0, r, { fill: '#FFFDF2', stroke: GOLD, sw: 0.7, opacity: 0.94 })}<g transform="rotate(-40)">${poly([[0, -r * 0.82], [2.1, 0], [0, -1]], '#B3261E')}${poly([[0, -r * 0.82], [-2.1, 0], [0, -1]], '#7A140F')}${poly([[0, r * 0.7], [1.7, 0], [0, -1], [-1.7, 0]], '#8A7254')}${text('B', 0, -r - 1.4, { size: 5.4, weight: 800, anchor: 'middle', fill: '#7A140F', halo: '#FFFDF2', haloW: 1 })}</g></g>`;
 }
 
-function court(issues) {
+function court(issues, sheetName) {
   const c = spec.court;
   let s = '';
   // Khối tên trò chơi
@@ -222,7 +230,7 @@ function court(issues) {
     const dy = (d.z - d.h / 2) * K;
     s += rect(dx, dy, d.w * K, d.h * K, { fill: col, r: 4, opacity: 0.93, stroke: GOLD, sw: 0.9 }) + rect(dx + 2, dy + 2, d.w * K - 4, d.h * K - 4, { r: 3, stroke: GOLD_LIGHT, sw: 0.4, extra: 'stroke-dasharray="2.4 1.6"' });
     s += drumFace(d.x * K, d.z * K - 9, 19, { line: GOLD_LIGHT, opacity: 0.75, star: 12 });
-    s += text(chance ? 'THẺ HÀNH TRÌNH' : 'THẺ LỄ HỘI', d.x * K, d.z * K + 24, { size: 6.2, weight: 800, fill: PAPER, anchor: 'middle' }) + text('Đặt xấp thẻ úp ở đây', d.x * K, d.z * K + 31.5, { size: 4.1, weight: 500, fill: GOLD_LIGHT, anchor: 'middle' });
+    s += text(chance ? 'THẺ HÀNH TRÌNH' : 'THẺ LỄ HỘI', d.x * K, d.z * K + 24, { size: 6.2, weight: 800, fill: PAPER, anchor: 'middle' }) + text(sheetName === 'A1' ? 'Đặt xấp thẻ úp ở đây' : 'Để xấp thẻ cạnh bàn', d.x * K, d.z * K + 31.5, { size: 4.1, weight: 500, fill: GOLD_LIGHT, anchor: 'middle' });
   }
   s += spinner(c.spinner.x * K, c.spinner.z * K, c.spinner.r * K);
   for (const m of spec.markers.items) s += marker(m);
@@ -283,8 +291,7 @@ function strip(sheet, credits) {
   // Cột 3: kiểm tra tỉ lệ in
   const c4 = x0 + 388;
   s += text('Kiểm tra tỉ lệ sau khi in', c4, y0 + 33, H1);
-  s += lines(wrapBalanced('Thước dưới đây phải dài đúng số ghi trên thước và ô vuông không bị méo. In sai cỡ một chút vẫn quét AR được, nhưng hình méo thì mô hình sẽ lệch ô.', 5, 500, 180), c4, y0 + 43, 6.6, P1);
-  s += `<!--thuoc-->`;
+  s += lines(wrapBalanced(`Thước phải dài đúng 100 mm. Đo bàn theo vạch cắt, hai cạnh đều phải bằng ${sheet.boardMm} mm. In sai cỡ một chút vẫn quét AR được, nhưng hai cạnh lệch nhau thì mô hình sẽ lệch ô.`, 5, 500, 180), c4, y0 + 43, 6.6, P1);
   // Chú giải cụm màu
   const ly = y0 + 122;
   s += text('Mười một cụm tỉnh', x0, ly, H1);
@@ -305,19 +312,14 @@ function strip(sheet, credits) {
   return s;
 }
 
-/** Thước 100 mm và ô 50 x 50 mm vẽ theo mm thật của tờ giấy, không theo cỡ thiết kế. */
+/** Thước 100 mm và ô vuông vẽ theo mm thật của tờ giấy, không theo cỡ thiết kế. Khổ A3 cột cuối hẹp nên thước nằm bên trái ô vuông. */
 function rulers(sheet) {
-  const k = sheet.mmPerUnit / K;
-  const x = (12 + 388) * k;
-  const y = (598 + 72) * k;
-  const full = k === 1 ? 100 : 50;
-  const sq = k === 1 ? 40 : 20;
-  let s = rect(x, y, full, 6 * (k === 1 ? 1 : 0.7), { fill: '#fff', stroke: '#000', sw: 0.2 });
-  for (let i = 0; i <= full; i++) s += line(x + i, y, x + i, y + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6) * (k === 1 ? 1 : 0.7), '#000', 0.18);
-  s += text(`${full} mm`, x, y + 10.2 * (k === 1 ? 1 : 0.72), { size: pt(k === 1 ? 10 : 6.5), weight: 700 });
-  const qx = x + full + 8 * k + (k === 1 ? 4 : 2);
-  s += rect(qx, y - (k === 1 ? 6 : 3), sq, sq, { stroke: '#000', sw: 0.25 }) + text(`${sq} × ${sq} mm`, qx + sq / 2, y - (k === 1 ? 6 : 3) + sq / 2 + 1, { size: pt(k === 1 ? 10 : 6), weight: 700, anchor: 'middle' });
-  return s;
+  const big = sheet.mmPerUnit === K;
+  const [x, y, qx, qy, sq, h] = big ? [400, 670, 512, 668, 50, 6] : [91, 346, 200, 336.5, 20, 4.2];
+  let s = rect(x, y, 100, h, { fill: '#fff', stroke: '#000', sw: 0.2 });
+  for (let i = 0; i <= 100; i++) s += line(x + i, y, x + i, y + h * (i % 10 === 0 ? 0.68 : i % 5 === 0 ? 0.48 : 0.28), '#000', 0.18);
+  s += text('Thước 100 mm', x, y + h + (big ? 4.4 : 3), { size: pt(big ? 10 : 6.5), weight: 700 });
+  return s + rect(qx, qy, sq, sq, { stroke: '#000', sw: 0.25 }) + text(`${sq} × ${sq} mm`, qx + sq / 2, qy + sq / 2 + 1, { size: pt(big ? 10 : 6), weight: 700, anchor: 'middle' });
 }
 
 /** Tờ bàn chơi hoàn chỉnh. sheetName: 'A1' | 'A3'. Trả về { svg, issues }. */
@@ -331,7 +333,7 @@ export function boardSheet(sheetName, credits) {
   for (const node of board.nodes) g += tilePlacement(node).corner ? corner(node) : tile(node, issues);
   const rim = (half / k) - 2.4;
   const svg = rect(bx - half - spec.bleedMm, by - half - spec.bleedMm, sheet.boardMm + 2 * spec.bleedMm, sheet.boardMm + 2 * spec.bleedMm, { fill: LACQUER })
-    + `<g transform="translate(${bx} ${by}) scale(${k})">${rect(-rim, -rim, rim * 2, rim * 2, { stroke: GOLD, sw: 0.8, r: 3 })}${centerMap()}${g}${court(issues)}</g>`
+    + `<g transform="translate(${bx} ${by}) scale(${k})">${rect(-rim, -rim, rim * 2, rim * 2, { stroke: GOLD, sw: 0.8, r: 3 })}${centerMap()}${g}${court(issues, sheetName)}</g>`
     + `<g transform="scale(${k})">${strip(sheet, credits)}</g>` + rulers(sheet)
     + cropMarks(bx - half, by - half, sheet.boardMm, sheet.boardMm, { gap: spec.bleedMm + 0.6, len: Math.min(5, bx - half - spec.bleedMm - 1) });
   return { svg, issues };

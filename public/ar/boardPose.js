@@ -203,6 +203,8 @@ export function estimateBoardPose(detections, markers, { width, height, focal } 
       used = [area(used[0]) > area(used[1]) ? used[0] : used[1]];
     } else used.splice(worst, 1);
   }
+  // Chỉ thấy một mốc quá nhỏ thì phần còn lại của bàn lệch cả ô: coi như chưa thấy
+  if (used.length === 1 && Math.min(...used[0].image.map((p, i, a) => Math.hypot(p[0] - a[(i + 1) % 4][0], p[1] - a[(i + 1) % 4][1]))) < long * 0.014) return null;
   const world = used.flatMap((d) => d.world);
   const image = used.flatMap((d) => d.image);
   const measured = used.length >= 3 ? focalFromHomography(H, cx, cy) : null;
@@ -229,6 +231,7 @@ export function estimateBoardPose(detections, markers, { width, height, focal } 
       if (alt.R[8] > 0 && alt.rms < best.rms) best = alt;
     }
   }
+  if (used.length === 2 && best.rms > long * 0.00055) return null; // Hai mốc nhỏ không khớp nhau
   if (!(best.t[2] > 0) || best.R[8] <= 0.03) return null; // Phải nhìn thấy mặt trên của bàn
   return { ...best, H, K, focalEstimate: measured && measured > long * 0.5 && measured < long * 2 ? measured : null, markerIds: used.map((d) => d.id) };
 }

@@ -21,7 +21,8 @@ export const REGION_COLOR = { bac: '#C9871F', trung: '#CF5F45', nam: '#2F94AD' }
 export const REGION_NAME = { bac: 'Miền Bắc', trung: 'Miền Trung', nam: 'Miền Nam' };
 
 export const n = (v) => String(Math.round(v * 1000) / 1000);
-export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Phông Be Vietnam Pro không có dấu phút góc (′), dùng dấu nháy thay để PDF không rơi sang phông khác.
+export const esc = (s) => String(s).replace(/′/g, '’').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const pt = (v) => (v * 25.4) / 72;
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

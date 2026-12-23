@@ -15,7 +15,7 @@ board = cv2.imread(SRC)                      # nguyên tờ A3 297 x 420 mm
 ppm = board.shape[1] / 297.0
 UNIT = 5.5                                   # mm trên một đơn vị bàn ở khổ A3
 F = 0.85 * W
-tex = cv2.resize(rng.normal(0, 1, (90, 160)).astype('float32'), (W, H), interpolation=cv2.INTER_CUBIC)
+tex = cv2.resize(rng.normal(0, 1, (5, 8)).astype('float32'), (W, H), interpolation=cv2.INTER_CUBIC)
 frames = []
 for dist in (30, 45, 60, 80, 100):
     for tilt in (10, 35, 55):

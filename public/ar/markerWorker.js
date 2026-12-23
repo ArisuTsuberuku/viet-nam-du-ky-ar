@@ -1,7 +1,7 @@
 /* markerWorker.js — Tìm mốc AR trong khung hình, chạy ở luồng riêng để hình không giật.
  * Dò ô vuông và đọc mã bằng js-aruco2 (MIT); phần chỉnh góc dưới mức pixel là của dự án. */
 /* global importScripts, CV, AR */
-if (typeof importScripts === 'function') importScripts('../vendor/js-aruco2/cv.js', '../vendor/js-aruco2/aruco.js');
+if (typeof importScripts === 'function') importScripts('./vendor/js-aruco2/cv.js', './vendor/js-aruco2/aruco.js');
 
 (function (root) {
   let detector = null;
@@ -80,9 +80,30 @@ if (typeof importScripts === 'function') importScripts('../vendor/js-aruco2/cv.j
     return out;
   }
 
+  /** Các mức ngưỡng thử lần lượt: [bán kính lấy trung bình, độ chênh]. Ảnh tối hoặc mờ cần cửa sổ rộng hơn. */
+  const PASSES = [[3, 7], [7, 5], [2, 4]];
+
+  function scan(image) {
+    const D = detector;
+    const best = new Map();
+    CV.grayscale(image, D.grey);
+    for (const [radius, threshold] of PASSES) {
+      CV.adaptiveThreshold(D.grey, D.thres, radius, threshold);
+      const contours = CV.findContours(D.thres, D.binary);
+      let c = D.findCandidates(contours, Math.max(28, image.width * 0.03), 0.05, 7);
+      c = D.notTooNear(D.clockwiseCorners(c), 6);
+      for (const m of D.findMarkers(D.grey, c, 48)) {
+        const old = best.get(m.id);
+        if (!old || m.hammingDistance < old.hammingDistance) best.set(m.id, m);
+      }
+      if (best.size >= 4) break;
+    }
+    return [...best.values()];
+  }
+
   /** Dò ở cỡ thu nhỏ cho nhanh, chỉnh góc trên ảnh đủ nét. scale = cỡ ảnh gốc / cỡ ảnh dò. */
   function detect(image, full) {
-    const found = detector.detect(image);
+    const found = scan(image);
     const g = full ? full.gray : detector.grey.data;
     const w = full ? full.width : image.width;
     const h = full ? full.height : image.height;
