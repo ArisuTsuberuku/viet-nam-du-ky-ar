@@ -17,12 +17,12 @@ import {
   dampFactor,
   drawDeckEmblemVector
 } from './animPresets.js?v=60';
-import { Terrain3D } from './terrain3d.js?v=61';
+import { Terrain3D } from './terrain3d.js?v=64';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=60';
-import { WeatherRig3D } from './weather3d.js?v=60';
+import { WeatherRig3D } from './weather3d.js?v=64';
 
 // Kẹp ánh phản xạ quá gắt trên đồng/gỗ bóng để không loé trắng cả cạnh bàn khi nắng chiếu nghiêng
 THREE.ShaderChunk.lights_fragment_end += `
@@ -2215,17 +2215,9 @@ export class MonopolyLivingScene {
         this.scene.add(haloPlane);
 
         // Trụ hào quang thanh gọn nối tâm địa lý gốc với mảnh tỉnh nhô cao phóng to
-        const pillarMat = new THREE.MeshBasicMaterial({
-          color: 0xf5b82e,
-          transparent: true,
-          opacity: 0,
-          depthWrite: false,
-          side: THREE.DoubleSide
-        });
-        const pillarMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(Math.max(0.14, ringSize * 0.12), Math.max(0.22, ringSize * 0.18), 1, 14, 1, true),
-          pillarMat
-        );
+        const pillarMat = terrain.liftBeam();
+        const pillarMesh = new THREE.Mesh(terrain.liftBeamGeometry(), pillarMat);
+        pillarMesh.raycast = () => {};
         pillarMesh.position.set(baseX + localCenterX, hSpec.seaWellY + 0.5, baseZ + localCenterZ);
         pillarMesh.visible = false;
         this.scene.add(pillarMesh);
@@ -2262,6 +2254,7 @@ export class MonopolyLivingScene {
           currentY: restY,
           targetY: restY,
           topY,
+          mapUv: Terrain3D.centerUv(obj.geometry),
           slotY: [0, 1, 2].map((i) => {
             const sl = liftedEntry?.landmarkSlots?.[i];
             return sl ? Terrain3D.groundY(obj.geometry, sl.x, sl.z, sl.footprint * 0.42) : topY;
@@ -2291,6 +2284,7 @@ export class MonopolyLivingScene {
     const out = { x: 0, y: 0, z: 0 };
     const provinces = Array.from(this.provinceDiorama.values()).map((d) => ({
       id: d.id,
+      uv: d.mapUv,
       r: THREE.MathUtils.clamp(Math.sqrt((d.halfW || 1) * (d.halfD || 1)) * 0.95, 0.72, 1.7),
       get: () => {
         const k = d.owned ? d.liftScale || 1.14 : 1;
@@ -3188,7 +3182,7 @@ export class MonopolyLivingScene {
         d.haloMat.color.setHex(colorHex);
         if (d.pillarMesh) {
           d.pillarMesh.visible = true;
-          d.pillarMat.color.setHex(colorHex);
+          d.pillarMat.uniforms.uColor.value.setHex(colorHex);
         }
 
         // Trên sa bàn 3D trung tâm: hiển thị ĐỒNG THỜI toàn bộ công trình từ Stage 1..own.s (chỉ lấy lõi kiến trúc chính, kích thước tăng dần L1 < L2 < L3 khớp vừa lòng tỉnh)
@@ -4415,8 +4409,9 @@ export class MonopolyLivingScene {
             beamQuat.setFromUnitVectors(upVec, beamVec);
             d.pillarMesh.quaternion.copy(beamQuat);
           }
-          d.pillarMesh.scale.set(k, len, k);
-          d.pillarMat.opacity = 0.18 * liftRatio;
+          const wide = THREE.MathUtils.clamp(Math.min(d.halfW || 1, d.halfD || 1) * 0.8, 0.45, 1.3) * k;
+          d.pillarMesh.scale.set(wide, len, wide);
+          d.pillarMat.uniforms.uOpacity.value = 0.62 * liftRatio;
         }
       } else {
         d.shadowPlane.visible = false;
@@ -4430,16 +4425,18 @@ export class MonopolyLivingScene {
         d.mesh.rotation.z = Math.cos(elapsed * 1.2 + d.phase) * tilt;
         const hex = this.playerHex[Math.max(0, d.ownerIdx) % this.playerHex.length];
         tmpTint.setHex(hex);
-        tmpOwned.setHex(0xffffff).lerp(tmpTint, 0.55);
+        tmpOwned.setHex(0xffffff).lerp(tmpTint, 0.1); // giữ màu địa hình, màu chủ sở hữu nằm ở vách và viền
+        d.mat.userData.owner?.value.set(tmpTint.r, tmpTint.g, tmpTint.b, d.liftT);
         d.mat.color.lerp(tmpOwned, lerpf);
         d.mat.emissive.setHex(hex);
-        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.36 : d.stage >= 3 ? 0.22 : 0.14;
-        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0xffffff : 0xfff3c4);
+        d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.16 : d.stage >= 3 ? 0.07 : 0.03;
+        d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0xffffff : 0xffe39a);
         d.edgeMat.opacity = 0.95;
       } else {
         d.mesh.rotation.x = THREE.MathUtils.lerp(d.mesh.rotation.x, 0, lerpf);
         d.mesh.rotation.z = THREE.MathUtils.lerp(d.mesh.rotation.z, 0, lerpf);
         d.mat.color.lerp(tmpUnowned, lerpf);
+        if (d.mat.userData.owner) d.mat.userData.owner.value.w = d.liftT;
         d.mat.emissive.setHex(d.isHoveredOrSelected ? 0xf5b82e : 0x000000);
         d.mat.emissiveIntensity = d.isHoveredOrSelected ? 0.22 : 0;
         d.edgeMat.color.setHex(d.isHoveredOrSelected ? 0x38bdf8 : 0xfff0c2);
@@ -4476,7 +4473,7 @@ export class MonopolyLivingScene {
     this.stage?.update(dt);
     if (this.weatherRig) {
       this.weatherRig.update(dt, this.camera, this.controls.target);
-      this.terrain?.update(dt, this.stage?.mix || 0, this.weatherRig.engineWeather === 'storm');
+      this.terrain?.update(dt, this.stage?.mix || 0, this.weatherRig.engineWeather === 'storm', this.weatherRig);
       if (this._baseHemi) this.hemiLight.intensity = this._baseHemi * (1 + 1.1 * (this.weatherRig.flash || 0) * (this._lastWeather === 'storm' ? 1 : 0.35));
     }
     this.drumRig.update(dt);

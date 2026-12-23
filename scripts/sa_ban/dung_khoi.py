@@ -257,7 +257,7 @@ def main():
     z = np.load(os.path.join(W, "mat_na.npz"))
     land = np.load(os.path.join(W, "dat.npy"))
     vn = z["label"] > 0
-    other = land & ~ndi.binary_erosion(vn, iterations=3) & ~z["island"]
+    other = land & ~ndi.binary_erosion(vn, iterations=9) & ~z["island"]
     # hạ thấp dưới hai khay thẻ
     Hn = H * 0.55
     c = (np.arange(S) + .5) * k - geo.SEA_HALF
