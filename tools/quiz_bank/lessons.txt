@@ -106,7 +106,7 @@
 8D02|1|2|Đỉnh núi cao nhất Việt Nam tên là gì?|Phan-xi-păng|Ngọc Linh|Bà Đen|Tây Côn Lĩnh|Phan-xi-păng thuộc dãy Hoàng Liên Sơn.|lao_cai
 8D03|1|2|Đồng bằng nào có diện tích lớn nhất nước ta?|Đồng bằng sông Cửu Long|Đồng bằng sông Hồng|Đồng bằng Thanh – Nghệ|Đồng bằng Tuy Hòa|Đồng bằng sông Cửu Long rộng gấp hơn hai lần đồng bằng sông Hồng.|can_tho,dong_thap
 8D04|1|11|Quần đảo Trường Sa thuộc tỉnh, thành phố nào?|Khánh Hòa|Đà Nẵng|Quảng Ngãi|TP. Hồ Chí Minh|Trường Sa là đặc khu thuộc tỉnh Khánh Hòa. Hoàng Sa thuộc thành phố Đà Nẵng.|khanh_hoa
-8D05|1|3|Than đá ở nước ta tập trung nhiều nhất ở tỉnh nào?|Quảng Ninh|Lào Cai|Lâm Đồng|Cà Mau|Bể than Quảng Ninh có trữ lượng than đá lớn nhất nước.|quang_ninh
+8D05|1|3|Than đá ở nước ta tập trung nhiều nhất ở tỉnh, thành phố nào?|Quảng Ninh|Lào Cai|Lâm Đồng|Cà Mau|Bể than Quảng Ninh có trữ lượng than đá lớn nhất nước.|quang_ninh
 8D06|2|4|Vì sao Nam Bộ không có mùa đông lạnh như miền Bắc?|Gió mùa Đông Bắc hầu như không tới|Đất phù sa giữ nhiệt rất lâu|Nam Bộ có nhiều núi cao chắn gió|Nam Bộ có nhiều sông và kênh rạch|Gió mùa Đông Bắc yếu dần về phía nam, bị chặn lại ở dãy Bạch Mã.|ca_mau,can_tho
 8D07|2|4|Đầu mùa hạ, gió khô nóng ở Bắc Trung Bộ là do gió vượt qua dãy núi nào?|Trường Sơn Bắc|Hoàng Liên Sơn|Đông Triều|Tam Điệp|Gió trút mưa ở sườn tây rồi khô và nóng lên khi xuống sườn đông.|nghe_an,ha_tinh,quang_tri
 8D08|2|6|Vì sao nhiều sông ở nước ta có lượng phù sa lớn?|Mưa lớn trên đồi núi dốc gây xói mòn|Sông bắt nguồn từ băng tuyết tan|Nước biển mang phù sa vào sông|Sông chảy qua nhiều hoang mạc|Địa hình dốc, mưa tập trung theo mùa cuốn đất xuống sông.|hung_yen,lao_cai

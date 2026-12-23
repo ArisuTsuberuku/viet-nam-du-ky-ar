@@ -3261,7 +3261,7 @@
       "Sai"
      ],
      "answerIndex": 0,
-     "explanation": "Xuân Lộc nằm trên đường vào Sài Gòn từ phía đông, nay thuộc tỉnh Đồng Nai."
+     "explanation": "Xuân Lộc nằm trên đường vào Sài Gòn từ phía đông, nay thuộc Đồng Nai."
     },
     {
      "id": "dong_nai_06",
@@ -10289,7 +10289,7 @@
    "subject": "geography",
    "lesson": "3",
    "type": "choice",
-   "question": "Than đá ở nước ta tập trung nhiều nhất ở tỉnh nào?",
+   "question": "Than đá ở nước ta tập trung nhiều nhất ở tỉnh, thành phố nào?",
    "options": [
     "Lâm Đồng",
     "Quảng Ninh",
@@ -11135,7 +11135,7 @@
    "subject": "geography",
    "lesson": "12",
    "type": "choice",
-   "question": "Vải thiều Lục Ngạn nay thuộc tỉnh nào?",
+   "question": "Vải thiều Lục Ngạn nay thuộc tỉnh, thành phố nào?",
    "options": [
     "Quảng Ninh",
     "Thái Nguyên",
@@ -11189,7 +11189,7 @@
    "subject": "geography",
    "lesson": "9",
    "type": "choice",
-   "question": "Quốc lộ 1 chạy dọc đất nước từ Lạng Sơn đến tỉnh nào?",
+   "question": "Quốc lộ 1 chạy dọc đất nước từ Lạng Sơn đến tỉnh, thành phố nào?",
    "options": [
     "An Giang",
     "Tây Ninh",

@@ -1,7 +1,7 @@
-ch_13|nhận|2|9D12|Vải thiều Lục Ngạn nay thuộc tỉnh nào?|Bắc Ninh|Hưng Yên|Thái Nguyên|Quảng Ninh|Bắc Giang hợp nhất với Bắc Ninh từ 1/7/2025, lấy tên Bắc Ninh.
+ch_13|nhận|2|9D12|Vải thiều Lục Ngạn nay thuộc tỉnh, thành phố nào?|Bắc Ninh|Hưng Yên|Thái Nguyên|Quảng Ninh|Bắc Giang hợp nhất với Bắc Ninh từ 1/7/2025, lấy tên Bắc Ninh.
 ch_14|nhận|1|8D6|Sông Hàn chảy qua thành phố nào?|Đà Nẵng|Huế|Hải Phòng|Cần Thơ|Sông Hàn chảy qua trung tâm Đà Nẵng rồi đổ ra vịnh Đà Nẵng.
 ch_16|trả|2|7S17|Đình làng ở làng Việt xưa thường dùng để làm gì?|Thờ Thành hoàng và họp việc làng|Làm nơi ở cho quan huyện|Làm kho chứa vũ khí của triều đình|Dạy chữ cho hoàng tử, công chúa|Đình là nơi thờ người có công với làng và là chỗ dân làng hội họp.
-ch_17|trả|2|9D9|Quốc lộ 1 chạy dọc đất nước từ Lạng Sơn đến tỉnh nào?|Cà Mau|Đồng Nai|An Giang|Tây Ninh|Quốc lộ 1 nối cửa khẩu Hữu Nghị (Lạng Sơn) với Cà Mau.
+ch_17|trả|2|9D9|Quốc lộ 1 chạy dọc đất nước từ Lạng Sơn đến tỉnh, thành phố nào?|Cà Mau|Đồng Nai|An Giang|Tây Ninh|Quốc lộ 1 nối cửa khẩu Hữu Nghị (Lạng Sơn) với Cà Mau.
 ch_18|nhận|2|6D12|Đảo Lý Sơn được hình thành chủ yếu nhờ quá trình nào?|Núi lửa phun trào|Phù sa sông bồi đắp|Băng tan để lại|Gió cát bồi tụ|Lý Sơn còn dấu tích miệng núi lửa và đá do dung nham nguội tạo thành.
 ch_19|nhận|2|8D4|Áp thấp nhiệt đới mạnh lên thành bão khi sức gió từ cấp mấy trở lên?|Cấp 8|Cấp 5|Cấp 10|Cấp 12|Gió cấp 6–7 là áp thấp nhiệt đới, từ cấp 8 trở lên là bão.
 ch_20|trả|2|6S14|Phở, bún, bánh cuốn đều làm từ gạo. Điều này phản ánh nền nông nghiệp nào?|Trồng lúa nước|Trồng lúa mì|Chăn nuôi du mục|Trồng nho và ô liu|Lúa nước là cây lương thực chính của người Việt từ thời Văn Lang.

@@ -46,7 +46,7 @@
 3|9S16|C|Trận Tua Hai ở Tây Ninh diễn ra tháng 1/1960. Trận này thuộc phong trào nào?|Đồng khởi|Cần vương|Đông Du|Xô viết Nghệ – Tĩnh|Phong trào Đồng khởi diễn ra trong những năm 1959–1960.
 @dong_nai
 1|6D24|C|Rừng nhiệt đới ở Đồng Nai có đặc điểm nào sau đây?|Có nhiều tầng cây|Chỉ có một loài cây|Toàn cây lá kim|Không có dây leo|Rừng nhiệt đới nóng ẩm nên cây mọc rậm thành nhiều tầng, có dây leo và phong lan.
-1|9S17|T|Trận Xuân Lộc tháng 4/1975 mở cánh cửa phía đông để tiến vào Sài Gòn.|Đ|Xuân Lộc nằm trên đường vào Sài Gòn từ phía đông, nay thuộc tỉnh Đồng Nai.
+1|9S17|T|Trận Xuân Lộc tháng 4/1975 mở cánh cửa phía đông để tiến vào Sài Gòn.|Đ|Xuân Lộc nằm trên đường vào Sài Gòn từ phía đông, nay thuộc Đồng Nai.
 1|8D10|G|Đây là vườn quốc gia nào?;;Có rừng nhiệt đới rộng lớn;;Sông Đồng Nai chảy qua;;Có Bàu Sấu, nơi sống của cá sấu nước ngọt|Cát Tiên|Cúc Phương|Tràm Chim|Bạch Mã|Vườn quốc gia Cát Tiên nằm phần lớn trên đất Đồng Nai.
 2|8S6|C|Năm 1698, Nguyễn Hữu Cảnh vào Nam lập phủ Gia Định, có huyện Phước Long ở Đồng Nai. Việc này có ý nghĩa gì?|Chúa Nguyễn đặt bộ máy quản lí ở Nam Bộ|Nhà Trịnh chiếm được Nam Bộ|Người Pháp bắt đầu cai trị Nam Bộ|Nam Bộ tách thành một nước riêng|Có phủ, huyện và sổ dân tức là đã có chính quyền quản lí.
 2|9D18|C|Vì sao Đồng Nai có nhiều khu công nghiệp?|Gần TP. Hồ Chí Minh, cảng và sân bay|Có mỏ than lớn nhất nước|Khí hậu lạnh, ít tốn điện|Không có đất làm nông nghiệp|Vị trí thuận tiện giúp chở nguyên liệu và hàng hóa nhanh, rẻ.
