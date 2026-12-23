@@ -334,7 +334,7 @@ export class LocalMonopolyClient {
         ...(payload.options || {}),
         ...(payload.options?.quizMode ? { quizBank: this.quizBank } : {})
       });
-      const addRes = this.engine.addPlayer(this.playerId, payload.name || 'Người chơi 1');
+      const addRes = this.engine.addPlayer(this.playerId, payload.name || 'Người chơi 1', { characterId: payload.characterId });
       if (!addRes.ok) return addRes;
       this.lastEmittedEventSeq = this.engine.eventSeq || 0;
       return {
@@ -371,6 +371,9 @@ export class LocalMonopolyClient {
       };
     }
 
+    if (event === 'player:character') {
+      return this._runEngineAction((engine, pid) => engine.setPlayerCharacter(pid, payload.characterId));
+    }
     if (event === 'game:start') {
       return this._runEngineAction((engine) => engine.startGame());
     }

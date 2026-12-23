@@ -113,6 +113,52 @@ export class SoundFX {
     });
   }
 
+  /** Tiếng xì, tiếng nước, tiếng bánh sắt: nhiễu trắng qua lọc dải. */
+  _playNoise(freq, duration = 0.12, q = 1.2, gainPeak = 0.05, delay = 0) {
+    const ctx = this._ensureCtx();
+    if (!ctx) return;
+    if (!this._noiseBuf) {
+      this._noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = this._noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const t = ctx.currentTime + delay;
+    const src = ctx.createBufferSource();
+    src.buffer = this._noiseBuf;
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = freq;
+    f.Q.value = q;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gainPeak, t + duration * 0.22);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + duration + 0.02);
+  }
+
+  /** Còi tàu, còi xe, tiếng đẩy thuyền ra khỏi bến. */
+  playVehicleStart(mode) {
+    if (mode === 'tau') {
+      for (const [d, l] of [[0, 0.24], [0.32, 0.5]]) for (const f of [311, 370, 466]) this._playTone(f, l, 'triangle', 0.035, d);
+      this._playNoise(2600, 0.5, 0.7, 0.03, 0.1);
+    } else if (mode === 'oto') {
+      for (const d of [0, 0.17]) { this._playTone(440, 0.1, 'square', 0.022, d); this._playTone(554, 0.1, 'square', 0.018, d); }
+    } else {
+      this._playNoise(700, 0.6, 0.8, 0.06);
+      this._playTone(1175, 0.5, 'sine', 0.03, 0.12);
+    }
+  }
+
+  /** Tiếng chạy theo nhịp, gọi mỗi khi bánh lăn hoặc mái chèo quạt thêm một nhịp. */
+  playVehicleBeat(mode, i, speed = 1) {
+    if (mode === 'tau') this._playNoise(i % 4 === 0 ? 900 : 1500, 0.10, 1.1, i % 4 === 0 ? 0.055 : 0.030);
+    else if (mode === 'oto') this._playTone(62 + 40 * speed + (i % 2) * 5, 0.12, 'triangle', 0.05);
+    else if (mode === 'thuyen') this._playNoise(i % 2 ? 620 : 900, 0.42, 0.9, 0.035);
+    else this._playNoise(i % 2 ? 420 : 520, 0.05, 1.6, 0.05);
+  }
+
   playHop(stepIndex = 0) {
     const f = PENTATONIC_HZ[stepIndex % PENTATONIC_HZ.length];
     this._playTone(f, 0.09, 'sine', 0.075, 0);
@@ -579,7 +625,7 @@ export class DiceRig3D {
 }
 
 // Hệ hạt (bụi, tàn lửa, pháo hoa, giấy màu): fx3d.js
-export { ParticlePool } from './fx3d.js?v=60';
+export { ParticlePool } from './fx3d.js?v=64';
 
 // Bàn quay Trống Đồng: vật lí ở wheelSim.js, trình diễn ở wheelRig3d.js
 export { BronzeDrumRig3D } from './wheelRig3d.js?v=60';

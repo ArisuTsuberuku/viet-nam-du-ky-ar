@@ -908,7 +908,7 @@ function main() {
   const obstacles = readObstacles();
 
   let audit = null;
-  for (const targetGap of [0.25, 0.24, 0.26]) {
+  for (const targetGap of [0.25, 0.24, 0.26, 0.27, 0.28, 0.23, 0.29, 0.30]) {
     runSolver(provs, obstacles, neighborPairs, targetGap, 360);
     audit = auditSolution(provs, obstacles);
     if (audit.overlaps === 0 && audit.minGap >= MIN_REQUIRED_GAP && audit.obsHits === 0 && audit.outBounds === 0) {

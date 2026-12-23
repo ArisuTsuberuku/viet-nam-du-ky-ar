@@ -1,9 +1,10 @@
-import { MonopolyLivingScene } from './scene3d.js?v=62';
+import { MonopolyLivingScene } from './scene3d.js?v=71';
 import { paintDeckCard } from './deckCard.js?v=60';
+import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
-import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=1';
+import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=2';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -513,6 +514,27 @@ function waitPresentationMs(ms) {
   });
 }
 
+/** Đợi đồng xu cuối cùng chạm đích rồi mới giao hàng; bấm Tua nhanh thì xu tới ngay; có trần thời gian phòng khi thẻ trình duyệt bị ẩn. */
+function waitCoinsLanded(landed, speed = 1) {
+  return new Promise((resolve) => {
+    let over = false;
+    const end = () => {
+      if (over) return;
+      over = true;
+      resolve();
+    };
+    Promise.resolve(landed).then(end, end);
+    const start = performance.now();
+    const tick = () => {
+      if (over) return;
+      if (state.skipRequested) scene3d?.finishCoins?.();
+      if (state.skipRequested || performance.now() - start > 4200 / Math.max(0.5, speed)) end();
+      else setTimeout(tick, 40);
+    };
+    tick();
+  });
+}
+
 function getDisplayedMoney(player) {
   if (!player) return 0;
   return state.displayMoney.has(player.id) ? state.displayMoney.get(player.id) : player.money;
@@ -732,6 +754,32 @@ function maybeNotifyIdle() {
   const turnModalOpen = els.turnOrderModal && !els.turnOrderModal.classList.contains('hidden');
   if (turnModalOpen) return;
   netClient?.notifyPresentationIdle?.();
+}
+
+/** Nhân vật quân cờ: bảng chọn ở sảnh và hình trên bàn đều theo danh sách máy chủ gửi về. */
+const characterPicker = new CharacterPicker(document.getElementById('character-picker'), {
+  onPick: (characterId) => sendAction('player:character', { characterId }),
+  colors: () => PLAYER_COLORS
+});
+characterPicker.load().then(() => state.patch && renderAll()).catch(() => { characterPicker.root.hidden = true; });
+
+function syncCharacters(patch) {
+  for (const pl of patch?.players || []) {
+    const id = characterPicker.idOf(pl);
+    if (id) scene3d?.setPlayerCharacter?.(pl.id, id).catch(() => {});
+  }
+  const waiting = patch?.phase === 'WAITING' && !state.qaPilotMode;
+  const slot = document.getElementById(waiting ? 'character-slot-waiting' : 'character-slot-setup');
+  if (slot && characterPicker.root.parentElement !== slot) slot.append(characterPicker.root);
+  characterPicker.setRoom(waiting ? { players: patch.players, myId: state.playerId } : null);
+}
+
+/** Chân dung tròn viền màu người chơi; chưa có nhân vật thì chấm màu như cũ. */
+function playerFaceHtml(pl, color) {
+  const id = characterPicker.idOf(pl);
+  return id
+    ? `<span class="nv-face" style="border-color:${color}"><img src="${portraitUrl(id)}" alt="" width="256" height="256" /></span>`
+    : `<span class="player-dot" style="background:${color}"></span>`;
 }
 
 async function applyFullSync(res) {
@@ -1045,7 +1093,9 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (move.mode === 'jail') {
       // Để NHỊP 4 diễn hoạt ảnh bay vòng cung tới Bến Phà Chờ Gió
     } else {
-      setAnimStatus(`👣 ${actorName} đang di chuyển (${path.length} ô)...`);
+      const trip = scene3d.describeTravel(move.playerId, path);
+      const tripEnd = state.nodeById.get(landedNodeId)?.name || '';
+      setAnimStatus(`${trip.icon} ${actorName} ${trip.label} ${path.length} ô${tripEnd ? ` tới ${tripEnd}` : ''}...`);
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
         playerId: move.playerId,
         mode: 'tile',
@@ -1209,7 +1259,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (ev.type === 'pay_toll') {
       const toll = Math.abs(ev.data?.toll || ev.data?.amount || 0);
       setAnimStatus(`💸 ${actorName} thanh toán phí ${fmtMoney(toll)}...`);
-      scene3d.playMoneyTransfer({
+      const tollLanded = scene3d.playMoneyTransfer({
         fromPlayerId: ev.data?.playerId,
         toPlayerId: ev.data?.ownerId,
         amount: toll,
@@ -1219,10 +1269,10 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       stepCreditMoney(ev.data?.playerId, -toll);
       showTxBanner(`💸 ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(380 / getSpeed()));
+      await waitCoinsLanded(tollLanded, getSpeed());
       // Phần được giảm nhờ trả lời đúng do ngân hàng trả thay, chủ đất vẫn nhận đủ.
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll + (ev.data.quizDiscount || 0));
-      await waitPresentationMs(Math.round(670 / getSpeed()));
+      await waitPresentationMs(Math.round(380 / getSpeed()));
     } else if (ev.type === 'parking') {
       const gain = Math.abs(ev.data?.gain || ev.data?.amount || 0);
       scene3d.playFestivalPotFx(ev.data?.playerId, gain, true);
@@ -1263,8 +1313,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       if (cost > 0) {
         stepCreditMoney(ev.data?.playerId, -cost);
-        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed());
-        await waitPresentationMs(Math.round(880 / getSpeed()));
+        await waitCoinsLanded(scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed()), getSpeed());
+        await waitPresentationMs(Math.round(200 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
@@ -1289,11 +1339,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
           speedMult: getSpeed()
         });
       }
-      scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
+      const tkLanded = scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
       stepCreditMoney(ev.data?.playerId, -tk);
-      await waitPresentationMs(Math.round(380 / getSpeed()));
+      await waitCoinsLanded(tkLanded, getSpeed());
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, tk);
-      await waitPresentationMs(Math.round(540 / getSpeed()));
+      await waitPresentationMs(Math.round(240 / getSpeed()));
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: true,
@@ -1304,15 +1354,18 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(720 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
+      if (ev.type === 'unmortgage') {
+        const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
+        const landed = scene3d.playUnmortgageFx?.(ev.data?.nodeId, ev.data?.playerId, cost);
+        if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
+        await waitCoinsLanded(landed, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, { animateNew: false });
       if (ev.type === 'bankrupt') {
         scene3d.playBankruptFx(ev.data?.playerId);
         showTxBanner(`⚠️ ${ev.text}`, 'is-loss');
       } else if (ev.type === 'unmortgage') {
-        const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
-        scene3d.playUnmortgageFx?.(ev.data?.nodeId, ev.data?.playerId, cost);
-        if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
         showTxBanner(`🔓 ${ev.text}`, 'is-gain');
       } else {
         const rec = Math.abs(ev.data?.recovered || ev.data?.loan || ev.data?.refund || ev.data?.amount || 0);
@@ -1351,8 +1404,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       if (isWon && ev.data?.price > 0) {
         const winPrice = Math.abs(ev.data.price);
         stepCreditMoney(ev.data?.playerId, -winPrice);
-        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed());
-        await waitPresentationMs(Math.round(880 / getSpeed()));
+        await waitCoinsLanded(scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed()), getSpeed());
+        await waitPresentationMs(Math.round(200 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
@@ -1470,7 +1523,7 @@ function renderPlayersDock(p) {
       return `
       <div class="player-card ${isActive ? 'active' : ''} ${isDrawerOpen ? 'pinned' : ''} ${pl.bankrupt ? 'bankrupt' : ''}" data-open-drawer="${pl.id}" title="Bấm để mở ngăn kéo tài sản & ghim camera">
         <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
-          <span class="player-dot" style="background:${PLAYER_COLORS[i % 4]}"></span>
+          ${playerFaceHtml(pl, PLAYER_COLORS[i % 4])}
           <div class="player-meta">
             <span class="player-name">${pl.name}${pl.id === state.playerId ? ' (Bạn)' : ''}</span>
             <span class="player-sub" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
@@ -1604,6 +1657,7 @@ function renderLeftAssetDrawer(p) {
 function renderAll() {
   const p = state.patch;
   if (!p) return;
+  syncCharacters(p);
 
   els.hudRoomCode.textContent = state.roomCode || '----';
   const maxR = state.boardGraph?.meta?.economy?.maxRounds || 24;
@@ -1628,7 +1682,7 @@ function renderAll() {
       .map(
         (pl, i) => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--surface-soft)">
-        <span><strong style="color:${PLAYER_COLORS[i % 4]}">●</strong> ${pl.name} ${pl.id === state.playerId ? '(Bạn)' : ''}</span>
+        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} ${pl.name} ${pl.id === state.playerId ? '(Bạn)' : ''}</span>
         <span style="font-size:12px;color:var(--muted)">${pl.isBot ? '🤖 Bot AI' : '👤 Người chơi'}</span>
       </div>`
       )
@@ -2669,7 +2723,7 @@ if (els.btnQuickPlay) {
         setConnectionModeUi('local');
       }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-      const cRes = await netClient.emit('room:create', { name, options: getRoomOptions() });
+      const cRes = await netClient.emit('room:create', { name, characterId: characterPicker?.selected, options: getRoomOptions() });
       if (!cRes?.ok) {
         showToast(cRes?.error || 'Không thể tạo phòng nhanh.');
         return;
@@ -2701,7 +2755,7 @@ els.btnCreateRoom.onclick = async () => {
   els.btnCreateRoom.classList.add('is-pending');
   try {
     const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-    const res = await netClient.emit('room:create', { name, options: getRoomOptions({ online: !isLocalMode }) });
+    const res = await netClient.emit('room:create', { name, characterId: characterPicker?.selected, options: getRoomOptions({ online: !isLocalMode }) });
     if (!res.ok) return showToast(res.error);
     await applyFullSync(res);
   } finally {
@@ -2720,7 +2774,7 @@ els.btnJoinRoom.onclick = async () => {
   els.btnJoinRoom.disabled = true;
   els.btnJoinRoom.classList.add('is-pending');
   try {
-    const res = await netClient.emit('room:join', { roomCode, name });
+    const res = await netClient.emit('room:join', { roomCode, name, characterId: characterPicker?.selected });
     if (!res.ok) return showToast(res.error);
     await applyFullSync(res);
   } finally {

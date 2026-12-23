@@ -1287,6 +1287,109 @@
       "related": [
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
       ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-23-claude-tai-nhanh-dien-thoai.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-23-Tai-Nhanh-Dien-Thoai",
+      "title": "Báo cáo 23/12/2026 — Tải nhanh trên điện thoại",
+      "aliases": [
+        "2026-12-23-claude-tai-nhanh-dien-thoai"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-23-Ban-In-Va-AR-Thu",
+      "title": "Báo cáo 23/12/2026 — Bàn in A1, A3 và trang quét AR chạy thử",
+      "aliases": [
+        "2026-12-23-claude-ban-in-va-ar-thu",
+        "ban in ar rv026"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/khoi-nghiep"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-23-claude-ban-4-8-0.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-23-Ban-4-8-0",
+      "title": "Báo cáo 23/12/2026 — Bản 4.8.0: sa bàn địa hình thật, nhân vật biết đi, tàu xe",
+      "aliases": [
+        "2026-12-23-claude-ban-4-8-0"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/do-hoa"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-24-claude-ban-4-8-1.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-24-Ban-4-8-1",
+      "title": "Báo cáo 24/12/2026 — Bản 4.8.1: vá lỗi trắng màn hình khi mua ô",
+      "aliases": [
+        "2026-12-24-claude-ban-4-8-1"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/do-hoa"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-23-claude-12-nhan-vat.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-23-12-Nhan-Vat",
+      "title": "Báo cáo 23/12/2026 — Bộ 12 nhân vật",
+      "aliases": [
+        "2026-12-23-claude-12-nhan-vat"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-24-claude-ban-4-9-0.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-24-Ban-4-9-0",
+      "title": "Báo cáo 24/12/2026 — Bản 4.9.0: mặt 56 ô mới, tủ kính cong, bộ 12 nhân vật",
+      "aliases": [
+        "2026-12-24-claude-ban-4-9-0"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/do-hoa"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

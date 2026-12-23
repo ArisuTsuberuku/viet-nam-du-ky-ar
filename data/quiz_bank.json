@@ -1952,7 +1952,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "17",
+     "lesson": "16",
      "type": "choice",
      "question": "Bến Vàm Lũng ở Cà Mau từng đón “tàu không số” chở vũ khí. Vì sao nơi này được chọn?",
      "options": [
@@ -2861,7 +2861,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "17",
+     "lesson": "16",
      "type": "choice",
      "question": "Chiến thắng Ấp Bắc đầu năm 1963 (Tiền Giang cũ) cho thấy điều gì?",
      "options": [
@@ -3048,7 +3048,7 @@
      "star": 1,
      "grade": 9,
      "subject": "history",
-     "lesson": "17",
+     "lesson": "16, 17",
      "type": "true_false",
      "question": "Đúng hay sai? Thời chống Mĩ, căn cứ Trung ương Cục miền Nam đặt giữa trung tâm Sài Gòn.",
      "options": [
@@ -3063,7 +3063,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "17",
+     "lesson": "16, 17",
      "type": "choice",
      "question": "Vì sao rừng phía bắc Tây Ninh hợp để đặt căn cứ kháng chiến?",
      "options": [
@@ -3985,7 +3985,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "17",
+     "lesson": "16",
      "type": "choice",
      "question": "“Tàu không số” cập bến Vũng Rô (Phú Yên cũ) cuối năm 1964 để làm gì?",
      "options": [
@@ -4327,7 +4327,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "7",
+     "lesson": "8",
      "type": "choice",
      "basedOnFacts": true,
      "question": "Cây đào Tô Hiệu là biểu tượng của điều gì?",
@@ -4417,7 +4417,7 @@
      "star": 2,
      "grade": 9,
      "subject": "history",
-     "lesson": "7",
+     "lesson": "8",
      "type": "choice",
      "question": "Các chiến sĩ bị giam ở Sơn La “biến nơi giam cầm thành trường học”. Họ đã làm gì?",
      "options": [
@@ -5287,7 +5287,7 @@
     {
      "id": "thai_nguyen_05",
      "star": 1,
-     "grade": 9,
+     "grade": 8,
      "subject": "history",
      "lesson": "19",
      "type": "true_false",
@@ -5324,7 +5324,7 @@
     {
      "id": "thai_nguyen_07",
      "star": 2,
-     "grade": 9,
+     "grade": 8,
      "subject": "history",
      "lesson": "19",
      "type": "choice",
@@ -6048,7 +6048,7 @@
      "star": 3,
      "grade": 9,
      "subject": "history",
-     "lesson": "8, 14, 15, 17",
+     "lesson": "8, 14, 16, 17",
      "type": "order",
      "question": "Xếp các sự kiện ở Hà Nội theo thứ tự thời gian.",
      "lines": [
@@ -6500,7 +6500,7 @@
      "star": 3,
      "grade": 9,
      "subject": "history",
-     "lesson": "15",
+     "lesson": "16",
      "type": "choice",
      "question": "Hà Nội được giải phóng tháng 10/1954 nhưng Hải Phòng đến tháng 5/1955. Vì sao muộn hơn?",
      "options": [

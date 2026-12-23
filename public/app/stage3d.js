@@ -102,7 +102,9 @@ export class Stage3D {
     });
   }
 
-  brass({ color = 0xd9a441, rough = 1.0, normal = 0.35, env = 1.0 } = {}) {
+  brass({ color = 0xd9a441, rough = 1.0, normal = 0.35, env = 1.0, plain = 0 } = {}) {
+    // plain > 0: đồng đánh bóng đều cho nẹp mảnh, không dùng ảnh xước vì kéo dài sẽ giống thớ gỗ
+    if (plain) return new THREE.MeshStandardMaterial({ color, metalness: 1, roughness: plain, envMapIntensity: env });
     return new THREE.MeshStandardMaterial({
       color,
       metalness: 1,

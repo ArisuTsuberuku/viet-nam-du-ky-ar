@@ -21,7 +21,9 @@ const ALLOWED_DATA_FILES = new Set([
   'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
+  'characters.json',
   'province_lifted_layout.json',
+  'ar_board_spec.json',
   'quiz_bank.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([

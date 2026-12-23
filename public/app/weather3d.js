@@ -4,11 +4,14 @@
  * Chỉ để nhìn: không đổi luật, không đổi tiền. Lịch nằm ở assets/weather_calendar.json.
  * Mỗi tỉnh là một "ô trời"; toàn bộ mây, mưa, sương, nắng, cánh hoa, đèn lồng, bông tuyết vẽ bằng
  * MỘT lệnh vẽ (tấm phẳng nhân bản, chuyển động tính trong GPU), trạng thái từng ô đọc từ một ảnh dữ liệu.
+ * Cả bản đồ chỉ có MỘT mặt trời, treo trên vùng nắng nhất và rọi tia xuống các tỉnh đang nắng gắt;
+ * đất ướt, đất nắng, bóng mây do chính vật liệu sa bàn vẽ từ "bản đồ thời tiết" (weatherMap).
  */
 import * as THREE from 'three';
 
-const KIND = { cloud: 0, mist: 1, sun: 2, glow: 3, bit: 4, rain: 5, shade: 6 };
-const PER_CELL = [[KIND.shade, 1], [KIND.mist, 2], [KIND.glow, 1], [KIND.sun, 1], [KIND.cloud, 6], [KIND.rain, 20], [KIND.bit, 9]];
+const KIND = { cloud: 0, mist: 1, beam: 2, bit: 4, rain: 5 };
+const MAP = 48; // bản đồ thời tiết phủ sa bàn (ô), truyền cho mặt đất để đổi màu đất ướt, đất nắng
+const PER_CELL = [[KIND.mist, 2], [KIND.beam, 1], [KIND.cloud, 4], [KIND.rain, 20], [KIND.bit, 9]];
 const BIT = { none: 0, dao: 1, mai: 2, den: 3, tuyet: 4 };
 const N_FOCUS = 6;
 const lerp = THREE.MathUtils.lerp;
@@ -18,8 +21,8 @@ precision highp float;
 #include <common>
 #include <logdepthbuf_pars_vertex>
 attribute float aCell; attribute float aKind; attribute vec4 aRnd;
-uniform sampler2D uCells; uniform float uTime; uniform vec2 uWind; uniform float uFlash; uniform float uFlashCell; uniform float uMapCells;
-varying vec2 vUv; varying float vKind; varying float vAlpha; varying float vDark; varying float vAdd; varying float vFlash; varying vec2 vQ;
+uniform sampler2D uCells; uniform float uTime; uniform vec2 uWind; uniform float uFlash; uniform float uFlashCell; uniform float uMapCells; uniform vec3 uSun; uniform vec3 uSunDir;
+varying vec2 vUv; varying float vKind; varying float vAlpha; varying float vDark; varying float vAdd; varying float vFlash; varying vec2 vQ; varying float vLow;
 mat2 rot(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
 void main(){
   int ci = int(aCell+.5);
@@ -31,19 +34,27 @@ void main(){
   vQ = q; vKind = aKind; vDark = B.y; vAdd = 0.; vFlash = (abs(aCell-uFlashCell)<.5 ? uFlash : uFlash*.22);
   float onMap = step(aCell+.5, uMapCells);   // ô trên bản đồ: mây nhỏ và thưa hơn để không che địa hình
   vec3 wp; bool flatY = false; bool upright = false;
-  if (aKind < .5) {                       // mây tích
-    float vis = smoothstep(aRnd.w-.18, aRnd.w+.12, B.x*mix(1.,.78,onMap));
-    float dr = sin(t*(.05+.05*aRnd.y)+aRnd.x*6.28)*.42*s;
-    wp = p + vec3((aRnd.x-.5)*2.0*s+dr*(.4+uWind.x), H+(aRnd.y-.5)*.75*s, (aRnd.z-.5)*1.7*s + dr*uWind.y);
-    size = s*(.80+.62*aRnd.y)*vis*(1.+.12*B.y)*mix(1.,.60,onMap); a = vis*mix(.80,.95,B.y)*mix(1.,.84,onMap);
-    cellUv = vec2(floor(aRnd.z*2.99), 0.);
+  if (aKind < .5) {                       // mây tích: trôi theo gió qua cả vùng, tan ở cuối đường rồi hiện lại đầu gió
+    float vis = smoothstep(aRnd.w-.18, aRnd.w+.12, B.x);
+    float go = fract(aRnd.x + t*(.010+.012*aRnd.y)*(.5+length(uWind)));
+    float edge = smoothstep(0.,.22,go)*smoothstep(1.,.78,go);
+    float big = mix(.42, 1.25, aRnd.y*aRnd.y);
+    vec2 w = normalize(uWind+vec2(1e-3)); vec2 across = vec2(-w.y, w.x);
+    vec2 off = w*(go-.5)*mix(2.0,4.2,onMap)*s + across*(aRnd.z-.5)*mix(1.7,2.3,onMap)*s;
+    wp = p + vec3(off.x, H+(aRnd.w-.4)*1.0*s, off.y);
+    size = s*big*(.35+.65*vis)*(.55+.45*edge)*(1.+.12*B.y)*mix(1.,.78,onMap); a = vis*edge*mix(.84,.95,B.y);
+    if (fract(aRnd.z*7.3) > .5) q.x = -q.x;
+    cellUv = vec2(floor(fract(aRnd.z*3.7)*2.99), 0.);
   } else if (aKind < 1.5) {               // sương là mặt đất
-    wp = p + vec3((aRnd.x-.5)*1.5*s+sin(t*.08+aRnd.y*6.28)*.6*s, .22+.30*aRnd.y, (aRnd.z-.5)*1.4*s);
-    size = s*(1.9+.8*aRnd.x); q.y *= .62; a = B.w*mix(.62,.42,onMap); cellUv = vec2(3.,0.);
-  } else if (aKind < 2.5) {               // mặt trời Đông Sơn
-    wp = p + vec3(.15*s, H+.55*s+.08*sin(t*.9+aRnd.x*6.), -.1*s); size = s*.92*C.x; q = rot(t*.16+aRnd.y)*q; a = min(1.,C.x*1.4); cellUv = vec2(0.,1.); vAdd=.12;
-  } else if (aKind < 3.5) {               // quầng nóng
-    wp = p + vec3(.15*s, H+.5*s, -.1*s); size = s*(2.5+.18*sin(t*1.3+aRnd.x*6.))*C.x; a = C.x*.62; cellUv = vec2(1.,1.); vAdd = 1.;
+    wp = p + vec3((aRnd.x-.5)*1.7*s+sin(t*.08+aRnd.y*6.28)*.6*s, .34+.30*aRnd.y, (aRnd.z-.5)*1.5*s);
+    size = s*(1.7+.9*aRnd.x); q.y *= .5; a = B.w*mix(.60,.40,onMap); cellUv = vec2(3.,0.);
+  } else if (aKind < 3.5) {               // tia nắng: từ mặt trời chung rọi xuống tỉnh nắng gắt
+    vec3 from = onMap > .5 ? uSun : p + uSunDir*7.;
+    vec3 to = p + vec3((aRnd.x-.5)*.5*s, 0., (aRnd.z-.5)*.5*s);
+    float k = position.y*.5+.5; vec3 dir = to-from;
+    vec3 side = normalize(cross(dir, cameraPosition-mix(to,from,k)));
+    wp = mix(to, from, k) + side*position.x*mix(1.05*s, .16, k);
+    a = C.x*(.115+.035*sin(t*(.5+.4*aRnd.y)+aRnd.x*6.28))*mix(1.,.8,onMap); size = -1.; vAdd = 1.;
   } else if (aKind < 4.5) {               // cánh hoa, đèn lồng, bông tuyết
     float k = C.y; float up = k>2.5&&k<3.5 ? 1. : 0.;
     float f = fract(t*mix(.085,.055,up)*(.7+.6*aRnd.y)+aRnd.x);
@@ -64,13 +75,12 @@ void main(){
     float len = mix(.13,.42,heavy);
     wp += dir*position.y*len + side*position.x*mix(.010,.017,heavy);
     a = step(aRnd.y*.96, B.z)*mix(.42,.62,heavy)*smoothstep(0.,.06,f); size = -1.; upright = true;
-  } else {                                // bóng mây trên đất
-    wp = p + vec3(.35*s,.07,.25*s) + vec3((position.x)*1.5*s,0.,-(position.y)*1.35*s); flatY = true; size=-1.; a = B.x*mix(.10,.30,B.y);
   }
-  if (aKind < 3.5 || aKind > 5.5) vUv = (vec2(position.x*.5+.5, .5-position.y*.5)+cellUv)/vec2(4.,2.);
+  if (aKind < 3.5) vUv = (vec2(position.x*.5+.5, .5-position.y*.5)+cellUv)/vec2(4.,2.);
   else if (aKind > 4.5) vUv = vec2(0.);
   vec4 mv = viewMatrix*vec4(wp,1.);
   if (size > 0.) mv.xy += q*size;
+  vLow = aKind > .5 && aKind < 1.5 ? wp.y + q.y*size*viewMatrix[1][1] - p.y : 9.;
   // mây sát ống kính thì mờ đi để không che quân cờ
   if (aKind < 3.5) a *= smoothstep(5.,13.,-mv.z);
   vAlpha = a;
@@ -84,21 +94,22 @@ precision highp float;
 #include <common>
 #include <logdepthbuf_pars_fragment>
 uniform sampler2D uAtlas; uniform vec3 uLight; uniform float uGain;
-varying vec2 vUv; varying float vKind; varying float vAlpha; varying float vDark; varying float vAdd; varying float vFlash; varying vec2 vQ;
+varying vec2 vUv; varying float vKind; varying float vAlpha; varying float vDark; varying float vAdd; varying float vFlash; varying vec2 vQ; varying float vLow;
 void main(){
   #include <logdepthbuf_fragment>
   vec4 o;
-  if (vKind > 5.5) {
-    float d = smoothstep(1.,.15,length(vQ)); o = vec4(0.,.01,.03, d*vAlpha);
+  if (vKind > 1.5 && vKind < 3.5) {       // tia nắng: đậm giữa, tan ở hai mép và ở chân
+    float e = 1.-abs(vQ.x); e *= e*(.75+.25*sin(vQ.x*9.+vQ.y*2.)); float k = vQ.y*.5+.5;
+    o = vec4(vec3(1.,.70,.28)*1.15, e*vAlpha*smoothstep(0.,.22,k)*smoothstep(1.,.86,k)*mix(.75,1.5,k));
   } else if (vKind > 4.5) {
     float e = smoothstep(1.,.3,abs(vQ.x))*smoothstep(1.,.2,abs(vQ.y)); o = vec4(vec3(.72,.86,1.)*uLight*1.15, e*vAlpha);
   } else {
     vec4 tx = texture2D(uAtlas, vUv); vec3 c = tx.rgb;
     if (vKind < .5) { c *= mix(vec3(1.05,1.03,1.), vec3(.36,.40,.48), vDark); c = c*uLight + vec3(.75,.85,1.)*vFlash; }
     else if (vKind < 1.5) c *= uLight*vec3(.97,1.,1.04);
-    else if (vKind < 2.5) c = pow(c,vec3(1.6))*1.35;
     else if (vKind > 3.5) c = pow(c,vec3(1.5))*mix(uLight, vec3(1.5), vAdd*2.);
-    o = vec4(c, tx.a*vAlpha);
+    // sương mỏng dần khi chạm đất nên không còn vệt cắt ngang ở chân núi
+    o = vec4(c, tx.a*vAlpha*smoothstep(.02,.55,vLow));
   }
   if (o.a < .004) discard;
   gl_FragColor = vec4(o.rgb*o.a*uGain, o.a*(1.-vAdd));
@@ -128,6 +139,40 @@ void main(){
   float a = clamp(d*1.35-.16,0.,1.)*smoothstep(1.,.80,r);
   float hgt = f*.6+arm*.4; vec3 c = mix(vec3(.46,.52,.60),vec3(1.02),smoothstep(.2,.85,hgt+ .25*p.y))*uLight + uFlash*.5;
   gl_FragColor = vec4(c,a*uAlpha);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+/** Mặt trời (ngày) hoặc trăng (đêm) duy nhất của bản đồ. */
+const SUN_VERT = /* glsl */ `
+#include <common>
+#include <logdepthbuf_pars_vertex>
+varying vec2 vQ; uniform float uSize;
+void main(){ vQ = position.xy*2.; vec4 mv = modelViewMatrix*vec4(0.,0.,0.,1.); mv.xy += position.xy*uSize; gl_Position = projectionMatrix*mv;
+#include <logdepthbuf_vertex>
+}`;
+const SUN_FRAG = /* glsl */ `
+precision highp float;
+#include <common>
+#include <logdepthbuf_pars_fragment>
+varying vec2 vQ; uniform sampler2D uAtlas; uniform float uTime, uK, uHot, uNight;
+void main(){
+  #include <logdepthbuf_fragment>
+  vec2 p = vQ*2.4; float r = length(p); float th = atan(p.y,p.x);
+  float aa = uTime*.10; vec2 q = mat2(cos(aa),-sin(aa),sin(aa),cos(aa))*p;
+  float pulse = 1.+.03*sin(uTime*1.3);
+  vec4 disc = r < .98*1.41 && max(abs(q.x),abs(q.y)) < .98 ? texture2D(uAtlas, (vec2(q.x,-q.y)*.5+.5)*vec2(.25,.5)+vec2(0.,.5)) : vec4(0.);
+  vec3 dc = pow(disc.rgb,vec3(1.45))*1.55;
+  float ray = .5+.5*sin(th*7.+uTime*.21)*sin(th*11.-uTime*.16+1.3);
+  float halo = exp(-r*1.25*pulse)*1.05 + exp(-max(r-.7,0.)*2.1)*.30*ray;
+  halo *= smoothstep(2.4,1.2,r)*(.55+.45*uHot);
+  vec3 sunC = mix(vec3(1.,.80,.42)*halo, dc, disc.a); float sunA = max(disc.a, 0.);
+  // trăng lưỡi liềm dịu
+  float m = smoothstep(.62,.60,r); float cut = smoothstep(.56,.60,length(p-vec2(.26,.12)));
+  float mg = exp(-r*1.7)*.5*smoothstep(2.4,1.2,r);
+  vec3 moonC = mix(vec3(.55,.68,1.)*mg, vec3(1.05,1.02,.90), m*cut); float moonA = m*cut;
+  vec3 c = mix(sunC, moonC, uNight); float a = mix(sunA, moonA, uNight);
+  gl_FragColor = vec4(c*uK, a*uK);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -207,6 +252,19 @@ export class WeatherRig3D {
       id: provinces[i]?.id || null, focus: i >= provinces.length, a: 0, x: 0, y: 0, z: 0, r: provinces[i]?.r || 0.7,
       cur: { cloud: 0, dark: 0, rain: 0, mist: 0, sun: 0, bit: 0, amt: 0 }, to: { cloud: 0, dark: 0, rain: 0, mist: 0, sun: 0, bit: 0, amt: 0 }
     }));
+    // Nơi các tỉnh nhỏ nằm sát nhau (đồng bằng Bắc Bộ, Nam Bộ) thì mỗi tỉnh ít mây hơn để còn nhìn thấy đất
+    const at = provinces.map((p) => ({ ...p.get() }));
+    provinces.forEach((p, i) => {
+      const near = at.reduce((s, q, j) => s + (j !== i ? Math.max(0, 1 - Math.hypot(q.x - at[i].x, q.z - at[i].z) / 3.2) : 0), 0);
+      this.cells[i].thin = 1 / (1 + 0.16 * near);
+      this.cells[i].uv = p.uv || null;
+    });
+    this.mapData ||= new Uint8Array(MAP * MAP * 4);
+    if (!this.weatherMap) {
+      this.weatherMap = new THREE.DataTexture(this.mapData, MAP, MAP, THREE.RGBAFormat);
+      this.weatherMap.magFilter = this.weatherMap.minFilter = THREE.LinearFilter;
+      this.weatherMap.needsUpdate = true;
+    }
     this.data = new Float32Array(n * 3 * 4);
     this.cellTex = new THREE.DataTexture(this.data, n, 3, THREE.RGBAFormat, THREE.FloatType);
     this.cellTex.needsUpdate = true;
@@ -231,7 +289,8 @@ export class WeatherRig3D {
     g.instanceCount = list.length;
     this.uniforms = {
       uCells: { value: this.cellTex }, uAtlas: { value: this.atlas }, uTime: { value: 0 }, uWind: { value: new THREE.Vector2(0.35, 0.12) },
-      uLight: { value: new THREE.Color(1, 1, 1) }, uFlash: { value: 0 }, uFlashCell: { value: -1 }, uMapCells: { value: this.provinces.length }, uGain: { value: 1 }
+      uLight: { value: new THREE.Color(1, 1, 1) }, uFlash: { value: 0 }, uFlashCell: { value: -1 }, uMapCells: { value: this.provinces.length }, uGain: { value: 1 },
+      uSun: { value: new THREE.Vector3(0, 6, 0) }, uSunDir: { value: new THREE.Vector3(-42, 48, -26).normalize() }
     };
     const m = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, uniforms: this.uniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -242,6 +301,19 @@ export class WeatherRig3D {
     this.mesh.renderOrder = 8;
     this.mesh.raycast = () => {};
     this.group.add(this.mesh);
+
+    if (!this.sun) {
+      this.sunU = { uAtlas: { value: this.atlas }, uTime: { value: 0 }, uK: { value: 0 }, uHot: { value: 0 }, uNight: { value: 0 }, uSize: { value: 3 } };
+      this.sun = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+        vertexShader: SUN_VERT, fragmentShader: SUN_FRAG, uniforms: this.sunU, transparent: true, depthWrite: false,
+        blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation
+      }));
+      this.sun.frustumCulled = false;
+      this.sun.renderOrder = 7.5;
+      this.sun.raycast = () => {};
+      this.sun.position.set(0, 6, 0);
+      this.group.add(this.sun);
+    }
 
     if (!this.typhoon) {
       this.tyUniforms = { uTime: { value: 0 }, uAlpha: { value: 0 }, uLight: this.uniforms.uLight, uFlash: this.uniforms.uFlash };
@@ -318,8 +390,10 @@ export class WeatherRig3D {
     to.dark = cond.dark;
     to.rain = cond.rain;
     to.mist = cond.mist * j;
-    // Mặt trời nắng gắt: cách tỉnh một mặt trời cho đỡ rối, ô đang đứng thì luôn có
-    to.sun = cond.sun && (c.focus || z.i % 2 === 0) ? 1 : 0;
+    // Nắng gắt chỉ làm sáng đất và có tia nắng; mặt trời là một cái chung cho cả bản đồ (xem _updateSun)
+    to.sun = cond.sun ? 1 : 0;
+    c.fair = cond.sun ? 1 : cond.rain || cond.mist || cond.cloud > 0.5 ? 0 : 0.45;
+    if (!c.focus) to.cloud *= c.thin ?? 1;
     const f = this._byNode.get(c.id);
     const snow = this.calendar.snow?.months.includes(this.month) && this.calendar.snow.provinces.includes(c.id);
     let bit = BIT.none;
@@ -429,6 +503,56 @@ export class WeatherRig3D {
     }
   }
 
+  /** Bản đồ thời tiết theo UV sa bàn: R = mây và u ám, G = mưa ướt, B = nắng gắt, A = tuyết. */
+  _paintMap() {
+    const src = this.cells.filter((c) => !c.focus && c.uv);
+    if (!src.length) return;
+    const D = this.mapData;
+    for (let y = 0; y < MAP; y++) {
+      for (let x = 0; x < MAP; x++) {
+        const u = (x + 0.5) / MAP;
+        const v = (y + 0.5) / MAP;
+        let w = 0.02, r = 0, g = 0, b = 0, s = 0;
+        for (const c of src) {
+          const d2 = (c.uv.u - u) ** 2 + (c.uv.v - v) ** 2;
+          if (d2 > 0.03) continue;
+          const k = Math.exp(-d2 / 0.0022);
+          w += k; r += k * Math.max(c.cur.dark, c.cur.cloud * 0.35); g += k * c.cur.rain; b += k * c.cur.sun;
+          if (c.cur.bit === BIT.tuyet) s += k * c.cur.amt;
+        }
+        const o = (y * MAP + x) * 4;
+        D[o] = 255 * Math.min(1, r / w); D[o + 1] = 255 * Math.min(1, g / w); D[o + 2] = 255 * Math.min(1, b / w); D[o + 3] = 255 * Math.min(1, s / w);
+      }
+    }
+    this.weatherMap.needsUpdate = true;
+  }
+
+  /** Mặt trời chung: trôi về phía vùng nắng nhất, lặn khi bão hoặc khi không nơi nào nắng; ban đêm thành trăng. */
+  _updateSun(dt, storm) {
+    let w = 0, x = 0, y = 0, z = 0, hot = 0;
+    for (const c of this.cells) {
+      if (c.focus || !c.id) continue;
+      const k = (c.fair || 0) ** 2;
+      w += k; x += k * c.x; y += k * c.y; z += k * c.z; hot = Math.max(hot, c.cur.sun);
+    }
+    const show = w > 0.05 && !storm ? 1 : 0;
+    const U = this.sunU;
+    const e = 1 - Math.exp(-0.8 * dt);
+    U.uK.value = lerp(U.uK.value, show, 1 - Math.exp(-1.4 * dt));
+    U.uHot.value = lerp(U.uHot.value, hot, e);
+    U.uNight.value = lerp(U.uNight.value, this.night ? 1 : 0, 1 - Math.exp(-1.2 * dt));
+    U.uTime.value = this._time;
+    U.uSize.value = 3.4 + 1.2 * U.uHot.value;
+    if (show) {
+      // Treo lệch về phía nguồn sáng của căn phòng (tây bắc) nên bóng đổ và tia nắng khớp nhau
+      const to = this._sunTo ||= new THREE.Vector3();
+      to.set(x / w - 3.4, y / w + 5.4, z / w - 2.6);
+      if (!this._sunSet) { this.sun.position.copy(to); this._sunSet = true; } else this.sun.position.lerp(to, e);
+    }
+    this.sun.visible = U.uK.value > 0.01;
+    this.uniforms.uSun.value.copy(this.sun.position);
+  }
+
   update(dt, camera, target) {
     if (!this.enabled || !this.cells.length || !this.mesh) return;
     this._time += dt;
@@ -438,7 +562,9 @@ export class WeatherRig3D {
     if (this._slow <= 0) {
       this._slow = 0.25;
       this._assignFocus(target, camDist);
+      this._paintMap();
     }
+    this._updateSun(dt, this.engineWeather === 'storm');
 
     const storm = this.engineWeather === 'storm';
     const U = this.uniforms;
@@ -474,7 +600,7 @@ export class WeatherRig3D {
       const o1 = o + n * 4;
       D[o1] = u.cloud * c.a; D[o1 + 1] = u.dark; D[o1 + 2] = u.rain * c.a; D[o1 + 3] = u.mist * c.a;
       const o2 = o + n * 8;
-      D[o2] = u.sun * c.a; D[o2 + 1] = u.bit; D[o2 + 2] = u.amt * c.a; D[o2 + 3] = c.h;
+      D[o2] = this.night ? 0 : u.sun * c.a; D[o2 + 1] = u.bit; D[o2 + 2] = u.amt * c.a; D[o2 + 3] = c.h;
     }
     this.cellTex.needsUpdate = true;
 

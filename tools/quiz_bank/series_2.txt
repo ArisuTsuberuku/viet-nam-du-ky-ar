@@ -5,7 +5,7 @@
 2|9D12|N|Nối làng nghề ở Hà Nội với sản phẩm.|Bát Tràng=Gốm sứ ; Vạn Phúc=Lụa ; Phú Vinh=Mây tre đan|Hà Nội là nơi có rất nhiều làng nghề thủ công.
 2|9S14|C|Cuối năm 1946, quân dân Hà Nội giam chân quân Pháp gần 60 ngày đêm để làm gì?|Để cơ quan và dân rút lui an toàn|Để chờ quân Mĩ sang giúp|Để mở hội mừng chiến thắng|Để đổi Hà Nội lấy Hải Phòng|Nhờ đó Trung ương và kho tàng được chuyển lên Việt Bắc để kháng chiến lâu dài.
 2|8D6|C|Vì sao nước sông Hồng thường có màu đỏ?|Chở nhiều phù sa|Có nhiều tảo biển|Chảy qua mỏ than|Bị nhiễm mặn|Nước mưa cuốn đất đỏ từ vùng đồi núi xuống sông.
-3|9S8.14.15.17|X|Xếp các sự kiện ở Hà Nội theo thứ tự thời gian.|Tổng khởi nghĩa giành chính quyền > Toàn quốc kháng chiến > Giải phóng Thủ đô > Điện Biên Phủ trên không|Các mốc: tháng 8/1945, 12/1946, 10/1954 và 12/1972.
+3|9S8.14.16.17|X|Xếp các sự kiện ở Hà Nội theo thứ tự thời gian.|Tổng khởi nghĩa giành chính quyền > Toàn quốc kháng chiến > Giải phóng Thủ đô > Điện Biên Phủ trên không|Các mốc: tháng 8/1945, 12/1946, 10/1954 và 12/1972.
 3|9D12|S|Hà Nội có khoảng 8,4 triệu người, diện tích khoảng 3.360 km². Mật độ dân số khoảng bao nhiêu người/km²?|2500|người/km²|20|8.400.000 : 3.360 = 2.500 người/km².
 3|6D15|C|Mùa đông lặng gió, bụi mịn ở Hà Nội thường tăng cao. Vì sao?|Không khí lạnh nằm sát đất, bụi khó bay lên|Mùa đông xe chạy bằng than|Mưa rào mang thêm bụi xuống|Gió biển thổi bụi muối vào|Lớp khí lạnh nặng nằm dưới lớp khí ấm giữ bụi lại gần mặt đất.
 @hung_yen
@@ -25,7 +25,7 @@
 2|9D12|C|Vì sao Hải Phòng là cửa ngõ ra biển của miền Bắc?|Có cảng lớn, giao thông thuận tiện|Có nhiều cao nguyên rộng|Có mỏ dầu lớn nhất nước|Nằm ngay trên biên giới Lào|Hàng từ Hà Nội và các tỉnh theo cao tốc, đường sắt ra cảng.
 2|7S14.16|N|Nối địa điểm với nhân vật lịch sử gắn với nơi đó.|Kiếp Bạc=Trần Hưng Đạo ; Côn Sơn=Nguyễn Trãi ; Trung Am=Nguyễn Bỉnh Khiêm|Cả ba nơi nay đều thuộc thành phố Hải Phòng.
 2|8D2|C|Quần đảo Cát Bà có nhiều núi đá vôi bị nước hòa tan thành hang động. Kiểu địa hình này gọi là gì?|Địa hình các-xtơ|Địa hình băng hà|Địa hình núi lửa|Địa hình cồn cát|Vịnh Hạ Long, Tràng An, Phong Nha cũng là địa hình các-xtơ.
-3|9S15|C|Hà Nội được giải phóng tháng 10/1954 nhưng Hải Phòng đến tháng 5/1955. Vì sao muộn hơn?|Là nơi quân Pháp tập kết để rút đi|Quân ta chưa biết đường tới Hải Phòng|Hải Phòng không thuộc miền Bắc|Pháp đã bán Hải Phòng cho Nhật|Theo Hiệp định Giơ-ne-vơ, quân Pháp có 300 ngày để rút qua cảng Hải Phòng.
+3|9S16|C|Hà Nội được giải phóng tháng 10/1954 nhưng Hải Phòng đến tháng 5/1955. Vì sao muộn hơn?|Là nơi quân Pháp tập kết để rút đi|Quân ta chưa biết đường tới Hải Phòng|Hải Phòng không thuộc miền Bắc|Pháp đã bán Hải Phòng cho Nhật|Theo Hiệp định Giơ-ne-vơ, quân Pháp có 300 ngày để rút qua cảng Hải Phòng.
 3|9D12|C|Cảng Lạch Huyện được xây ở cửa biển thay vì trong sông. Lí do chính là gì?|Nước sâu, đón được tàu lớn|Nước ngọt, dễ nuôi cá|Gần núi, dễ lấy đá|Xa đường bộ nên yên tĩnh|Luồng trong sông bị phù sa lấp cạn, tàu lớn khó vào.
 3|6D21|C|Tàu lớn vào cảng Hải Phòng thường chờ lúc triều lên. Vì sao?|Nước dâng cao, luồng tàu sâu hơn|Nước biển trở nên ngọt hơn|Sóng thần sẽ đẩy tàu vào|Biển lặng, không còn gió|Triều lên làm mực nước ở luồng tàu cao thêm, tàu nặng đỡ bị mắc cạn.
 @ninh_binh
@@ -163,7 +163,7 @@
 1|9S+dp|G|Đây là ai?;;Nhạc sĩ sống ở Bạc Liêu;;Sáng tác bản “Dạ cổ hoài lang” năm 1919;;Bản nhạc góp phần sinh ra bài ca vọng cổ|Cao Văn Lầu|Văn Cao|Lưu Hữu Phước|Đỗ Nhuận|Bạc Liêu nay thuộc tỉnh Cà Mau.
 1|9S16|T|Sau Hiệp định Giơ-ne-vơ, nhiều cán bộ, bộ đội miền Nam tập kết ra Bắc từ Cà Mau.|Đ|Cửa sông Ông Đốc là nơi tàu đón cán bộ, chiến sĩ, học sinh ra Bắc.
 2|9S8|C|Khởi nghĩa Hòn Khoai tháng 12/1940 ở Cà Mau diễn ra cùng thời kì với cuộc khởi nghĩa nào?|Khởi nghĩa Nam Kì|Khởi nghĩa Yên Bái|Khởi nghĩa Yên Thế|Khởi nghĩa Bãi Sậy|Khởi nghĩa Nam Kì nổ ra cuối tháng 11/1940. Hòn Khoai do Phan Ngọc Hiển lãnh đạo.
-2|9S17|C|Bến Vàm Lũng ở Cà Mau từng đón “tàu không số” chở vũ khí. Vì sao nơi này được chọn?|Rừng đước kín, kênh rạch chằng chịt|Có cầu cảng lớn và đèn sáng|Gần sân bay của Mĩ|Có núi cao che khuất|Tàu dễ ẩn mình dưới tán rừng ngập mặn.
+2|9S16|C|Bến Vàm Lũng ở Cà Mau từng đón “tàu không số” chở vũ khí. Vì sao nơi này được chọn?|Rừng đước kín, kênh rạch chằng chịt|Có cầu cảng lớn và đèn sáng|Gần sân bay của Mĩ|Có núi cao che khuất|Tàu dễ ẩn mình dưới tán rừng ngập mặn.
 2|8D10|N|Nối loại cây với môi trường sống.|Cây đước=Bãi bùn ngập mặn ven biển ; Cây tràm=Đất phèn ngập nước ở U Minh ; Cây lúa=Ruộng phù sa nước ngọt|Cà Mau có hai loại rừng đặc trưng là rừng đước và rừng tràm.
 3|8D8|C|Một số đoạn bờ biển Cà Mau sạt lở mạnh. Nhóm nguyên nhân nào hợp lí nhất?|Mất rừng, ít phù sa, nước biển dâng|Nhiều núi lửa, động đất lớn|Tuyết tan, sông băng trượt|Quá nhiều phù sa bồi đắp|Phù sa về ít do các đập ở thượng nguồn và việc khai thác cát.
 3|6D11|C|Mũi Cà Mau có chỗ được bồi thêm đất, có chỗ bị sóng làm sạt lở. Hai hiện tượng này thuộc quá trình nào?|Quá trình ngoại sinh|Núi lửa phun trào|Động đất|Trái Đất tự quay|Nước, gió, sóng biển vừa bào mòn vừa bồi tụ, đó là các tác động từ bên ngoài Trái Đất.

@@ -57,7 +57,7 @@ export class RoomManager {
     return this.socketToSession.get(socketId) || null;
   }
 
-  createRoom(socketId, playerName, engineOptions = {}) {
+  createRoom(socketId, playerName, engineOptions = {}, characterId = null) {
     if (this.socketToSession.has(socketId)) {
       return { ok: false, error: 'Kết nối này đang ở trong một phòng khác.' };
     }
@@ -78,7 +78,7 @@ export class RoomManager {
       }
     );
     const playerId = 'p1';
-    const addRes = engine.addPlayer(playerId, playerName);
+    const addRes = engine.addPlayer(playerId, playerName, { characterId });
     if (!addRes.ok) {
       return addRes;
     }
@@ -142,7 +142,7 @@ export class RoomManager {
     };
   }
 
-  joinRoom(roomCode, socketId, playerName) {
+  joinRoom(roomCode, socketId, playerName, characterId = null) {
     if (this.socketToSession.has(socketId)) {
       return { ok: false, error: 'Kết nối này đã tham gia phòng khác.' };
     }
@@ -152,7 +152,7 @@ export class RoomManager {
     }
 
     const playerId = `p${room.nextPlayerNum}`;
-    const addRes = room.engine.addPlayer(playerId, playerName);
+    const addRes = room.engine.addPlayer(playerId, playerName, { characterId });
     if (!addRes.ok) {
       return addRes;
     }

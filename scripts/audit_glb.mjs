@@ -224,7 +224,8 @@ function inspectGlb(filePath) {
 const TARGETS = [
   { file: 'board_tabletop_56.glb', maxTris: 36000, maxKB: 1800, requiredNodes: REQUIRED_BOARD_56_NODES },
   { file: 'board_rokr_48.glb', maxTris: 22000, maxKB: 1500, requiredNodes: REQUIRED_BOARD_ROKR_NODES },
-  { file: 'vietnam_provinces_34.glb', maxTris: 18000, maxKB: 900, requiredNodes: PROV_NODE_NAMES },
+  // Bờ biển, địa hình theo số liệu độ cao thật (23/12/2026) cần lưới dày hơn bản vẽ tay.
+  { file: 'vietnam_provinces_34.glb', maxTris: 24000, maxKB: 900, requiredNodes: PROV_NODE_NAMES },
   { file: 'bronze_drum_wheel.glb', maxTris: 8000, maxKB: 500, requiredNodes: REQUIRED_DRUM_NODES },
   { file: 'houses_kit.glb', maxTris: 6000, maxKB: 400, requiredNodes: REQUIRED_HOUSES_NODES },
   { file: 'cuc_bac.glb', maxTris: 3500, maxKB: 250, requiredNodes: REQUIRED_TILE_NODES },
@@ -235,6 +236,12 @@ const TARGETS = [
   { file: 'board_terrain_s.glb', maxTris: 18000, maxKB: 1200, requiredNodes: [] },
   // Quan co tac tay (23/12/2026): moi van chi co toi da 4 quan tren ban nen cho phep luoi day hon.
   { file: 'tokens.glb', maxTris: 30000, maxKB: 650, requiredNodes: ['TOKEN_0', 'TOKEN_1', 'TOKEN_2', 'TOKEN_3'], matRe: /^MAT_(TOKEN_[0-3]|FIX_V3)_/ },
+  { file: 'sa_ban_nen.glb', maxTris: 14000, maxKB: 450, requiredNodes: [], matRe: /^MAT_SA_BAN/ },
+  { file: 'xe_co.glb', maxTris: 40000, maxKB: 700, requiredNodes: ['TAU_DAU', 'TAU_TOA', 'O_TO', 'THUYEN'], matRe: /^MAT_/ },
+  // Nhân vật quân cờ: tối đa 4 người trên bàn; tên khúc theo scripts/nhan_vat/README.md
+  ...fs.readdirSync(path.join(MODELS_DIR, 'nhan_vat')).filter((f) => f.endsWith('.glb')).sort().map((f) => ({
+    file: `nhan_vat/${f}`, maxTris: 18000, maxKB: 360, requiredNodes: ['NV', 'NV_BODY', 'NV_HEAD', 'NV_ARM_L', 'NV_ARM_R', 'NV_LEG_L', 'NV_LEG_R'], matRe: /^MAT_(CHU|FIX)_/
+  })),
   { file: 'room_dong_duong.glb', maxTris: 40000, maxKB: 1400, requiredNodes: [] }
 ];
 

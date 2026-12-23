@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=62" />
-  <link rel="stylesheet" href="./app/ui.css?v=60" />
+  <link rel="stylesheet" href="./app/ui.css?v=65" />
   <link rel="stylesheet" href="./app/quiz.css?v=1" />
   <script type="importmap">
   {
@@ -250,6 +250,10 @@
           <input id="input-player-name" class="input" type="text" maxlength="20" placeholder="Ví dụ: Thầy Linh" value="Người chơi 1" />
         </div>
 
+        <div id="character-slot-setup">
+          <div id="character-picker" class="nv-picker"></div>
+        </div>
+
         <div id="quiz-lobby">
           <div class="quiz-mode-row" role="group" aria-label="Chế độ chơi">
             <button type="button" class="quiz-mode-btn" data-play-mode="normal" aria-pressed="true">🎲 Chơi thường<small>Mua đất bằng Xu, vốn 1.500 Xu</small></button>
@@ -289,6 +293,15 @@
           </div>
         </div>
 
+        <div id="lobby-ar-section" class="lobby-col">
+          <div class="divider-row">
+            <div class="divider-line"></div>
+            <span>Chơi với bàn cờ in trên giấy</span>
+            <div class="divider-line"></div>
+          </div>
+          <a id="link-ar" class="btn btn-ghost" href="./ar/index.html" style="width:100%;text-decoration:none">📷 Quét bàn in bằng camera (AR)</a>
+        </div>
+
         <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px">
           <button id="btn-open-credits-lobby" type="button" class="mini-btn" style="font-size:12px">📜 Ghi công & Giấy phép</button>
           <a href="./proto/s-map.html" target="_blank" style="color:var(--muted);font-size:12px;text-decoration:underline">🗺️ Xem bản đồ nháp 2D (tham chiếu)</a>
@@ -311,6 +324,8 @@
           <button id="btn-add-bot" class="btn btn-ghost">🤖 + Thêm Bot AI</button>
           <button id="btn-start-game" class="btn btn-emerald">🚀 Bắt Đầu Ván</button>
         </div>
+
+        <div id="character-slot-waiting"></div>
       </div>
     </div>
   </div>
@@ -474,6 +489,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=63"></script>
+  <script type="module" src="./app/main.js?v=72"></script>
 </body>
 </html>
