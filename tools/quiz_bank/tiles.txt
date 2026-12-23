@@ -222,10 +222,10 @@
 @hue
 - Quần thể di tích Cố đô Huế được UNESCO ghi danh năm 1993. Ngọ Môn xây năm 1833 thời vua Minh Mạng.
 - Năm 1601, chúa Nguyễn Hoàng cho lập chùa Thiên Mụ bên sông Hương.
-- Cầu Trường Tiền có sáu nhịp, khởi công năm 1899.
+- Cầu Trường Tiền có sáu nhịp, xây trong những năm cuối thế kỉ XIX.
 1|8S16|Ngọ Môn ở Huế được xây dưới thời vua nào?|Minh Mạng|Gia Long|Tự Đức|Bảo Đại|Thẻ ghi: xây năm 1833 thời vua Minh Mạng.
 2|8S16|Chùa Thiên Mụ do chúa Nguyễn lập năm 1601. Khi đó Huế chưa là kinh đô cả nước. Vậy Huế trở thành kinh đô cả nước dưới triều nào?|Triều Nguyễn|Triều Lý|Triều Trần|Triều Lê sơ|Năm 1802 Gia Long lên ngôi, lập triều Nguyễn, đóng đô ở Phú Xuân (Huế).
-3|8S17|Cầu Trường Tiền khởi công năm 1899, khi nước ta đang trong hoàn cảnh nào?|Đã bị Pháp đô hộ|Đang có chiến tranh Trịnh – Nguyễn|Vừa đánh thắng quân Thanh|Đã giành lại độc lập|Hiệp ước năm 1884 đã xác lập quyền bảo hộ của Pháp, cầu do hãng của Pháp xây.
+3|8S17|Cầu Trường Tiền xây trong những năm cuối thế kỉ XIX, khi nước ta đang trong hoàn cảnh nào?|Đã bị Pháp đô hộ|Đang có chiến tranh Trịnh – Nguyễn|Vừa đánh thắng quân Thanh|Đã giành lại độc lập|Hiệp ước năm 1884 đã xác lập quyền bảo hộ của Pháp, cầu do hãng của Pháp xây.
 @khanh_hoa
 - Khánh Hòa có đặc khu Trường Sa.
 - Tháp Bà Ponagar xây trong khoảng thế kỉ VIII–XIII, là di tích của người Chăm.
@@ -240,11 +240,11 @@
 2|9D1|Lá cờ ở Lũng Cú rộng 54 m². Con số 54 nhắc đến điều gì?|54 dân tộc Việt Nam|54 tỉnh, thành phố|54 năm Đổi mới|54 bậc thang lên cột cờ|Nước ta có 54 dân tộc cùng sinh sống.
 3|6D16|Vì sao mùa đông ở Lũng Cú lạnh hơn nhiều so với Cà Mau?|Ở phía bắc, trên cao, đón gió mùa Đông Bắc|Ở gần biển hơn Cà Mau|Ở gần Xích đạo hơn Cà Mau|Có nhiều kênh rạch hơn Cà Mau|Vĩ độ cao hơn, địa hình cao và gió lạnh thổi tới trực tiếp.
 @cuc_nam
-- Điểm cực Nam trên đất liền ở Mũi Cà Mau, khoảng 8°37′ Bắc.
+- Điểm cực Nam trên đất liền ở Mũi Cà Mau, khoảng 8°34′ Bắc.
 - Vùng này có rừng ngập mặn, phù sa bồi đất lấn dần ra biển.
 1|8D1|Điểm cực Nam trên đất liền của nước ta thuộc tỉnh nào?|Cà Mau|An Giang|Vĩnh Long|Khánh Hòa|Thẻ ghi: ở Mũi Cà Mau.
 2|8D10|Rễ cây đước, cây mắm ở Mũi Cà Mau giúp gì cho bờ biển?|Giữ phù sa, chắn sóng|Làm nước biển ngọt hơn|Làm bờ biển sạt nhanh hơn|Ngăn thủy triều lên xuống|Rừng ngập mặn giữ đất bồi và làm yếu sóng.
-3|6D1|Mũi Cà Mau ở khoảng 8°37′ Bắc. Nơi này nằm trong khu vực nào?|Giữa Xích đạo và chí tuyến Bắc|Giữa chí tuyến Bắc và vòng cực Bắc|Ngay trên Xích đạo|Phía nam Xích đạo|Chí tuyến Bắc ở khoảng 23°27′ Bắc, Xích đạo là 0°.
+3|6D1|Mũi Cà Mau ở khoảng 8°34′ Bắc. Nơi này nằm trong khu vực nào?|Giữa Xích đạo và chí tuyến Bắc|Giữa chí tuyến Bắc và vòng cực Bắc|Ngay trên Xích đạo|Phía nam Xích đạo|Chí tuyến Bắc ở khoảng 23°27′ Bắc, Xích đạo là 0°.
 @cuc_tay
 - Điểm cực Tây ở A Pa Chải, tỉnh Điện Biên, là ngã ba biên giới Việt Nam – Lào – Trung Quốc.
 - Mốc số 0 làm bằng đá hoa cương, cắm năm 2005.
