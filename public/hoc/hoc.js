@@ -24,9 +24,9 @@ function render(name, l, lore, data) {
   page.innerHTML = `
     <h1>${esc(name)}</h1>
     <p class="intro">${esc(l.intro)}</p>
+    <p class="status">${esc(data.reviewStatus)}.</p>
     <dl class="facts">${l.quickFacts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>
     <nav aria-label="Mục lục"><a href="#sgk">Trong sách giáo khoa</a><a href="#dia-li">Địa lí</a><a href="#lich-su">Lịch sử</a><a href="#cong-trinh">Công trình</a><a href="#tu-can-biet">Từ cần biết</a><a href="#nguon">Nguồn</a></nav>
-    <p class="status">${esc(data.reviewStatus)}.</p>
 
     <h2 id="sgk">Trong sách giáo khoa</h2>
     <p class="book-note">Bộ sách ${esc(data.textbookSeries)}. ${esc(data.textbookNote)}</p>
