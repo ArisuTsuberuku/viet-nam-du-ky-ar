@@ -1483,6 +1483,15 @@ export class MonopolyLivingScene {
     return entry.chosenUrl;
   }
 
+  /** Địa chỉ khối của một công trình (`ha_noi_l1`) hoặc một ô chức năng (`cuc_bac`), cho khung xem 3D trên thẻ. */
+  modelUrlFor(key) {
+    return this._modelUrl(this.landmarkManifest?.landmarks?.[key] || this.landmarkManifest?.specials?.[key]);
+  }
+
+  loadModelForViewer(url) {
+    return this._getLandmarkTemplate(url);
+  }
+
   /** Quân cờ vừa bắt đầu đi: tải trước khối của ô sắp tới để mua xong là hiện ngay. */
   _prefetchLandmarkAt(nodeId) {
     const vis = this.nodeVisuals.get(nodeId);
