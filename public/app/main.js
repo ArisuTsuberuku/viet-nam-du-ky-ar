@@ -26,6 +26,10 @@ const els = {
   winnerModal: document.getElementById('winner-modal'),
   playerNameInput: document.getElementById('input-player-name'),
   roomCodeInput: document.getElementById('input-room-code'),
+  renameForm: document.getElementById('rename-form'),
+  renameInput: document.getElementById('input-rename'),
+  btnRenameSave: document.getElementById('btn-rename-save'),
+  btnRenameCancel: document.getElementById('btn-rename-cancel'),
   btnCreateRoom: document.getElementById('btn-create-room'),
   btnJoinRoom: document.getElementById('btn-join-room'),
   lobbySetupBox: document.getElementById('lobby-setup-box'),
@@ -791,7 +795,51 @@ function playerFaceHtml(pl, color) {
     : `<span class="player-dot" style="background:${color}"></span>`;
 }
 
+/** Tên người chơi nhớ trong máy để lần sau khỏi gõ lại. */
+const NAME_STORE_KEY = 'vndk_player_name';
+
+function rememberPlayerName(name) {
+  els.playerNameInput.value = name;
+  try { localStorage.setItem(NAME_STORE_KEY, name); } catch { /* trình duyệt chặn lưu trữ */ }
+}
+
+/** Ô đổi tên nằm ngoài danh sách người chơi, vì danh sách vẽ lại mỗi khi máy chủ gửi trạng thái mới. */
+function openRenameForm() {
+  els.renameInput.value = state.patch?.players.find((p) => p.id === state.playerId)?.name || '';
+  els.renameForm.classList.remove('hidden');
+  els.renameInput.focus();
+  els.renameInput.select();
+}
+
+function closeRenameForm() {
+  els.renameForm.classList.add('hidden');
+}
+
+async function submitRename() {
+  const name = els.renameInput.value.trim();
+  if (!name) return showToast('Bạn chưa nhập tên.');
+  const res = await sendAction('player:rename', { name }, { triggerBtn: els.btnRenameSave });
+  if (!res?.ok) return;
+  rememberPlayerName(res.name || name);
+  closeRenameForm();
+}
+
+try {
+  const savedName = localStorage.getItem(NAME_STORE_KEY);
+  if (savedName) els.playerNameInput.value = savedName;
+} catch { /* trình duyệt chặn lưu trữ */ }
+els.playerNameInput.addEventListener('change', () => {
+  const name = els.playerNameInput.value.trim();
+  if (name) rememberPlayerName(name);
+});
+els.renameForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  submitRename();
+});
+els.btnRenameCancel.addEventListener('click', closeRenameForm);
+
 async function applyFullSync(res) {
+  closeRenameForm();
   state.roomCode = res.roomCode;
   state.playerId = res.playerId;
   if (res.reconnectToken) state.reconnectToken = res.reconnectToken;
@@ -1691,11 +1739,15 @@ function renderAll() {
       .map(
         (pl, i) => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--surface-soft)">
-        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} ${pl.name} ${pl.id === state.playerId ? '(Bạn)' : ''}</span>
-        <span style="font-size:12px;color:var(--muted)">${pl.isBot ? '🤖 Bot AI' : '👤 Người chơi'}</span>
+        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} <span class="waiting-name">${escapeHtml(pl.name)}${pl.id === state.playerId ? ' (Bạn)' : ''}</span></span>
+        ${pl.id === state.playerId
+          ? '<button type="button" class="mini-btn btn-rename" data-rename>✏️ Đổi tên</button>'
+          : `<span style="font-size:12px;color:var(--muted);flex-shrink:0">${pl.isBot ? '🤖 Bot AI' : '👤 Người chơi'}</span>`}
       </div>`
       )
       .join('');
+
+    els.waitingPlayersList.querySelector('[data-rename]')?.addEventListener('click', openRenameForm);
 
     const isHost = state.playerId === 'p1';
     els.btnAddBot.disabled = !isHost || p.players.length >= 4;

@@ -339,7 +339,7 @@
       "Kim Đồng"
      ],
      "answerIndex": 3,
-     "explanation": "Kim Đồng tên thật là Nông Văn Dèn, hi sinh năm 1943."
+     "explanation": "Kim Đồng tên thật là Nông Văn Dền (có sách ghi là Dèn), hi sinh năm 1943."
     },
     {
      "id": "cao_bang_07",
@@ -3762,7 +3762,7 @@
      "subject": "history",
      "lesson": "19",
      "type": "choice",
-     "question": "Khởi nghĩa N’Trang Lơng ở Tây Nguyên kéo dài từ năm 1912 đến năm 1935. Điều này cho thấy gì?",
+     "question": "Khởi nghĩa N’Trang Lơng ở Tây Nguyên bắt đầu năm 1912, kéo dài hơn 20 năm. Điều này cho thấy gì?",
      "options": [
       "Pháp chưa từng đặt chân tới Tây Nguyên",
       "Đồng bào Tây Nguyên bền bỉ chống Pháp",
@@ -3770,7 +3770,7 @@
       "Nhà Nguyễn cử quân giúp nghĩa quân"
      ],
      "answerIndex": 1,
-     "explanation": "Cuộc khởi nghĩa kéo dài hơn 20 năm trên vùng cao nguyên M’Nông."
+     "explanation": "Nghĩa quân hoạt động trên vùng cao nguyên M’Nông đến giữa những năm 1930."
     },
     {
      "id": "lam_dong_09",
@@ -7223,7 +7223,7 @@
    "facts": [
     "Quần thể di tích Cố đô Huế được UNESCO ghi danh năm 1993. Ngọ Môn xây năm 1833 thời vua Minh Mạng.",
     "Năm 1601, chúa Nguyễn Hoàng cho lập chùa Thiên Mụ bên sông Hương.",
-    "Cầu Trường Tiền có sáu nhịp, khởi công năm 1899."
+    "Cầu Trường Tiền có sáu nhịp, xây trong những năm cuối thế kỉ XIX."
    ],
    "questions": [
     {
@@ -7270,7 +7270,7 @@
      "lesson": "17",
      "type": "choice",
      "basedOnFacts": true,
-     "question": "Cầu Trường Tiền khởi công năm 1899, khi nước ta đang trong hoàn cảnh nào?",
+     "question": "Cầu Trường Tiền xây trong những năm cuối thế kỉ XIX, khi nước ta đang trong hoàn cảnh nào?",
      "options": [
       "Đã bị Pháp đô hộ",
       "Đang có chiến tranh Trịnh – Nguyễn",
@@ -7741,7 +7741,7 @@
   },
   "cuc_nam": {
    "facts": [
-    "Điểm cực Nam trên đất liền ở Mũi Cà Mau, khoảng 8°37′ Bắc.",
+    "Điểm cực Nam trên đất liền ở Mũi Cà Mau, khoảng 8°34′ Bắc.",
     "Vùng này có rừng ngập mặn, phù sa bồi đất lấn dần ra biển."
    ],
    "questions": [
@@ -7789,7 +7789,7 @@
      "lesson": "1",
      "type": "choice",
      "basedOnFacts": true,
-     "question": "Mũi Cà Mau ở khoảng 8°37′ Bắc. Nơi này nằm trong khu vực nào?",
+     "question": "Mũi Cà Mau ở khoảng 8°34′ Bắc. Nơi này nằm trong khu vực nào?",
      "options": [
       "Phía nam Xích đạo",
       "Giữa chí tuyến Bắc và vòng cực Bắc",

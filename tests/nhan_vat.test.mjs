@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GraphGameEngine } from '../src/engine/GraphGameEngine.mjs';
-import { CHARACTER_IDS } from '../src/engine/GraphGameEngineCore.mjs';
+import { CHARACTER_IDS, PLAYER_NAME_MAX } from '../src/engine/GraphGameEngineCore.mjs';
 import { handleAction } from '../src/server/OnlineRoomService.mjs';
 import { RoomManager } from '../src/server/RoomManager.mjs';
 
@@ -62,6 +62,39 @@ describe('Nhân vật quân cờ', () => {
     const c = rm.createRoom('s1', 'An', {}, 'nguyen_trai');
     rm.joinRoom(c.roomCode, 's2', 'Bình', 'ngo_quyen');
     assert.deepEqual(rm.getRoom(c.roomCode).engine.players.map((p) => p.characterId), ['nguyen_trai', 'ngo_quyen']);
+  });
+});
+
+describe('Đổi tên ở phòng chờ', () => {
+  it('Trùng tên thì người vào sau được thêm số', () => {
+    const e = newEngine();
+    for (const [id, name] of [['p1', 'Người chơi 1'], ['p2', 'Người chơi 1'], ['p3', 'An'], ['p4', 'an']]) e.addPlayer(id, name);
+    assert.deepEqual(e.players.map((p) => p.name), ['Người chơi 1', 'Người chơi 2', 'An', 'an 2']);
+  });
+
+  it('Chặn tên trống, tên trùng, mã HTML, tên quá dài và đổi khi ván đã chạy', () => {
+    const e = newEngine();
+    e.addPlayer('p1', 'An');
+    e.addPlayer('p2', 'Bình');
+    assert.equal(e.setPlayerName('p2', '   ').ok, false);
+    assert.equal(e.setPlayerName('p2', { a: 1 }).ok, false);
+    assert.equal(e.setPlayerName('p2', 'AN').ok, false);
+    assert.equal(e.setPlayerName('p2', 'BÌNH').ok, true);
+    assert.equal(e.setPlayerName('p2', '<img src=x>').name, 'img src=x');
+    assert.equal(e.setPlayerName('p2', 'x'.repeat(50)).name.length, PLAYER_NAME_MAX);
+    e.startGame();
+    assert.equal(e.setPlayerName('p2', 'Chi').ok, false);
+  });
+
+  it('Phòng online: người vào sau đổi được tên mình, chủ phòng thấy tên mới', async () => {
+    const c = await handleAction({ event: 'room:create', payload: { name: 'Người chơi 1' } });
+    const j = await handleAction({ event: 'room:join', roomCode: c.roomCode, payload: { name: 'Người chơi 1' } });
+    const r = await handleAction({ event: 'player:rename', roomCode: c.roomCode, reconnectToken: j.reconnectToken, payload: { name: 'Lan' } });
+    assert.equal(r.ok, true);
+    const host = await handleAction({ event: 'room:reconnect', roomCode: c.roomCode, reconnectToken: c.reconnectToken });
+    assert.deepEqual(host.fullSync.statePatch.players.map((p) => p.name), ['Người chơi 1', 'Lan']);
+    const noToken = await handleAction({ event: 'player:rename', roomCode: c.roomCode, payload: { name: 'X' } });
+    assert.equal(noToken.ok, false);
   });
 });
 
