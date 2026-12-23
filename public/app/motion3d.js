@@ -156,36 +156,121 @@ export function poseToken(mesh, state, dirX, dirZ, lean, dt, turnRate = 13) {
 // DỰNG CÔNG TRÌNH
 // ============================================================================
 
-export const BUILD_SEC = 1.15;
+export const BUILD_SEC = 1.9;
+/** Mốc nện ba nhịp và mốc dỡ giàn, tính theo phần thời gian dựng. */
+const KNOCK = [0.17, 0.31, 0.45];
+const TOP_OUT = 0.6;
+
+const _poleGeo = new THREE.CylinderGeometry(0.5, 0.55, 1, 6, 1).translate(0, 0.5, 0);
+const _poleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62 });
+const _poleM = new THREE.Matrix4(), _poleQ = new THREE.Quaternion(), _poleUp = new THREE.Vector3(0, 1, 0);
+
+/** Giàn giáo tre ôm quanh công trình: cọc đứng, đà ngang ba tầng, thanh chéo. */
+export class BambooScaffold {
+  constructor(obj, scale) {
+    const keep = obj.scale.clone(), ry = obj.rotation.y, y = obj.position.y;
+    obj.scale.setScalar(scale);
+    obj.rotation.y = 0;
+    obj.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(obj, false);
+    const inv = _poleM.copy(obj.parent.matrixWorld).invert();
+    box.applyMatrix4(inv);
+    obj.scale.copy(keep); obj.rotation.y = ry; obj.position.y = y;
+    const size = box.getSize(new THREE.Vector3());
+    const c = box.getCenter(new THREE.Vector3());
+    const hx = size.x / 2 + 0.05, hz = size.z / 2 + 0.05;
+    const H = Math.max(0.35, size.y * 1.04);
+    const r = clamp(Math.min(size.x, size.z) * 0.022, 0.012, 0.03);
+    const poles = [];
+    const add = (a, b, at, k = 1) => poles.push({ a: new THREE.Vector3(...a), b: new THREE.Vector3(...b), at, r: r * k });
+    const X = [-hx, 0, hx];
+    for (const z of [-hz, hz]) for (const [n, x] of X.entries()) add([x, 0, z], [x * 0.98, H * (1.05 + 0.05 * ((n * 7 + (z > 0 ? 3 : 0)) % 3)), z * 0.98], 0.02 * n);
+    for (const x of [-hx, hx]) add([x, 0, 0], [x * 0.98, H * 1.08, 0], 0.03);
+    for (let i = 1; i <= 3; i++) {
+      const yy = (H * i) / 3.15, o = 0.06, at = 0.05 + 0.045 * i;
+      for (const z of [-hz, hz]) add([-hx - o, yy, z], [hx + o, yy + 0.01, z], at, 0.8);
+      for (const x of [-hx, hx]) add([x, yy + 0.02, -hz - o], [x, yy + 0.02, hz + o], at + 0.02, 0.8);
+    }
+    for (const z of [-hz, hz]) add([-hx, H * 0.04, z], [hx, H * 0.94, z], 0.2, 0.7);
+    this.poles = poles;
+    this.H = H;
+    this.mesh = new THREE.InstancedMesh(_poleGeo, _poleMat, poles.length);
+    this.mesh.position.set(c.x, Math.max(0, box.min.y), c.z);
+    this.mesh.castShadow = true;
+    this.mesh.frustumCulled = false;
+    const col = new THREE.Color();
+    poles.forEach((_, i) => this.mesh.setColorAt(i, col.setHSL(0.115 + 0.018 * ((i * 5) % 4), 0.5, 0.42 + 0.05 * ((i * 3) % 4))));
+    obj.parent.add(this.mesh);
+    this.update(0);
+  }
+
+  /** p: tiến độ 0…1 của cả cảnh dựng. */
+  update(p) {
+    const dir = new THREE.Vector3(), pos = new THREE.Vector3(), sc = new THREE.Vector3();
+    const gone = smooth((p - TOP_OUT - 0.02) / 0.26);
+    this.poles.forEach((o, i) => {
+      dir.subVectors(o.b, o.a);
+      const L = dir.length();
+      dir.divideScalar(L);
+      const g = smooth((p - o.at) / 0.1);
+      // Dỡ giàn: từng cây ngả ra ngoài rồi thu lại, không biến mất đột ngột
+      const out = gone * (0.10 + 0.05 * (i % 3));
+      pos.copy(o.a).multiplyScalar(1 + out * 0.8);
+      pos.y = o.a.y * (1 - gone);
+      dir.x += out * Math.sign(o.a.x || (i % 2 ? 1 : -1));
+      dir.z += out * Math.sign(o.a.z || (i % 2 ? 1 : -1));
+      _poleQ.setFromUnitVectors(_poleUp, dir.normalize());
+      const w = o.r * 2 * Math.min(1, g * 2) * (1 - gone);
+      sc.set(w, Math.max(1e-4, L * g * (1 - gone * 0.75)), w);
+      this.mesh.setMatrixAt(i, _poleM.compose(pos, _poleQ, sc));
+    });
+    this.mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  dispose() {
+    this.mesh.removeFromParent();
+    this.mesh.dispose();
+  }
+}
 
 /**
- * Công trình mọc lên: cọc nền trồi → khối vươn cao quá một chút rồi lắng như lò xo, kèm bụi và tia vàng.
+ * Dựng công trình: giàn tre dựng lên → ba nhịp nện, khối vươn theo từng nhịp → dỡ giàn, khối lắng như lò xo.
+ * a.scaffold = false: chỉ bật lên (công trình nhỏ trên sa bàn). a.onTop: gọi một lần lúc xong phần thô.
  * Trả về true khi xong.
  */
 export function stepBuild(a, dt, { particlePool, soundFx, getWorld } = {}) {
   a.t += dt;
-  const T = a.duration || BUILD_SEC;
-  const p = Math.min(1, a.t / T);
+  const p = clamp((a.t - (a.delay || 0)) / (a.duration || BUILD_SEC), 0, 1);
   const s = a.targetScale || 0.96;
-  const w = spring01(clamp(p * 1.02, 0, 1), 0.52, 8.5);
-  const h = spring01(clamp((p - 0.10) / 0.9, 0, 1), 0.36, 10.5);
+  const y0 = a.baseY ?? 0;
+  if (a.scaffold !== false && !a.frame && a.obj.parent) a.frame = new BambooScaffold(a.obj, s);
+  let h = 0;
+  KNOCK.forEach((k, i) => { h += [0.3, 0.32, 0.3][i] * spring01(clamp((p - k) / 0.2, 0, 1), 0.6, 9); });
+  h += 0.08 * spring01(clamp((p - TOP_OUT) / 0.4, 0, 1), 0.2, 13);
+  const w = 0.86 * smooth((p - 0.1) / 0.16) + 0.14 * spring01(clamp((p - TOP_OUT) / 0.4, 0, 1), 0.3, 12);
   a.obj.scale.set(s * Math.max(0.05, w), s * Math.max(0.03, h), s * Math.max(0.05, w));
-  a.obj.position.y = -0.10 * (1 - smooth(p * 3));
-  a.obj.rotation.y = (a.baseRotY ?? 0) + (1 - smooth(p * 1.25)) * -0.55;
-  if (particlePool && getWorld) {
-    if (!a.dust0) { a.dust0 = true; const g = getWorld(a.obj); particlePool.spawnDust(g, 14, 0xe9d8b4); }
-    if (!a.dust1 && p > 0.34) {
-      a.dust1 = true;
-      const g = getWorld(a.obj);
-      particlePool.spawnBurstRing(g.clone().setY(g.y + 0.05), a.colorHex ?? 0xf5b82e, 22);
-      particlePool.spawnDust(g, 10, 0xfff0c8);
-      soundFx?.playBuildThud?.();
+  a.obj.position.y = y0;
+  a.obj.rotation.y = a.baseRotY ?? 0;
+  a.frame?.update(p);
+  const g = particlePool && getWorld ? getWorld(a.obj) : null;
+  a.beat ??= 0;
+  while (a.beat < KNOCK.length && p >= KNOCK[a.beat]) {
+    a.beat++;
+    if (g) particlePool.spawnDust(g, a.frame ? 7 : 3, 0xe9d8b4);
+    if (a.frame) soundFx?.playBuildThud?.();
+  }
+  if (!a.top && p >= TOP_OUT) {
+    a.top = true;
+    if (g) {
+      particlePool.spawnBurstRing(g.clone().setY(g.y + 0.05), a.colorHex ?? 0xf5b82e, a.frame ? 22 : 10);
+      particlePool.spawnDust(g, a.frame ? 12 : 4, 0xfff0c8);
     }
+    a.onTop?.();
   }
   if (p >= 1) {
     a.obj.scale.setScalar(s);
-    a.obj.position.y = 0;
-    a.obj.rotation.y = a.baseRotY ?? 0;
+    a.obj.position.y = y0;
+    a.frame?.dispose();
     return true;
   }
   return false;

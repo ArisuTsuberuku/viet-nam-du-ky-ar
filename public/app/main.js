@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=78';
+import { MonopolyLivingScene } from './scene3d.js?v=80';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=2';
@@ -766,7 +766,7 @@ function showToast(msg) {
 function maybeNotifyIdle() {
   if (state.patchQueue.length > 0 || state.isPresenting) return;
   const turnModalOpen = els.turnOrderModal && !els.turnOrderModal.classList.contains('hidden');
-  if (turnModalOpen) return;
+  if (turnModalOpen || scene3d?.opening.active) return;
   netClient?.notifyPresentationIdle?.();
 }
 
@@ -1055,6 +1055,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
   };
 
   const handledIds = new Set();
+
+  if (hasNewDice || hasNewMove) scene3d?.opening.finish();
 
   // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh (giữ nguyên modal đấu giá khi chỉ có bid/pass)
   state.skipRequested = false;
@@ -1386,7 +1388,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       showTxBanner(`🏛️ ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
-      const holdMs = targetNode?.type === 'province' ? 820 : 640;
+      const builtLevel = nextPatch.ownership?.[ev.data?.nodeId]?.s || 0;
+      const holdMs = targetNode?.type === 'province' ? (builtLevel >= 1 ? 1650 : 820) : 640;
       await waitPresentationMs(Math.round(holdMs / getSpeed()));
     } else if (ev.type === 'takeover') {
       const tk = Math.abs(ev.data?.takeoverPrice || ev.data?.amount || 0);
@@ -1510,6 +1513,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     if (active) {
       state.inspectedNodeId = active.nodeId;
       scene3d?.setInspectedNode(active.nodeId);
+      if (active.id === state.playerId && prevPatch?.currentPlayerId !== active.id) scene3d?.soundFx.playYourTurn();
     }
   }
   renderAll();
@@ -1532,6 +1536,18 @@ function renderTurnOrderModal(p) {
     return;
   }
   state.turnOrderShownForGame = true;
+  // Ván vừa bắt đầu thì chạy cảnh mở màn trước, vào lại ván đang dở thì thôi
+  if (scene3d?.opening.canPlay() && !state.qaPilotMode && !p.lastDice?.seq) {
+    scene3d.opening.play().then(() => {
+      if (state.patch?.phase !== 'WAITING') showTurnOrder(p);
+      else maybeNotifyIdle();
+    });
+    return;
+  }
+  showTurnOrder(p);
+}
+
+function showTurnOrder(p) {
   els.turnOrderList.innerHTML = p.openingRolls
     .map(
       (r, idx) => `
@@ -3064,6 +3080,20 @@ els.btnSound?.addEventListener('click', () => {
   state.soundEnabled = !state.soundEnabled;
   scene3d?.soundFx?.setEnabled(state.soundEnabled);
   els.btnSound.innerHTML = state.soundEnabled ? SOUND_ICONS.on : SOUND_ICONS.off;
+});
+
+const btnMusic = document.getElementById('btn-music');
+function paintMusicButton() {
+  const on = scene3d?.soundFx?.bank?.musicOn !== false;
+  btnMusic?.classList.toggle('is-on', on);
+  if (btnMusic) btnMusic.textContent = `🎵 Nhạc nền: ${on ? 'BẬT' : 'TẮT'}`;
+}
+btnMusic?.addEventListener('click', () => {
+  const fx = scene3d?.soundFx;
+  if (!fx) return;
+  fx.unlock();
+  fx.bank.setMusicOn(!fx.bank.musicOn);
+  paintMusicButton();
 });
 
 const toggleUiTheme = () => {

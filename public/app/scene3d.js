@@ -16,11 +16,12 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=78';
+} from './animPresets.js?v=80';
 import { Terrain3D } from './terrain3d.js?v=68';
+import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
-import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
+import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=61';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=78';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
@@ -532,6 +533,7 @@ export class MonopolyLivingScene {
     this.controls.maxDistance = 212;
     this.controls.target.set(...(camCfg.overviewTarget || [0, 0.5, 1.0]));
     this.cam = new CameraDirector(this.camera, this.controls);
+    this.opening = new OpeningShot(this);
 
     this.gltfLoader = createGltfLoader();
     this._glbQueue = [];
@@ -1210,6 +1212,7 @@ export class MonopolyLivingScene {
       heat: lCfg === lights.day ? Math.max(0, season) : 0
     });
     this.weatherRig?.setState({ month: this._lastMonth, weather, night: isNight });
+    this.soundFx?.bank.setMusic(isNight ? 'dem' : 'ngay');
     if (this.particlePool?.uniforms) this.particlePool.uniforms.uLight.value = isNight ? 0.5 : 1;
     this.stage?.onEnv?.();
     if (this.fillLight) {
@@ -2792,7 +2795,7 @@ export class MonopolyLivingScene {
 
       if (vis.glassDome) {
         const showDome = vis.node.type === 'province' ? own.s >= 1 : true;
-        if (showDome && !vis.glassDome.visible && animateNew) vis.domeT = 0;
+        if (showDome && !vis.glassDome.visible && animateNew && !(vis.domeT < 0)) vis.domeT = 0;
         vis.glassDome.visible = showDome;
         if (vis.glassDome.userData.rimMat) {
           vis.glassDome.userData.rimMat.color.setHex(own.m ? 0x64748b : (own.s >= 3 ? 0xfbbf24 : colorHex));
@@ -2855,6 +2858,10 @@ export class MonopolyLivingScene {
             slotGrp.userData.nodeId = nodeId;
             d.mesh.add(slotGrp);
             d.mapLandmarks[idx] = slotGrp;
+            if (animateNew && this._hasInitialSynced) {
+              slotGrp.scale.setScalar(0.02);
+              this.popAnimations.push({ obj: slotGrp, targetScale: 1, t: 0, duration: 1.1, delay: 0.5 + 0.12 * idx, scaffold: false, baseY: (d.slotY?.[idx] ?? d.topY) + 0.004, colorHex });
+            }
             if (targetUrl) {
               this._mountRealModelIntoSlot(slotGrp, targetUrl, 1.0, nodeId, {
                 mapCoreOnly: true,
@@ -2887,7 +2894,7 @@ export class MonopolyLivingScene {
           const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
           if (!isStaticCam && this._shouldFollowPlayer(followPid)) {
             this._provinceFocusTarget.copy(provWorld);
-            this._provinceFocusUntil = performance.now() + 1150;
+            this._provinceFocusUntil = performance.now() + (own.s >= 1 ? 2000 : 1150);
           }
         }
       }
@@ -2914,35 +2921,31 @@ export class MonopolyLivingScene {
           const isCurrentTier = own.s >= 1 && idx + 1 === own.s;
           stObj.visible = isCurrentTier;
           if (animateNew && isCurrentTier && own.s > prev && this._hasInitialSynced) {
+            const fxPos = new THREE.Vector3(vis.node.socketPos?.x ?? vis.node.coords.x, 2.2, vis.node.socketPos?.z ?? vis.node.coords.z);
+            const level = own.s;
             stObj.scale.setScalar(0.02);
+            this.soundFx.playPopup(level);
+            if (vis.glassDome) vis.domeT = -(BUILD_SEC - 0.3) / 0.75; // nhấc tủ kính ra, dỡ giàn giáo xong mới chụp lại
             this.popAnimations.push({
               obj: stObj,
               targetScale: activeTileScale,
               t: 0,
               duration: BUILD_SEC,
-              colorHex: this.playerHex[Math.max(0, players.findIndex((q) => q.id === own.o)) % this.playerHex.length]
+              colorHex,
+              onTop: () => {
+                this._spawnRipple(fxPos, colorHex);
+                this.callbacks.onFloatingText?.(fxPos.clone().add(new THREE.Vector3(0, 1.3, 0)), `🏛️ Công trình cấp ${level}`, 'popup');
+                if (level >= 3) {
+                  this.particlePool.spawnFireworks(fxPos, 32);
+                  this._shakeTime = 0.18;
+                }
+              }
             });
-          } else if (isCurrentTier) {
+          } else if (isCurrentTier && !this.popAnimations.some((a) => a.obj === stObj)) {
             stObj.position.y = 0;
             stObj.scale.setScalar(activeTileScale);
           }
         });
-
-        if (animateNew && own.s > prev && this._hasInitialSynced) {
-          this.soundFx.playPopup(own.s);
-          const fxPos = new THREE.Vector3(vis.node.socketPos?.x ?? vis.node.coords.x, 2.2, vis.node.socketPos?.z ?? vis.node.coords.z);
-          this.particlePool.spawnDust(fxPos, 14, 0xfde047);
-          this._spawnRipple(fxPos, colorHex);
-          this.callbacks.onFloatingText?.(
-            fxPos.clone().add(new THREE.Vector3(0, 1.3, 0)),
-            `🏛️ Stage ${own.s}!`,
-            'popup'
-          );
-          if (own.s >= 3) {
-            this.particlePool.spawnFireworks(fxPos, 32);
-            this._shakeTime = 0.18;
-          }
-        }
       }
     }
   }
@@ -4177,7 +4180,8 @@ export class MonopolyLivingScene {
       if (vis.domeT !== undefined && vis.domeT < 1) {
         // Tủ kính chụp xuống từ trên cao, nảy nhẹ một nhịp khi vừa mua
         vis.domeT = Math.min(1, vis.domeT + dt / 0.75);
-        const u = vis.domeT;
+        const u = Math.max(0, vis.domeT);
+        vis.glassDome.visible = vis.domeT >= 0;
         const fall = Math.min(1, u / 0.6);
         vis.glassDome.position.y = u < 0.6 ? 2.6 * (1 - fall * fall) : 0.16 * Math.sin(((u - 0.6) / 0.4) * Math.PI) * (1 - u);
         vis.glassDome.scale.setScalar(u < 0.6 ? 0.9 + 0.1 * fall : 1);
@@ -4504,7 +4508,8 @@ export class MonopolyLivingScene {
       }
     }
 
-    this.controls.update();
+    if (this.opening.active) this.opening.update(Math.min(0.2, rawDt));
+    else this.controls.update();
     if (this._shakeTime > 0) {
       this._shakeTime = Math.max(0, this._shakeTime - dt);
       this.cam.beginShake(this._shakeTime, 0.22, elapsed);

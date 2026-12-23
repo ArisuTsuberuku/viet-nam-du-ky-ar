@@ -4392,6 +4392,36 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Khay trà men lam, bản đồ và la bàn, đèn dầu, sổ tay bày trên bàn, dựng bằng mã Blender."
+    },
+    {
+      "file": "public/assets/audio/nhac_ngay.mp3",
+      "type": "audio",
+      "source": "tu-soan (scripts/am_thanh/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhạc nền ban ngày, tự soạn trên thang âm ngũ cung, tổng hợp bằng mã. Không dùng bản thu của người khác."
+    },
+    {
+      "file": "public/assets/audio/nhac_dem.mp3",
+      "type": "audio",
+      "source": "tu-soan (scripts/am_thanh/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhạc nền ban đêm, tự soạn trên thang âm ngũ cung, tổng hợp bằng mã. Không dùng bản thu của người khác."
+    },
+    {
+      "file": "public/assets/audio/hieu_ung.mp3",
+      "type": "audio",
+      "source": "tu-soan (scripts/am_thanh/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "36 tiếng động: đàn tranh, đàn nguyệt, sáo, trống, đồng xu, gỗ, giấy, tổng hợp bằng mã. Không dùng bản thu của người khác."
     }
   ]
 }

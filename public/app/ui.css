@@ -500,3 +500,14 @@ input:focus-visible {
 /* Báo khi trình duyệt tắt khung 3D vì thiếu bộ nhớ đồ hoạ */
 .gl-note { position: absolute; inset: 0; margin: auto; z-index: 6; width: min(420px, 86vw); height: max-content; padding: 18px 20px; border-radius: 16px; background: rgba(28, 16, 10, .92); color: #fff3d6; text-align: center; font-weight: 600; line-height: 1.5; }
 .gl-note button { display: block; margin: 14px auto 0; min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #d9a441; color: #2a160a; font-weight: 700; cursor: pointer; }
+
+/* Cảnh mở màn: giấu bảng điều khiển, chạm bất kì để bỏ qua */
+.hud-top, .hud-bottom, .left-column { transition: opacity .5s ease; }
+.dang-mo-man :is(.hud-top, .hud-bottom, .left-column, .left-asset-drawer, .ticker-dock, .sovereignty-inset, .toast) { opacity: 0; pointer-events: none; }
+.mo-man { position: fixed; inset: 0; z-index: 60; cursor: pointer; touch-action: none; transition: opacity .4s ease; background: linear-gradient(#0000 62%, #1a0d06b3), linear-gradient(#1a0d0680, #0000 18%); }
+.mo-man.xong { opacity: 0; pointer-events: none; }
+.mo-man-ten { position: absolute; left: 6vw; right: 6vw; bottom: max(9vh, 56px); color: #fff4da; text-shadow: 0 2px 18px #000a, 0 1px 2px #0009; animation: mo-man-ten 4.4s ease both; }
+.mo-man-ten b { display: block; font-size: clamp(34px, 6.4vw, 84px); line-height: 1.12; font-weight: 800; }
+.mo-man-ten span { display: block; margin-top: 8px; font-size: clamp(14px, 1.7vw, 22px); font-weight: 500; }
+.mo-man-bo { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); min-height: 48px; padding: 0 22px; }
+@keyframes mo-man-ten { 0% { opacity: 0; transform: translateY(14px); } 18%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; } }

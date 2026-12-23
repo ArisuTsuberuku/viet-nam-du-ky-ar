@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { AudioBank, SAMPLE_MAP } from './audioBank.js?v=1';
 
 // ============================================================================
 // HÀM NỘI SUY & CHUYỂN ĐỘNG CÓ ĐÀ (ANIMATION PRESETS)
@@ -47,7 +48,7 @@ export function computeHopSquashScale(progress, baseScale = 1) {
 }
 
 // ============================================================================
-// ÂM THANH CƠ KHÍ & NHẠC CỤ GỖ NGŨ CUNG (WEB AUDIO API — ZERO ASSET)
+// ÂM THANH: TIẾNG NHẠC CỤ TRONG audioBank.js, DƯỚI ĐÂY LÀ TIẾNG THAY THẾ KHI CHƯA TẢI XONG
 // ============================================================================
 
 const PENTATONIC_HZ = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
@@ -57,6 +58,7 @@ export class SoundFX {
     this.enabled = true;
     this.ctx = null;
     this._rollHum = null;
+    this.bank = new AudioBank();
   }
 
   _ensureCtx() {
@@ -66,6 +68,7 @@ export class SoundFX {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return null;
         this.ctx = new AudioCtx();
+        this.bank.attach(this.ctx);
       }
       if (this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
@@ -82,6 +85,7 @@ export class SoundFX {
 
   setEnabled(val) {
     this.enabled = Boolean(val);
+    this.bank.setEnabled(this.enabled);
     if (this.enabled) {
       this._ensureCtx();
     } else {
@@ -412,12 +416,36 @@ export class SoundFX {
     this._playTone(233.08, 0.2, 'triangle', 0.055, 0.09);
   }
 
+  /** Chuông nhẹ báo tới lượt mình. */
+  playYourTurn() {
+    this._playTone(1046.5, 0.3, 'sine', 0.03, 0);
+    this._playTone(1567.98, 0.4, 'sine', 0.03, 0.12);
+  }
+
+  playOpening() {
+    this._playTone(130.8, 1.2, 'sine', 0.1, 0);
+  }
+
+  playBuildThud() {
+    this._playTone(92, 0.12, 'sine', 0.08, 0);
+  }
+
   playVictory() {
     const fanfare = [523.25, 659.25, 783.99, 1046.5, 987.77, 1318.51];
     fanfare.forEach((f, i) => {
       this._playTone(f, i === fanfare.length - 1 ? 0.45 : 0.16, 'triangle', 0.075, i * 0.09);
     });
   }
+}
+
+// Có tiếng nhạc cụ thì phát tiếng nhạc cụ, chưa có thì rơi về tiếng bíp ở trên
+for (const [name, map] of Object.entries(SAMPLE_MAP)) {
+  const beep = SoundFX.prototype[name];
+  SoundFX.prototype[name] = function (...args) {
+    const hit = this._ensureCtx() && map(...args);
+    if (hit && this.bank.play(hit[0], hit[1])) return;
+    beep.apply(this, args);
+  };
 }
 
 // ============================================================================
@@ -631,7 +659,7 @@ export { ParticlePool } from './fx3d.js?v=78';
 export { BronzeDrumRig3D } from './wheelRig3d.js?v=60';
 
 // Máy bay và rút thẻ: xem motion3d.js, biểu tượng xấp bài: xem deckCard.js
-export { AirplaneFlightRig3D, CardDrawRig3D } from './motion3d.js?v=60';
+export { AirplaneFlightRig3D, CardDrawRig3D } from './motion3d.js?v=61';
 export { drawDeckEmblemVector } from './deckCard.js?v=60';
 
 // Xu bay và ngân quỹ trên thảm: xem coins3d.js
