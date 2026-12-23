@@ -1,0 +1,283 @@
+# @<mã ô>, các dòng "- " là thẻ tư liệu, rồi: sao|mã bài (xem đầu tệp series_1.txt)|câu hỏi|đáp án đúng|3 phương án nhiễu|giải thích
+@dien_bien
+- Cầu Mường Thanh bắc qua sông Nậm Rốm, do người Pháp xây năm 1953.
+- Lúc 17 giờ 30 phút ngày 7/5/1954, tướng De Castries, chỉ huy quân Pháp ở Điện Biên Phủ, bị bắt.
+- Năm 2004, tượng đài Chiến thắng Điện Biên Phủ khánh thành trên đồi D1. Tượng cao 12,6 m, đặt trên bệ cao 3,6 m.
+1|9S15|Tượng đài Chiến thắng Điện Biên Phủ đặt trên ngọn đồi nào?|Đồi D1|Đồi A1|Đồi C1|Đồi Him Lam|Thẻ ghi: khánh thành trên đồi D1.
+2|9S15|Năm tượng đài khánh thành là dịp kỉ niệm bao nhiêu năm ngày tướng De Castries bị bắt?|50 năm|40 năm|60 năm|70 năm|2004 − 1954 = 50 năm.
+3|6S2+doc|Muốn tìm hiện vật gốc còn lại từ thời diễn ra trận Điện Biên Phủ, em nên đến xem gì?|Cầu Mường Thanh|Tượng đài Chiến thắng Điện Biên Phủ|Một bộ phim mới quay về trận đánh|Một bài báo viết năm 2024|Thẻ ghi: cầu xây năm 1953, trước trận đánh. Tượng đài đến năm 2004 mới khánh thành.
+@cao_bang
+- Thác Bản Giốc nằm trên sông Quây Sơn, ở biên giới Việt Nam – Trung Quốc, cao khoảng 30 m. Trong các thác nằm trên biên giới quốc gia, thác lớn thứ tư, sau Iguazu, Victoria và Niagara.
+- Ngày 5/6/1911, Bác Hồ rời Sài Gòn. Ngày 28/1/1941, Bác trở về Tổ quốc qua mốc 108 ở Cao Bằng.
+1|9S8|Bác Hồ trở về Tổ quốc qua cột mốc số mấy?|Mốc 108|Mốc 28|Mốc 54|Mốc 120|Thẻ ghi: qua mốc 108 ở Cao Bằng.
+2|6D20+doc|Câu nào đúng với tư liệu vừa đọc về thác Bản Giốc?|Có ba thác trên biên giới lớn hơn thác Bản Giốc|Thác Bản Giốc lớn hơn thác Niagara|Thác Bản Giốc nằm ở biên giới Việt Nam – Lào|Thác Bản Giốc là thác lớn nhất trong các thác biên giới|Thác lớn thứ tư nên có ba thác xếp trên: Iguazu, Victoria, Niagara.
+3|9S6.8|Tính theo đúng ngày tháng, từ khi rời Sài Gòn đến khi về nước, Bác Hồ xa Tổ quốc bao lâu?|Hơn 29 năm|Gần 29 năm|Tròn 30 năm|Hơn 30 năm|Đến 5/6/1940 là tròn 29 năm, đến 5/6/1941 mới tròn 30 năm. Sách báo thường làm tròn là 30 năm.
+@phu_tho
+- Đền Hùng nằm trên núi Nghĩa Lĩnh, cao 175 m. Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ được UNESCO ghi danh năm 2012.
+- Thủy điện Hòa Bình nằm trên sông Đà, khởi công năm 1979, hoàn thành năm 1994. Công suất của nhà máy là 1.920 MW.
+1|6S14|Đền Hùng nằm trên ngọn núi nào?|Núi Nghĩa Lĩnh|Núi Yên Tử|Núi Ba Vì|Núi Phia Nhằm|Thẻ ghi: Đền Hùng nằm trên núi Nghĩa Lĩnh.
+2|6S14|Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ thể hiện truyền thống nào của người Việt?|Biết ơn người có công dựng nước|Thi tài đi biển đường dài|Buôn bán với nước ngoài|Xây thành đắp lũy|Theo truyền thuyết, các Vua Hùng dựng nước Văn Lang, nhà nước đầu tiên của người Việt cổ.
+3|9D7|Nếu chạy đủ công suất trong 1 giờ, Thủy điện Hòa Bình phát được bao nhiêu số điện (kWh)? Biết 1 MW = 1.000 kW.|1.920.000 số|1.920 số|19.200 số|192.000 số|1.920 MW = 1.920.000 kW; chạy trong 1 giờ được 1.920.000 kWh.
+@quang_ninh
+- Vịnh Hạ Long có gần 2.000 đảo lớn nhỏ, được UNESCO ghi danh lần đầu năm 1994. Năm 2023, di sản mở rộng thành Vịnh Hạ Long – Quần đảo Cát Bà.
+- Chùa Đồng nằm trên đỉnh Yên Tử, cao 1.068 m, khánh thành năm 2007. Yên Tử thuộc một quần thể được ghi danh Di sản Thế giới năm 2025.
+- Bảo tàng Quảng Ninh lấy cảm hứng từ hòn than đá.
+1|8D3|Bảo tàng Quảng Ninh lấy cảm hứng từ hình ảnh nào?|Hòn than đá|Cánh buồm|Con sò|Hòn Trống Mái|Thẻ ghi: lấy cảm hứng từ hòn than đá.
+2|7S11|Vùng đảo Quảng Ninh thời Lý – Trần có nhiều thuyền buôn nước ngoài cập bến. Điều kiện tự nhiên nào giúp ích nhất?|Nhiều đảo che chắn, kín gió|Có đồng bằng rộng nhất nước|Nước biển ở đây không mặn|Mùa đông biển đóng băng|Thẻ ghi: vịnh có gần 2.000 đảo. Các đảo chắn bớt sóng gió nên thuyền neo đậu an toàn.
+3|6D16|Cứ lên cao 100 m, nhiệt độ không khí giảm trung bình 0,6 °C. Nơi ngang mực nước biển đang là 26 °C thì ở chùa Đồng khoảng bao nhiêu độ?|20 °C|32 °C|26 °C|10 °C|1.068 m giảm khoảng 6,4 °C; 26 − 6,4 ≈ 20 °C. Chọn 32 °C là cộng thay vì trừ.
+@thanh_hoa
+- Cầu Hàm Rồng bắc qua sông Mã, khánh thành ngày 19/5/1964, bị đánh sập năm 1972 và khôi phục năm 1973.
+- Lam Kinh là Di tích quốc gia đặc biệt từ năm 2012. Chính điện Lam Kinh ngày nay là công trình phục dựng, có bố cục hình chữ Công, gồm ba tòa nối tiếp.
+- Thành nhà Hồ do Hồ Quý Ly cho xây năm 1397, được UNESCO ghi danh năm 2011.
+1|9S17|Cầu Hàm Rồng bắc qua sông nào?|Sông Mã|Sông Đà|Sông Tiền|Sông Nậm Rốm|Thẻ ghi: bắc qua sông Mã.
+2|7S16+doc|Một bạn nói: “Chính điện Lam Kinh còn nguyên từ xưa đến nay.” Cần sửa lại thế nào?|Chính điện ngày nay là công trình phục dựng|Chính điện đã được dời về Thành nhà Hồ|Chính điện chỉ có một tòa|Chính điện do UNESCO xây năm 2012|Thẻ ghi: chính điện ngày nay là công trình phục dựng.
+3|7S15|Thành nhà Hồ xây năm 1397, còn nhà Hồ lập năm 1400. Điều này cho thấy gì?|Hồ Quý Ly đã nắm quyền lớn từ trước khi làm vua|Thành do quân Minh xây|Thành xây sau khi nhà Hồ sụp đổ|Hồ Quý Ly lên ngôi ở Thăng Long năm 1397|Cuối thời Trần, Hồ Quý Ly nắm mọi quyền hành, cho xây thành ở Thanh Hóa rồi dời đô về đây.
+@quang_tri
+- Năm 1972, cuộc chiến đấu bảo vệ Thành cổ Quảng Trị kéo dài 81 ngày đêm. Đài tưởng niệm trong Thành cổ cũng là ngôi mộ chung, trên đài có ngọn đèn cao 8,1 m.
+- Hang Sơn Đoòng thuộc phần đất Quảng Bình cũ. Ông Hồ Khanh, người địa phương, tìm thấy cửa hang. Hang được đo đạc, khảo sát năm 2009.
+1|8D+dp|Ai tìm thấy cửa hang Sơn Đoòng?|Ông Hồ Khanh, người địa phương|Một đoàn thám hiểm đến từ nước ngoài|Một đơn vị bộ đội|Một nhà khảo cổ học|Thẻ ghi: ông Hồ Khanh, người địa phương, tìm thấy cửa hang.
+2|9S17|Vì sao ngọn đèn trên đài tưởng niệm được làm cao đúng 8,1 m?|Để gợi nhớ 81 ngày đêm chiến đấu|Để người đi biển nhìn vào cũng thấy đèn|Vì Thành cổ có 81 cửa|Vì đài khánh thành năm 1981|Con số 8,1 nhắc lại 81 ngày đêm bảo vệ Thành cổ năm 1972.
+3|9D+doc|Sách in năm 2020 ghi hang Sơn Đoòng ở tỉnh Quảng Bình. Bài báo năm 2026 ghi hang ở tỉnh Quảng Trị. Nên hiểu thế nào?|Cả hai đều đúng vào thời điểm viết|Sách sai, bài báo đúng|Sách đúng, bài báo sai|Có hai hang cùng tên nằm ở hai tỉnh khác nhau|Quảng Trị ngày nay hợp nhất từ Quảng Trị và Quảng Bình, nên phải xem tài liệu viết vào năm nào.
+@da_nang
+- Chùa Cầu ở Hội An do thương nhân Nhật Bản xây khoảng cuối thế kỷ XVI – đầu thế kỷ XVII. Năm 1719, chúa Nguyễn Phúc Chu đặt tên cầu là Lai Viễn Kiều.
+- Phố cổ Hội An được UNESCO ghi danh năm 1999.
+- Cù Lao Chàm gồm 8 đảo, là Khu dự trữ sinh quyển thế giới từ năm 2009.
+1|8S9|Ai đặt tên cho Chùa Cầu là Lai Viễn Kiều?|Chúa Nguyễn Phúc Chu|Hồ Quý Ly|Vua Minh Mạng|Vua Quang Trung|Thẻ ghi: chúa Nguyễn Phúc Chu đặt tên năm 1719.
+2|8S9|Việc người Nhật xây Chùa Cầu cho thấy Hội An thời đó là nơi thế nào?|Có thương nhân nước ngoài đến buôn bán|Kinh đô của các chúa Nguyễn|Đảo hoang không có người ở|Căn cứ của quân Pháp trên bờ biển miền Trung|Người xây cầu là thương nhân Nhật Bản, nên họ đã đến Hội An buôn bán.
+3|8S9|Khi được đặt tên Lai Viễn Kiều, cây cầu đã có tuổi khoảng bao nhiêu?|Hơn 100 năm|Chưa đến 10 năm|Khoảng 40 năm|Hơn 300 năm|Cuối thế kỷ XVI – đầu thế kỷ XVII là quanh năm 1600; 1719 − 1600 ≈ 119 năm.
+@quang_ngai
+- Cổng Tò Vò ở đảo Lý Sơn là vòm đá hình thành từ dung nham núi lửa, khoảng 3.000–4.000 năm tuổi.
+- Đội Hoàng Sa hoạt động từ thế kỷ XVII, có nhiệm vụ đo đạc thủy trình, cắm mốc và dựng bia chủ quyền.
+- Nhà thờ gỗ Kon Tum làm chủ yếu bằng gỗ cà chít, kết hợp phong cách Roman với nhà sàn của người Ba Na.
+1|9D+dp|Nhà thờ gỗ Kon Tum làm chủ yếu bằng loại gỗ nào?|Gỗ cà chít|Gỗ lim|Gỗ mít|Gỗ thông|Thẻ ghi: làm chủ yếu bằng gỗ cà chít.
+2|8S6|Theo tư liệu, nhiệm vụ nào của đội Hoàng Sa thể hiện việc xác lập chủ quyền biển đảo?|Cắm mốc và dựng bia|Khai thác gỗ|Dựng nhà sàn|Đánh bắt hải sản|Cắm mốc và dựng bia chủ quyền là đánh dấu vùng biển đảo thuộc nước mình. Ba việc kia không có trong tư liệu về đội.
+3|6D12|Theo nguồn gốc hình thành, đá ở Cổng Tò Vò thuộc nhóm nào?|Đá magma|Đá trầm tích|Đá biến chất|Đá nhân tạo|Dung nham núi lửa nguội và đông cứng lại thành đá magma (đá mác-ma).
+@ca_mau
+- Nhà máy điện gió Bạc Liêu có 62 trụ tuabin đặt ngoài biển. Mỗi tuabin có công suất 1,6 MW.
+- Nhà Công tử Bạc Liêu xây xong năm 1919, do người Pháp thiết kế. Phần lớn vật liệu xây nhà được chở từ Pháp sang.
+- Chùa Xiêm Cán là chùa của đồng bào Khmer.
+1|9D1|Chùa Xiêm Cán là chùa của đồng bào dân tộc nào?|Khmer|Chăm|Ba Na|Mường|Thẻ ghi: chùa của đồng bào Khmer.
+2|6S2+doc|Về vật liệu xây Nhà Công tử Bạc Liêu, có bài viết “đều mang từ Pháp”, có bài viết “phần lớn mang từ Pháp”. Em nên làm gì?|Tìm thêm nguồn khác để đối chiếu|Chọn câu nào nghe hấp dẫn hơn|Coi cả hai bài đều là bịa đặt|Lấy trung bình của hai câu|Câu này rèn kĩ năng đọc nguồn. Ngôi nhà xây xong năm 1919, thời Pháp thuộc, không thuộc lịch sử cổ đại.
+3|9D20|Tổng công suất của nhà máy điện gió Bạc Liêu là bao nhiêu?|99,2 MW|38,75 MW|63,6 MW|992 MW|62 × 1,6 = 99,2 MW. Chọn 38,75 là chia, 63,6 là cộng.
+@vinh_long
+- Cầu Mỹ Thuận bắc qua sông Tiền, khánh thành năm 2000, là cầu dây văng đầu tiên của Việt Nam.
+- Làng gạch gốm Mang Thít nằm bên sông Cổ Chiên, một nhánh tách ra từ sông Tiền để chảy ra biển.
+- Chùa Âng nằm cạnh Ao Bà Om, tương truyền có từ năm 990, được xây lại năm 1842.
+1|9D+dp|Cầu Mỹ Thuận là cây cầu đầu tiên của Việt Nam thuộc loại nào?|Cầu dây văng|Cầu phao|Cầu vòm|Cầu quay|Thẻ ghi: cầu dây văng đầu tiên của Việt Nam.
+2|6S2+doc|Tư liệu viết chùa Âng “tương truyền có từ năm 990”. Chữ “tương truyền” cho biết điều gì?|Mốc này do người đời kể lại|Năm 990 đã được khắc trên bia đá của chùa|Chùa bị phá vào năm 990|Chùa được xây xong trong một năm|“Tương truyền” là nghe truyền lại từ đời này sang đời khác. Mốc chắc hơn trong thẻ là lần xây lại năm 1842.
+3|8D6|Một chiếc ghe chở gạch từ Mang Thít đi ngược dòng Cổ Chiên. Ghe sẽ gặp sông nào?|Sông Tiền|Sông Hậu|Sông Đồng Nai|Biển|Cổ Chiên tách ra từ sông Tiền, nên đi ngược dòng sẽ về sông Tiền. Xuôi dòng mới ra biển.
+@an_giang
+- Lễ hội Vía Bà Chúa Xứ Núi Sam ở An Giang được UNESCO ghi danh năm 2024.
+- Di chỉ Óc Eo cho biết nhiều điều về Vương quốc Phù Nam, quốc gia cổ có nghề buôn bán đường biển phát triển.
+- Cầu Hôn ở Phú Quốc có hai nhánh không chạm nhau, cách nhau 30 cm.
+1|6S20|Di chỉ Óc Eo giúp ta hiểu về quốc gia cổ nào?|Phù Nam|Văn Lang|Âu Lạc|Chăm-pa|Thẻ ghi: di chỉ Óc Eo cho biết nhiều điều về Vương quốc Phù Nam.
+2|6S20|Người ta tìm thấy đồng tiền La Mã ở Óc Eo. Điều đó cho thấy gì về Phù Nam?|Có buôn bán với các nước ở xa|Từng bị quân La Mã chiếm đóng|Do người La Mã lập nên|Chưa biết dùng tiền kim loại|Đồng tiền La Mã theo các thuyền buôn đến Óc Eo, dấu vết của giao thương đường biển.
+3|9D20|Trước năm 2025, tỉnh An Giang cũ không giáp biển. Vì sao nay An Giang có đảo Phú Quốc?|Đã hợp nhất với Kiên Giang|Phù sa bồi đất ra tới Phú Quốc|Đã hợp nhất với Cà Mau|Phú Quốc được dời về Núi Sam|Tỉnh An Giang ngày nay gồm An Giang và Kiên Giang cũ. Phú Quốc trước thuộc Kiên Giang.
+@can_tho
+- Chợ nổi Cái Răng là Di sản văn hóa phi vật thể quốc gia từ năm 2016.
+- Người bán treo hàng lên một cây sào gọi là “cây bẹo” để rao hàng.
+- Nhà cổ Bình Thủy của họ Dương xây từ năm 1870. Chùa Dơi hình thành năm 1569.
+1|9D+dp|Ở chợ nổi Cái Răng, cây sào treo hàng để rao bán gọi là gì?|Cây bẹo|Cây nêu|Cây đước|Cây chèo|Thẻ ghi: người bán treo hàng lên “cây bẹo”.
+2|9D+dp|Vì sao chợ nổi được coi là di sản phi vật thể?|Đó là tập quán mua bán trên sông|Đó là một tòa nhà cổ bằng gỗ|Đó là một khu rừng ngập nước|Đó là một bức tượng quý|Di sản phi vật thể là tập quán, nghề, lễ hội, tri thức được truyền qua các đời.
+3|6S3|Chùa Dơi hình thành trước khi nhà cổ Bình Thủy được xây khoảng bao lâu?|Khoảng 3 thế kỉ|Khoảng 1 thế kỉ|Khoảng 30 năm|Khoảng 5 thế kỉ|1870 − 1569 = 301 năm, tức khoảng 3 thế kỉ.
+@dong_thap
+- Mộ cụ Nguyễn Sinh Sắc, thân sinh Chủ tịch Hồ Chí Minh, ở Đồng Tháp.
+- Tháng 1/1785, Nguyễn Huệ đánh tan quân Xiêm trên sông Tiền, đoạn Rạch Gầm – Xoài Mút.
+- Nhà cổ Huỳnh Thủy Lê xây năm 1895. Chùa Vĩnh Tràng kết hợp kiến trúc phương Đông và phương Tây.
+1|8S8|Trận Rạch Gầm – Xoài Mút diễn ra trên con sông nào?|Sông Tiền|Sông Hậu|Sông Đồng Nai|Sông Hồng|Thẻ ghi: trên sông Tiền.
+2|9D1|Chùa Vĩnh Tràng pha trộn kiến trúc Đông và Tây. Điều này phản ánh điều gì?|Sự giao lưu văn hóa ở Nam Bộ|Chùa do người Pháp trụ trì|Chùa mới xây trong thế kỉ XXI|Đạo Phật bắt nguồn từ châu Âu|Nam Bộ là nơi gặp gỡ của nhiều nền văn hóa.
+3|8S8|Sau trận Rạch Gầm – Xoài Mút 4 năm, quân Tây Sơn lập chiến công lớn nào?|Đại phá quân Thanh|Đánh tan quân Nam Hán|Đánh tan quân Minh|Đánh tan quân Nguyên – Mông|1785 + 4 = 1789, năm chiến thắng Ngọc Hồi – Đống Đa.
+@tay_ninh
+- Núi Bà Đen cao 986 m, nổi lên giữa vùng đất khá bằng phẳng.
+- Tòa Thánh Tây Ninh là công trình của đạo Cao Đài.
+- Tháp cổ Bình Thạnh xây bằng gạch vào thế kỉ VIII–IX, thuộc giai đoạn muộn của văn hóa Óc Eo.
+1|9D1|Tòa Thánh Tây Ninh là công trình của tôn giáo nào?|Đạo Cao Đài|Đạo Phật|Công giáo|Hồi giáo|Thẻ ghi: công trình của đạo Cao Đài.
+2|6D13|Vì sao từ rất xa đã nhìn thấy núi Bà Đen?|Núi đứng riêng giữa vùng bằng phẳng|Núi cao nhất Việt Nam|Núi có băng tuyết trắng quanh năm|Núi nằm giữa dãy Trường Sơn|Xung quanh thấp và bằng nên ngọn núi cao 986 m nổi bật hẳn lên.
+3|6S20|Tháp Bình Thạnh thuộc văn hóa Óc Eo. Điều này cho biết gì về vùng đất Tây Ninh xưa?|Từng chịu ảnh hưởng của văn hóa Phù Nam|Từng là kinh đô của nước Âu Lạc|Chưa có người ở trước thế kỉ XX|Từng là nơi đóng đô của nhà Lý|Văn hóa Óc Eo gắn với Phù Nam, nên cư dân ở đây có liên hệ với nền văn hóa đó.
+@dong_nai
+- Văn Miếu Trấn Biên lập năm 1715, bị quân Pháp phá năm 1861. Công trình hiện nay là bản khôi phục.
+- Thủy điện Trị An nằm trên sông Đồng Nai, công suất 400 MW.
+- Chiến thắng Đồng Xoài diễn ra tháng 6/1965.
+1|9D18|Thủy điện Trị An nằm trên con sông nào?|Sông Đồng Nai|Sông Đà|Sông Tiền|Sông Hương|Thẻ ghi: nằm trên sông Đồng Nai.
+2|8S6|Văn Miếu được lập ở Trấn Biên năm 1715 cho thấy điều gì về vùng đất này?|Người Việt đã định cư, coi trọng việc học|Vùng đất này còn chưa có người ở|Người Pháp đã mở trường học ở đây|Nhà Nguyễn đóng đô ở đây|Văn Miếu thờ Khổng Tử và gắn với việc học, có dân cư ổn định mới dựng Văn Miếu.
+3|8S17|Văn Miếu Trấn Biên bị phá sau khi Pháp nổ súng ở Đà Nẵng mấy năm?|3 năm|13 năm|23 năm|33 năm|Pháp đánh Đà Nẵng năm 1858, Văn Miếu bị phá năm 1861: 1861 − 1858 = 3 năm.
+@tp_hcm
+- Dinh Độc Lập do kiến trúc sư Ngô Viết Thụ thiết kế, khánh thành năm 1966. Trưa 30/4/1975, xe tăng quân giải phóng tiến vào đây.
+- Chợ Bến Thành hiện nay xây từ năm 1912 đến 1914.
+- Landmark 81 hoàn thành năm 2018, cao hơn 461 m.
+1|9S17|Kiến trúc sư nào thiết kế Dinh Độc Lập?|Ngô Viết Thụ|Trần Đại Nghĩa|Nguyễn An Ninh|Phạm Ngọc Thạch|Thẻ ghi: do kiến trúc sư Ngô Viết Thụ thiết kế.
+2|9S17|Việc quân giải phóng vào Dinh Độc Lập trưa 30/4/1975 có ý nghĩa gì?|Chiến dịch Hồ Chí Minh toàn thắng|Mở đầu kháng chiến chống Pháp|Kết thúc chiến dịch Điện Biên Phủ|Mở đầu công cuộc Đổi mới|Chính quyền Sài Gòn sụp đổ, miền Nam được giải phóng.
+3|6D3|Bản đồ tỉ lệ 1 : 50.000 vẽ hai điểm cách nhau 4 cm. Thực tế hai điểm cách nhau bao xa?|2 km|200 m|20 km|12,5 km|4 cm × 50.000 = 200.000 cm = 2 km.
+@lam_dong
+- Đà Lạt nằm trên cao nguyên cao khoảng 1.500 m nên mát quanh năm.
+- Ga Đà Lạt hoàn thành năm 1938, từng gắn với đường sắt răng cưa leo núi.
+- Cụm tháp Chăm Pô Sah Inư xây khoảng cuối thế kỉ VIII – đầu thế kỉ IX.
+1|6D13|Đà Lạt nằm trên dạng địa hình nào?|Cao nguyên|Đồng bằng ven biển|Đảo núi lửa|Thung lũng sông Hồng|Thẻ ghi: nằm trên cao nguyên cao khoảng 1.500 m.
+2|6D13|Vì sao đường sắt lên Đà Lạt trước đây cần có răng cưa?|Đường dốc, tàu dễ bị trượt|Tàu phải chạy trên nước|Đường ray làm bằng gỗ|Tàu chạy bằng sức gió|Bánh răng ăn khớp với ray răng cưa giúp tàu leo dốc mà không trượt.
+3|6D16|Ven biển đang 30 °C. Cứ lên cao 100 m giảm 0,6 °C. Đà Lạt ở độ cao 1.500 m khoảng bao nhiêu độ?|21 °C|39 °C|15 °C|27 °C|1.500 m giảm 15 × 0,6 = 9 °C; 30 − 9 = 21 °C.
+@dak_lak
+- Buôn Ma Thuột có Bảo tàng Thế giới Cà phê, dáng nhà lấy cảm hứng từ nhà dài của người Ê Đê.
+- Tháp Nhạn ở Tuy Hòa là tháp Chăm cao hơn 23 m.
+- Tháp Nghinh Phong lấy cảm hứng từ Gành Đá Đĩa và truyền thuyết Lạc Long Quân – Âu Cơ.
+1|9D+dp|Bảo tàng Thế giới Cà phê có dáng lấy cảm hứng từ kiểu nhà nào?|Nhà dài|Nhà rông|Nhà sàn Thái|Nhà ba gian|Thẻ ghi: lấy cảm hứng từ nhà dài.
+2|7S18|Tháp Nhạn cho biết vùng ven biển Tuy Hòa xưa là nơi sinh sống của cư dân nào?|Cư dân Chăm-pa|Cư dân Âu Lạc|Cư dân Hy Lạp|Người Mông|Tháp Nhạn là tháp Chăm, xây trên vùng đất của Vương quốc Chăm-pa.
+3|9D17|Cà phê trồng ở cao nguyên Buôn Ma Thuột muốn xuất khẩu bằng đường biển ngay trong tỉnh thì chở về hướng nào?|Hướng đông|Hướng tây|Hướng bắc|Hướng tây nam|Vùng Phú Yên cũ ở phía đông tỉnh, giáp biển.
+@gia_lai
+- Tây Sơn (Bình Định cũ) là quê hương của ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ.
+- Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO vinh danh năm 2005.
+- Tháp Đôi Quy Nhơn xây khoảng cuối thế kỉ XII – đầu thế kỉ XIII.
+1|8S8|Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ quê ở đâu?|Tây Sơn|Lam Sơn|Hoa Lư|Yên Thế|Thẻ ghi: Tây Sơn, trước thuộc Bình Định, nay thuộc Gia Lai.
+2|9D1|UNESCO vinh danh “không gian văn hóa cồng chiêng” chứ không chỉ chiếc cồng. Vì sao?|Giá trị nằm ở cả lễ hội, người đánh, bản nhạc|Vì các chiếc cồng đều đã bị thất lạc|Vì cồng chiêng chỉ làm bằng vàng|Vì cồng chiêng do UNESCO làm ra|Cồng chiêng gắn với lễ hội, nhà rông, nghệ nhân và cộng đồng các dân tộc Tây Nguyên.
+3|8S8|Căn cứ đầu tiên của nghĩa quân Tây Sơn ở vùng An Khê, đầu nguồn cao nguyên. Địa thế này có lợi gì?|Rừng núi hiểm trở, dễ giữ lực lượng|Sát biển, tiện đón thuyền buôn|Gần Thăng Long, dễ đánh ra Bắc|Có sẵn thành đá của nhà Hồ|Lúc đầu lực lượng còn yếu, cần nơi hiểm trở để xây dựng và che giấu.
+@son_la
+- Thủy điện Sơn La trên sông Đà hoàn thành năm 2012, công suất 2.400 MW, khi đó lớn nhất Đông Nam Á.
+- Di tích trên đồi Khau Cả là nơi thực dân Pháp giam giữ những người yêu nước, xây năm 1908.
+- Cây đào ở di tích gắn với tên đồng chí Tô Hiệu.
+1|9D11|Thủy điện Sơn La được xây trên con sông nào?|Sông Đà|Sông Lô|Sông Mã|Sông Hồng|Thẻ ghi: trên sông Đà.
+2|9S8|Cây đào Tô Hiệu là biểu tượng của điều gì?|Tinh thần lạc quan của người cách mạng|Nghề trồng đào xuất khẩu của người Pháp|Chiến thắng quân Nguyên – Mông|Sự giàu có của vùng Tây Bắc|Trong cảnh tù đày, người chiến sĩ vẫn gieo mầm sống, tin vào ngày mai.
+3|9D11|Trên sông Đà, hồ thủy điện Hòa Bình nằm phía dưới hồ Sơn La. Hồ Sơn La trữ nước mùa lũ giúp gì cho vùng dưới?|Giảm lũ cho hạ lưu|Tăng lũ cho hạ lưu|Làm nước hạ lưu mặn hơn|Làm sông Đà đổi hướng chảy|Hồ phía trên giữ bớt nước lũ, xả dần vào mùa cạn.
+@lai_chau
+- Lai Châu là tỉnh miền núi giáp Trung Quốc, có đèo Ô Quy Hồ trên dãy Hoàng Liên Sơn.
+- Năm 1431, vua Lê Thái Tổ (Lê Lợi) đi dẹp yên biên giới phía tây bắc và cho khắc bài thơ lên vách đá. Bia này là Bảo vật quốc gia từ năm 2016.
+1|7S17|Bia khắc trên vách đá ở Lai Châu năm 1431 là của vị vua nào?|Lê Thái Tổ|Lý Thái Tổ|Quang Trung|Minh Mạng|Thẻ ghi: vua Lê Thái Tổ, tức Lê Lợi.
+2|7S17|Vì sao vua Lê Thái Tổ cho khắc bia ở vùng biên giới xa xôi?|Khẳng định chủ quyền và ý chí giữ biên cương|Chỉ đường cho các đoàn thuyền buôn|Đánh dấu nơi có mỏ vàng|Ghi lại ngày dời đô về Lai Châu|Bia đá ở biên giới cho thấy triều đình quan tâm giữ gìn bờ cõi.
+3|7S17|Bia Lê Lợi được khắc sau khi khởi nghĩa Lam Sơn thắng lợi (cuối năm 1427) khoảng mấy năm?|Khoảng 4 năm|Khoảng 14 năm|Khoảng 40 năm|Khoảng 1 năm|1431 − 1427 = 4 năm. Vừa giành lại độc lập, nhà vua đã lo giữ yên biên giới.
+@lao_cai
+- Phan-xi-păng là đỉnh núi cao nhất Việt Nam và Đông Dương, thuộc dãy Hoàng Liên Sơn.
+- Cáp treo khánh thành năm 2016. Ga đến cao hơn ga đi 1.410 m.
+- Sông Hồng chảy vào nước ta ở Lào Cai.
+1|8D2|Phan-xi-păng thuộc dãy núi nào?|Hoàng Liên Sơn|Trường Sơn|Bạch Mã|Đông Triều|Thẻ ghi: thuộc dãy Hoàng Liên Sơn.
+2|6D16|Lên đỉnh Phan-xi-păng vào mùa hè vẫn nên mang áo ấm. Vì sao?|Càng lên cao càng lạnh|Trên đỉnh có gió Lào|Đỉnh núi ở gần Bắc Cực|Mùa hè trên đỉnh luôn là ban đêm|Lên cao 100 m, nhiệt độ giảm trung bình khoảng 0,6 °C.
+3|6D16|Ga đi cáp treo đang 20 °C. Ga đến cao hơn 1.410 m. Nhiệt độ ở ga đến khoảng bao nhiêu? (100 m giảm 0,6 °C)|Khoảng 12 °C|Khoảng 28 °C|Khoảng 6 °C|Khoảng 18 °C|14,1 × 0,6 ≈ 8,5 °C; 20 − 8,5 ≈ 11,5 °C.
+@tuyen_quang
+- Ngày 16–17/8/1945, Quốc dân Đại hội họp ở đình Tân Trào, tán thành lệnh Tổng khởi nghĩa.
+- Thành nhà Mạc ở Tuyên Quang hình vuông, mỗi cạnh 275 m, nằm bên sông Lô.
+- Dinh thự họ Vương ở Đồng Văn xây đầu thế kỉ XX.
+1|9S8|Tháng 8/1945, Quốc dân Đại hội họp ở đâu?|Đình Tân Trào|Đình Bảng|Thành Cổ Loa|Quảng trường Ba Đình|Thẻ ghi: họp ở đình Tân Trào.
+2|9S8|Vì sao Quốc dân Đại hội họp ở Tân Trào mà không họp ở Hà Nội?|Căn cứ cách mạng ở vùng núi, an toàn hơn|Tân Trào khi đó là thủ đô của nước ta|Hà Nội khi đó đang bị ngập lụt|Tân Trào có nhà ga và sân bay lớn|Hà Nội còn quân Nhật và chính quyền tay sai, Tân Trào nằm trong khu giải phóng.
+3|9S8|Từ khi Quốc dân Đại hội khai mạc (16/8) đến ngày đọc Tuyên ngôn Độc lập (2/9/1945) là bao nhiêu ngày?|17 ngày|7 ngày|27 ngày|47 ngày|Từ 16/8 đến 31/8 là 15 ngày, thêm 2 ngày của tháng 9 là 17 ngày.
+@thai_nguyen
+- ATK Định Hóa là căn cứ của Trung ương trong kháng chiến chống Pháp. Ngày 6/12/1953, tại đây Bộ Chính trị quyết định mở chiến dịch Điện Biên Phủ.
+- Hồ Ba Bể là hồ nước ngọt tự nhiên trên núi, rộng khoảng 450 ha.
+- Bảo tàng Văn hóa các dân tộc Việt Nam thành lập năm 1960.
+1|6D20|Hồ Ba Bể thuộc loại hồ nào?|Hồ nước ngọt tự nhiên|Hồ nước mặn ven biển|Hồ thủy điện nhân tạo|Hồ miệng núi lửa|Thẻ ghi: hồ nước ngọt tự nhiên trên núi.
+2|9S14|Vì sao Định Hóa được chọn làm An toàn khu (ATK)?|Rừng núi kín đáo, dân ủng hộ|Đồng bằng rộng, nhiều đường lớn|Ở sát biển, dễ đón tàu lớn|Có thành đá kiên cố của nhà Hồ|Địa hình che chở và lòng dân giúp giữ bí mật, an toàn cho cơ quan đầu não.
+3|9S15|Từ khi quyết định mở chiến dịch (6/12/1953) đến khi chiến dịch mở màn (13/3/1954) khoảng bao lâu?|Hơn 3 tháng|Hơn 1 tháng|Khoảng 6 tháng|Hơn 1 năm|Từ 6/12 đến 6/3 là 3 tháng, thêm 7 ngày. Quân dân ta dùng thời gian đó để làm đường, kéo pháo, tiếp lương.
+@lang_son
+- Cửa khẩu quốc tế Hữu Nghị ở Lạng Sơn là điểm đầu của Quốc lộ 1.
+- Sông Kỳ Cùng chảy theo hướng Đông Nam – Tây Bắc sang Trung Quốc.
+- Thành nhà Mạc ở Lạng Sơn xây bằng đá, nay còn khoảng 300 m tường.
+1|8D1|Cửa khẩu Hữu Nghị ở Lạng Sơn thông sang nước nào?|Trung Quốc|Lào|Cam-pu-chia|Thái Lan|Lạng Sơn nằm trên biên giới Việt Nam – Trung Quốc.
+2|8D6|Sông Kỳ Cùng có điểm gì khác phần lớn sông lớn ở miền Bắc?|Chảy ngược lên phía bắc, sang Trung Quốc|Chảy thẳng ra vịnh Thái Lan|Có nước mặn quanh năm|Chỉ có nước vào mùa đông|Phần lớn sông miền Bắc chảy theo hướng Tây Bắc – Đông Nam ra biển.
+3|9D9|Xe chở vải thiều đi hết Quốc lộ 1 lên phía bắc rồi xuất khẩu. Vải đó bán sang thị trường nào?|Trung Quốc|Lào|Thái Lan|Ma-lai-xi-a|Điểm đầu phía bắc của Quốc lộ 1 là cửa khẩu Hữu Nghị, giáp Trung Quốc.
+@bac_ninh
+- Đền Đô thờ tám vị vua triều Lý.
+- Mộc bản chùa Vĩnh Nghiêm (ván gỗ khắc chữ để in sách) được UNESCO ghi danh năm 2012, nay còn 3.050 ván.
+- Sông Như Nguyệt (một đoạn sông Cầu) là nơi quân nhà Lý chặn quân Tống năm 1077.
+1|7S11|Đền Đô thờ các vị vua của triều đại nào?|Triều Lý|Triều Trần|Triều Hồ|Triều Mạc|Thẻ ghi: thờ tám vị vua triều Lý.
+2|7S12|Quân nhà Lý chọn sông Như Nguyệt làm phòng tuyến vì lí do nào?|Sông chặn đường quân Tống tiến vào Thăng Long|Sông nằm ngay cạnh kinh đô nhà Tống|Sông cạn nên quân ta dễ rút chạy|Sông nối thẳng ra cảng biển lớn|Bờ nam sông có lũy đất và rào tre, là chướng ngại tự nhiên trên đường vào Thăng Long.
+3|7S13|Mộc bản khắc chữ ngược so với chữ trong sách. Vì sao?|Để khi in ra giấy, chữ xuôi chiều|Để người ngoài không đọc được|Vì thợ khắc không biết chữ|Vì ngày xưa viết chữ ngược|Bôi mực lên ván rồi úp giấy vào, chữ in ra bị lật lại nên thành xuôi.
+@ha_noi
+- Năm 1010, Lý Công Uẩn dời đô từ Hoa Lư ra Đại La, đổi tên là Thăng Long.
+- Chùa Một Cột khởi dựng năm 1049 thời vua Lý Thái Tông.
+- Khuê Văn Các xây năm 1805 dưới triều Nguyễn, là biểu tượng của Hà Nội từ năm 1997.
+1|7S11|Chùa Một Cột mô phỏng hình bông hoa nào?|Hoa sen|Hoa đào|Hoa cúc|Hoa mai|Ngôi chùa đặt trên một cột giữa hồ, giống đóa sen vươn khỏi mặt nước.
+2|7S11+doc|Văn Miếu lập thời Lý, còn Khuê Văn Các trong Văn Miếu xây năm 1805. Nhận xét nào đúng?|Khu Văn Miếu được bổ sung qua nhiều triều đại|Khuê Văn Các có trước Văn Miếu|Cả khu Văn Miếu do nhà Nguyễn lập|Khuê Văn Các do người Pháp thiết kế|Di tích thường được xây thêm, sửa chữa qua nhiều thời kì.
+3|7S11|Chùa Một Cột được dựng sau khi dời đô ra Thăng Long bao nhiêu năm?|39 năm|29 năm|49 năm|139 năm|1049 − 1010 = 39 năm.
+@hung_yen
+- Gác chuông chùa Keo (Thái Bình cũ) cao 11,04 m, ghép bằng mộng gỗ, không dùng đinh kim loại. Chùa dựng trong những năm 1630–1632.
+- Văn Miếu Xích Đằng có 9 tấm bia ghi danh 161 vị đại khoa.
+- Đền Đa Hòa thờ Chử Đồng Tử, một trong Tứ Bất Tử.
+1|8S9|Gác chuông chùa Keo được ghép bằng gì mà không cần đinh kim loại?|Mộng gỗ|Xi măng|Dây thép|Keo dán|Thẻ ghi: ghép bằng mộng gỗ.
+2|7S17|Chín tấm bia ở Văn Miếu Xích Đằng cho biết điều gì về vùng Hưng Yên xưa?|Có truyền thống học hành, khoa bảng|Có nhiều mỏ đá quý|Là nơi đóng đô của nhà Trần|Là nơi luyện quân của nhà Hồ|Bia ghi tên 161 người đỗ đạt cao.
+3|9D12|Hưng Yên nằm bên sông Hồng, đất thấp và bằng phẳng. Công trình nào quan trọng nhất để bảo vệ mùa màng ở đây?|Đê ngăn lũ|Ruộng bậc thang|Đập thủy điện lớn|Rừng chắn cát ven biển|Vùng thấp ven sông dễ ngập khi nước lũ dâng, nên từ xưa đã phải đắp đê.
+@hai_phong
+- Ba trận Bạch Đằng diễn ra năm 938, 981 và 1288, gắn với Ngô Quyền, Lê Hoàn và Trần Hưng Đạo.
+- Đền Kiếp Bạc thờ Trần Hưng Đạo.
+- Hải Phòng là cửa ngõ ra biển của đồng bằng sông Hồng.
+1|7S14|Ai gắn với chiến thắng Bạch Đằng năm 1288?|Trần Hưng Đạo|Ngô Quyền|Lê Hoàn|Lý Thường Kiệt|Thứ tự: Ngô Quyền năm 938, Lê Hoàn năm 981, Trần Hưng Đạo năm 1288.
+2|7S14|Vì sao nhiều đạo quân xâm lược chọn đi qua cửa sông Bạch Đằng?|Đây là đường thủy từ biển vào đất liền|Đây là con sông duy nhất ở nước ta|Ở đây không có thủy triều|Ở đây không có người sinh sống|Thuyền chiến và thuyền lương từ biển theo sông tiến vào vùng kinh đô.
+3|7S14|Trận Bạch Đằng lần thứ ba cách trận lần thứ nhất bao nhiêu năm?|350 năm|250 năm|307 năm|43 năm|1288 − 938 = 350 năm. Kế cũ vẫn dùng được vì sông và thủy triều không đổi.
+@ninh_binh
+- Hoa Lư là kinh đô nước ta thời Đinh, Tiền Lê, có núi đá vôi bao quanh.
+- Tràng An được UNESCO ghi danh năm 2014, là di sản hỗn hợp đầu tiên của Việt Nam: có giá trị cả về văn hóa và thiên nhiên.
+- Tháp Phổ Minh (Nam Định cũ) xây năm 1305 thời Trần, có 14 tầng.
+1|7S13|Tháp Phổ Minh được xây vào thời nào?|Thời Trần|Thời Đinh|Thời Hồ|Thời Nguyễn|Thẻ ghi: xây năm 1305 thời Trần.
+2|8D+dp|Tràng An là di sản “hỗn hợp”. Từ này có nghĩa gì?|Có giá trị cả văn hóa và thiên nhiên|Do hai nước cùng quản lí|Có cả nước mặn và nước ngọt|Gồm hai di sản ở hai tỉnh khác nhau|Tràng An vừa có hang động, núi đá vôi, vừa có dấu tích người xưa.
+3|8D2|Hang động ở Tràng An hình thành nhờ nước mưa hòa tan loại đá nào trong thời gian rất dài?|Đá vôi|Đá badan|Đá granit|Đá ong|Nước có khí các-bô-níc hòa tan dần đá vôi, tạo địa hình các-xtơ.
+@nghe_an
+- Làng Sen (Kim Liên) là quê nội của Chủ tịch Hồ Chí Minh. Dân làng dựng tặng cụ Nguyễn Sinh Sắc ngôi nhà năm gian khi cụ đỗ Phó bảng năm 1901.
+- Thành cổ Vinh có sáu cạnh, đắp đất năm 1804, xây lại năm 1831.
+- Nghệ An là nơi có phong trào Xô viết Nghệ – Tĩnh những năm 1930–1931.
+1|9S6|Làng Sen (Kim Liên) là quê nội của ai?|Chủ tịch Hồ Chí Minh|Đại tướng Võ Nguyên Giáp|Đại thi hào Nguyễn Du|Vua Quang Trung|Thẻ ghi: quê nội của Chủ tịch Hồ Chí Minh.
+2|9S7|Phong trào Xô viết Nghệ – Tĩnh 1930–1931 lập chính quyền “xô viết”. Đó là chính quyền của ai?|Của nhân dân lao động ở các làng, xã|Của thực dân Pháp ở Đông Dương|Của triều đình nhà Nguyễn|Của các chủ đồn điền|Ở nhiều nơi, chính quyền địch tan rã, nông dân tự quản lí làng xã.
+3|9S6|Cụ Nguyễn Sinh Sắc đỗ Phó bảng năm 1901. Mười năm sau, con trai cụ là Nguyễn Tất Thành làm việc gì?|Rời Sài Gòn đi tìm đường cứu nước|Đọc Tuyên ngôn Độc lập|Thành lập Đảng Cộng sản Việt Nam|Chỉ huy chiến dịch Điện Biên Phủ|Ngày 5/6/1911, Nguyễn Tất Thành rời bến cảng Sài Gòn.
+@ha_tinh
+- Nguyễn Du (1765–1820), tác giả “Truyện Kiều”, quê ở Hà Tĩnh.
+- Ngày 24/7/1968, mười nữ thanh niên xung phong hi sinh ở Ngã ba Đồng Lộc khi giữ đường cho xe ra tiền tuyến.
+- Chùa Hương Tích ở độ cao khoảng 650 m trên dãy Hồng Lĩnh.
+1|8S16|Tác giả “Truyện Kiều” quê ở Hà Tĩnh là ai?|Nguyễn Du|Nguyễn Trãi|Nguyễn Đình Chiểu|Hồ Xuân Hương|Thẻ ghi: Nguyễn Du, sinh năm 1765, mất năm 1820.
+2|9S17|Vì sao Mĩ đánh phá ác liệt Ngã ba Đồng Lộc?|Để cắt đường chi viện vào miền Nam|Để chiếm mỏ vàng ở đây|Để mở đường tiến sang Lào|Để phá đập thủy điện lớn|Đồng Lộc là nút giao thông quan trọng nối hậu phương miền Bắc với tiền tuyến.
+3|8S8|Nguyễn Du sinh năm 1765, mất năm 1820. Ông sống qua sự kiện nào?|Quang Trung đại phá quân Thanh|Pháp nổ súng ở Đà Nẵng|Khởi nghĩa Lam Sơn|Chiếu Cần vương ban ra|Trận đại phá quân Thanh năm 1789, khi ông 24 tuổi. Các sự kiện kia vào năm 1858, 1418 và 1885.
+@hue
+- Quần thể di tích Cố đô Huế được UNESCO ghi danh năm 1993. Ngọ Môn xây năm 1833 thời vua Minh Mạng.
+- Năm 1601, chúa Nguyễn Hoàng cho lập chùa Thiên Mụ bên sông Hương.
+- Cầu Trường Tiền có sáu nhịp, khởi công năm 1899.
+1|8S16|Ngọ Môn ở Huế được xây dưới thời vua nào?|Minh Mạng|Gia Long|Tự Đức|Bảo Đại|Thẻ ghi: xây năm 1833 thời vua Minh Mạng.
+2|8S16|Chùa Thiên Mụ do chúa Nguyễn lập năm 1601. Khi đó Huế chưa là kinh đô cả nước. Vậy Huế trở thành kinh đô cả nước dưới triều nào?|Triều Nguyễn|Triều Lý|Triều Trần|Triều Lê sơ|Năm 1802 Gia Long lên ngôi, lập triều Nguyễn, đóng đô ở Phú Xuân (Huế).
+3|8S17|Cầu Trường Tiền khởi công năm 1899, khi nước ta đang trong hoàn cảnh nào?|Đã bị Pháp đô hộ|Đang có chiến tranh Trịnh – Nguyễn|Vừa đánh thắng quân Thanh|Đã giành lại độc lập|Hiệp ước năm 1884 đã xác lập quyền bảo hộ của Pháp, cầu do hãng của Pháp xây.
+@khanh_hoa
+- Khánh Hòa có đặc khu Trường Sa.
+- Tháp Bà Ponagar xây trong khoảng thế kỉ VIII–XIII, là di tích của người Chăm.
+- Vùng Ninh Thuận cũ ít mưa, nhiều nắng, có nghề làm muối và trồng nho.
+1|6S19|Tháp Bà Ponagar là di tích của dân tộc nào?|Chăm|Khmer|Thái|Ê Đê|Thẻ ghi: di tích của người Chăm.
+2|8D4|Vì sao vùng Ninh Thuận cũ khô hạn hơn nhiều nơi khác?|Núi chắn bớt gió mang mưa|Nằm ở vĩ độ cao, gần Bắc Cực|Không giáp biển|Nằm trên cao nguyên cao 3.000 m|Núi vây ba phía và hướng bờ biển làm cả hai mùa gió đều gây ít mưa.
+3|8D12|Đảo và quần đảo như Trường Sa có vai trò gì với nước ta?|Là cơ sở khẳng định chủ quyền trên biển|Chỉ có giá trị về phong cảnh|Là nơi trồng lúa lớn nhất nước|Là nơi đặt thủ đô mùa hè|Đảo giúp bảo vệ, khai thác vùng biển và khẳng định chủ quyền quốc gia.
+@cuc_bac
+- Cột cờ Lũng Cú (Tuyên Quang) cao 34,85 m, khánh thành năm 2010. Lá cờ rộng 54 m².
+- Điểm cực Bắc trên thực địa cách cột cờ khoảng 3 km.
+1|8D1|Điểm cực Bắc của nước ta nay thuộc tỉnh nào?|Tuyên Quang|Cao Bằng|Lạng Sơn|Lào Cai|Hà Giang hợp nhất với Tuyên Quang từ 1/7/2025.
+2|9D1|Lá cờ ở Lũng Cú rộng 54 m². Con số 54 nhắc đến điều gì?|54 dân tộc Việt Nam|54 tỉnh, thành phố|54 năm Đổi mới|54 bậc thang lên cột cờ|Nước ta có 54 dân tộc cùng sinh sống.
+3|6D16|Vì sao mùa đông ở Lũng Cú lạnh hơn nhiều so với Cà Mau?|Ở phía bắc, trên cao, đón gió mùa Đông Bắc|Ở gần biển hơn Cà Mau|Ở gần Xích đạo hơn Cà Mau|Có nhiều kênh rạch hơn Cà Mau|Vĩ độ cao hơn, địa hình cao và gió lạnh thổi tới trực tiếp.
+@cuc_nam
+- Điểm cực Nam trên đất liền ở Mũi Cà Mau, khoảng 8°37′ Bắc.
+- Vùng này có rừng ngập mặn, phù sa bồi đất lấn dần ra biển.
+1|8D1|Điểm cực Nam trên đất liền của nước ta thuộc tỉnh nào?|Cà Mau|An Giang|Vĩnh Long|Khánh Hòa|Thẻ ghi: ở Mũi Cà Mau.
+2|8D10|Rễ cây đước, cây mắm ở Mũi Cà Mau giúp gì cho bờ biển?|Giữ phù sa, chắn sóng|Làm nước biển ngọt hơn|Làm bờ biển sạt nhanh hơn|Ngăn thủy triều lên xuống|Rừng ngập mặn giữ đất bồi và làm yếu sóng.
+3|6D1|Mũi Cà Mau ở khoảng 8°37′ Bắc. Nơi này nằm trong khu vực nào?|Giữa Xích đạo và chí tuyến Bắc|Giữa chí tuyến Bắc và vòng cực Bắc|Ngay trên Xích đạo|Phía nam Xích đạo|Chí tuyến Bắc ở khoảng 23°27′ Bắc, Xích đạo là 0°.
+@cuc_tay
+- Điểm cực Tây ở A Pa Chải, tỉnh Điện Biên, là ngã ba biên giới Việt Nam – Lào – Trung Quốc.
+- Mốc số 0 làm bằng đá hoa cương, cắm năm 2005.
+1|8D1|Điểm cực Tây của nước ta thuộc tỉnh nào?|Điện Biên|Lai Châu|Sơn La|Nghệ An|Thẻ ghi: ở A Pa Chải, tỉnh Điện Biên.
+2|8D1|Mốc số 0 ở A Pa Chải có ba mặt. Mỗi mặt quay về một nước nào?|Việt Nam, Lào, Trung Quốc|Việt Nam, Lào, Cam-pu-chia|Việt Nam, Trung Quốc, Mi-an-ma|Lào, Thái Lan, Trung Quốc|Đây là ngã ba biên giới của ba nước.
+3|6D7|Quanh năm, Mũi Đôi (Khánh Hòa) luôn thấy Mặt Trời mọc sớm hơn A Pa Chải. Vì sao?|Trái Đất quay từ tây sang đông|Mũi Đôi ở gần Mặt Trời hơn|Mũi Đôi nằm sát mặt biển|Hai nơi dùng hai múi giờ khác nhau|Nơi ở phía đông được chiếu sáng trước. Cả nước dùng chung múi giờ số 7.
+@cuc_dong
+- Điểm cực Đông trên đất liền là Mũi Đôi, trên bán đảo Hòn Gốm, tỉnh Khánh Hòa.
+- Từ đây nhìn ra Biển Đông. Bờ biển nước ta dài 3.260 km.
+1|8D1|Điểm cực Đông trên đất liền của nước ta tên là gì?|Mũi Đôi|Mũi Cà Mau|Mũi Né|Mũi Kê Gà|Thẻ ghi: Mũi Đôi, trên bán đảo Hòn Gốm.
+2|8D11|Bán đảo khác đảo ở điểm nào?|Có một phía nối với đất liền|Có nước bao quanh cả bốn phía|Luôn nằm xa bờ hơn đảo|Không bao giờ có người ở|Đảo được nước bao quanh hoàn toàn, bán đảo còn một phía gắn với đất liền.
+3|9D22|Bờ biển dài 3.260 km. Tính trung bình cứ khoảng 100 km² đất liền có 1 km bờ biển. Diện tích đất liền khoảng bao nhiêu?|Khoảng 330.000 km²|Khoảng 33.000 km²|Khoảng 3.300 km²|Khoảng 3,3 triệu km²|3.260 × 100 = 326.000 km², gần với diện tích thực tế khoảng 331.000 km².
+@sb_noi_bai
+- Sân bay quốc tế Nội Bài ở phía bắc Hà Nội, thuộc vùng Đồng bằng sông Hồng.
+- Đường chim bay từ Hà Nội đến TP. Hồ Chí Minh dài khoảng 1.140 km.
+1|9D12|Sân bay Nội Bài thuộc thành phố nào?|Hà Nội|Hải Phòng|Huế|Đà Nẵng|Thẻ ghi: ở phía bắc Hà Nội.
+2|6D2|Bay từ Hà Nội vào TP. Hồ Chí Minh là bay theo hướng nào?|Về phía nam|Về phía bắc|Về phía đông|Về phía tây|Hai thành phố có kinh độ gần nhau, TP. Hồ Chí Minh ở vĩ độ thấp hơn.
+3|6D3|Máy bay bay trung bình 760 km/h. Từ Hà Nội đến TP. Hồ Chí Minh theo đường chim bay mất khoảng bao lâu?|1 giờ 30 phút|45 phút|3 giờ|5 giờ|1.140 : 760 = 1,5 giờ.
+@sb_tan_son_nhat
+- Sân bay quốc tế Tân Sơn Nhất ở TP. Hồ Chí Minh, trung tâm của vùng Đông Nam Bộ.
+- Vùng Đông Nam Bộ nay gồm TP. Hồ Chí Minh, Đồng Nai và Tây Ninh.
+1|9D18|TP. Hồ Chí Minh thuộc vùng kinh tế nào?|Đông Nam Bộ|Đồng bằng sông Cửu Long|Bắc Trung Bộ|Đồng bằng sông Hồng|Thẻ ghi: trung tâm của vùng Đông Nam Bộ.
+2|9D9|Hoa tươi, hải sản tươi xuất khẩu đi xa thường chở bằng máy bay. Vì sao?|Hàng mau hỏng, cần đi nhanh|Máy bay rẻ hơn tàu biển|Tàu biển không chở được hàng|Máy bay chở được nhiều hơn tàu|Đường hàng không nhanh nhưng đắt, hợp với hàng nhẹ, mau hỏng, có giá trị cao.
+3|6D7|Máy bay rời Tân Sơn Nhất lúc 8 giờ, bay 2 giờ tới Băng Cốc (cùng múi giờ số 7). Tới nơi đồng hồ Băng Cốc chỉ mấy giờ?|10 giờ|9 giờ|11 giờ|8 giờ|Hai nơi cùng múi giờ nên chỉ cộng thời gian bay: 8 + 2 = 10 giờ.
+@sb_cam_ranh
+- Sân bay quốc tế Cam Ranh nằm bên vịnh Cam Ranh, tỉnh Khánh Hòa.
+- Nhà ga T2 lấy ý tưởng từ tổ yến, sản vật nổi tiếng của vùng biển này.
+1|9D+dp|Nhà ga T2 sân bay Cam Ranh lấy ý tưởng từ hình ảnh nào?|Tổ yến|Bông lúa|Trống đồng|Hoa sen|Thẻ ghi: lấy ý tưởng từ tổ yến.
+2|8D12|Vịnh kín gió, nước sâu như vịnh Cam Ranh thuận lợi nhất để làm gì?|Xây cảng biển|Trồng lúa nước|Làm thủy điện|Trồng cà phê|Tàu lớn ra vào được và có chỗ tránh sóng gió.
+3|9D15|Khánh Hòa có vịnh, đảo, bãi biển và sân bay quốc tế. Ngành nào được lợi rõ nhất từ các điều kiện này?|Du lịch biển đảo|Khai thác than|Trồng cây ôn đới|Chăn nuôi cừu lấy len xuất khẩu|Cảnh biển đẹp kết hợp đi lại dễ dàng giúp thu hút khách.
+@sb_da_nang
+- Sân bay quốc tế Đà Nẵng nằm ngay trong thành phố Đà Nẵng, khoảng giữa chiều dài đất nước.
+- Từ Đà Nẵng dễ đến ba Di sản Thế giới: Cố đô Huế, phố cổ Hội An và thánh địa Mỹ Sơn.
+1|9D15|Di sản Thế giới nào sau đây ở gần Đà Nẵng?|Phố cổ Hội An|Vịnh Hạ Long|Thành nhà Hồ|Tràng An|Thẻ ghi: Cố đô Huế, phố cổ Hội An và thánh địa Mỹ Sơn.
+2|9D15|Vị trí ở khoảng giữa đất nước giúp Đà Nẵng có lợi thế gì?|Nối giao thông hai miền Bắc – Nam|Tránh được mọi cơn bão|Có mùa đông lạnh như Hà Nội|Có đồng bằng lớn nhất nước|Các tuyến đường bộ, đường sắt, đường bay Bắc – Nam đều đi qua hoặc dừng ở đây.
+3|6S19|Đoàn khách muốn tìm hiểu riêng văn hóa Chăm-pa. Từ sân bay Đà Nẵng nên đến nơi nào trước?|Thánh địa Mỹ Sơn|Đại Nội Huế|Chùa Thiên Mụ|Thành cổ Quảng Trị|Mỹ Sơn là khu đền tháp của Vương quốc Chăm-pa.

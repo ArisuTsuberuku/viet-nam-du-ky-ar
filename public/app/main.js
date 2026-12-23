@@ -5,6 +5,7 @@ import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
+import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=2';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -229,6 +230,16 @@ const state = {
   qualityIdx: 1
 };
 
+const isQuizMode = () => Boolean(state.boardGraph?.meta?.quizMode);
+
+const quizUi = createQuizUi({
+  getState: () => state,
+  send: (event, payload, opts) => (opts?.quiet ? netClient.emit(event, payload).catch(() => null) : sendAction(event, payload)),
+  fmtMoney,
+  getPlayerColor: (id) => PLAYER_COLORS[(state.patch?.players || []).findIndex((p) => p.id === id) % 4] || '#f5b82e'
+});
+initQuizLobby();
+
 const UI_THEME_KEY = 'vn34_ar_ui_theme';
 
 function applyUiTheme(theme = 'dark') {
@@ -388,6 +399,10 @@ function fmtMoney(pts) {
   return `${k.toLocaleString('vi-VN')} ${CURRENCY_SHORT}`;
 }
 
+function payButtonLabel(pay) {
+  return pay.amount > 0 ? `💸 Thanh Toán (${fmtMoney(pay.amount)})` : '✅ Tiếp tục (đã được miễn)';
+}
+
 function fmtMoneyShort(pts) {
   const k = Math.round(Number(pts || 0) * CURRENCY_MULT);
   return `${k.toLocaleString('vi-VN')} ${CURRENCY_SHORT}`;
@@ -420,7 +435,7 @@ function applyBrandDataUi(brand) {
     els.lobbyBrandTagline.textContent = `“${BRAND_INFO.tagline}”`;
   }
   if (els.lobbyBrandSubtitle && BRAND_INFO.currencyName) {
-    els.lobbyBrandSubtitle.textContent = `Quay Vòng Quay Di Sản đi khắp 34 tỉnh thành, mua địa danh, dựng kỳ quan và mở câu chuyện sử, địa của từng vùng đất. Mỗi người khởi đầu với ${fmtMoney(1500)}.`;
+    els.lobbyBrandSubtitle.textContent = `Quay Vòng Quay Di Sản đi khắp 34 tỉnh thành, mua địa danh, dựng kỳ quan và mở câu chuyện sử, địa của từng vùng đất.`;
   }
   if (els.welcomeLogItem && BRAND_INFO.name) {
     els.welcomeLogItem.textContent = `Chào mừng bạn đến với ${BRAND_INFO.name}!`;
@@ -834,6 +849,7 @@ async function applyFullSync(res) {
 
 function enqueueStatePatch(patch) {
   if (!patch) return;
+  patch._receivedAt = performance.now();
   if (!state.patch || patch.phase === 'WAITING') {
     state.patchQueue = [];
     state.pendingTurnEvents = [];
@@ -1185,7 +1201,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
             cardHadMoneyTx = true;
           }
         }
-        if (totalCollected > 0) stepCreditMoney(ev.data.playerId, totalCollected);
+        // Chế độ học có thể chỉ cho nhận một nửa nên theo số thực nhận trong sự kiện.
+        if (totalCollected > 0) stepCreditMoney(ev.data.playerId, ev.data?.delta ?? totalCollected);
       } else if (typeof ev.data?.delta === 'number' && ev.data.delta !== 0) {
         cardHadMoneyTx = true;
         const isPotAction =
@@ -1262,7 +1279,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       showTxBanner(`💸 ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
       await waitCoinsLanded(tollLanded, getSpeed());
-      if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll);
+      // Phần được giảm nhờ trả lời đúng do ngân hàng trả thay, chủ đất vẫn nhận đủ.
+      if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll + (ev.data.quizDiscount || 0));
       await waitPresentationMs(Math.round(380 / getSpeed()));
     } else if (ev.type === 'parking') {
       const gain = Math.abs(ev.data?.gain || ev.data?.amount || 0);
@@ -1282,7 +1300,17 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       showTxBanner(`🏛️ ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(960 / getSpeed()));
-    } else if (['buy', 'upgrade', 'remote_upgrade', 'free_upgrade'].includes(ev.type)) {
+    } else if (ev.type === 'quiz_result') {
+      appendLogEntry(ev);
+      if (quizUi.shouldShowResult(ev)) {
+        setAnimStatus('📣 Xem đáp án...');
+        await quizUi.showResult(ev, nextPatch, { autoCloseMs: isLocalMode ? 0 : 30000 });
+      } else {
+        showTxBanner(`🧠 ${ev.text}`, 'is-special', 2200);
+        await waitPresentationMs(Math.round(1100 / getSpeed()));
+      }
+      for (const bonus of ev.data.bonuses || []) stepCreditMoney(bonus.playerId, bonus.amount);
+    } else if (['buy', 'upgrade', 'remote_upgrade', 'free_upgrade', 'quiz_won'].includes(ev.type)) {
       const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
       const targetNode = ev.data?.nodeId ? state.nodeById.get(ev.data.nodeId) : null;
       if (ev.data?.nodeId) {
@@ -1508,7 +1536,7 @@ function renderPlayersDock(p) {
           <div class="player-meta">
             <span class="player-name">${pl.name}${pl.id === state.playerId ? ' (Bạn)' : ''}</span>
             <span class="player-sub" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
-              <span>${owned} ô${heldCount > 0 ? ` · 🎴${heldCount}` : ''}</span>
+              <span>${owned} ô${heldCount > 0 ? ` · 🎴${heldCount}` : ''}${pl.quiz ? ` · 🧠${pl.quiz.correct}/${pl.quiz.answered}` : ''}</span>
               ${dotHtml ? `<span class="cluster-dots">${dotHtml}</span>` : ''}
             </span>
           </div>
@@ -1655,6 +1683,9 @@ function renderAll() {
     els.lobbySetupBox.classList.add('hidden');
     els.lobbyWaitingBox.classList.remove('hidden');
     els.displayRoomCode.textContent = state.roomCode;
+    const quizNote = document.getElementById('quiz-room-note');
+    quizNote?.classList.toggle('hidden', !isQuizMode());
+    if (quizNote) quizNote.textContent = `🧠 ${describeQuizSettings(state.boardGraph?.meta?.quizMode)}`;
 
     els.waitingPlayersList.innerHTML = p.players
       .map(
@@ -1691,6 +1722,7 @@ function renderAll() {
   renderLandingDeedModal(p);
   renderAuctionModal(p);
   renderActionBar();
+  quizUi.render(p);
 
   if (p.phase === 'GAME_OVER' && p.winner) {
     const reasons = {
@@ -1702,6 +1734,7 @@ function renderAll() {
     };
     els.winnerTitle.textContent = `🏆 Vinh Danh: ${p.winner.name}`;
     els.winnerDesc.textContent = reasons[p.winner.reason] || 'Chiến thắng ván cờ!';
+    quizUi.renderReview(p);
     els.winnerModal.classList.remove('hidden');
   } else {
     els.winnerModal.classList.add('hidden');
@@ -2110,13 +2143,13 @@ function markDeedModelStage() {
 
 function renderLandingDeedModal(p) {
   if (!els.landingDeedModal) return;
-  if (!p || p.phase === 'WAITING' || p.phase === 'GAME_OVER' || p.phase === 'AUCTION') {
+  if (!p || ['WAITING', 'GAME_OVER', 'AUCTION', 'QUIZ'].includes(p.phase)) {
     els.landingDeedModal.classList.add('hidden');
     return;
   }
 
   const isPaymentDueMe = Boolean(
-    p.phase === 'PAYMENT_DUE' && p.pendingPayment && p.pendingPayment.playerId === state.playerId && state.animStage === 'idle'
+    p.phase === 'PAYMENT_DUE' && !p.quiz && p.pendingPayment && p.pendingPayment.playerId === state.playerId && state.animStage === 'idle'
   );
   if (state.animStage === 'busy' && !state.deedModalManual) {
     els.landingDeedModal.classList.add('hidden');
@@ -2153,7 +2186,7 @@ function renderLandingDeedModal(p) {
   els.deedModalStatus.textContent = owner
     ? `Chủ: ${owner.name}${own.m ? ' (Cầm cố)' : node.type === 'province' ? ` (S${own.s})` : ''}`
     : node.price
-      ? `Giá: ${fmtMoney(node.price)}`
+      ? isQuizMode() ? 'Trả lời câu hỏi để giành' : `Giá: ${fmtMoney(node.price)}`
       : node.safeZone
         ? 'Ô An Toàn'
         : 'Chức năng';
@@ -2191,7 +2224,8 @@ function renderLandingDeedModal(p) {
       <div style="font-size:13px;font-weight:800;color:#fca5a5">💸 PHIẾU THANH TOÁN BẮT BUỘC</div>
       <div style="font-size:20px;font-weight:800;color:var(--money-text)">Nộp ${fmtMoney(pay.amount)}</div>
       <div style="font-size:12px;color:var(--text-soft)">Người nhận: <strong>${pay.creditorName || 'Ngân hàng / Quỹ Lễ Hội'}</strong></div>
-      ${pay.formulaText ? `<div style="font-size:11.5px;color:var(--muted)">📐 ${pay.formulaText}</div>` : ''}`;
+      ${pay.formulaText ? `<div style="font-size:11.5px;color:var(--muted)">📐 ${pay.formulaText}</div>` : ''}
+      ${pay.quizDiscount ? `<div style="font-size:12.5px;color:var(--emerald);font-weight:800">🧠 Trả lời đúng: ${fmtMoney(pay.fullAmount)} giảm ${fmtMoney(pay.quizDiscount)}</div>` : ''}`;
   } else {
     els.deedModalPaymentBox.classList.add('hidden');
     els.deedModalPaymentBox.innerHTML = '';
@@ -2201,7 +2235,7 @@ function renderLandingDeedModal(p) {
     const pills = [
       `<span class="deed-stage-pill ${own ? 'unlocked' : ''}">S0: Đất nền (${fmtMoney(node.baseToll || 10)})</span>`,
       ...(node.stages || []).map(
-        (st) => `<button type="button" class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}" data-model-stage="${st.stage}" title="Xem mô hình">S${st.stage}: ${st.title} (${fmtMoney(st.toll)})</button>`
+        (st) => `<button type="button" class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}" data-model-stage="${st.stage}" title="Xem mô hình">S${st.stage}: ${st.title} (${isQuizMode() ? `xây ${fmtMoney(st.upgradeCost)}, thu ` : ''}${fmtMoney(st.toll)})</button>`
       )
     ].join('');
     els.deedModalTable.innerHTML = `<div class="deed-stage-pills">${pills}</div>`;
@@ -2215,12 +2249,12 @@ function renderLandingDeedModal(p) {
     const ownedAirports = owner
       ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'airport').length
       : 0;
-    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đang kích hoạt mạng ${ownedAirports}/4 Sân bay` : `Sẵn sàng mở đấu giá / mua ${fmtMoney(node.price || 200)}`}</span></div>`;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đang kích hoạt mạng ${ownedAirports}/4 Sân bay` : isQuizMode() ? 'Chưa có chủ' : `Sẵn sàng mở đấu giá / mua ${fmtMoney(node.price || 200)}`}</span></div>`;
   } else if (node.type === 'extreme_point') {
     const ownedExt = owner
       ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'extreme_point').length
       : 0;
-    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đã chinh phục ${ownedExt}/4 Điểm Cực` : `Chưa có chủ · Giá ${fmtMoney(node.price || 150)}`}</span></div>`;
+    els.deedModalTable.innerHTML = `<div class="deed-stage-pills"><span class="deed-stage-pill ${own ? 'unlocked' : ''}">${owner ? `Đã chinh phục ${ownedExt}/4 Điểm Cực` : isQuizMode() ? 'Chưa có chủ' : `Chưa có chủ · Giá ${fmtMoney(node.price || 150)}`}</span></div>`;
   } else {
     els.deedModalTable.innerHTML = '';
   }
@@ -2231,7 +2265,7 @@ function renderLandingDeedModal(p) {
   if (isPaymentDueMe) {
     const pay = p.pendingPayment;
     actions = `
-      <button id="btn-deed-pay" class="btn btn-primary">💸 Thanh Toán (${fmtMoney(pay.amount)})</button>
+      <button id="btn-deed-pay" class="btn btn-primary">${payButtonLabel(pay)}</button>
       <button id="btn-deed-manage" class="btn btn-cyan">🏦 Quản Lý Tài Sản</button>
       <button id="btn-deed-bankrupt" class="btn btn-danger">🏳️ Phá Sản</button>`;
   } else if (state.animStage === 'idle' && p.phase === 'LAND_RESOLVE' && isMyTurn && me?.nodeId === node.id) {
@@ -2515,6 +2549,16 @@ function renderActionBar() {
   const isMyTurn = Boolean(me && active && me.id === active.id);
   const curNode = me ? state.nodeById.get(me.nodeId) : null;
 
+  if (p.phase === 'QUIZ' && p.quiz) {
+    renderCardPickModal(null, false);
+    els.phaseGuide?.classList.add('hidden');
+    els.journeyTray.innerHTML = '';
+    const answering = p.quiz.participants.filter((pt) => !pt.done).map((pt) => p.players.find((pl) => pl.id === pt.id)?.name);
+    els.actionBar.innerHTML = '<span class="turn-banner"></span>';
+    els.actionBar.firstElementChild.textContent = `🧠 Đang trả lời câu hỏi: ${answering.join(', ')}`;
+    return;
+  }
+
   if (p.phase === 'AUCTION' && p.auction) {
     renderCardPickModal(null, false);
     const curBidderId = p.auction.activeBidders?.[p.auction.currentBidderIdx];
@@ -2555,7 +2599,9 @@ function renderActionBar() {
     } else if (p.phase === 'PAYMENT_DUE') {
       els.phaseGuide.textContent = `💸 Phiếu thanh toán ${fmtMoney(p.pendingPayment?.amount || 0)} — Kiểm tra rồi xác nhận trả!`;
     } else if (p.phase === 'LAND_RESOLVE') {
-      els.phaseGuide.textContent = `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Chọn Mua / Nâng cấp / Đấu Giá hoặc Bỏ qua`;
+      els.phaseGuide.textContent = isQuizMode()
+        ? `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Xây địa danh hoặc Bỏ qua`
+        : `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Chọn Mua / Nâng cấp / Đấu Giá hoặc Bỏ qua`;
     } else if (p.phase === 'AIRPORT_CHOICE') {
       els.phaseGuide.textContent = '✈️ Tại Sân Bay: Chọn chuyến bay xuôi chiều hoặc Xong Lượt';
     } else if (p.phase === 'REMOTE_UPGRADE') {
@@ -2584,7 +2630,7 @@ function renderActionBar() {
     html = `<button id="act-open-deck" class="btn btn-primary">🃏 Rút Thẻ Ngay</button>`;
   } else if (p.phase === 'PAYMENT_DUE' && p.pendingPayment) {
     html = `
-      <button id="act-pay-fee" class="btn btn-primary">💸 Thanh Toán (${fmtMoney(p.pendingPayment.amount)})</button>
+      <button id="act-pay-fee" class="btn btn-primary">${payButtonLabel(p.pendingPayment)}</button>
       <button id="act-open-bill" class="btn btn-cyan">📋 Xem Phiếu</button>
       <button id="act-bankrupt" class="btn btn-danger">🏳️ Phá Sản</button>`;
   } else if (p.phase === 'PRE_ROLL') {
@@ -2780,7 +2826,7 @@ if (els.btnQuickPlay) {
         setConnectionModeUi('local');
       }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-      const cRes = await netClient.emit('room:create', { name, characterId: characterPicker?.selected });
+      const cRes = await netClient.emit('room:create', { name, characterId: characterPicker?.selected, options: getRoomOptions() });
       if (!cRes?.ok) {
         showToast(cRes?.error || 'Không thể tạo phòng nhanh.');
         return;
@@ -2812,7 +2858,7 @@ els.btnCreateRoom.onclick = async () => {
   els.btnCreateRoom.classList.add('is-pending');
   try {
     const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-    const res = await netClient.emit('room:create', { name, characterId: characterPicker?.selected });
+    const res = await netClient.emit('room:create', { name, characterId: characterPicker?.selected, options: getRoomOptions({ online: !isLocalMode }) });
     if (!res.ok) return showToast(res.error);
     await applyFullSync(res);
   } finally {

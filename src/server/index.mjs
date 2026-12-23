@@ -23,11 +23,13 @@ const ALLOWED_DATA_FILES = new Set([
   'learning_objectives.json',
   'characters.json',
   'province_lifted_layout.json',
-  'ar_board_spec.json'
+  'ar_board_spec.json',
+  'quiz_bank.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
+  'QuizMode.mjs',
   'LocalClientCore.mjs'
 ]);
 
