@@ -1054,7 +1054,7 @@
 - **Agent-bao-cao:** Claude - Review
 - **File-lien-quan:** `data/quiz_bank.json`, `tools/quiz_bank/`, `src/engine/QuizMode.mjs`, `public/app/quiz.js`
 - **Mo-ta-va-bang-chung:**
-  1. 571 câu hỏi mới là bản nháp; phần lớn chưa đối chiếu từng câu với nguồn hay sách giáo khoa.
+  1. 599 câu hỏi là bản nháp (571 câu lúc đầu); phần lớn chưa đối chiếu từng câu với nguồn hay sách giáo khoa. Ngày 23/12 thầy Linh nhận xét bộ câu hỏi: lệch lớp 9 (45,4%), chưa ghi bộ sách, 5 câu sai môn hoặc gượng (`cao_bang_02`, `quang_ninh_02`, `phu_tho_09`, `ca_mau_02`, `card_kv_12`).
   2. Hình thẻ đất in sẵn "Giá đất" và giá xây của ván thường. Chế độ học không bán đất và giá xây gấp 3 lần, nên số trên hình không khớp. Nút bấm và dòng chữ dưới hình đã ghi giá đúng.
 - **De-xuat-sua:**
   1. Giáo viên Sử – Địa duyệt bảng Excel, sửa ở `tools/quiz_bank/*.txt` rồi chạy `npm run build:quiz`.
@@ -1063,5 +1063,5 @@
   Mọi câu có kết quả duyệt; người chơi không thấy hai mức giá khác nhau cho cùng một công trình.
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
-  - **Da-xu-ly:**
+  - **Da-xu-ly:** 24/12/2026, Claude: sửa 5 câu thầy nêu và các câu cùng lỗi, cân lại lớp (lớp 9 còn 33,2%, lớp 6 và 7 đạt 42,1%), gán số bài theo sách Kết nối tri thức. Còn chờ giáo viên Sử – Địa duyệt từng câu và hình thẻ đất in giá ván thường.
   - **Bang-chung-kiem-lai:**

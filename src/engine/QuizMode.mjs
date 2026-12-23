@@ -423,7 +423,7 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
       facts: this.quizBank.tiles[quiz.nodeId]?.facts || [],
       questions: Object.entries(quiz.questionIds).map(([star, id]) => {
         const q = this.quizQuestionById.get(id);
-        return { star: Number(star), grade: q.grade, subject: q.subject || null, type: q.type, question: q.question, lines: q.lines || [], options: q.options };
+        return { star: Number(star), grade: q.grade, subject: q.subject || null, skill: q.skill || null, type: q.type, question: q.question, lines: q.lines || [], options: q.options };
       }),
       participants: quiz.participants.map((id) => ({ id, done: Boolean(quiz.answers[id]) })),
       ...(quiz.card ? { card: quiz.card } : {}),

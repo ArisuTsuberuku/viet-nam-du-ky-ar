@@ -21,9 +21,9 @@ Chơi qua mạng có 90 giây cho mỗi lượt hỏi. Tốc độ trả lời k
 
 ## 2. Sửa bộ câu hỏi
 
-1. Sửa các tệp chữ trong `tools/quiz_bank/`.
+1. Sửa các tệp chữ trong `tools/quiz_bank/`. Mỗi câu có mã bài, ví dụ `7S11` là lớp 7, Lịch sử, Bài 11 sách Kết nối tri thức (`D` là Địa lí). Câu không bám bài cụ thể ghi nhãn: `+doc` đọc tư liệu, `+gdcd` tích hợp GDCD, `+dp` hiểu biết địa phương. Mục lục sách ở `tools/quiz_bank/sgk_lessons.json`; trường dùng bộ sách khác thì thay tệp này và sửa mã bài.
 2. Chạy `npm run build:quiz`. Lệnh này kiểm tra đủ câu, đủ mức sao, không trùng, rồi ghi `data/quiz_bank.json`.
-3. Xuất bảng cho giáo viên duyệt: `python tools/quiz_bank/export_review_xlsx.py <tệp.xlsx>`.
+3. Xuất bảng cho giáo viên duyệt: `python tools/quiz_bank/export_review_xlsx.py <tệp.xlsx>`. Thêm đường dẫn tới `quiz_bank.json` bản cũ để có trang liệt kê câu đã đổi.
 
 ## 3. Mã nguồn
 

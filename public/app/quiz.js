@@ -16,6 +16,8 @@ const TYPE_LABELS = {
   number: 'Câu số'
 };
 const SUBJECT_LABELS = { history: 'Lịch sử', geography: 'Địa lí' };
+/* Nhãn cho câu rèn kĩ năng hoặc tích hợp, để người học không nhầm sang nội dung của bài. */
+const SKILL_LABELS = { reading_sources: 'Kĩ năng đọc tư liệu', integrated_civics: 'Tích hợp Giáo dục công dân', local_knowledge: 'Hiểu biết địa phương' };
 
 const starText = (star) => '★'.repeat(star) + '☆'.repeat(3 - star);
 
@@ -195,7 +197,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
 
   function questionHtml(question) {
     return `
-      <div class="quiz-section-title"><span class="quiz-stars">${starText(question.star)}</span> ${TYPE_LABELS[question.type] || 'Câu hỏi'} · Lớp ${question.grade}</div>
+      <div class="quiz-section-title"><span class="quiz-stars">${starText(question.star)}</span> ${TYPE_LABELS[question.type] || 'Câu hỏi'} · Lớp ${question.grade}${SKILL_LABELS[question.skill] ? ` · ${SKILL_LABELS[question.skill]}` : ''}</div>
       <p class="quiz-question">${escapeHtml(question.question)}</p>
       ${linesHtml(question.lines)}
       <div class="quiz-options" role="group" aria-label="Các phương án">
