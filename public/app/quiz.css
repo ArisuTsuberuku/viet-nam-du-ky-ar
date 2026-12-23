@@ -50,6 +50,13 @@
 
 .quiz-lobby-options select option { color: #2c1a10; background: #fffaf0; }
 
+.quiz-lobby-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* ---------- Hộp câu hỏi ---------- */
 #quiz-modal { z-index: 47; }
 

@@ -1,6 +1,7 @@
-import { MonopolyLivingScene } from './scene3d.js?v=71';
+import { MonopolyLivingScene } from './scene3d.js?v=72';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
+import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -127,6 +128,12 @@ const els = {
   landingDeedModal: document.getElementById('landing-deed-modal'),
   landingDeedShell: document.getElementById('landing-deed-shell'),
   deedModalPhoto: document.getElementById('deed-modal-photo'),
+  deedModelRows: document.getElementById('deed-model-rows'),
+  deedModel: document.getElementById('deed-model'),
+  deedModelStill: document.getElementById('deed-model-still'),
+  deedModelName: document.getElementById('deed-model-name'),
+  deedModelKind: document.getElementById('deed-model-kind'),
+  btnDeedModelHome: document.getElementById('btn-deed-model-home'),
   btnDeedPrev: document.getElementById('btn-deed-prev'),
   btnDeedNext: document.getElementById('btn-deed-next'),
   deedModalCluster: document.getElementById('deed-modal-cluster'),
@@ -201,6 +208,8 @@ const state = {
   deedModalManual: false,
   deedActiveTab: 'postcard',
   _deedPhotoSeq: 0,
+  deedModelNodeId: null,
+  deedModelStage: 0,
   selectedLearnArchipelago: null,
   brand: null,
   assetLicenses: null,
@@ -1768,6 +1777,7 @@ function openDeedModalForNode(nodeId, defaultTab = 'postcard', archId = null) {
   state.deedModalManual = true;
   state.deedActiveTab = defaultTab === 'learn' ? 'learn' : 'postcard';
   state.selectedLearnArchipelago = archId || null;
+  state.deedModelNodeId = null;
   scene3d?.setInspectedNode(nodeId);
   renderLandingDeedModal(state.patch);
 }
@@ -2046,6 +2056,91 @@ function setDeedPhotoSmooth(photoUrl) {
   pre.src = photoUrl;
 }
 
+let deedViewer = null;
+
+/** Hai màu nền của tranh trên thẻ (sát trên và sát dưới), để khung 3D liền màu với hình in sẵn. */
+function samplePhotoBackdrop() {
+  const img = els.deedModalPhoto;
+  try {
+    const cv = document.createElement('canvas');
+    cv.width = 100;
+    cv.height = 56;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, 100, 56);
+    // Mép phải của tranh luôn trống: không có khối, không có chữ, nằm dưới con dấu
+    const at = (x, y) => `rgb(${[...ctx.getImageData(x, y, 1, 1).data].slice(0, 3).join(',')})`;
+    els.deedModel.style.setProperty('--sky-top', at(98, 20));
+    els.deedModel.style.setProperty('--sky-bottom', at(98, 53));
+  } catch {
+    // giữ màu mặc định trong CSS
+  }
+}
+
+/** Gắn khung xem 3D vào thẻ của ô `node`. Gọi lại nhiều lần với cùng một ô thì giữ nguyên góc đang xoay. */
+function syncDeedModel(node) {
+  if (!els.deedModel || !scene3d || state.deedModelNodeId === node.id) return;
+  state.deedModelNodeId = node.id;
+  deedViewer ||= new ModelViewer3D(els.deedModel, (url) => scene3d.loadModelForViewer(url), {
+    onMovedChange: (moved) => {
+      els.deedModel.classList.toggle('is-moved', moved);
+      if (moved) els.deedModel.classList.add('is-learned');
+    }
+  });
+  deedViewer.clear();
+  els.deedModel.classList.remove('is-ready', 'is-failed', 'is-loading');
+  els.btnDeedModelHome.onclick = () => deedViewer.resetView();
+  els.deedModalPhoto.onload = samplePhotoBackdrop;
+
+  const stages = node.type === 'province' ? node.stages || [] : [];
+  els.deedModelRows.innerHTML = stages
+    .map((st) => `<button type="button" class="deed-model-row" data-model-stage="${st.stage}" aria-label="Xem mô hình ${escapeHtml(st.title)}" title="Xem mô hình"></button>`)
+    .join('');
+  els.deedModelRows.style.setProperty('--row-color', state.boardGraph?.meta?.clusters?.[node.cluster]?.color || '#c9871f');
+  els.deedModelRows.querySelectorAll('[data-model-stage]').forEach((btn) => {
+    btn.onclick = () => {
+      scene3d?.soundFx?.playWoodTap?.();
+      showDeedModel(node, Number(btn.dataset.modelStage));
+    };
+  });
+  // Hình in sẵn trên thẻ là công trình cấp 3 nên mở thẻ ra cũng bắt đầu từ cấp 3
+  showDeedModel(node, stages.length);
+}
+
+async function showDeedModel(node, stage) {
+  const st = node.type === 'province' ? node.stages?.[stage - 1] : null;
+  state.deedModelStage = stage;
+  markDeedModelStage();
+  els.deedModelName.textContent = st?.title || '';
+  els.deedModelKind.textContent = st?.category || '';
+  const url = scene3d.modelUrlFor(st ? st.modelKey : node.id);
+  els.deedModel.classList.remove('is-failed');
+  els.deedModel.classList.add('is-loading');
+  let ok = false;
+  try {
+    ok = url ? await deedViewer.show(url) : false;
+  } catch (err) {
+    console.warn('Khung xem 3D trên thẻ:', err);
+  }
+  if (ok === null || state.deedModelNodeId !== node.id) return;
+  if (!ok && st) {
+    // Không nạp được khối hoặc máy không có WebGL thứ hai: dùng hình chụp sẵn, vẫn đổi được công trình
+    els.deedModelStill.src = `./assets/landmark_thumbs/${encodeURIComponent(st.modelKey)}.webp`;
+  }
+  els.deedModelStill.classList.toggle('hidden', ok || !st);
+  samplePhotoBackdrop();
+  els.deedModel.classList.remove('is-loading');
+  els.deedModel.classList.toggle('is-failed', !ok);
+  els.deedModel.classList.toggle('is-ready', ok || Boolean(st));
+}
+
+function markDeedModelStage() {
+  els.landingDeedModal.querySelectorAll('[data-model-stage]').forEach((b) => {
+    const on = Number(b.dataset.modelStage) === state.deedModelStage;
+    b.classList.toggle('is-viewing', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
 function renderLandingDeedModal(p) {
   if (!els.landingDeedModal) return;
   if (!p || ['WAITING', 'GAME_OVER', 'AUCTION', 'QUIZ'].includes(p.phase)) {
@@ -2140,10 +2235,16 @@ function renderLandingDeedModal(p) {
     const pills = [
       `<span class="deed-stage-pill ${own ? 'unlocked' : ''}">S0: Đất nền (${fmtMoney(node.baseToll || 10)})</span>`,
       ...(node.stages || []).map(
-        (st) => `<span class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}">S${st.stage}: ${st.title} (${isQuizMode() ? `xây ${fmtMoney(st.upgradeCost)}, thu ` : ''}${fmtMoney(st.toll)})</span>`
+        (st) => `<button type="button" class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}" data-model-stage="${st.stage}" title="Xem mô hình">S${st.stage}: ${st.title} (${isQuizMode() ? `xây ${fmtMoney(st.upgradeCost)}, thu ` : ''}${fmtMoney(st.toll)})</button>`
       )
     ].join('');
     els.deedModalTable.innerHTML = `<div class="deed-stage-pills">${pills}</div>`;
+    els.deedModalTable.querySelectorAll('[data-model-stage]').forEach((btn) => {
+      btn.onclick = () => {
+        scene3d?.soundFx?.playWoodTap?.();
+        showDeedModel(node, Number(btn.dataset.modelStage));
+      };
+    });
   } else if (node.type === 'airport') {
     const ownedAirports = owner
       ? Object.entries(p.ownership || {}).filter(([nid, st]) => st?.o === owner.id && !st.m && state.nodeById.get(nid)?.type === 'airport').length
@@ -2211,6 +2312,8 @@ function renderLandingDeedModal(p) {
   });
 
   els.landingDeedModal.classList.remove('hidden');
+  syncDeedModel(node);
+  markDeedModelStage();
 }
 
 function renderAuctionModal(p, allowWhileBusy = false) {
