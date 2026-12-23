@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "landmarks": {
     "an_giang_l1": {
       "url": "./models/landmarks/an_giang_l1.glb",
@@ -16,7 +16,7 @@
     },
     "an_giang_l3": {
       "url": "./models/landmarks/an_giang_l3.glb",
-      "version": 5,
+      "version": 6,
       "tris": 10046,
       "sizeKB": 394.8
     },
@@ -160,9 +160,9 @@
     },
     "dong_nai_l3": {
       "url": "./models/landmarks/dong_nai_l3.glb",
-      "version": 4,
-      "tris": 5632,
-      "sizeKB": 218.3
+      "version": 5,
+      "tris": 5618,
+      "sizeKB": 218.0
     },
     "dong_thap_l1": {
       "url": "./models/landmarks/dong_thap_l1.glb",
@@ -172,7 +172,7 @@
     },
     "dong_thap_l2": {
       "url": "./models/landmarks/dong_thap_l2.glb",
-      "version": 5,
+      "version": 6,
       "tris": 6396,
       "sizeKB": 324.0
     },
@@ -214,9 +214,9 @@
     },
     "ha_noi_l3": {
       "url": "./models/landmarks/ha_noi_l3.glb",
-      "version": 5,
-      "tris": 10345,
-      "sizeKB": 410.8
+      "version": 6,
+      "tris": 11137,
+      "sizeKB": 433.6
     },
     "ha_tinh_l1": {
       "url": "./models/landmarks/ha_tinh_l1.glb",
@@ -316,9 +316,9 @@
     },
     "lai_chau_l2": {
       "url": "./models/landmarks/lai_chau_l2.glb",
-      "version": 3,
-      "tris": 8668,
-      "sizeKB": 431.7
+      "version": 4,
+      "tris": 8680,
+      "sizeKB": 433.2
     },
     "lai_chau_l3": {
       "url": "./models/landmarks/lai_chau_l3.glb",
@@ -352,9 +352,9 @@
     },
     "lang_son_l2": {
       "url": "./models/landmarks/lang_son_l2.glb",
-      "version": 4,
-      "tris": 8698,
-      "sizeKB": 438.1
+      "version": 5,
+      "tris": 11687,
+      "sizeKB": 441.4
     },
     "lang_son_l3": {
       "url": "./models/landmarks/lang_son_l3.glb",
@@ -400,9 +400,9 @@
     },
     "ninh_binh_l1": {
       "url": "./models/landmarks/ninh_binh_l1.glb",
-      "version": 5,
+      "version": 6,
       "tris": 7952,
-      "sizeKB": 399.3
+      "sizeKB": 400.6
     },
     "ninh_binh_l2": {
       "url": "./models/landmarks/ninh_binh_l2.glb",
@@ -502,9 +502,9 @@
     },
     "son_la_l3": {
       "url": "./models/landmarks/son_la_l3.glb",
-      "version": 4,
-      "tris": 7154,
-      "sizeKB": 261.6
+      "version": 5,
+      "tris": 7166,
+      "sizeKB": 262.1
     },
     "tay_ninh_l1": {
       "url": "./models/landmarks/tay_ninh_l1.glb",
@@ -618,9 +618,9 @@
   "specials": {
     "cuc_bac": {
       "url": "./models/specials/cuc_bac.glb",
-      "version": 2,
-      "tris": 9672,
-      "sizeKB": 348.7
+      "version": 3,
+      "tris": 9836,
+      "sizeKB": 351.0
     },
     "cuc_dong": {
       "url": "./models/specials/cuc_dong.glb",
@@ -630,39 +630,39 @@
     },
     "cuc_nam": {
       "url": "./models/specials/cuc_nam.glb",
-      "version": 2,
-      "tris": 5991,
-      "sizeKB": 300.9
+      "version": 3,
+      "tris": 11048,
+      "sizeKB": 345.1
     },
     "cuc_tay": {
       "url": "./models/specials/cuc_tay.glb",
-      "version": 2,
-      "tris": 6858,
-      "sizeKB": 248.9
+      "version": 3,
+      "tris": 8290,
+      "sizeKB": 293.8
     },
     "sb_cam_ranh": {
       "url": "./models/specials/sb_cam_ranh.glb",
-      "version": 3,
-      "tris": 7134,
-      "sizeKB": 387.3
+      "version": 4,
+      "tris": 11910,
+      "sizeKB": 399.6
     },
     "sb_da_nang": {
       "url": "./models/specials/sb_da_nang.glb",
-      "version": 3,
-      "tris": 5509,
-      "sizeKB": 406.2
+      "version": 4,
+      "tris": 11290,
+      "sizeKB": 398.2
     },
     "sb_noi_bai": {
       "url": "./models/specials/sb_noi_bai.glb",
-      "version": 3,
-      "tris": 5697,
-      "sizeKB": 362.3
+      "version": 4,
+      "tris": 11892,
+      "sizeKB": 404.3
     },
     "sb_tan_son_nhat": {
       "url": "./models/specials/sb_tan_son_nhat.glb",
-      "version": 3,
-      "tris": 6625,
-      "sizeKB": 419.5
+      "version": 4,
+      "tris": 10686,
+      "sizeKB": 397.8
     },
     "khi_van_nam": {
       "url": "./models/specials/khi_van_nam.glb",
