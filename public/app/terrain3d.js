@@ -134,11 +134,12 @@ varying vec2 vUv; varying float vF; uniform vec3 uColor; uniform float uOpacity,
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 void main(){
   #include <logdepthbuf_fragment>
-  float soft = pow(vF, 2.2); float ends = smoothstep(0.,.16,vUv.y)*smoothstep(1.,.45,vUv.y);
+  // Khử răng cưa 4x nội suy vF ra ngoài mép tam giác nên vF có thể âm; pow của số âm là NaN trên card thật
+  float vf = clamp(vF, 0., 1.); float soft = pow(vf, 2.2); float ends = smoothstep(0.,.16,vUv.y)*smoothstep(1.,.45,vUv.y);
   vec2 g = vec2(vUv.x*30., vUv.y*15.-uTime*.8); vec2 id = floor(g); vec2 f = fract(g)-.5; float r = h(id);
   float bui = step(.80,r)*smoothstep(.20,.0,length(f*vec2(1.,.75)+vec2(r-.9,0.)));
   vec3 c = mix(uColor, vec3(1.,.93,.72), .35);
-  gl_FragColor = vec4(c*(soft*.30+bui*vF*1.3)*ends*uOpacity, 1.);
+  gl_FragColor = vec4(c*(soft*.30+bui*vf*1.3)*ends*uOpacity, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`
