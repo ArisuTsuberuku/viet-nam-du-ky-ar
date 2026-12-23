@@ -262,12 +262,9 @@ async function main() {
   copyDirRecursive(path.join(REPO_ROOT, 'public/vendor'), path.join(outDir, 'vendor'));
   copyDirRecursive(path.join(REPO_ROOT, 'public/proto'), path.join(outDir, 'proto'));
 
-  // 2b. Trang quét bàn in /ar đang chạy thử: chỉ đưa vào bản xem thử, KHÔNG vào bản chính cho tới khi thầy Linh duyệt
-  const withAr = process.argv.includes('--with-ar') || process.env.VERCEL_ENV === 'preview';
-  if (withAr) {
-    copyDirRecursive(path.join(REPO_ROOT, 'public/ar'), path.join(outDir, 'ar'));
-    copyFileEnsureDir(path.join(REPO_ROOT, 'data/ar_board_spec.json'), path.join(outDir, 'data/ar_board_spec.json'));
-  }
+  // 2b. Trang quét bàn in /ar (thầy Linh cho đưa vào bản chính ngày 24/12/2026)
+  copyDirRecursive(path.join(REPO_ROOT, 'public/ar'), path.join(outDir, 'ar'));
+  copyFileEnsureDir(path.join(REPO_ROOT, 'data/ar_board_spec.json'), path.join(outDir, 'data/ar_board_spec.json'));
 
   // 3. Các file .glb runtime cần thiết (bỏ các .glb legacy không dùng ở runtime), nén ngay lúc đóng gói
   const modelStats = await packModels(outDir);
@@ -300,9 +297,7 @@ async function main() {
   console.log(`[build_gh_pages] Đã đóng gói thành công vào: ${outDir}`);
   console.log(`[build_gh_pages] Tổng số file: ${stats.files} | Tổng dung lượng: ${mb} MB`);
   // Các mô hình High-Detail được lazy-load theo từng tỉnh nên giữ ngưỡng tổng 55 MB (GitHub Pages giới hạn 1 GB)
-  // Trang /ar chạy thử không tính vào ngưỡng của bản chính
-  const arBytes = withAr ? measureDir(path.join(outDir, 'ar')).bytes : 0;
-  if (stats.bytes - arBytes > 55 * 1024 * 1024) {
+  if (stats.bytes > 55 * 1024 * 1024) {
     throw new Error(`Dung lượng gói GitHub Pages (${mb} MB) vượt ngưỡng an toàn 55 MB!`);
   }
 }

@@ -95,15 +95,15 @@ describe('Bàn in và trang quét /ar', () => {
     assert.deepEqual(issues, []);
   });
 
-  it('7. Bản web chính không có trang /ar, chỉ bản xem thử mới có', () => {
+  it('7. Trang chủ có lối vào trang quét và gói web có đủ tệp của trang đó', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vndk-ar-'));
-    const build = (name, args, env) => {
-      execFileSync(process.execPath, ['tools/build_gh_pages.mjs', '--out', path.join(tmp, name), ...args], { cwd: ROOT, env: { ...process.env, VERCEL_ENV: '', ...env }, stdio: 'pipe' });
-      return fs.existsSync(path.join(tmp, name, 'ar/index.html')) && fs.existsSync(path.join(tmp, name, 'data/ar_board_spec.json'));
-    };
     try {
-      assert.equal(build('chinh', [], { VERCEL_ENV: 'production' }), false);
-      assert.equal(build('thu', ['--with-ar'], {}), true);
+      execFileSync(process.execPath, ['tools/build_gh_pages.mjs', '--out', tmp], { cwd: ROOT, stdio: 'pipe' });
+      const href = /id="link-ar"[^>]*href="([^"]+)"/.exec(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8'))?.[1];
+      assert.ok(href && fs.existsSync(path.join(tmp, href)), 'Trang chủ thiếu lối vào trang quét');
+      for (const f of ['data/ar_board_spec.json', 'app/wheelRig3d.js', ...fs.readdirSync(path.join(ROOT, 'public/ar'), { recursive: true }).map((x) => path.join('ar', x))]) {
+        assert.ok(fs.existsSync(path.join(tmp, f)), `Gói web thiếu ${f}`);
+      }
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   });
 
