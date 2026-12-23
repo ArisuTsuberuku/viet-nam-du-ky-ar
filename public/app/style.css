@@ -1558,6 +1558,18 @@ textarea {
   aspect-ratio: 16 / 9;
   background: #1f130b;
   flex-shrink: 0;
+  container-type: inline-size;
+  --card-w: 100cqw;
+}
+
+/* Khung đúng tỉ lệ hình thẻ, nên vùng bấm và khung 3D luôn khớp với hình in sẵn dù phần đầu thẻ bị thu thấp */
+.deed-postcard {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--card-w);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
 }
 
 .deed-modal-photo {
@@ -1598,7 +1610,177 @@ textarea {
 /* Hinh the co cot chu ben trai (41,7%), nen nut lui dat o mep trai cua phan tranh.
    Tab Hoc thu gon tranh thanh mot thanh dieu huong de danh cho cho phan doc. */
 .deed-nav-btn.is-prev {
-  left: calc(41.7% + 10px);
+  left: calc(50cqw - var(--card-w) / 2 + var(--card-w) * 0.417 + 8px);
+}
+
+/* Ba hàng công trình in trên hình thẻ: vị trí lấy từ scripts/cards/ghep_the.py */
+.deed-model-rows {
+  position: absolute;
+  left: 2.2%;
+  width: 38.6%;
+  top: 30.4%;
+  height: 55.7%;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.deed-model-rows:empty {
+  display: none;
+}
+
+.deed-model-row {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.deed-model-row:hover {
+  background: color-mix(in srgb, var(--row-color) 12%, transparent);
+}
+
+.deed-model-row.is-viewing {
+  border-color: var(--row-color);
+  background: color-mix(in srgb, var(--row-color) 14%, transparent);
+}
+
+.deed-model {
+  position: absolute;
+  inset: 0 0 0 41.67%;
+  overflow: hidden;
+  color: #34261c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  background: linear-gradient(var(--sky-top, #cfdfe4) 20%, var(--sky-bottom, #d9e6ea) 92%);
+}
+
+.deed-model.is-ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.deed-model-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  filter: saturate(1.16) contrast(1.08);
+  transition: opacity 0.18s ease;
+}
+
+.deed-model-canvas:active {
+  cursor: grabbing;
+}
+
+.deed-model.is-loading .deed-model-canvas {
+  opacity: 0.3;
+}
+
+.deed-model.is-failed .deed-model-canvas,
+.deed-model.is-failed .deed-model-hint {
+  display: none;
+}
+
+.deed-model-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deed-model-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5cqw 2.7cqw 1.9cqw;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--sky-bottom, #d9e6ea) 55%);
+}
+
+.deed-model-caption:has(strong:empty) {
+  display: none;
+}
+
+.deed-model-caption strong {
+  font-size: max(12px, 2.2cqw);
+  line-height: 1.24;
+}
+
+.deed-model-caption span {
+  font-size: max(10px, 1.5cqw);
+  font-weight: 500;
+  color: #60493a;
+}
+
+/* Thẻ nhỏ trên điện thoại: nhường chỗ cho khối, tên loại di tích đã có trong tab Học */
+@container (max-width: 440px) {
+  .deed-model-caption span {
+    display: none;
+  }
+}
+
+.deed-model-hint,
+.deed-model-home {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #34261c;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.82);
+}
+
+.deed-model-hint {
+  padding: 7px 10px;
+  pointer-events: none;
+}
+
+.deed-model.is-learned .deed-model-hint {
+  display: none;
+}
+
+.deed-model-home {
+  border: 1px solid rgba(52, 38, 28, 0.25);
+  min-height: 34px;
+  padding: 0 12px;
+  cursor: pointer;
+  display: none;
+}
+
+.deed-model.is-moved .deed-model-home {
+  display: block;
+}
+
+.deed-model-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(52, 38, 28, 0.2);
+  border-top-color: rgba(52, 38, 28, 0.75);
+  animation: deedModelSpin 0.8s linear infinite;
+  display: none;
+}
+
+.deed-model.is-loading .deed-model-spinner {
+  display: block;
+}
+
+@keyframes deedModelSpin {
+  to { transform: rotate(1turn); }
 }
 
 .deed-modal-card.is-learn {
@@ -1611,7 +1793,7 @@ textarea {
   background: transparent;
 }
 
-.deed-modal-card.is-learn .deed-modal-photo {
+.deed-modal-card.is-learn .deed-postcard {
   display: none;
 }
 
@@ -1652,6 +1834,17 @@ textarea {
   background: rgba(63, 174, 106, 0.18);
   border-color: #3fae6a;
   color: #86efac;
+}
+
+button.deed-stage-pill {
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button.deed-stage-pill.is-viewing {
+  box-shadow: 0 0 0 2px var(--gold);
 }
 
 :root[data-theme="light"] .deed-stage-pill.unlocked {
@@ -2034,7 +2227,8 @@ textarea {
     font-size: 13px;
   }
   .deed-modal-hero {
-    max-height: 28dvh;
+    max-height: 31dvh;
+    --card-w: min(100cqw, 31dvh * 16 / 9);
   }
   .deed-modal-actions .btn {
     min-height: 44px;
@@ -2092,17 +2286,19 @@ textarea {
     padding: 4px;
   }
   .deed-modal-card {
-    max-width: min(94vw, 680px);
+    max-width: min(96vw, 780px);
     max-height: 92dvh;
     display: grid;
-    grid-template-columns: 42% 58%;
+    grid-template-columns: 57% 43%;
     grid-template-rows: minmax(0, 1fr) auto;
   }
   .deed-modal-hero {
     grid-column: 1;
     grid-row: 1 / span 2;
     height: 100%;
+    min-height: calc(min(96vw, 780px) * 0.57 * 9 / 16);
     max-height: none;
+    --card-w: 100cqw;
     aspect-ratio: auto;
   }
   .deed-modal-body {

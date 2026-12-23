@@ -264,7 +264,10 @@ input:focus-visible {
   .settings-item { min-height: 46px; font-size: 13.5px; }
   .btn-skip-anim { min-height: 42px !important; }
   .deed-tab-btn, .learn-quiz-opt { min-height: 44px; }
-  .deed-nav-btn { min-width: 44px; min-height: 44px; }
+  /* Vùng chạm 44px nhưng vòng tròn chỉ 32px để không che khối 3D */
+  .deed-nav-btn { min-width: 44px; min-height: 44px; padding: 0; border: 6px solid transparent; background-clip: padding-box; }
+  .deed-nav-btn.is-next { right: 0; }
+  .deed-modal-card:not(.is-learn) .deed-nav-btn.is-prev { left: calc(50cqw - var(--card-w) / 2 + var(--card-w) * 0.417); }
   .sovereignty-inset-chip { padding: 5px 8px; }
 }
 

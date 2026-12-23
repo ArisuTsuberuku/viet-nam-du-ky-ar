@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app/style.css?v=63" />
-  <link rel="stylesheet" href="./app/ui.css?v=65" />
+  <link rel="stylesheet" href="./app/style.css?v=73" />
+  <link rel="stylesheet" href="./app/ui.css?v=72" />
   <script type="importmap">
   {
     "imports": {
@@ -363,7 +363,17 @@
   <div id="landing-deed-modal" class="modal-backdrop hidden">
     <div id="landing-deed-shell" class="modal-card deed-modal-card">
       <div class="deed-modal-hero">
-        <img id="deed-modal-photo" class="deed-modal-photo" src="./assets/cards/go_khoi_hanh.webp" alt="" title="Bấm để phóng to bưu thiếp" />
+        <div class="deed-postcard">
+          <img id="deed-modal-photo" class="deed-modal-photo" src="./assets/cards/go_khoi_hanh.webp" alt="" title="Bấm để phóng to bưu thiếp" />
+          <div id="deed-model-rows" class="deed-model-rows"></div>
+          <div id="deed-model" class="deed-model">
+            <img id="deed-model-still" class="deed-model-still hidden" alt="" />
+            <div class="deed-model-caption"><strong id="deed-model-name"></strong><span id="deed-model-kind"></span></div>
+            <span id="deed-model-hint" class="deed-model-hint">Kéo để xoay</span>
+            <button id="btn-deed-model-home" type="button" class="deed-model-home" title="Về góc nhìn ban đầu">↺ Góc ban đầu</button>
+            <span class="deed-model-spinner" aria-hidden="true"></span>
+          </div>
+        </div>
         <button id="btn-deed-prev" type="button" class="mini-btn deed-nav-btn is-prev" title="Ô trước">‹</button>
         <button id="btn-deed-next" type="button" class="mini-btn deed-nav-btn is-next" title="Ô sau">›</button>
         <button id="btn-close-deed-modal" class="mini-btn deed-modal-close">✕</button>
@@ -458,6 +468,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=72"></script>
+  <script type="module" src="./app/main.js?v=73"></script>
 </body>
 </html>
