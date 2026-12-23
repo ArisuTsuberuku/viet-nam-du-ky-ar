@@ -102,6 +102,10 @@ ${sea ? `{ vec2 p = vSaBan*37.9; float e=.06; float h=songH(p*1.7), hx=songH((p+
   float xa = smoothstep(70., 18., length(vViewPosition));
   vec3 w = normalize(vec3(-(hx-h)/e, 1./(.052*uWave*xa+1e-4), -(hz-h)/e));
   normal = normalize(mix(normal, normalize(normal*2. + (viewMatrix*vec4(w,0.)).xyz*1.0), nuoc)); }` : ''}`)
+        // Nắng rọi mặt nước chỉ thành ánh lấp lánh, không loá trắng cả vùng biển
+        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+{ vec2 g = vSaBan*260.; float lap = smoothstep(.60,.82, nMay(g+vec2(uTime*.9,-uTime*.5))*.6 + nMay(g*1.9-vec2(uTime*.7,uTime*1.1))*.4);
+  reflectedLight.directSpecular = mix(reflectedLight.directSpecular, min(reflectedLight.directSpecular, vec3(1.))*(.07+.55*lap), nuoc); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 totalEmissiveRadiance += vec3(1.,.70,.34)*phu.b*phu.b*uCity*2.6;
 ${sea ? 'totalEmissiveRadiance += diffuseColor.rgb*.045*nuoc;' : ''}`);
