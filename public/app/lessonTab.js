@@ -11,7 +11,7 @@ const esc = (s) =>
 /** Chỉ tải khi mở tab Học lần đầu, để không làm chậm lúc vào game. */
 export function loadProvinceLessons() {
   if (!lessonsPromise) {
-    lessonsPromise = fetch('./data/province_lessons.json?v=2')
+    lessonsPromise = fetch('./data/province_lessons.json?v=3')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => (lessonsData = d))
       .catch(() => {
@@ -37,7 +37,7 @@ export function provinceLessonHtml(provinceId, landmarksHtml = '') {
     <p class="lesson-intro">${esc(l.intro)}</p>
     <a class="lesson-open" href="./hoc/index.html?tinh=${encodeURIComponent(provinceId)}" target="_blank" rel="noopener">
       <strong>Mở trang tài liệu</strong>
-      <span>${l.textbook.length} bài trong sách giáo khoa${direct ? `, ${direct} bài nhắc thẳng tới nơi này` : ''}. Có câu hỏi gợi mở.</span>
+      <span>${l.textbook.length} bài trong sách giáo khoa${direct ? `, ${direct} bài có nhắc tới nơi này` : ''}. Có câu hỏi gợi mở.</span>
     </a>
     <dl class="lesson-facts">${l.quickFacts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>
     <h4 class="lesson-h">Địa lí</h4>

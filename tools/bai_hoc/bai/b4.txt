@@ -1,0 +1,151 @@
+@lang_son
+I: Cửa ngõ phía bắc của Tổ quốc, điểm đầu của Quốc lộ 1. Ải Chi Lăng từng nhiều lần chặn bước quân xâm lược.
+Q: Trung Quốc, Cao Bằng, Thái Nguyên, Bắc Ninh và Quảng Ninh
+G: Địa hình và sông nước|Lạng Sơn phần lớn là núi thấp và đồi, có vùng núi đá vôi Bắc Sơn. Núi Mẫu Sơn cao nhất tỉnh, đỉnh cao 1.541 m. Sông Kỳ Cùng chảy ngược lên phía tây bắc rồi sang Trung Quốc, khác với phần lớn sông miền Bắc đổ ra biển.
+G: Khí hậu|Lạng Sơn đón gió mùa Đông Bắc sớm nên mùa đông lạnh và kéo dài. Trên đỉnh Mẫu Sơn có lúc nhiệt độ xuống dưới 0 °C, có băng giá. Mưa nhiều nhất vào khoảng tháng 6 đến tháng 8.
+G: Đường lên biên giới|Quốc lộ 1 bắt đầu từ cửa khẩu Hữu Nghị rồi chạy dọc đất nước. Cột mốc phía Việt Nam ở đây mang số 1116. Đường sắt Hà Nội – Đồng Đăng cũng đi qua tỉnh.
+G: Con người làm gì ở đây|Người Nùng, Tày, Kinh, Dao cùng sinh sống. Rừng hồi cho quả làm gia vị và tinh dầu. Vùng Chi Lăng trồng na trên núi đá. Buôn bán qua cửa khẩu đông đúc, nhất là trái cây. Chợ Kỳ Lừa có từ mấy trăm năm nay.
+G: Khi xe hàng ùn tắc|Có lúc xe chở trái cây phải chờ nhiều ngày ở cửa khẩu, quả hỏng rất nhanh. Kho lạnh, chế biến sâu và thông tin sớm cho nông dân là những cách giảm thiệt hại.
+T: Hàng trăm nghìn năm trước|Dấu tích người cổ|Ở hang Thẩm Khuyên, Thẩm Hai, các nhà khoa học tìm thấy răng của người tối cổ.
+T: Khoảng 10.000 năm trước|Văn hóa Bắc Sơn|Người Bắc Sơn biết mài lưỡi rìu đá cho sắc, nhờ đó chặt cây, làm nương tốt hơn.
+T: 1077|Phòng tuyến chống Tống|Thổ binh các dân tộc vùng biên chặn đánh quân Tống trên đường tiến vào nước ta.
+T: Tháng 10/1427|Chiến thắng Chi Lăng|Nghĩa quân Lam Sơn phục kích, giết tướng Liễu Thăng, đánh tan đạo viện binh của quân Minh.
+T: Thế kỉ XVI|Xây thành nhà Mạc|Thành đá dựa vào núi, nay còn khoảng 300 m tường.
+T: Tháng 9/1940|Khởi nghĩa Bắc Sơn|Nhân dân nổi dậy đánh quân Pháp đang rút chạy. Đội du kích Bắc Sơn ra đời.
+T: Tháng 10/1950|Giải phóng Lạng Sơn|Sau thất bại ở chiến dịch Biên giới, quân Pháp phải rút khỏi thị xã Lạng Sơn.
+P: Thân Công Tài (thế kỉ XVII)|Vị quan có công mở chợ Kỳ Lừa, giúp việc buôn bán ở vùng biên phát triển.
+P: Hoàng Đình Kinh (? – 1888)|Còn gọi là Cai Kinh, thủ lĩnh chống Pháp ở vùng Hữu Lũng. Dãy núi Cai Kinh mang tên ông.
+P: Hoàng Văn Thụ (1909 – 1944)|Nhà cách mạng người Tày, quê ở Văn Lãng, Lạng Sơn.
+P: Lương Văn Tri (1910 – 1941)|Người chỉ huy đội du kích Bắc Sơn, quê ở Văn Quan, Lạng Sơn.
+B: 6S4|Bài học kể về quá trình từ vượn thành người. Ở Lạng Sơn, các nhà khoa học tìm thấy răng người tối cổ trong hang Thẩm Khuyên và Thẩm Hai.|Chỉ từ vài chiếc răng, các nhà khoa học đoán được điều gì?|Răng cho biết tuổi, thức ăn và loài.
+B: 6S5|Bài học kể về các giai đoạn đồ đá. Rìu của văn hóa Bắc Sơn được mài ở lưỡi, thuộc thời đồ đá mới.|Rìu mài hơn rìu ghè đẽo ở điểm nào?|Thử nghĩ tới việc chặt một cái cây.
+B: 7S12|Trong kháng chiến chống Tống, các tù trưởng vùng biên giới cùng góp quân. Vùng Lạng Sơn nằm ngay trên đường tiến của giặc.|Vì sao nhà Lý cần sự giúp sức của các tù trưởng vùng Lạng Sơn?|Ai thuộc đường rừng núi ở đó nhất?
+B: 7S16|Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy tiến vào nước ta. Nghĩa quân Lam Sơn nhử giặc vào ải Chi Lăng rồi phục kích.|Vì sao ải Chi Lăng rất hợp để đặt phục binh?|Đường hẹp, hai bên là núi, quân giặc phải đi thế nào?
+B: 9S8|Tháng 9/1940, Nhật đánh vào Lạng Sơn, quân Pháp bỏ chạy. Nhân dân Bắc Sơn nhân lúc ấy nổi dậy.|Vì sao người dân chọn đúng lúc đó để khởi nghĩa?|Kẻ thù khi thua chạy thì mạnh hay yếu?
+B: 8D4|Bài học nói về gió mùa. Gió mùa Đông Bắc thổi vào miền Bắc nước ta, Lạng Sơn đón gió sớm nhất.|Mùa đông, vì sao Lạng Sơn thường lạnh hơn Hà Nội?|Nhìn hướng gió và độ cao của hai nơi.
+B: 8D6|Bài học nói phần lớn sông nước ta chảy theo hướng tây bắc – đông nam. Sông Kỳ Cùng chảy ngược hướng ấy, sang Trung Quốc.|Nước luôn chảy từ cao xuống thấp. Vậy địa hình quanh sông Kỳ Cùng phải thế nào?|Phía bắc của sông thấp hơn hay cao hơn?
+B: 9D9|Bài học nói về giao thông và thương mại. Quốc lộ 1 và cửa khẩu Hữu Nghị là đường xuất khẩu quan trọng.|Em sẽ làm gì để vải thiều không hỏng khi xe phải chờ ở cửa khẩu?|Nghĩ tới kho lạnh, sấy khô, đóng hộp.
+W: Ải|Lối đi hẹp, hiểm trở giữa núi, dễ canh giữ.
+W: Viện binh|Quân được gửi đến để giúp đội quân đang đánh.
+W: Phục binh|Quân nấp sẵn để đánh bất ngờ.
+W: Tinh dầu|Chất thơm lấy từ cây, quả, dùng làm thuốc, nước hoa.
+W: Chế biến sâu|Biến nông sản tươi thành sản phẩm để được lâu, bán giá cao hơn.
+S: VnExpress: Cẩm nang Lạng Sơn|https://vnexpress.net/cam-nang-du-lich-lang-son-4660039.html
+S: Sở Nội vụ Lạng Sơn: Công viên địa chất Lạng Sơn|https://sonv.langson.gov.vn/upload/105373/20240618/Thong_tin_ve_Cong_vien_dia_chat_b0a4f.pdf
+S: Đại biểu Nhân dân: Du lịch Lạng Sơn|https://daibieunhandan.vn/lang-son-chuyen-hoa-loi-the-tai-nguyen-thanh-san-pham-du-lich-dac-sac-10426413.html
+L: 1 2 3
+
+@bac_ninh
+I: Quê hương của nhà Lý, của dân ca Quan họ và tranh Đông Hồ. Từ 20/9/2026, Bắc Ninh là thành phố trực thuộc Trung ương.
+Q: Hà Nội, Hải Phòng, Quảng Ninh, Hưng Yên, Lạng Sơn và Thái Nguyên
+G: Địa hình và sông nước|Phía nam là đồng bằng phì nhiêu, phía bắc là đồi và núi thấp như Yên Tử, Yên Thế. Sông Cầu (tên xưa là Như Nguyệt), sông Thương và sông Lục Nam gặp nhau rồi đổ vào sông Thái Bình. Sông Đuống nối sông Hồng với sông Thái Bình.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa, có mùa đông lạnh. Cái rét của mùa đông giúp vải thiều Lục Ngạn ra hoa. Năm nào mùa đông quá ấm, vải ra hoa ít và mất mùa.
+G: Vải thiều Lục Ngạn|Vùng đồi phía bắc trồng vải thiều nổi tiếng, chín vào khoảng tháng 6 – 7. Vải được bán trong nước và xuất khẩu tới nhiều nước. Vì quả nhanh hỏng nên phải thu hoạch, làm lạnh và chở đi thật nhanh.
+G: Con người làm gì ở đây|Bắc Ninh là một trong những nơi có nhiều nhà máy điện tử nhất nước ta, với gần 40 khu công nghiệp. Ở đây gần Hà Nội, sân bay và cảng biển nên chở linh kiện, xuất hàng rất nhanh. Vùng này cũng có hàng trăm làng nghề như tranh Đông Hồ, gỗ Đồng Kỵ, đúc đồng.
+G: Làng nghề và dòng sông|Một số làng nghề tái chế giấy, kim loại làm bẩn không khí và nước sông. Cách giải quyết là gom xưởng vào cụm có xử lí nước thải, để vừa giữ việc làm vừa giữ môi trường.
+T: Thế kỉ I – III|Luy Lâu, trung tâm thời Bắc thuộc|Chính quyền đô hộ đặt trụ sở ở đây vì đất tốt, đông dân, dễ đi lại. Chùa Dâu là một trong những nơi đạo Phật đến nước ta sớm nhất.
+T: 1009|Lý Công Uẩn lên ngôi|Người con của làng Cổ Pháp lập nên nhà Lý, năm sau dời đô ra Thăng Long.
+T: 1077|Chiến thắng Như Nguyệt|Quân Lý Thường Kiệt dựa vào sông Như Nguyệt chặn quân Tống. Bài thơ “Nam quốc sơn hà” gắn với trận này.
+T: 1427|Chiến thắng Xương Giang|Nghĩa quân Lam Sơn tiêu diệt đạo viện binh nhà Minh còn lại, buộc quân Minh rút về nước.
+T: 1884 – 1913|Khởi nghĩa Yên Thế|Nông dân Yên Thế chống Pháp suốt 29 năm, mạnh nhất khi Hoàng Hoa Thám lãnh đạo.
+T: 2009|Dân ca Quan họ được UNESCO ghi danh|Liền anh, liền chị hát đối đáp trong hội làng.
+T: 2025|Hợp nhất và có Di sản Thế giới|Bắc Ninh và Bắc Giang hợp nhất từ 01/7/2025. Chùa Vĩnh Nghiêm thuộc quần thể Di sản Thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc.
+T: 20/9/2026|Lên thành phố trực thuộc Trung ương|Bắc Ninh là thành phố thứ chín trực thuộc Trung ương.
+P: Lý Công Uẩn (974 – 1028)|Vị vua đầu tiên của nhà Lý, người dời đô ra Thăng Long. Ông được thờ ở Đền Đô.
+P: Lê Văn Thịnh (thế kỉ XI)|Người đỗ đầu khoa thi đầu tiên của nước ta năm 1075.
+P: Hoàng Hoa Thám (? – 1913)|Còn gọi là Đề Thám, thủ lĩnh nổi tiếng nhất của khởi nghĩa Yên Thế.
+P: Nguyễn Văn Cừ (1912 – 1941)|Nhà cách mạng quê ở Từ Sơn, làm Tổng Bí thư của Đảng khi mới 26 tuổi.
+B: 6S15|Bài học nói về cách cai trị của các triều đại phương Bắc. Luy Lâu ở Bắc Ninh từng là nơi đặt trụ sở của chính quyền đô hộ.|Đứng ở vị trí kẻ cai trị, vì sao họ chọn Luy Lâu?|Nơi đông dân và nhiều lúa thì thu được nhiều thuế.
+B: 7S11|Nhà Lý do Lý Công Uẩn lập nên, xây dựng đất nước vững mạnh. Đền Đô ở quê nhà thờ tám vị vua triều Lý.|Vì sao người dân vẫn lập đền thờ các vua Lý sau gần một nghìn năm?|Kể những việc nhà Lý đã làm cho đất nước.
+B: 7S12|Lý Thường Kiệt xây phòng tuyến bên bờ nam sông Như Nguyệt. Quân Tống không vượt được sông, phải giảng hòa rồi rút.|Đang thắng, vì sao Lý Thường Kiệt lại chủ động đề nghị giảng hòa?|Nghĩ tới tính mạng quân dân và quan hệ hai nước về sau.
+B: 7S14|Trước lần kháng chiến thứ hai, vua Trần họp các vương hầu ở bến Bình Than để bàn kế đánh giặc.|Bàn bạc cùng nhau trước khi đánh giặc có lợi gì?|So sánh với việc chỉ một người quyết định.
+B: 8S18|Khởi nghĩa Yên Thế kéo dài nhất trong các cuộc đấu tranh cuối thế kỉ XIX. Nông dân dựa vào rừng núi, làng xóm để đánh du kích.|Nhờ đâu mà nghĩa quân Yên Thế cầm cự được 29 năm?|Địa hình, người chỉ huy và người dân.
+B: 8S9|Bài học nói về kinh tế, văn hóa thế kỉ XVI – XVIII, trong đó có các làng nghề và tranh dân gian như tranh Đông Hồ.|Tranh Đông Hồ dùng màu từ lá, hoa, than, vỏ sò. Em thử đoán màu nào làm từ thứ gì?|Đen, trắng, xanh, đỏ, vàng.
+B: 8D8|Bài học nói về biến đổi khí hậu. Mùa đông ấm lên làm cây cần rét như vải thiều khó ra hoa.|Nếu mùa đông ngày càng ấm, người trồng vải có thể làm gì?|Giống cây khác, cách chăm khác hoặc loại quả khác.
+B: 9D12|Bài học nói về công nghiệp vùng Đồng bằng sông Hồng. Bắc Ninh nổi bật với nhà máy điện tử.|Có thêm nhiều nhà máy thì được gì và mất gì?|Việc làm, thu nhập, ruộng lúa, nước và rác.
+W: Mộc bản|Tấm gỗ khắc chữ ngược, bôi mực rồi in ra giấy.
+W: Phòng tuyến|Dải công trình và quân đội dựng lên để chặn giặc.
+W: Phụ lưu|Sông nhỏ đổ nước vào sông chính.
+W: Linh kiện|Bộ phận nhỏ dùng để lắp thành máy.
+W: Giảng hòa|Hai bên thỏa thuận ngừng đánh nhau.
+S: Đại Đoàn Kết: Bắc Ninh thành thành phố trực thuộc Trung ương|https://daidoanket.vn/tu-20-9-2026-bac-ninh-chinh-thuc-la-thanh-pho-truc-thuoc-trung-uong.html
+S: Báo Thế giới và Việt Nam: 9 thành phố trực thuộc Trung ương|https://baoquocte.vn/tu-hom-nay-20-9-viet-nam-co-9-thanh-pho-truc-thuoc-trung-uong-446221.html
+S: Người Quan Sát: Thành phố Bắc Ninh|https://nguoiquansat.vn/thanh-pho-tre-nhat-viet-nam-co-gi-dac-biet-gan-4-trieu-dan-kinh-te-20-ty-usd-va-gan-40-khu-cong-nghiep-317298.html
+S: VietJack: Lịch sử 7 KNTT bài 14|https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp
+L: 1 2 3
+
+@ha_noi
+I: Thủ đô của nước ta, mảnh đất hơn một nghìn năm tuổi bên sông Hồng. Từ thành Cổ Loa đến Thăng Long, nơi đây chứng kiến nhiều sự kiện lớn của dân tộc.
+Q: Thái Nguyên, Bắc Ninh, Hưng Yên, Ninh Bình và Phú Thọ
+G: Địa hình và sông nước|Phần lớn Hà Nội là đồng bằng do phù sa sông Hồng bồi đắp. Phía tây có núi Ba Vì cao gần 1.300 m, phía bắc có dãy Sóc Sơn. Sông Hồng chảy qua thành phố, nước thường có màu đỏ vì chở nhiều phù sa.
+G: Thành phố của hồ|Hồ Tây, hồ Hoàn Kiếm và nhiều hồ khác vốn là dấu vết dòng cũ của sông Hồng. Hồ giúp thành phố mát hơn và chứa bớt nước khi mưa to. Khi hồ bị lấp, phố dễ ngập hơn.
+G: Khí hậu|Hà Nội có bốn mùa. Nhiệt độ trung bình năm khoảng 23,6 °C, tháng lạnh nhất khoảng 16 °C, tháng nóng nhất khoảng 29 °C. Mưa khoảng 1.600 mm mỗi năm, tập trung từ tháng 5 đến tháng 10.
+G: Con người làm gì ở đây|Hà Nội là trung tâm chính trị, văn hóa, giáo dục của cả nước, có nhiều trường đại học, bệnh viện, viện nghiên cứu. Dịch vụ và công nghiệp là hai ngành chính. Thành phố cũng có rất nhiều làng nghề như gốm Bát Tràng, lụa Vạn Phúc, mây tre Phú Vinh.
+G: Bụi mịn và nước thải|Mùa đông lặng gió, lớp không khí lạnh nằm sát đất giữ bụi lại nên không khí hay bị ô nhiễm. Nhiều sông nhỏ như Tô Lịch cũng bẩn vì nước thải. Đi xe buýt, tàu điện, không đốt rác và xử lí nước thải là những cách làm sạch thành phố.
+T: Thế kỉ III TCN|Thành Cổ Loa|An Dương Vương đóng đô ở Cổ Loa, xây tòa thành hình xoáy ốc.
+T: Năm 40|Khởi nghĩa Hai Bà Trưng|Hai Bà phất cờ ở vùng Mê Linh – Hát Môn, đánh đuổi quân đô hộ.
+T: 1010|Dời đô ra Thăng Long|Vua Lý Thái Tổ chuyển kinh đô từ Hoa Lư về đây. Năm 1049 dựng chùa Một Cột, năm 1076 lập Quốc Tử Giám.
+T: Đầu năm 1789|Chiến thắng Ngọc Hồi – Đống Đa|Vua Quang Trung đánh tan 29 vạn quân Thanh trong những ngày Tết Kỉ Dậu.
+T: 02/9/1945|Tuyên ngôn Độc lập|Bác Hồ đọc Tuyên ngôn ở Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.
+T: Cuối năm 1946|Toàn quốc kháng chiến|Quân dân Hà Nội giam chân quân Pháp gần 60 ngày đêm để cơ quan và người dân rút lui an toàn.
+T: 10/10/1954|Giải phóng Thủ đô|Bộ đội trở về tiếp quản Hà Nội.
+T: Tháng 12/1972|Điện Biên Phủ trên không|Quân dân Hà Nội bắn rơi nhiều máy bay B-52 trong 12 ngày đêm.
+P: Hai Bà Trưng (? – 43)|Trưng Trắc và Trưng Nhị, quê ở Mê Linh, lãnh đạo cuộc khởi nghĩa lớn đầu tiên chống ách đô hộ.
+P: Ngô Quyền (898 – 944)|Quê ở Đường Lâm, người chiến thắng trên sông Bạch Đằng năm 938, đóng đô ở Cổ Loa.
+P: Lý Thường Kiệt (1019 – 1105)|Người con của Thăng Long, chỉ huy cuộc kháng chiến chống Tống.
+P: Chu Văn An (1292 – 1370)|Thầy giáo nổi tiếng quê ở Thanh Trì, dạy học ở Quốc Tử Giám, từng dâng sớ xin chém bảy nịnh thần.
+B: 6S14|Sau nước Văn Lang là nước Âu Lạc của An Dương Vương, đóng đô ở Cổ Loa, nay thuộc Hà Nội.|Thành Cổ Loa có nhiều vòng và hào nước. Điều đó giúp gì khi có giặc?|Mỗi vòng thành là thêm một lần giặc phải vượt qua.
+B: 7S11|Năm 1010, vua Lý Thái Tổ dời đô ra Đại La, đổi tên là Thăng Long. Thời Lý cũng lập Văn Miếu, Quốc Tử Giám.|Nếu em là vua, em chọn đặt kinh đô ở núi Hoa Lư hay ở đồng bằng Thăng Long?|Khi yên bình và khi có giặc, nhu cầu khác nhau thế nào?
+B: 7S14|Ba lần quân Mông – Nguyên vào Thăng Long đều gặp “vườn không nhà trống”. Quân ta phản công ở Đông Bộ Đầu, giành lại kinh thành.|Vì sao để lại kinh thành trống không lại là kế hay?|Đội quân đông cần gì mỗi ngày?
+B: 8S8|Tết Kỉ Dậu 1789, quân Tây Sơn đánh đồn Ngọc Hồi, Đống Đa, giải phóng Thăng Long.|Vì sao vua Quang Trung chọn đánh vào dịp Tết?|Quân Thanh lúc đó đang làm gì?
+B: 9S8|Bài học kể về Cách mạng tháng Tám. Ngày 19/8/1945, Hà Nội giành chính quyền. Ngày 2/9, Bác Hồ đọc Tuyên ngôn Độc lập ở Ba Đình.|Tuyên ngôn Độc lập nói với ai: với người Việt Nam hay với cả thế giới?|Tìm những câu nhắc tới các nước khác.
+B: 9S17|Tháng 12/1972, Mỹ dùng máy bay B-52 ném bom Hà Nội, Hải Phòng. Quân dân ta đánh trả, buộc Mỹ kí Hiệp định Pa-ri.|Vì sao trận này được gọi là “Điện Biên Phủ trên không”?|So sánh tầm quan trọng của hai trận với hai cuộc đàm phán.
+B: 9D12|Hà Nội là trung tâm của vùng Đồng bằng sông Hồng, có mật độ dân số khoảng 2.500 người/km².|Thành phố đông dân có lợi và có khó khăn gì?|Việc làm, trường học, nhà ở, kẹt xe.
+B: 6D15|Bài học nói về lớp vỏ khí và các khối khí. Mùa đông, khí lạnh nằm sát đất làm bụi khó bay lên.|Hôm nào trời lặng gió và nhiều bụi, em nên làm gì để bảo vệ sức khỏe?|Khẩu trang, giờ tập thể dục, cách đi lại.
+W: Phù sa|Đất mịn, màu mỡ do sông mang theo và để lại.
+W: Bụi mịn|Hạt bụi rất nhỏ, mắt thường không thấy, có thể vào sâu trong phổi.
+W: Mật độ dân số|Số người trung bình sống trên một kilômét vuông.
+W: Vườn không nhà trống|Cất giấu lương thực, người dân rời đi để giặc không có gì dùng.
+W: Tiếp quản|Nhận lại và quản lí một nơi từ bên kia.
+S: Wikipedia: Hà Nội (khí hậu, dân số, môi trường)|https://en.wikipedia.org/wiki/Hanoi
+S: Báo Pháp luật Việt Nam: Hà Nội có 126 xã, phường|https://baophapluat.vn/ha-noi-chinh-thuc-co-126-xaphuong-post551953.html
+S: VietJack: Lịch sử 7 KNTT bài 14|https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp
+L: 1 2 3
+
+@hung_yen
+I: Vùng đồng bằng phù sa sông Hồng, có nhãn lồng, Phố Hiến xưa và chùa Keo bằng gỗ. Từ năm 2025, Hưng Yên có thêm bờ biển.
+Q: Bắc Ninh, Hà Nội, Hải Phòng, Ninh Bình và Biển Đông
+G: Địa hình và sông nước|Hưng Yên là tỉnh hoàn toàn đồng bằng, không có núi. Sông Hồng, sông Luộc, sông Trà Lý bồi đắp phù sa cho ruộng đồng. Vùng Thái Bình cũ có khoảng 52 km bờ biển với nhiều cửa sông.
+G: Đất lấn ra biển|Mỗi năm, phù sa lắng ở cửa sông làm đất dài thêm ra biển. Huyện Tiền Hải xưa được lập từ những bãi bồi như thế. Rừng ngập mặn ven biển giữ phù sa và chắn sóng cho đê.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa, có mùa đông lạnh. Nhiệt độ trung bình năm khoảng 23 °C. Mưa khoảng 1.450 – 1.650 mm, chừng 70% rơi vào tháng 5 đến tháng 10. Nước sông dâng cao vào mùa mưa nên phải có đê.
+G: Con người làm gì ở đây|Vùng Thái Bình cũ nổi tiếng về trồng lúa. Vùng Hưng Yên cũ trồng nhãn lồng, cam, quất, cây cảnh. Tỉnh có nhiều khu công nghiệp nằm gần Hà Nội. Ven biển nuôi ngao, tôm và có Khu kinh tế Thái Bình.
+G: Sống chung với nước|Đất thấp nên khi mưa lớn, nước khó tự chảy ra sông. Người dân đắp đê, đào kênh, dùng trạm bơm. Khi nước biển dâng, vùng ven biển còn lo nước mặn vào ruộng.
+T: Thế kỉ VI|Triệu Quang Phục ở đầm Dạ Trạch|Ban ngày nghĩa quân ẩn kín, ban đêm chèo thuyền ra đánh quân Lương.
+T: Thế kỉ XIII|Đất Long Hưng, nơi khởi nghiệp của nhà Trần|Nhiều vua Trần được an táng tại vùng này, nay thuộc Hưng Hà cũ.
+T: 1630 – 1632|Dựng chùa Keo|Gác chuông ba tầng bằng gỗ, ghép bằng mộng, không dùng đinh kim loại.
+T: Thế kỉ XVII|Phố Hiến sầm uất|Thuyền buôn Trung Quốc, Nhật Bản, Hà Lan, Anh ghé đến. Dân gian có câu “Thứ nhất Kinh Kì, thứ nhì Phố Hiến”.
+T: 1828|Nguyễn Công Trứ lập huyện Tiền Hải|Ông tổ chức cho dân nghèo quai đê lấn biển, có ruộng cày.
+T: 1883 – 1892|Khởi nghĩa Bãi Sậy|Nghĩa quân dựa vào vùng lau sậy ngập nước để đánh du kích chống Pháp.
+T: 1980|Phạm Tuân bay vào vũ trụ|Người con của Thái Bình cũ là người Việt Nam đầu tiên bay vào vũ trụ.
+T: 01/7/2025|Hợp nhất Hưng Yên và Thái Bình|Tỉnh mới mang tên Hưng Yên, lần đầu có biển.
+P: Triệu Quang Phục (? – 571)|Còn gọi là Dạ Trạch Vương, đánh đuổi quân Lương, giữ nước Vạn Xuân.
+P: Phạm Ngũ Lão (1255 – 1320)|Danh tướng nhà Trần quê ở Ân Thi, nổi tiếng với chuyện ngồi đan sọt nghĩ việc nước.
+P: Lê Quý Đôn (1726 – 1784)|Nhà bác học quê ở Hưng Hà, Thái Bình cũ, viết nhiều sách về lịch sử, địa lí, đời sống.
+P: Nguyễn Thiện Thuật (1844 – 1926)|Người lãnh đạo khởi nghĩa Bãi Sậy.
+B: 6S16|Sau khi Lý Bí mất, Triệu Quang Phục rút về đầm Dạ Trạch tiếp tục đánh quân Lương, cuối cùng giành thắng lợi.|Ít quân hơn, vì sao Triệu Quang Phục vẫn thắng?|Ai quen đầm lầy, ai không quen?
+B: 7S13|Nhà Trần xây dựng đất nước vững mạnh, coi trọng quê hương mình. Nhiều lăng mộ vua Trần nằm ở đất Long Hưng.|Vì sao vua Trần muốn được an táng ở quê thay vì ở kinh thành?|Nơi nào nhà Trần bắt đầu sự nghiệp?
+B: 8S9|Thế kỉ XVI – XVIII, buôn bán phát triển, nhiều đô thị ra đời. Phố Hiến là đô thị lớn thứ hai ở Đàng Ngoài.|Vì sao Phố Hiến từng rất đông mà về sau vắng dần?|Dòng sông đổi thì đường thuyền cũng đổi.
+B: 8S16|Bài học nói về thời Nguyễn nửa đầu thế kỉ XIX, trong đó có việc khai hoang ven biển của Nguyễn Công Trứ ở Tiền Hải.|Muốn biến bãi bồi mặn thành ruộng lúa thì phải làm gì trước?|Chặn nước biển, đưa nước ngọt vào.
+B: 8S18|Khởi nghĩa Bãi Sậy là một cuộc khởi nghĩa thuộc phong trào Cần vương, do Nguyễn Thiện Thuật lãnh đạo.|Đồng bằng không có núi để trốn. Nghĩa quân đã dựa vào đâu?|Tên cuộc khởi nghĩa chính là gợi ý.
+B: 6D11|Bài học nói về nội sinh và ngoại sinh. Sông bồi phù sa làm đất ven biển lấn ra là quá trình ngoại sinh.|Nếu các hồ thủy điện giữ lại nhiều phù sa, bờ biển Thái Bình cũ sẽ ra sao?|Không còn đủ đất bồi thì sóng biển làm gì?
+B: 8D9|Bài học nói về đất phù sa, loại đất tốt nhất cho cây lúa. Hưng Yên gần như toàn đất phù sa.|Vì sao vùng này trồng được cả lúa lẫn nhãn ngon?|Phù sa sông Hồng có gì tốt cho cây?
+B: 9D12|Đồng bằng sông Hồng đông dân, đất chật. Hưng Yên hợp nhất với Thái Bình nên có thêm biển.|Có thêm 52 km bờ biển, Hưng Yên nên phát triển nghề gì?|Hải sản, cảng, điện gió, du lịch, rừng ngập mặn.
+W: Mộng gỗ|Chỗ đục khớp hai thanh gỗ vào nhau mà không cần đinh.
+W: Quai đê lấn biển|Đắp đê bao bãi bồi để có thêm đất ở và ruộng.
+W: Đại khoa|Bậc đỗ cao nhất trong các kì thi thời xưa.
+W: Rừng ngập mặn|Rừng mọc ở bãi biển, chịu được nước mặn, giúp chắn sóng.
+W: Đàng Ngoài|Vùng từ sông Gianh trở ra bắc thời Trịnh – Nguyễn.
+S: VietNamNet: Tiềm năng khi Thái Bình và Hưng Yên hợp nhất|https://vietnamnet.vn/tiem-nang-loi-the-khi-2-tinh-thai-binh-va-hung-yen-hop-nhat-2393348.html
+S: Thư Viện Pháp Luật: Hưng Yên giáp biển sau sáp nhập|https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-hung-yen-co-giap-bien-khong-138085095.html
+S: Wikipedia: Hưng Yên (khí hậu, sông ngòi)|https://en.wikipedia.org/wiki/H%C6%B0ng_Y%C3%AAn_province
+L: 1 2 3

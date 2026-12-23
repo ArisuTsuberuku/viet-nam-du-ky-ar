@@ -1,0 +1,147 @@
+@lao_cai
+I: Nơi có Phan-xi-păng, đỉnh núi cao nhất Việt Nam và Đông Dương. Sông Hồng chảy vào nước ta ở đây rồi đi tiếp xuống đồng bằng.
+Q: Trung Quốc, Tuyên Quang, Phú Thọ, Sơn La và Lai Châu
+G: Địa hình và sông nước|Dãy Hoàng Liên Sơn nằm ở phía tây, có đỉnh Phan-xi-păng. Sách trước ghi đỉnh này cao 3.143 m, lần đo năm 2019 ghi 3.147,3 m. Sông Hồng và sông Chảy bắt nguồn từ Trung Quốc, chảy qua tỉnh theo hướng tây bắc – đông nam.
+G: Khí hậu|Vùng thấp có khí hậu nhiệt đới, vùng cao mát lạnh. Sa Pa có nhiệt độ trung bình năm chỉ khoảng 15,5 °C và mưa rất nhiều. Mùa đông, trên núi cao có băng giá, thỉnh thoảng có tuyết.
+G: Hồ Thác Bà|Đây là hồ nước do con người tạo ra khi xây Thủy điện Thác Bà trên sông Chảy, một trong những nhà máy thủy điện lớn đầu tiên của nước ta. Trong hồ có hơn một nghìn hòn đảo, vốn là các ngọn đồi trước khi nước dâng.
+G: Con người làm gì ở đây|Lào Cai có mỏ a-pa-tít lớn nhất nước ta, dùng để làm phân lân. Vùng Yên Bái cũ trồng rất nhiều quế. Người Mông, Dao, Tày làm ruộng bậc thang ở Mù Cang Chải và Sa Pa. Cửa khẩu Lào Cai và cáp treo Phan-xi-păng giúp buôn bán, du lịch phát triển.
+G: Lũ quét và rừng Hoàng Liên|Núi dốc, mưa lớn dồn nước xuống suối rất nhanh, dễ gây lũ quét và sạt lở đất. Rừng giúp nước ngấm chậm và giữ đất. Vườn quốc gia Hoàng Liên bảo vệ rừng trên dãy núi cao nhất nước.
+T: Thế kỉ XVIII|Vùng Bảo Hà thời Lê|Quan quân và nhân dân giữ yên vùng biên ải. Đền Bảo Hà thờ vị quan có công, dân gian gọi là ông Hoàng Bảy.
+T: 1885 – 1890|Phong trào chống Pháp ở vùng Tây Bắc|Nguyễn Quang Bích dựa vào rừng núi để chống Pháp, hưởng ứng phong trào Cần vương.
+T: Đầu thế kỉ XX|Đường sắt Hải Phòng – Lào Cai – Vân Nam|Pháp xây đường sắt để chở khoáng sản, hàng hóa và quân lính nhanh hơn.
+T: Tháng 2/1930|Khởi nghĩa Yên Bái|Việt Nam Quốc dân đảng do Nguyễn Thái Học đứng đầu nổi dậy. Khởi nghĩa thất bại nhưng cổ vũ lòng yêu nước.
+T: 1952|Giải phóng Nghĩa Lộ|Quân ta thắng trận mở đầu chiến dịch Tây Bắc ở vùng Yên Bái cũ.
+T: 2/2/2016|Khánh thành cáp treo Phan-xi-păng|Cáp treo dài hơn 6 km đưa khách lên gần đỉnh núi.
+T: 01/7/2025|Hợp nhất Lào Cai và Yên Bái|Tỉnh mới mang tên Lào Cai, trung tâm đặt ở Yên Bái.
+P: Nguyễn Thái Học (1902 – 1930)|Lãnh tụ Việt Nam Quốc dân đảng, nổi tiếng với câu “Không thành công cũng thành nhân”. Ông hi sinh ở Yên Bái.
+P: Nguyễn Quang Bích (1832 – 1890)|Vị quan bỏ chức, lên vùng núi Tây Bắc lãnh đạo nghĩa quân chống Pháp.
+P: Ông Hoàng Bảy (thế kỉ XVIII)|Vị quan được dân gian kể là có công giữ yên vùng Bảo Hà, được thờ ở đền Bảo Hà.
+B: 9S5|Việt Nam Quốc dân đảng nổi dậy ở Yên Bái đầu năm 1930. Dù thất bại, cuộc khởi nghĩa cho thấy tinh thần không sợ hi sinh.|Khởi nghĩa chuẩn bị vội nên nhanh chóng thất bại. Bài học rút ra là gì?|Muốn làm việc lớn thì cần chuẩn bị những gì?
+B: 8S19|Đầu thế kỉ XX, Pháp mở đường sắt, khai mỏ để khai thác thuộc địa. Tuyến đường sắt qua Lào Cai nối cảng Hải Phòng với Vân Nam, Trung Quốc.|Đường sắt do Pháp xây có làm cuộc sống người dân tốt lên không?|Xem đường sắt chở gì, chở cho ai và ai phải đi làm đường.
+B: 8D2|Bài học giới thiệu các khu vực địa hình. Vùng Tây Bắc có dãy Hoàng Liên Sơn cao và đồ sộ nhất nước ta.|Vì sao cùng một ngọn núi mà lần đo sau lại ra số khác lần trước?|Máy đo ngày nay khác máy đo ngày xưa.
+B: 6D11|Núi được nâng lên do lực trong lòng đất, rồi bị mưa gió bào mòn. Dãy Hoàng Liên Sơn là kết quả của cả hai quá trình.|Nếu núi không được nâng lên nữa, sau rất nhiều triệu năm nó sẽ ra sao?|Mưa và gió làm gì với đá mỗi ngày?
+B: 6D16|Càng lên cao càng lạnh. Ga trên của cáp treo cao hơn ga dưới 1.410 m nên lạnh hơn nhiều.|Đi Phan-xi-păng vào mùa hè, em sẽ mang gì trong ba lô?|Ở ga trên lạnh hơn ga dưới khoảng 8 °C.
+B: 8D3|Bài học kể các mỏ khoáng sản lớn. A-pa-tít tập trung ở Lào Cai.|Vì sao a-pa-tít quan trọng với người trồng lúa?|A-pa-tít dùng làm phân lân, giúp rễ cây khỏe.
+B: 7D5|Châu Á có dãy Hi-ma-lay-a cao nhất thế giới, đỉnh phủ băng tuyết quanh năm. Phan-xi-păng thấp hơn nhiều nên chỉ thỉnh thoảng có tuyết.|Đỉnh Ê-vơ-rét cao khoảng 8.849 m. Nó cao gấp mấy lần Phan-xi-păng?|Lấy 8.849 chia cho 3.147.
+B: 9D11|Vùng có thế mạnh về khoáng sản, cây ưa lạnh, cửa khẩu và du lịch. Lào Cai có đủ những thế mạnh này.|Du khách lên Sa Pa ngày càng đông. Điều gì tốt, điều gì cần lo?|Nghĩ tới việc làm, rác, nước sạch và nhà xây trên sườn dốc.
+W: A-pa-tít|Loại quặng dùng để làm phân lân.
+W: Lũ quét|Lũ lên rất nhanh, chảy xiết, cuốn theo đất đá.
+W: Sạt lở|Đất đá trên sườn dốc trượt xuống.
+W: Thuộc địa|Vùng đất bị nước khác chiếm và cai trị.
+W: Cửa khẩu|Nơi qua lại biên giới có kiểm tra người và hàng.
+S: Sở Ngoại vụ Lào Cai: Giới thiệu tỉnh|https://doingoailaocai.vn/en/bai-viet/24852
+S: Nông nghiệp và Môi trường: Tỉnh Lào Cai mới|https://nongnghiepmoitruong.vn/tinh-lao-cai-moi--chan-troi-phat-trien-rong-mo-d760791.html
+S: Tổng cục Du lịch: Lào Cai|https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/lao-cai/
+L: 1 2 3
+
+@tuyen_quang
+I: Từ cao nguyên đá Đồng Văn nơi cực Bắc đến cây đa, mái đình Tân Trào, Tuyên Quang là vùng đất của núi đá và của những ngày chuẩn bị cho Cách mạng tháng Tám.
+Q: Trung Quốc, Cao Bằng, Thái Nguyên, Phú Thọ và Lào Cai
+G: Địa hình và sông nước|Phía bắc là núi cao và cao nguyên đá, phía nam thấp dần thành đồi và thung lũng. Sông Lô và sông Gâm là hai sông chính. Sông Nho Quế chảy qua hẻm Tu Sản, một hẻm vực rất sâu dưới chân đèo Mã Pí Lèng.
+G: Cao nguyên đá Đồng Văn|Nơi đây phần lớn là đá vôi, bị nước hòa tan thành khe, hang và đỉnh nhọn. Mưa không ít nhưng nước ngấm nhanh qua khe đá, nên mùa khô dân vẫn thiếu nước. UNESCO công nhận đây là Công viên địa chất toàn cầu.
+G: Khí hậu|Vùng thấp có khí hậu nhiệt đới gió mùa, mùa hè nóng và mưa nhiều. Vùng cao mát, mùa đông rất lạnh, có khi có băng giá. Mùa thu là lúc hoa tam giác mạch nở trên cao nguyên đá.
+G: Con người làm gì ở đây|Trên núi đá, người dân gùi đất đổ vào hốc đá để trồng ngô. Vùng Hoàng Su Phì làm ruộng bậc thang và có chè Shan tuyết cổ thụ. Vùng thấp trồng cam, mía, rừng lấy gỗ. Thủy điện Na Hang trên sông Gâm vừa làm ra điện, vừa giảm lũ.
+G: Rừng che phủ hơn 60% diện tích|Tuyên Quang thuộc nhóm tỉnh có nhiều rừng nhất nước ta. Khu bảo tồn Na Hang là nơi sống của voọc mũi hếch, loài khỉ rất hiếm chỉ có ở Việt Nam.
+T: 1107|Dựng chùa Bảo Ninh Sùng Phúc|Ngôi chùa thời Lý ở vùng núi Chiêm Hóa cho thấy đạo Phật lan tới miền núi.
+T: Thế kỉ XVI|Xây thành nhà Mạc|Thành hình vuông, mỗi cạnh dài 275 m, xây bằng gạch bên bờ sông Lô.
+T: Đầu thế kỉ XX|Dinh thự họ Vương ở Đồng Văn|Ngôi nhà lớn của thủ lĩnh người Mông ở Sà Phìn, xây trong khoảng 8 năm.
+T: Tháng 5/1945|Bác Hồ về Tân Trào|Bác ở lán Nà Nưa, chỉ đạo chuẩn bị Tổng khởi nghĩa.
+T: 16 – 17/8/1945|Quốc dân Đại hội Tân Trào|Các đại biểu họp ở đình Tân Trào, tán thành Tổng khởi nghĩa và quy định Quốc kì, Quốc ca.
+T: Cuối năm 1947|Chiến thắng sông Lô|Quân ta phục kích, bắn chìm tàu chiến Pháp trong chiến dịch Việt Bắc thu – đông.
+T: 2010|Công viên địa chất Đồng Văn|Cao nguyên đá Đồng Văn là Công viên địa chất toàn cầu UNESCO đầu tiên của nước ta.
+T: 01/7/2025|Hợp nhất Tuyên Quang và Hà Giang|Tỉnh mới mang tên Tuyên Quang.
+P: Hồ Chí Minh (1890 – 1969)|Người ở và làm việc tại lán Nà Nưa, Tân Trào, trước Cách mạng tháng Tám.
+P: Trần Nhật Duật (1255 – 1330)|Tướng nhà Trần, từng giữ vùng Tuyên Quang chống quân Nguyên năm 1285, giỏi tiếng nói của nhiều dân tộc.
+P: Vương Chính Đức (1865 – 1947)|Thủ lĩnh người Mông ở Đồng Văn, chủ của dinh thự ở Sà Phìn, từng tham gia chống Pháp.
+B: 9S8|Trước Tổng khởi nghĩa, Quốc dân Đại hội họp ở đình Tân Trào. Chỉ 17 ngày sau khi đại hội khai mạc, Bác Hồ đọc Tuyên ngôn Độc lập ở Hà Nội.|Vì sao một cuộc họp quan trọng như vậy lại diễn ra ở một ngôi đình miền núi?|Lúc đó ở Hà Nội còn những ai?
+B: 9S14|Thu – đông 1947, Pháp tấn công lên Việt Bắc bằng đường bộ, đường thủy và nhảy dù. Quân ta chặn đánh, thắng lớn trên sông Lô.|Tàu chiến Pháp to và nhiều súng. Vì sao vẫn bị bắn chìm trên sông Lô?|Nghĩ tới bờ sông, khúc cua và sự bất ngờ.
+B: 7S11|Thời Lý, đạo Phật phát triển, chùa được dựng ở nhiều nơi, cả vùng núi như Chiêm Hóa.|Xây một ngôi chùa ở miền núi cách đây 900 năm khó ở điểm nào?|Đường đi, gạch ngói và thợ giỏi lấy từ đâu?
+B: 8D2|Bài học giới thiệu vùng núi Đông Bắc với các cánh cung và địa hình đá vôi. Đồng Văn là cao nguyên đá vôi.|Vì sao đỉnh núi đá vôi thường nhọn và nhiều hang?|Nước mưa làm gì với đá vôi trong thời gian rất dài?
+B: 8D9|Bài học nói về các nhóm đất và việc chống thoái hóa đất. Ở Đồng Văn, đất chỉ còn đọng trong hốc đá.|Trồng ngô trong hốc đá có lợi và có khó khăn gì?|Mỗi hốc chỉ trồng được mấy cây, và đất từ đâu mà có?
+B: 6D20|Bài học nói về nước ngầm: nước mưa ngấm xuống đất đá và chảy bên dưới.|Mưa nhiều mà mùa khô vẫn thiếu nước. Người dân cao nguyên đá có thể trữ nước bằng cách nào?|Tìm hiểu về “hồ treo” ở Hà Giang cũ.
+B: 8D10|Bài học nói sinh vật nước ta đa dạng nhưng đang giảm. Voọc mũi hếch ở Na Hang là loài rất hiếm.|Nếu rừng bị chia nhỏ, đàn voọc sẽ gặp khó khăn gì?|Voọc sống trên cây và cần nhiều loại lá, quả.
+B: 9D11|Vùng có thế mạnh du lịch dựa vào cảnh đẹp và văn hóa các dân tộc, như hoa tam giác mạch và chợ phiên.|Em sẽ giới thiệu nơi nào ở Tuyên Quang cho bạn nước ngoài? Vì sao?|Chọn một nơi và nói ba điều đặc biệt.
+W: Hẻm vực|Khe sâu, vách dựng đứng, do nước sông cắt vào núi.
+W: Lán|Căn nhà nhỏ, dựng tạm bằng tre, gỗ, lá.
+W: Tổng khởi nghĩa|Nhân dân cả nước cùng nổi dậy giành chính quyền.
+W: Phục kích|Nấp sẵn rồi đánh bất ngờ khi địch đi qua.
+W: Công viên địa chất|Vùng có cảnh quan đất đá đặc biệt, được giữ gìn để học tập và du lịch.
+S: Tổng cục Du lịch: Tuyên Quang|https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/tuyen-quang/
+S: Báo Nhân Dân: Tuyên Quang khai thác tiềm năng, thế mạnh|https://nhandan.vn/khai-thac-hieu-qua-tiem-nang-the-manh-va-khong-gian-moi-post937924.html
+S: Bộ Xây dựng: Tuyên Quang mở không gian phát triển|https://moc.gov.vn/vn/tin-tuc/1259/92697/tuyen-quang-mo-khong-gian-phat-trien.aspx
+L: 1 2 3
+
+@cao_bang
+I: Nơi Bác Hồ đặt chân về nước sau 30 năm đi xa, và nơi thác Bản Giốc đổ xuống ngay trên đường biên giới.
+Q: Trung Quốc, Tuyên Quang, Thái Nguyên và Lạng Sơn
+G: Địa hình và sông nước|Rừng núi chiếm hơn 90% diện tích. Hai đỉnh cao nhất là Phja Dạ và Phja Oắc, đều gần 2.000 m. Các sông chính là sông Bằng, sông Gâm, sông Hiến, sông Bắc Vọng và sông Quây Sơn. Đường biên giới với Trung Quốc dài hơn 333 km.
+G: Thác Bản Giốc|Thác nằm trên sông Quây Sơn, cao khoảng 30 m, chảy qua ba tầng đá. Đây là thác lớn thứ tư trong các thác nằm trên biên giới quốc gia. Mùa mưa thác rộng và đục, mùa khô nước trong xanh.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa trên núi. Mùa hè mưa nhiều, mùa đông lạnh và khô vì gió mùa Đông Bắc tới sớm. Trên đỉnh Phja Oắc có hôm có băng giá.
+G: Con người làm gì ở đây|Người Tày, Nùng, Mông, Dao sống trong các thung lũng. Đặc sản có hạt dẻ Trùng Khánh, quýt Trà Lĩnh, thạch đen, gạo nếp Pì Pất. Cao Bằng có quặng sắt, mangan, thiếc và các cửa khẩu buôn bán với Trung Quốc.
+G: Non nước Cao Bằng|Nước mưa hòa tan đá vôi qua hàng triệu năm, tạo nên hang động, hồ và núi nhọn. Năm 2018, UNESCO công nhận đây là Công viên địa chất toàn cầu. Dòng sông biên giới là của chung, nên giữ sạch nước cần cả hai nước.
+T: 1075|Cùng Lý Thường Kiệt đánh Tống|Tông Đản và các tù trưởng vùng Cao Bằng, Lạng Sơn đem quân đi theo đường bộ.
+T: Cuối thế kỉ XVI – XVII|Nhà Mạc lên Cao Bằng|Sau khi mất Thăng Long, họ Mạc lui về đây và giữ vùng này thêm nhiều chục năm.
+T: 28/1/1941|Bác Hồ về nước|Bác qua cột mốc 108, ở hang Cốc Bó, Pác Bó. Bác rời Sài Gòn từ ngày 5/6/1911.
+T: Tháng 5/1941|Thành lập Mặt trận Việt Minh|Hội nghị do Bác chủ trì ở Pác Bó quyết định đoàn kết mọi người để giành độc lập.
+T: 22/12/1944|Đội Việt Nam Tuyên truyền Giải phóng quân ra đời|Đội có 34 chiến sĩ, là tiền thân của Quân đội nhân dân Việt Nam.
+T: Thu – đông 1950|Chiến dịch Biên giới|Quân ta thắng trận Đông Khê, giải phóng vùng biên giới, mở đường liên lạc với các nước bạn.
+T: 2018|Non nước Cao Bằng được UNESCO công nhận|Đây là Công viên địa chất toàn cầu thứ hai của nước ta.
+P: Hồ Chí Minh (1890 – 1969)|Người sống trong hang Cốc Bó, đặt tên suối Lê-nin, núi Các Mác, và chỉ đạo cách mạng từ Pác Bó.
+P: Kim Đồng (1929 – 1943)|Tên thật là Nông Văn Dền (có sách ghi là Dèn), người Nùng, đội trưởng đầu tiên của Đội Nhi đồng cứu quốc, hi sinh khi làm liên lạc.
+P: Hoàng Đình Giong (1904 – 1947)|Nhà cách mạng ở Cao Bằng, sau đó vào Nam chỉ huy kháng chiến.
+P: Bế Văn Đàn (1931 – 1953)|Chiến sĩ quê Cao Bằng, lấy vai mình làm giá súng cho đồng đội.
+B: 9S8|Đầu năm 1941, Bác Hồ về Pác Bó, chủ trì hội nghị lập Mặt trận Việt Minh. Cao Bằng cũng là nơi ra đời đội quân giải phóng đầu tiên.|Vì sao Bác chọn Cao Bằng để về nước và làm căn cứ?|Tìm Cao Bằng trên bản đồ và nghĩ tới núi rừng, lòng dân.
+B: 9S14|Thu – đông 1950, ta mở chiến dịch Biên giới, trận mở đầu là Đông Khê. Thắng lợi mở đường nối với bên ngoài.|Biên giới được khai thông giúp gì cho kháng chiến?|Trước đó ta phải đánh trong vòng vây, không có ai chi viện.
+B: 7S12|Năm 1075, Lý Thường Kiệt chủ động đánh trước. Quân các dân tộc miền núi theo Tông Đản tiến theo đường bộ.|Các dân tộc cùng đánh giặc có lợi gì so với chỉ quân triều đình?|Ai quen đường núi hơn?
+B: 9S6|Bài học kể hành trình tìm đường cứu nước của Nguyễn Ái Quốc từ năm 1911. Hành trình ấy khép lại khi Bác trở về Pác Bó.|Tính thử: Bác xa đất nước gần bao nhiêu năm?|Lấy năm 1941 trừ năm 1911, rồi xem ngày tháng.
+B: 6D20|Bài học nói về sông, hồ. Thác là nơi dòng sông rơi từ chỗ cao xuống thấp.|Vì sao thác Bản Giốc mùa hè đục và rộng, mùa đông trong và hẹp?|Nước thác từ đâu tới, và mùa nào mưa nhiều?
+B: 8D2|Bài học nói về địa hình đá vôi ở vùng núi phía Bắc. Cao Bằng có động Ngườm Ngao và nhiều hồ, hang.|Nhũ đá trong hang mọc rất chậm. Em nên làm gì khi vào thăm hang?|Tay người có mồ hôi và dầu, chạm vào nhũ đá sẽ ra sao?
+B: 6D3|Tỉ lệ bản đồ cho biết khoảng cách trên giấy ứng với bao nhiêu ngoài thực tế.|Trên bản đồ 1 : 200.000, hai nơi cách nhau 10 cm. Ngoài thực tế là bao nhiêu km?|1 cm trên giấy là 2 km ngoài đời.
+B: 6D29|Khai thác thông minh là dùng tài nguyên mà vẫn giữ cho mai sau. Thác Bản Giốc nằm trên đường biên giới nên cần hai nước cùng giữ.|Nếu một bên xả rác xuống sông Quây Sơn thì chuyện gì xảy ra?|Nước sông không dừng lại ở cột mốc.
+W: Cột mốc|Trụ đánh dấu đường biên giới giữa hai nước.
+W: Tù trưởng|Người đứng đầu một vùng dân tộc ở miền núi thời xưa.
+W: Tiền thân|Tổ chức có trước, sau phát triển thành tổ chức hiện nay.
+W: Nhũ đá|Khối đá rủ từ trần hang, do nước nhỏ giọt tạo thành rất lâu.
+W: Khai thông|Mở lại con đường đang bị chặn.
+S: UBND tỉnh Cao Bằng: Tài liệu 525 năm thành lập tỉnh|https://storage-vnportal.vnpt.vn/cbg-ubnd/5785/VanBan/2024/T6/105-huong-dan-525-nam-thanh-lap-cao-bang.pdf
+S: Tổng cục Du lịch: Cao Bằng|https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/cao-bang/
+S: VnExpress: Cẩm nang Cao Bằng|https://vnexpress.net/cam-nang-du-lich-cao-bang-4445913.html
+L: 1 2 3
+
+@thai_nguyen
+I: Xứ chè Tân Cương, nơi có khu gang thép đầu tiên và An toàn khu Định Hóa. Từ năm 2025, hồ Ba Bể cũng nằm trong tỉnh.
+Q: Cao Bằng, Lạng Sơn, Bắc Ninh, Hà Nội, Phú Thọ và Tuyên Quang
+G: Địa hình và sông nước|Phía bắc là núi cao, có các cánh cung Ngân Sơn và sông Gâm. Phía nam thấp dần thành đồi rồi đồng bằng hẹp. Dãy Tam Đảo chắn ở phía tây nam. Sông Cầu chảy dọc tỉnh từ bắc xuống nam.
+G: Hồ Ba Bể|Hồ nước ngọt tự nhiên nằm giữa núi, rộng khoảng 450 ha. Hồ thuộc Vườn quốc gia Ba Bể, được công nhận là khu đất ngập nước quan trọng của thế giới (khu Ramsar) năm 2011. Đất đá trôi xuống đang làm lòng hồ cạn dần, nên giữ rừng quanh hồ rất quan trọng.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa, nhiệt độ trung bình khoảng 20 – 23 °C. Mùa mưa từ tháng 5 đến tháng 10. Mùa đông lạnh, vùng núi phía bắc lạnh hơn phía nam.
+G: Con người làm gì ở đây|Chè là cây nổi tiếng nhất, cả tỉnh có khoảng 24.000 ha. Đất đồi dễ thoát nước, mưa nhiều rất hợp với chè. Tỉnh có than, quặng sắt nên có khu gang thép từ rất sớm. Ngày nay nhà máy điện tử ở Phổ Yên cho giá trị lớn nhất.
+G: Khi mỏ và nhà máy ở gần nhau|Quặng và than rất nặng, đặt nhà máy gần mỏ thì đỡ tốn tiền chở. Nhưng khói bụi và nước thải cần được xử lí, để sông Cầu còn sạch cho người dân ở phía dưới dùng.
+T: Hàng vạn năm trước|Người xưa ở mái đá Thần Sa|Công cụ đá ghè đẽo cho thấy họ sống nhờ săn bắt và hái lượm.
+T: Thế kỉ XII|Dương Tự Minh giữ vùng núi phía bắc|Thủ lĩnh phủ Phú Lương được nhà Lý gả công chúa. Đền Đuổm thờ ông.
+T: 1917|Khởi nghĩa Thái Nguyên|Đội Cấn và Lương Ngọc Quyến lãnh đạo binh lính nổi dậy, làm chủ tỉnh lị trong ít ngày.
+T: 20/5/1947|Bác Hồ về ATK Định Hóa|Vùng rừng núi này trở thành nơi làm việc của Trung ương trong kháng chiến chống Pháp.
+T: 6/12/1953|Quyết định mở chiến dịch Điện Biên Phủ|Cuộc họp diễn ra ở Tỉn Keo, Định Hóa.
+T: 1959|Khởi công khu gang thép Thái Nguyên|Đây là khu liên hợp gang thép đầu tiên của nước ta.
+T: 1960|Lập Bảo tàng Văn hóa các dân tộc Việt Nam|Bảo tàng giới thiệu văn hóa của 54 dân tộc.
+T: 01/7/2025|Hợp nhất Thái Nguyên và Bắc Kạn|Tỉnh mới mang tên Thái Nguyên.
+P: Dương Tự Minh (thế kỉ XII)|Thủ lĩnh vùng núi, phò mã nhà Lý, có công giữ yên phía bắc.
+P: Lưu Nhân Chú (? – 1433)|Tướng khởi nghĩa Lam Sơn quê ở Đại Từ, góp công lớn trong trận Chi Lăng – Xương Giang.
+P: Đội Cấn (1881 – 1918)|Tên thật là Trịnh Văn Cấn, lính trong quân đội Pháp, đứng lên khởi nghĩa năm 1917.
+P: Lương Ngọc Quyến (1885 – 1917)|Người yêu nước từng sang Nhật học quân sự, cùng Đội Cấn lãnh đạo khởi nghĩa Thái Nguyên.
+B: 8S19|Trong Chiến tranh thế giới thứ nhất, nhiều cuộc đấu tranh chống Pháp nổ ra, trong đó có khởi nghĩa Thái Nguyên năm 1917.|Vì sao binh lính trong quân đội Pháp lại quay súng chống Pháp?|Họ là người nước nào, và họ thấy những gì mỗi ngày?
+B: 9S14|Khi kháng chiến toàn quốc bùng nổ, Trung ương chuyển lên Việt Bắc. Định Hóa trở thành An toàn khu.|Muốn chọn một nơi làm An toàn khu, em sẽ đặt ra những điều kiện nào?|Nghĩ tới địa hình, đường rút và lòng dân.
+B: 9S15|Ngày 6/12/1953, tại Tỉn Keo, Trung ương quyết định mở chiến dịch Điện Biên Phủ. Hơn ba tháng sau chiến dịch mới mở màn.|Trong hơn ba tháng ấy, quân dân ta phải chuẩn bị những gì?|Đường, pháo, đạn, gạo và thuốc men.
+B: 7S11|Nhà Lý gả công chúa cho tù trưởng miền núi để gắn kết các vùng. Dương Tự Minh ở Thái Nguyên là một ví dụ.|Cách làm này khác gì so với dùng quân đội để giữ biên giới?|So sánh lòng tin và nỗi sợ.
+B: 6S5|Dấu tích ở Thần Sa thuộc thời đồ đá cũ, khi con người sống nhờ săn bắt và hái lượm.|Nhìn một hòn đá, làm sao biết nó do con người ghè đẽo?|Để ý các vết vỡ, cạnh sắc và nơi tìm thấy.
+B: 9D7|Công nghiệp cần nguyên liệu, năng lượng và đường giao thông. Khu gang thép Thái Nguyên đặt gần mỏ sắt và mỏ than.|Nhà máy điện tử thì không cần ở gần mỏ. Vậy vì sao vẫn chọn Thái Nguyên?|Linh kiện nhẹ, nhưng cần nhiều người làm và đường tốt.
+B: 8D9|Bài học nói về xói mòn đất. Đất từ sườn đồi trôi xuống làm hồ Ba Bể cạn dần.|Trồng rừng quanh hồ giúp hồ sâu lâu hơn bằng cách nào?|Rễ cây làm gì với đất khi mưa to?
+B: 9D11|Chè là cây công nghiệp quan trọng của vùng. Thái Nguyên có vùng chè Tân Cương nổi tiếng.|Bán chè đóng gói đẹp có lợi gì hơn bán chè tươi?|Nghĩ tới giá bán, thời gian giữ và việc làm.
+W: An toàn khu (ATK)|Vùng căn cứ bí mật, an toàn cho cơ quan lãnh đạo kháng chiến.
+W: Cánh cung|Dãy núi uốn cong như cái cung.
+W: Luyện kim|Nung quặng để lấy ra kim loại như gang, thép.
+W: Xói mòn|Đất bị nước mưa hoặc gió cuốn đi.
+W: Khu Ramsar|Vùng đất ngập nước được thế giới công nhận là quan trọng.
+S: Cổng thông tin Thái Nguyên: Điều kiện tự nhiên|https://english.thainguyen.gov.vn/thai-nguyen-tourist/general-overview-of-the-natural-conditions-of-thai-nguyen-province-258738
+S: Cổng thông tin Thái Nguyên: Diện tích, dân số sau hợp nhất|https://en.thainguyen.gov.vn/places/information-about-the-area-and-population-of-thai-nguyen-province-after-the-merger-184986
+S: VnBusiness: Cây chè Thái Nguyên|https://vnbusiness.vn/cay-che-van-la-bieu-tuong-cua-thinh-vuong-sau-khi-thai-nguyen-sap-nhap.html
+L: 1 2 3
