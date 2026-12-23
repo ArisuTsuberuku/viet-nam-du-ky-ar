@@ -48,7 +48,7 @@
     "tileUrl": "/assets/tiles/lam_dong.webp"
   },
   "khi_van_nam": {
-    "cardUrl": "/assets/cards/khi_van.webp",
+    "cardUrl": "/assets/cards/khi_van_nam.webp",
     "tileUrl": "/assets/cards/khi_van.webp"
   },
   "dak_lak": {
@@ -84,7 +84,7 @@
     "tileUrl": "/assets/tiles/lao_cai.webp"
   },
   "co_hoi_bac": {
-    "cardUrl": "/assets/cards/co_hoi.webp",
+    "cardUrl": "/assets/cards/co_hoi_bac.webp",
     "tileUrl": "/assets/cards/co_hoi.webp"
   },
   "tuyen_quang": {
@@ -180,27 +180,27 @@
     "tileUrl": "/assets/tiles/sb_cam_ranh.webp"
   },
   "co_hoi_nam": {
-    "cardUrl": "/assets/cards/co_hoi.webp",
+    "cardUrl": "/assets/cards/co_hoi_nam.webp",
     "tileUrl": "/assets/cards/co_hoi.webp"
   },
   "co_hoi_tay": {
-    "cardUrl": "/assets/cards/co_hoi.webp",
+    "cardUrl": "/assets/cards/co_hoi_tay.webp",
     "tileUrl": "/assets/cards/co_hoi.webp"
   },
   "co_hoi_dong": {
-    "cardUrl": "/assets/cards/co_hoi.webp",
+    "cardUrl": "/assets/cards/co_hoi_dong.webp",
     "tileUrl": "/assets/cards/co_hoi.webp"
   },
   "khi_van_tay": {
-    "cardUrl": "/assets/cards/khi_van.webp",
+    "cardUrl": "/assets/cards/khi_van_tay.webp",
     "tileUrl": "/assets/cards/khi_van.webp"
   },
   "khi_van_bac": {
-    "cardUrl": "/assets/cards/khi_van.webp",
+    "cardUrl": "/assets/cards/khi_van_bac.webp",
     "tileUrl": "/assets/cards/khi_van.webp"
   },
   "khi_van_dong": {
-    "cardUrl": "/assets/cards/khi_van.webp",
+    "cardUrl": "/assets/cards/khi_van_dong.webp",
     "tileUrl": "/assets/cards/khi_van.webp"
   },
   "thue_thu_nhap": {

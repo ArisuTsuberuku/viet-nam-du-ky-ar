@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app/style.css?v=58" />
+  <link rel="stylesheet" href="./app/style.css?v=62" />
+  <link rel="stylesheet" href="./app/ui.css?v=60" />
   <script type="importmap">
   {
     "imports": {
@@ -31,8 +32,9 @@
   <header class="hud-top">
     <div class="hud-pill-group hud-left-cluster">
       <div class="pill">🎲 <span id="hud-room-code" class="room-badge">----</span></div>
-      <div class="pill" id="hud-round">Vòng 1/24</div>
-      <div class="pill" id="hud-pot">🎁 Quỹ: 100 Xu</div>
+      <div class="pill" id="hud-round"><span class="lbl">Vòng</span> 1/24</div>
+      <div class="pill" id="hud-pot">🎁 <span class="lbl">Quỹ:</span> 100 Xu</div>
+      <button type="button" class="pill almanac-pill" id="btn-almanac" title="Thời tiết và lễ hội tháng này" aria-expanded="false">🗓️ <span id="hud-almanac">Tháng 1</span></button>
     </div>
 
     <div class="hud-pill-group hud-center-cluster">
@@ -42,19 +44,29 @@
         <button type="button" class="seg-btn" data-speed="1.8">1.8×</button>
       </div>
       <div class="pill pill-seg" title="Chế độ Camera">
-        <button type="button" class="seg-btn is-on" data-cam-mode="overview">📷 Chéo</button>
-        <button type="button" class="seg-btn" data-cam-mode="cinematic">🎥 Theo dõi</button>
-        <button type="button" class="seg-btn" data-cam-mode="topdown">🗺️ Đỉnh</button>
-        <button type="button" class="seg-btn" data-cam-mode="pov">🧭 POV</button>
+        <button type="button" class="seg-btn is-on" data-cam-mode="overview"><svg viewBox="0 0 24 24"><path d="M12 4 21 9 12 14 3 9Z"/><path d="M3 9v5l9 5 9-5V9"/></svg>Chéo</button>
+        <button type="button" class="seg-btn" data-cam-mode="cinematic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5V6M12 18v3.5M2.5 12H6M18 12h3.5"/><circle cx="12" cy="12" r="8"/></svg>Theo dõi</button>
+        <button type="button" class="seg-btn" data-cam-mode="topdown"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg>Đỉnh</button>
+        <button type="button" class="seg-btn" data-cam-mode="pov"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>POV</button>
       </div>
     </div>
 
     <div class="hud-pill-group hud-right-cluster">
-      <button id="btn-sound" class="pill pill-btn" title="Bật / Tắt âm thanh">🔊</button>
-      <button id="btn-fullscreen" class="pill pill-btn" title="Toàn màn hình">⛶</button>
-      <button id="btn-settings" class="pill pill-btn" title="Cài đặt & Hành động trận đấu">⚙️</button>
+      <button id="btn-view-tools" type="button" class="pill pill-btn" title="Góc nhìn và tốc độ" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.6"/></svg></button>
+      <button id="btn-sound" type="button" class="pill pill-btn" title="Bật / Tắt âm thanh"></button>
+      <button id="btn-fullscreen" type="button" class="pill pill-btn" title="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="btn-settings" type="button" class="pill pill-btn" title="Cài đặt & Hành động trận đấu"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
     </div>
   </header>
+
+  <!-- Lịch thời tiết 7 vùng khí hậu và lễ hội trong tháng -->
+  <div id="almanac-popover" class="card-box almanac-popover hidden">
+    <div class="log-header">
+      <span id="almanac-title">🗓️ Tháng 1</span>
+      <button id="btn-close-almanac" type="button" class="mini-btn">✕</button>
+    </div>
+    <div id="almanac-body"></div>
+  </div>
 
   <!-- Popover Cài Đặt + Tuyên bố phá sản bất kỳ lúc nào -->
   <div id="settings-popover" class="card-box settings-popover hidden">
@@ -68,6 +80,7 @@
       <button id="btn-drum-zoom" class="btn btn-ghost settings-item is-on">🎯 Phóng to vòng quay: BẬT</button>
       <button id="btn-theme" class="btn btn-ghost settings-item">🌙 Giao diện: Tối</button>
       <button id="btn-time" class="btn btn-ghost settings-item">🌓 Ánh sáng: Tự động</button>
+      <button id="btn-weather" class="btn btn-ghost settings-item is-on">🌦️ Thời tiết trên bản đồ: BẬT</button>
       <button id="btn-quality" class="btn btn-ghost settings-item">⚙️ Đồ hoạ: Vừa</button>
       <button id="btn-open-log-settings" class="btn btn-ghost settings-item">📜 Nhật ký ván đấu</button>
       <button id="btn-open-credits" class="btn btn-ghost settings-item">📜 Ghi công & Giấy phép</button>
@@ -222,7 +235,7 @@
       <h1 id="lobby-brand-title" class="modal-title" data-brand-title>🎡 Sa Bàn 34 Tỉnh Thành — Bàn Cờ 56 Ô</h1>
       <div id="lobby-brand-tagline" data-brand-tagline style="font-size:12.5px;font-weight:700;color:var(--gold);margin-top:-2px"></div>
       <p id="lobby-brand-subtitle" class="modal-subtitle">
-        Bàn gỗ 56 ô chuẩn Tabletop (3 dải chống chồng chéo), quay Vòng Quay Di Sản 14 ô điều khiển bi thép và mở khóa từng mảnh tỉnh Việt Nam nhô lơ lửng trên Biển Đông (Đơn vị: Xu Đông Sơn, vốn khởi đầu 1.500 Xu).
+        Quay Vòng Quay Di Sản đi khắp 34 tỉnh thành, mua địa danh, dựng kỳ quan và mở câu chuyện sử, địa của từng vùng đất.
       </p>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -236,19 +249,19 @@
           <input id="input-player-name" class="input" type="text" maxlength="20" placeholder="Ví dụ: Thầy Linh" value="Người chơi 1" />
         </div>
 
-        <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi Ngay (1 Người + 3 Bot AI · Siêu mượt)</button>
-        <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo Phòng Mới (Nhận Mã 4 Ký Tự)</button>
+        <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
+        <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
         <div id="lobby-join-section" class="lobby-col">
           <div class="divider-row">
             <div class="divider-line"></div>
-            <span>HOẶC NHẬP MÃ PHÒNG BẠN BÈ</span>
+            <span>Hoặc nhập mã phòng của bạn bè</span>
             <div class="divider-line"></div>
           </div>
 
           <div class="row-2">
             <input id="input-room-code" class="input input-code" type="text" maxlength="4" placeholder="ABCD" />
-            <button id="btn-join-room" class="btn btn-cyan">🚪 Vào Phòng</button>
+            <button id="btn-join-room" class="btn btn-cyan">🚪 Vào phòng</button>
           </div>
         </div>
 
@@ -430,6 +443,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=58"></script>
+  <script type="module" src="./app/main.js?v=62"></script>
 </body>
 </html>

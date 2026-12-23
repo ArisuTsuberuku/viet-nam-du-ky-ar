@@ -277,7 +277,7 @@
     },
     {
       "id": "kv_13",
-      "title": "Mừng Tuổi Đầu Xuân & Hội Đua Ghe Ngo",
+      "title": "Mừng Tuổi Đầu Xuân & Hội Làng",
       "desc": "Mỗi đối thủ còn trụ bàn lì xì & góp vui cùng bạn +30 Xu.",
       "action": "collect_from_each",
       "amount": 30
@@ -327,7 +327,7 @@
     },
     {
       "id": "kv_20",
-      "title": "Xuôi Sông Hàn Ghé Phố Cổ Hội An — Đà Nẵng",
+      "title": "Xuôi Sông Thu Bồn Ghé Phố Cổ Hội An — Đà Nẵng",
       "desc": "Di chuyển thẳng tới Đà Nẵng ngắm Chùa Cầu (nếu qua Khởi Hành nhận +200 Xu).",
       "action": "jump_to_node",
       "targetNodeId": "da_nang"

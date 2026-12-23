@@ -108,3 +108,16 @@ Sau khi Blender xuất `raw/<id>.glb`, bắt buộc chạy qua pipeline hậu k�
    - *Thấp (Tablet/Điện thoại cũ)*: `DPR = 1.0`, dùng `LOD1`, tắt bóng đổ động, tắt Post-processing.
    - *Vừa (Mặc định Mobile/Tablet)*: `DPR = min(1.5, devicePixelRatio)`, tự chuyển `LOD0/LOD1`, 1 đèn bóng đổ `1024px`.
    - *Cao (Web PC / iPad Pro)*: `DPR = min(2.0, devicePixelRatio)`, `LOD0`, bóng đổ mềm `2048px`, hiệu ứng *Miniature Tilt-Shift* & Bloom nhẹ cho đèn LED ban đêm.
+
+---
+
+## 6. Chuẩn Phân Tách Node `CORE_MAIN` / `ENV_SURROUND` & Chế Độ Hiển Thị Lồng Kính vs. Sa Bàn Trung Tâm
+
+1. **Cấu trúc Single-GLB 2 nhóm trong mỗi model công trình (`landmarks/*.glb`, `specials/cuc_bac.glb`):**
+   - `CORE_MAIN`: Toàn bộ khối kiến trúc công trình chính (tòa nhà, tháp, cầu, tượng đài, mái đao).
+   - `ENV_SURROUND`: Phần đế cảnh quan phụ trợ (`PLINTH_*`), quảng trường, hồ nước rộng, kênh rạch, vạch sang đường, cây cối rìa.
+2. **Hiển thị trên Ô Đất Vòng Ngoài (`houseAnchor` + `glassDome`):**
+   - Từ `Stage 1` đến `Stage 3` (`own.s >= 1`), lồng kính luôn bật (`stage >= 3` viền vàng hổ phách nổi bật) và **chỉ hiển thị đúng 1 mô hình đầy đủ (`CORE_MAIN + ENV_SURROUND`) ứng với Stage hiện tại** theo tỷ lệ `[0.84, 0.92, 1.00]`, tuyệt đối không chồng nhiều model trong cùng 1 ô đất.
+3. **Hiển thị trên Sa Bàn 3D Tỉnh Nổi Trung Tâm (`PROV_<id>`):**
+   - Khi nâng cấp qua từng cấp (`Stage 1 → 2 → 3`), sa bàn giữ và hiển thị **đồng thời toàn bộ công trình `1..own.s`** trên mảnh đất tỉnh.
+   - Client tự động gỡ nhóm `ENV_SURROUND` (`mapCoreOnly: true`), đo lại `Box3` chỉ của lõi `CORE_MAIN`, đặt đáy chạm khít mặt đất (`min.y = 0`) tại `d.topY` và co giãn khớp vào `3` hốc tọa độ tăng dần `landmarkSlots` (`L1 < L2 < L3`) tính toán sẵn bên trong phần đất liền từng tỉnh tại `data/province_lifted_layout.json`.

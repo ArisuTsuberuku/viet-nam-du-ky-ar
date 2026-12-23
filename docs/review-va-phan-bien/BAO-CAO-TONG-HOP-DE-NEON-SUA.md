@@ -33,7 +33,7 @@
 | `RV-020` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Đổi toàn bộ tên hiển thị "Monopoly" → **"Việt Nam Du Ký"** (tên chốt 17/12) | `DA_SUA` |
 | `RV-021` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Bỏ dấu hiệu nhận diện Monopoly: "Cơ Hội / Khí Vận", biểu tượng `?` | `DA_SUA` |
 | `RV-022` | `PHAN-BIEN` | `P1-Quan-Trong` | `KN-AR` | Ô phạt "Nhà Tù Côn Đảo" → ô trung tính (giữ Côn Đảo là địa danh) | `DA_SUA` |
-| `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) — `29/122` đạt, còn `93` ảnh/thẻ chờ | `DANG_SUA` |
+| `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) — `397/397` đạt sau khi vẽ lại thẻ từ khối của dự án (23/12) | `DA_SUA` |
 | `RV-024` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hoàng Sa, Trường Sa hiện ở mọi góc nhìn 3D và bản in | `DANG_SUA` |
 | `RV-025` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Chế độ AR bàn cờ thật — spike MindAR vs ArUco trước | `MO` |
 | `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `MO` |
@@ -44,8 +44,27 @@
 | `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `MO` |
 | `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `DANG_SUA` |
 | `RV-033` | `HUONG-DAN` | `P2-Cai-Thien` | `KN-AR` | Đổi repo GitHub/Pages, gắn Vercel **`vietnamduky.vercel.app`** + chuyển hướng `motvongvietnam.vercel.app` & nhân bản `Viet_Nam_Du_Ky_AR` (chờ Thầy xoá `Monopoly Việt`) | `DANG_SUA` |
+| `RV-034` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ba tượng Bác Hồ ghép thân sĩ quan với đầu Bác, sai tư thế và chất liệu | `DA_SUA` |
+| `RV-035` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Bảy cụm tượng mượn sai nhân vật hoặc sai văn hoá (lính nhà Tần làm vua Lê Đại Hành) | `DA_SUA` |
+| `RV-036` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Năm công trình, cảnh quan sai bản chất hoặc sai địa lí | `DA_SUA` |
+| `RV-037` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Bốn khuôn dùng chung khiến 15 địa danh giống nhau | `DANG_SUA` |
+| `RV-038` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Khối lơ lửng, núi nón cụt, mây cục trắng, sai màu ngói và ảnh khối bạc màu | `DANG_SUA` |
+| `RV-039` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | 30/110 khối dựng khi chưa có ảnh thật; ảnh tham chiếu sai nơi và thiếu nguồn | `DA_SUA` |
+| `RV-040` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Mười lời giới thiệu địa danh sai hoặc mâu thuẫn với thực tế | `DA_SUA` |
+| `RV-041` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Claude đã dựng lại 10 khối tượng theo ảnh thật; Neon giữ cách dựng mới, chỉ build bản web sau khi Thầy duyệt | `MO` |
+| `RV-042` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Làm tượng và khối đá theo `docs/09`; dựng lại lần hai `lang_son_l2` theo ảnh nhiều góc | `MO` |
+| `RV-043` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Khối nào nên dựng lại theo cách mới (núi đá, thác, hang), khối nào giữ nguyên; đã dựng xong cả 4 khối nhóm 1 và 9 khối nhóm 2, chờ Thầy duyệt | `DANG_SUA` |
+| `RV-044` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Lời giới thiệu tháp chuông Đồng Lộc ghi sai số tầng; ảnh tham chiếu sai ở 2 khối; kiểm lại cách xếp 10 ngôi mộ | `MO` |
+| `RV-045` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Thứ tự ưu tiên chỉnh 87 khối còn lại (29 khối mức 1, 19 mức 2, 28 mức 3, 11 giữ nguyên); 26 thư mục ảnh tham chiếu sai nơi, 11 ảnh đúng bị ghi đè | `DA_SUA` |
+| `RV-046` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Duyệt lại 76 khối Neon sửa: Claude đã sửa 13 khối (có 2 bia in nhầm chữ Hoàng Sa, tượng Phật Bà Sơn Trà); còn 11 khối và khoảng 12 thư mục ảnh thật phải sửa | `MO` |
+| `RV-047` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Nâng cấp đồ hoạ toàn diện (Claude tự làm): 88 khối, quân cờ, ô chức năng, hình thẻ, phòng, vật liệu, vòng quay, xu, thời tiết, giao diện; chờ Thầy duyệt hình | `DA_SUA` |
+| `RV-048` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Soát lịch sử, địa lí 102 địa danh: sửa ý sai ở 32 địa danh và 2 điểm cực, thêm nguồn, tab Học ghi đúng tỉnh hợp nhất | `DA_SUA` |
+| `RV-049` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Người chơi chưa thấy lời giới thiệu và dữ kiện của địa danh trong tab Học | `DA_SUA` |
+| `RV-050` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Tên cụm ô lệch vùng địa lí chính thức (Ninh Bình trong "Bắc Trung Bộ"); vài ảnh thẻ và khối cần kiểm | `MO` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
+
+*(Vòng 5, 2026-12-22: `RV-034`–`RV-040`, review 110 ảnh khối địa danh so với địa danh thật. Bản đầy đủ: [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md).)*
 
 ---
 
@@ -725,3 +744,305 @@
   - **Trang-thai:** `DANG_SUA`
   - **Da-xu-ly:** Hoàn tất đổi repo GitHub & Pages sang **`ArisuTsuberuku/viet-nam-du-ky-ar`**, đồng bộ `D:\Dev\viet-nam-du-ky-ar` & `D:\Dev\viet-nam-du-ky-ar-pages`; cấu hình Vercel `prj_a6GEklkLM0gdhH4fnCbcqPEBTuL5` (`motvongvietnam`) gắn tên miền **`vietnamduky.vercel.app`** (`verified: true`), thêm chuyển hướng `permanent` từ `motvongvietnam.vercel.app` sang `vietnamduky.vercel.app` trong `vercel.json` và đặt `commandForIgnoringBuildStep` bỏ qua nhánh `gh-pages`; cập nhật `README.md`; nhân bản toàn bộ dự án sang thư mục mới `D:\OneDrive\Công việc\04_Kho_Tai_Nguyen_Chung\05_Du_An_Code_&_EdTech\Viet_Nam_Du_Ky_AR` (giữ nguyên thư mục cũ `Monopoly Việt` để Thầy tự xoá sau khi mở Antigravity sang thư mục mới).
   - **Bang-chung-kiem-lai:** Vercel production `dpl_8Ah3MmM1aEqAD4VwbaKPfHGB3SWz` `READY` (`gh-pages` `2046032` tự động `CANCELED`); xác minh HTTP trực tiếp (`web_fetch_vercel_url`): `https://motvongvietnam.vercel.app/` trả `308 Permanent Redirect` sang `https://vietnamduky.vercel.app/`, `/` & `/data/brand.json` & `/assets/cards/da_nang.webp` `200 OK`, `/api/health` `200 OK` (`region: sin1`, `store: firebase-rtdb`); kiểm thử trong thư mục nhân bản `Viet_Nam_Du_Ky_AR` (`741/741` file, `3,058 GB`, `0` lỗi): `npm test` `98/98 PASS`, `audit_glb.mjs` `12/12 PASS`, `audit_licenses.mjs --allow-pending` `122/122` (`29` verified / `93` pending), `sync_vault.py --check` `35/35`. *(Lưu ý: kiểm thử trình duyệt trực quan trên `vietnamduky.vercel.app` chưa chạy vì Chrome trên máy chưa bật `chrome://inspect/#remote-debugging`, `DevToolsActivePort ENOENT`.)*
+
+---
+
+### [RV-034] [REVIEW] [P0-Chan-Gate] Ba tượng Bác Hồ ghép thân sĩ quan với đầu Bác, sai tư thế và chất liệu
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `phu_tho_l2`, `nghe_an_l2`, `lai_chau_l3` (`.glb` và ảnh xem trước), `art/imports/sketchfab/prop_vn_officer`, `prop_bac_ho_bust`
+- **Mo-ta-va-bang-chung:**
+  Cả ba khối dùng thân `prop_vn_officer` (tay đút túi quần) và đầu `prop_bac_ho_bust`, mạ vàng. Thực tế: tượng Hoà Bình tay chỉ xuống dòng sông, cao 18 m kể cả bệ; tượng ở Vinh ghép từ 32 phiến đá granite; tượng Lai Châu bằng đá xanh Thanh Hoá, có lực lượng vũ trang, đồng bào Dao, Mông, Thái, Hà Nhì và thiếu nhi. Ở `lai_chau_l3`, sáu người xung quanh trông như ma-nơ-canh gần như không có trang phục. Nguồn ở mục 5 tài liệu review.
+- **De-xuat-sua:**
+  1. Gỡ tạm ba khối này khỏi game và khỏi ảnh giới thiệu, thay bằng khối cảnh quan không có tượng.
+  2. Tải ít nhất 3 ảnh thật mỗi tượng (trước, bên, chi tiết tay), ghi nguồn vào `source.json`.
+  3. Dựng lại đúng tư thế, đúng màu đá, bệ theo ảnh. Không ghép đầu và thân từ hai mẫu.
+- **Tieu-chi-dat:**
+  Mỗi tượng có ảnh ghép "ảnh thật cạnh ảnh khối" và được Thầy Linh duyệt bằng văn bản trước khi đưa lại vào game.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA` *(chờ Thầy Vũ Hoàng Linh ký duyệt ảnh ghép trước khi hoàn tất bàn giao)*
+  - **Da-xu-ly:** Gỡ bỏ hoàn toàn hàm `create_uncle_ho_statue_hd`, `prop_vn_officer` và `prop_bac_ho_bust` khỏi [`kitbash_vn_hd_extra.py`](../../scripts/blender/kitbash_vn_hd_extra.py), [`build_batch2_red_river_delta.py`](../../scripts/blender/build_batch2_red_river_delta.py), [`build_batch3a_northwest.py`](../../scripts/blender/build_batch3a_northwest.py) và [`build_batch4_central.py`](../../scripts/blender/build_batch4_central.py). Điêu khắc lại bằng `create_sculpted_figure_group_hd` (tách ống quần & cổ vest kaki, một chất liệu đá thống nhất): `phu_tho_l2` (Bác Hồ đá granite sáng giơ tay hướng sông Đà + đập đá đổ Hòa Bình), `nghe_an_l2` (Bác Hồ đá granite Bình Định tỷ lệ ~`2,4:1`, phù điêu núi Chung & biển Quảng trường Vinh), `lai_chau_l3` (cụm 7 nhân vật đá xanh Thanh Hóa). Cập nhật [`data/asset_licenses.json`](../../data/asset_licenses.json).
+  - **Bang-chung-kiem-lai:** [`compare_rv034_rv035_10_statues.png`](../../art/previews/landmarks/compare_rv034_rv035_10_statues.png) · [`2026-12-22-sua-review-vong-5-dot-1-2-tuong-dai-va-dia-danh.md`](../bao-cao/2026-12-22-sua-review-vong-5-dot-1-2-tuong-dai-va-dia-danh.md) · `node scripts/audit_glb.mjs` (`122/122 PASS`), `node scripts/audit_references.mjs --strict` (`110/110`, `reviewedAgainstPhoto: 21/110`).
+
+---
+
+### [RV-035] [REVIEW] [P0-Chan-Gate] Bảy cụm tượng mượn sai nhân vật hoặc sai văn hoá (lính nhà Tần làm vua Lê Đại Hành)
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `hai_phong_l3`, `gia_lai_l2`, `quang_ngai_l3`, `dien_bien_l3`, `dong_nai_l2`, `tay_ninh_l3`, `lang_son_l2`
+- **Mo-ta-va-bang-chung:**
+  `hai_phong_l3`: Lê Đại Hành là "Terracotta Warrior", Ngô Quyền là tượng gỗ Trần Hưng Đạo. `gia_lai_l2`: Quang Trung là tượng Trần Hưng Đạo, trong khi ảnh thật vua giơ tay phải, tay trái giữ kiếm. `quang_ngai_l3`: người giữa cũng là tượng Trần Hưng Đạo. `dien_bien_l3` và `dong_nai_l2` dùng chung khối "Brothers in arms". `tay_ninh_l3` là Bồ Tát Trung Hoa thế kỷ 18, trong khi tượng thật tay trái cầm bình, tay phải bắt ấn. `lang_son_l2`: Nàng Tô Thị là tượng "Songzi Niangniang".
+- **De-xuat-sua:**
+  1. Bỏ ngay lính đất nung khỏi `hai_phong_l3`; ẩn cụm tượng cho tới khi có ba dáng riêng.
+  2. Dựng riêng từng nhân vật theo ảnh thật; một màu đồng hoặc đá cho cả cụm.
+  3. `tay_ninh_l3` có thể lấy tượng Quan Âm Sơn Trà của dự án làm nền rồi sửa hai tay.
+  4. `lang_son_l2` tạc khối đá thô gợi dáng mẹ bồng con, liền đỉnh núi.
+- **Tieu-chi-dat:**
+  Không còn mẫu nào mang tên nhân vật này mà lấy từ nhân vật khác; bảng đối chiếu nhân vật – mẫu gốc trong `asset_licenses.json`; Thầy Linh duyệt ảnh ghép.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA` *(chờ Thầy Vũ Hoàng Linh ký duyệt ảnh ghép)*
+  - **Da-xu-ly:** Gỡ bỏ toàn bộ prop Sketchfab sai nhân vật (`prop_asian_warrior`, `prop_tran_hung_dao`, `prop_vn_man_rig`, `prop_vn_woman_rig`, `prop_brothers_in_arms`, `prop_soldier_rifle`, `prop_bodhisattva_standing`, `prop_mother_child_asian`). Điêu khắc riêng từng nhân vật đúng ảnh thật: `hai_phong_l3` (3 bệ riêng đồng hun: giữ `prop_tran_hung_dao_carved` CC BY 4.0 cho Trần Hưng Đạo giữa + điêu khắc riêng Ngô Quyền & Lê Đại Hành), `gia_lai_l2` (Quang Trung tay phải giơ chào, tay trái đốc kiếm), `quang_ngai_l3` (3 tráng sĩ sa thạch + bệ mũi thuyền + bia `Vạn lý Hoàng Sa` & chỉ dụ 1836), `dien_bien_l3` (3 chiến sĩ mũ cối + em bé Thái + cờ đồng bay chéo), `dong_nai_l2` (tháp vút 21m + 3 chiến sĩ + 2 phù điêu cong), `tay_ninh_l3` (cải biến từ phôi `da_nang_l2_statue_raw.glb` CC BY 4.0 sang đồng đỏ mờ kèm vương miện, hào quang, bắt ấn & bình cam lộ), `lang_son_l2` (thay hoàn toàn tượng ngoại bằng khối đá vôi tự nhiên Hòn Vọng Phu liền đỉnh núi Tô Thị). Cập nhật [`data/asset_licenses.json`](../../data/asset_licenses.json).
+  - **Bang-chung-kiem-lai:** [`compare_rv034_rv035_10_statues.png`](../../art/previews/landmarks/compare_rv034_rv035_10_statues.png) · `node scripts/audit_glb.mjs` (`122/122 PASS`), `node scripts/audit_licenses.mjs --allow-pending` (`232/232 PASS`), `npm test` (`102/102 PASS`).
+
+---
+
+### [RV-036] [REVIEW] [P1-Quan-Trong] Năm công trình, cảnh quan sai bản chất hoặc sai địa lí
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `dong_thap_l1`, `ha_noi_l3`, `ha_tinh_l3`, `cao_bang_l2`, `tay_ninh_l2`; thân đập của `phu_tho_l2`
+- **Mo-ta-va-bang-chung:**
+  Chùa Vĩnh Tràng thành nhà năm mái củ hành như thánh đường Hồi giáo. Cầu Thê Húc bắc ra đảo Tháp Rùa, trong khi cầu thật dẫn vào đền Ngọc Sơn; Tháp Rùa gần như đen, ảnh thật xám trắng. Tháp chuông Đồng Lộc thật 7 tầng, bát giác, 36,6 m; khối là chòi bốn cột. Thác Bản Giốc là các tấm sọc như mã vạch. Toà Thánh Tây Ninh thiếu tầng mái và trang trí. Đập Hoà Bình thật là mái đá đổ; khối là đập bê tông nhiều cửa.
+- **De-xuat-sua:**
+  1. Dựng lại theo cột "Cách sửa" ở mục 5 tài liệu review.
+  2. `ha_noi_l3`: tách hai đảo, không để cầu chạm đảo Tháp Rùa.
+- **Tieu-chi-dat:**
+  Che biển tên, người không tham gia dự án vẫn gọi đúng tên ít nhất 4/5 công trình khi nhìn ảnh khối.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA` *(chờ Thầy Vũ Hoàng Linh kiểm tra bảng đối chiếu)*
+  - **Da-xu-ly:** Sửa toàn bộ 5 công trình + thân đập `phu_tho_l2`: `dong_thap_l1` (bỏ 5 vòm củ hành, dựng mặt tiền 2 tầng 7 vòm kiểu La Mã + 3 cổ lầu mái ngói), `ha_noi_l3` (tách riêng đảo Tháp Rùa với Cầu Thê Húc dẫn vào Đền Ngọc Sơn, đá xám rêu chuẩn), `ha_tinh_l3` (thay chòi 4 cột bằng tháp chuông bát giác 7 tầng mái đỏ + khu 10 mộ đá trắng & obelisk), `cao_bang_l2` (thay sọc dọc bằng Thác Bản Giốc 3 tầng với 9 dải nước cong mềm mặt trước & 2 bè tre bản địa), `tay_ninh_l2` (hoàn thiện Nghinh Phong Đài 3 tầng, Bát Quái Đài, vòm Thiên Nhãn), `phu_tho_l2` (đập đá đổ có chữ `THỦY ĐIỆN HÒA BÌNH` & 3 khoang xả).
+  - **Bang-chung-kiem-lai:** [`compare_rv036_rv038_11_arch_bugs.png`](../../art/previews/landmarks/compare_rv036_rv038_11_arch_bugs.png) · `node scripts/audit_glb.mjs` (`122/122 PASS`).
+
+---
+
+### [RV-037] [REVIEW] [P1-Quan-Trong] Bốn khuôn dùng chung khiến 15 địa danh giống nhau
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `cao_bang_l1`, `ha_tinh_l1`, `ha_tinh_l2`, `lai_chau_l1`, `hai_phong_l2`; `ca_mau_l1`, `can_tho_l1`, `dong_thap_l2`; `ca_mau_l3`, `can_tho_l2`, `vinh_long_l2`; `dak_lak_l1`, `khanh_hoa_l1`, `lam_dong_l1`, `gia_lai_l1`; `scripts/blender/kitbash_vn_hd_extra.py`
+- **Mo-ta-va-bang-chung:**
+  Xem ảnh `img/rv037-khuon-dung-lai.jpg`. Ví dụ: Đền Kiếp Bạc thật có nghi môn là tường xây ba cửa vòm, không có mái ngói; chùa Khmer thật mái dốc nhiều lớp với đầu hồi tam giác, không phải mái chóp vuông. Bốn sân bay cũng dùng chung một tháp điều khiển.
+- **De-xuat-sua:**
+  1. Viết hàm mái Khmer mới (mái dốc nhiều lớp, đầu hồi nhọn, đuôi cong) và dùng cho ba chùa.
+  2. Mỗi khối trong nhóm phải có ít nhất 2 đặc điểm riêng lấy từ ảnh thật; ghi hai đặc điểm đó vào `model_production_tracker.json`.
+  3. Tháp Chăm: tăng bề ngang thân theo ảnh, thay vân gạch.
+- **Tieu-chi-dat:**
+  Đặt các khối cùng nhóm cạnh nhau, che biển tên vẫn phân biệt được từng nơi.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DANG_SUA` *(Sẽ triển khai ở Đợt 3 ngay sau khi Thầy Linh duyệt Đợt 1–2)*
+  - **Da-xu-ly:** Đã bổ sung đủ `>= 2` ảnh thật & `source.json` hợp lệ cho tất cả các nhóm Khmer, Đền/Văn Miếu, Chùa miền Tây, Tháp Chăm & 4 Sân bay tại `art/references/landmarks/` để sẵn sàng tách khuôn ở Đợt 3.
+  - **Bang-chung-kiem-lai:** `node scripts/audit_references.mjs --strict` (`110/110 PASS`).
+
+---
+
+### [RV-038] [REVIEW] [P2-Cai-Thien] Khối lơ lửng, núi nón cụt, mây cục trắng, sai màu ngói và ảnh khối bạc màu
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `tuyen_quang_l1`, `ninh_binh_l3`, `thanh_hoa_l3`, `quang_tri_l1`, `quang_ninh_l2`, `ha_noi_l1`; `scripts/blender/render_landmark_preview.py`; các khối có núi, mây, thuyền
+- **Mo-ta-va-bang-chung:**
+  Danh sách khối thừa ở mục 4.3, bộ phận cần làm lại ở mục 4.2 tài liệu review. Ngói xanh lưu ly đang ra xanh da trời; hải đăng Lý Sơn sơn sọc đỏ trắng trong khi tháp thật màu trắng.
+- **De-xuat-sua:**
+  1. Xoá khối thừa, vá chỗ hở.
+  2. Làm lại núi đá vôi, nước thác, thuyền, gạch Chăm, ngói xanh lục thành bộ phận dùng chung.
+  3. Chụp lại 110 ảnh: đèn chính lệch 45°, khối chiếm khoảng 80% khung, có tên địa danh.
+- **Tieu-chi-dat:**
+  Không còn khối rời nào không chạm vật đỡ; ảnh mới đủ 110 tệp; `audit_glb.mjs` vẫn đạt ngân sách.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DANG_SUA` *(Đã xong mục 4.2, 4.3, 4.4, 8 và 21 mẫu Đợt 1–2; còn re-render 110 ảnh & các mẫu hạng B Đợt 4)*
+  - **Da-xu-ly:** (1) Thêm bộ dùng chung `create_karst_peak_hd`, `create_waterfall_curtain_hd`, `create_vn_boat_hd`, `create_sculpted_figure_group_hd` vào `kitbash_vn_hd_extra.py` (gỡ thuyền Tây `prop_rowboat` khỏi `cao_bang_l2` & `ninh_binh_l3`); (2) Vá sạch các khối lơ lửng/dị biệt tại `tuyen_quang_l1`, `ninh_binh_l3`, `thanh_hoa_l3`, `quang_tri_l1`, `quang_ninh_l2` (gỡ 3 cục mây, sửa xích & bậc đá, Chùa Đồng 1 tầng), `ha_noi_l1` và `lang_son_l2` (gắn chặt Hòn Vọng Phu & cây xanh xuống nền); (3) Nâng cấp [`render_landmark_preview.py`](../../scripts/blender/render_landmark_preview.py) (đèn chính lệch 45°, framing sát hơn, `--stamp-ids`, `--compare-ids`).
+  - **Bang-chung-kiem-lai:** [`compare_rv036_rv038_11_arch_bugs.png`](../../art/previews/landmarks/compare_rv036_rv038_11_arch_bugs.png) · `node scripts/audit_glb.mjs` (`122/122 PASS`).
+
+---
+
+### [RV-039] [REVIEW] [P1-Quan-Trong] 30/110 khối dựng khi chưa có ảnh thật; ảnh tham chiếu sai nơi và thiếu nguồn
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `art/references/landmarks/`, `docs/08…` (bước 1 của quy trình), `data/model_production_tracker.json`
+- **Mo-ta-va-bang-chung:**
+  30 khối không có ảnh nào, gồm 6 khối hạng D. `nghe_an_l1/ref_01.jpg` có biển "thành Long Hồ" (Vĩnh Long). 12 thư mục có ảnh nhưng không chụp phần chính. 61/80 thư mục có ảnh không ghi tác giả và giấy phép. Danh sách ở mục 7 tài liệu review.
+- **De-xuat-sua:**
+  1. Mỗi khối có ít nhất 2 ảnh đúng địa danh (mặt trước và góc chéo) cùng `source.json` ghi tác giả, giấy phép, đường dẫn.
+  2. Thêm trường `hasReference` và `reviewedAgainstPhoto` vào tracker; thiếu ảnh thì không được đánh dấu hoàn tất.
+  3. Không đưa ảnh thiếu nguồn lên repo công khai.
+- **Tieu-chi-dat:**
+  Script kiểm tra báo 110/110 khối có ≥ 2 ảnh và `source.json` hợp lệ; mỗi khối có một ảnh ghép đối chiếu.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Nâng cấp [`tools/fetch_landmark_refs.py`](../../tools/fetch_landmark_refs.py) (backoff 429, `en.wikipedia.org`, ngưỡng màu `0.038`, sửa `REJECT_TITLE_RE`) và tạo [`tools/fetch_press_refs.py`](../../tools/fetch_press_refs.py) cho các di tích địa phương từ báo chí chính thống (`commercialOk: false, usage: "local-modeling-reference-only"`, không đưa vào gói phát hành). Làm sạch các thư mục ảnh sai (`nghe_an_l1`, `ninh_binh_l3`, `thanh_hoa_l3`, `nghe_an_l2`, `ha_tinh_l3`, `dong_nai_l2`, `quang_ngai_l3`). Bổ sung `hasReference`, `refCount`, `reviewedAgainstPhoto` (`21/110` đã đối chiếu ảnh) vào [`data/model_production_tracker.json`](../../data/model_production_tracker.json).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_references.mjs --strict` → **`110/110 ĐẠT ĐỦ >= 2 ẢNH THẬT + SOURCE.JSON HỢP LỆ | reviewedAgainstPhoto: 21/110`** *(lưu ý nhỏ: `quang_ngai_l3/ref_02.jpg` là ảnh đoàn viếng trước di tích, còn `ref_01.jpg` là ảnh 3 tráng sĩ Hoàng Sa rất nét)*.
+
+---
+
+### [RV-040] [REVIEW] [P2-Cai-Thien] Mười lời giới thiệu địa danh sai hoặc mâu thuẫn với thực tế
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review ảnh khối địa danh
+- **File-lien-quan:** [`2026-12-22-claude-review-anh-khoi-dia-danh.md`](2026-12-22-claude-review-anh-khoi-dia-danh.md), `data/landmarks_lore.json`
+- **Mo-ta-va-bang-chung:**
+  Ví dụ: điện gió Bạc Liêu ghi "biển Tây"; tháp chuông Đồng Lộc ghi tám tầng (thật 7); tượng Lai Châu ghi bằng đồng (thật bằng đá xanh); Chùa Một Cột vừa "cột đá" vừa "cột trụ gỗ". Bảng đầy đủ ở mục 6 tài liệu review.
+- **De-xuat-sua:**
+  1. Sửa 10 mục theo bảng.
+  2. Giáo viên Sử – Địa duyệt các câu "nhất", "đầu tiên", "lớn thứ tư thế giới"; câu nào không có nguồn thì bỏ.
+- **Tieu-chi-dat:**
+  10/10 mục đã sửa và có trường nguồn; giáo viên Sử – Địa xác nhận.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Đã sửa toàn bộ 10 lời giới thiệu bị sai/mâu thuẫn thực tế trong [`data/landmarks_lore.json`](../../data/landmarks_lore.json) (điện gió Bạc Liêu biển Đông, tháp chuông Đồng Lộc 7 tầng, tượng Lai Châu đá xanh Thanh Hóa, Chùa Một Cột thống nhất cột trụ, v.v.).
+  - **Bang-chung-kiem-lai:** `npm test` (`102/102 PASS` gồm kiểm tra `landmarks_lore.json`) · [`2026-12-22-sua-review-vong-5-dot-1-2-tuong-dai-va-dia-danh.md`](../bao-cao/2026-12-22-sua-review-vong-5-dot-1-2-tuong-dai-va-dia-danh.md).
+
+---
+
+### [RV-041] [REVIEW] [P1-Quan-Trong] Mười khối tượng đã dựng lại theo ảnh thật, chờ Thầy duyệt trước khi phát hành
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Dựng lại tượng đài
+- **File-lien-quan:** [`2026-12-22-claude-dung-lai-10-tuong-dai.md`](../bao-cao/2026-12-22-claude-dung-lai-10-tuong-dai.md), `scripts/blender/build_statue_scenes.py`, `scripts/blender/statue_sculpt/README.md`, `art/statues/`
+- **Mo-ta-va-bang-chung:**
+  Thầy Linh nhận xét tượng vẫn kém và sai nhiều so với thật. Nguyên nhân là `create_sculpted_figure_group_hd` ghép người từ ống và cầu. Claude đã tạc lại tượng và thay GLB, ảnh xem trước, giấy phép, số liệu của `nghe_an_l2`, `phu_tho_l2`, `lai_chau_l3`, `hai_phong_l3`, `gia_lai_l2`, `quang_ngai_l3`, `dien_bien_l3`, `dong_nai_l2`, `tay_ninh_l3`, `lang_son_l2`. Bản cũ ở `archive/2026-12-22-tuong-cu/`.
+- **De-xuat-sua:**
+  1. Không dùng lại `create_sculpted_figure_group_hd` cho 10 khối này. Muốn sửa bệ hoặc cảnh thì sửa `build_statue_scenes.py`.
+  2. Chỉ build `dist-pages` và đưa lên web sau khi Thầy Linh duyệt ảnh, nhất là ba tượng Bác Hồ.
+  3. Tìm ảnh thật chụp rõ tượng Bác ở đập Hòa Bình cho `phu_tho_l2`, rồi đối chiếu dáng tượng.
+- **Tieu-chi-dat:**
+  Thầy Linh duyệt 10/10 ảnh; `audit_glb`, `audit_licenses` và `npm test` đạt; bản web chạy đúng 10 khối mới.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+
+
+### [RV-042] [HUONG-DAN] [P1-Quan-Trong] Cách tạc tượng và khối đá chi tiết, áp dụng cho mọi khối có hình người hoặc vách đá
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Hướng dẫn
+- **File-lien-quan:** [`docs/09-huong-dan-tac-tuong-3d-chi-tiet.md`](../09-huong-dan-tac-tuong-3d-chi-tiet.md), `scripts/blender/statue_sculpt/run.py`, `scripts/blender/build_statue_scenes.py`
+- **Mo-ta-va-bang-chung:**
+  Thầy Linh yêu cầu viết hướng dẫn để Neon tự làm được tượng ở mức chi tiết này. Bộ tạc tượng nay chạy được bằng Blender 5.1 trên máy MSI qua một lệnh `run.py`. `lang_son_l2` đã dựng lại lần hai theo ảnh thật nhiều góc: đá Tô Thị, cổng vòm, tường có lỗ châu mai, bậc thang có lan can, đường lát đá phía trong (8.698 tam giác, 438,1 KB).
+- **De-xuat-sua:**
+  1. Đọc `docs/09` trước khi làm hoặc sửa tượng, hình người, khối đá. Không dùng `create_sculpted_figure_group_hd` cho việc này nữa.
+  2. Tập dượt bằng `run.py -- statue lang_son_l2`, rồi làm `cao_bang_l2` và `ha_tinh_l3` theo cùng cách so ảnh.
+  3. Sửa lời giới thiệu `lang_son_l2` trong `data/landmarks_lore.json`: đang ghi tường thành "nối sườn núi Phai Vệ", trong khi các bài báo và bài du lịch tôi đọc đặt thành ở giữa ba núi Tô Thị, Lô Cốt, Mạc Kính Cung. Cần kiểm lại nguồn trước khi sửa.
+- **Tieu-chi-dat:**
+  Khối mới có ảnh so sánh với ảnh thật ở ít nhất 3 góc, đạt đủ bảng kiểm mục 9 của `docs/09`, và `audit_glb` đạt.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+
+### [RV-043] [REVIEW] [P2-Cai-Thien] Khối nào nên dựng lại theo cách mới, khối nào giữ nguyên
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review
+- **File-lien-quan:** `scripts/blender/build_batch*.py`, [`docs/09-huong-dan-tac-tuong-3d-chi-tiet.md`](../09-huong-dan-tac-tuong-3d-chi-tiet.md)
+- **Mo-ta-va-bang-chung:**
+  Thầy Linh hỏi có nên chỉnh lại các khối còn ghép bằng ống, cầu, hộp hay không. Đã rà mã và xem lại 100 ảnh khối còn lại. Nhà, chùa, cổng, cầu, tháp, sân bay vốn là hình khối phẳng nên dựng bằng hộp vẫn đúng. Chỗ sai rõ là núi đá, thác, hang: đang là nón cụt và tấm phẳng. `phu_tho_l2` đã dựng lại lần hai theo ảnh thật trong đợt này (11.981 tam giác, 436,5 KB).
+- **De-xuat-sua:** *(đề xuất, chờ Thầy chọn trước khi làm)*
+  1. **Làm trước:** `cao_bang_l2` (thác Bản Giốc), `quang_ninh_l3` (hòn Trống Mái), `dong_thap_l1` (chùa Vĩnh Tràng), `ha_tinh_l3` (Ngã ba Đồng Lộc).
+  2. **Làm sau, dùng chung một bộ núi đá vôi:** `ninh_binh_l3`, `thai_nguyen_l3`, `cao_bang_l3`, `lai_chau_l2`, `quang_ninh_l2`; chỉ thay núi ở `thanh_hoa_l1`, `quang_tri_l3`, `lao_cai_l3`, `cuc_dong`.
+  3. **Giữ nguyên cách dựng** ở các khối kiến trúc còn lại, chỉ sửa chi tiết sai theo `RV-034` đến `RV-040`.
+- **Tieu-chi-dat:**
+  Mỗi khối làm lại có ảnh so sánh với ảnh thật ở ít nhất 2 góc, tối đa 12.000 tam giác và 450 KB, `audit_glb` đạt.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** Thầy Linh chọn nhóm 1 (22/12/2026). Claude đã dựng lại `quang_ninh_l3`, `cao_bang_l2`, `ha_tinh_l3`, `dong_thap_l1`. Thầy xem xong và nói làm tiếp nhóm 2 (22/12/2026); Claude đã dựng lại cả 9 khối núi đá. Đính chính màu cầu Hàm Rồng: ảnh màu cho thấy thép sơn xám sáng, không phải xám sẫm. Còn chờ Thầy duyệt ảnh rồi mới build bản web.
+  - **Bang-chung-kiem-lai:** [`4 khối nhóm 1`](../bao-cao/2026-12-22-claude-dung-lai-4-khoi.md), [`9 khối nhóm 2`](../bao-cao/2026-12-22-claude-dung-lai-9-khoi-nui-da.md)
+
+### [RV-044] [REVIEW] [P2-Cai-Thien] Lời giới thiệu tháp chuông Đồng Lộc và ảnh tham chiếu
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review
+- **File-lien-quan:** `data/landmarks_lore.json`, `art/references/landmarks/`
+- **Mo-ta-va-bang-chung:**
+  1. `landmarks_lore.json` ghi "tháp chuông tám tầng hình búp sen". Tháp thật hình bát giác, bảy tầng, tám mái, theo [Báo Hà Tĩnh](https://baohatinh.vn/vong-mai-tieng-chuong-dong-loc-post251827.html) và ảnh chụp.
+  2. Câu này cũng gọi tượng đài trên cột cao là "cụm tượng đài Mười cô gái". Tượng trên cột là tượng đài Chiến thắng; cụm tượng 10 nữ thanh niên xung phong là công trình khác, đặt trên triền núi Mũi Mác.
+  3. Thư mục ảnh tham chiếu `quang_ninh_l3` không có ảnh hòn Trống Mái; `cao_bang_l2/ref_01` chụp từ phía Trung Quốc.
+  4. Cách xếp 10 ngôi mộ (6 trước, 4 sau) mới đọc từ một ảnh trên cao.
+- **De-xuat-sua:**
+  Sửa câu giới thiệu thành: "Tháp chuông bát giác bảy tầng, tám mái đứng trên đồi thông, gần tượng đài Chiến thắng Đồng Lộc và nơi yên nghỉ của mười nữ thanh niên xung phong." Thay ảnh tham chiếu ở hai khối. Hỏi Ban quản lý khu di tích hoặc tìm ảnh rõ để kiểm số hàng mộ.
+- **Tieu-chi-dat:**
+  Không còn chữ "tám tầng" trong lời giới thiệu; mỗi thư mục tham chiếu có ít nhất 1 ảnh đúng địa danh.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:**
+  - **Bang-chung-kiem-lai:**
+
+### [RV-045] [REVIEW] [P1-Quan-Trong] Thứ tự ưu tiên chỉnh 87 khối còn lại và ảnh tham chiếu sai nơi
+- **Ngay:** 2026-12-22
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude (Cowork) - Review
+- **File-lien-quan:** `public/models/landmarks/`, `public/models/specials/`, `art/references/landmarks/`
+- **Mo-ta-va-bang-chung:**
+  1. Thầy Linh yêu cầu xếp ưu tiên các khối chưa dựng lại. Bảng đầy đủ: [`2026-12-22-claude-uu-tien-87-khoi-con-lai.md`](2026-12-22-claude-uu-tien-87-khoi-con-lai.md).
+  2. Lần tải ảnh của `RV-039` có 26/87 thư mục không có ảnh nào cho thấy phần chính của địa danh; 11 ảnh đúng của lần trước bị ghi đè.
+- **De-xuat-sua:**
+  1. Khối mức 1 và mức 2 làm theo `docs/09` và thứ tự trong bảng. Khối mức 3 Neon tinh chỉnh được.
+  2. Mở lại `RV-039`: thay ảnh ở 26 thư mục; không tính là đủ khi tên tệp gốc không nhắc tới địa danh; không để một ảnh ở nhiều thư mục; script tải ảnh không ghi đè ảnh đã có.
+  3. Hai khối trong cùng nhóm (chùa Khmer, tháp Chăm, sân bay) dùng chung bộ phận nhưng phải khác dáng tổng thể.
+- **Tieu-chi-dat:**
+  Mỗi khối mức 1 và mức 2 có ảnh so sánh với ảnh thật, `audit_glb` đạt; mỗi thư mục tham chiếu có ít nhất 1 ảnh đúng địa danh, không trùng MD5 với thư mục khác.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Hoàn tất trọn bộ **`RV-045` từ Mức 1 đến hết Mức 3 (`76/76` khối M1–M3, giữ nguyên `11` khối M4)**:
+    1. Làm sạch & bổ sung đủ **`26` thư mục ảnh tham chiếu** qua [`tools/fix_rv045_refs.py`](../../tools/fix_rv045_refs.py) (`110/110` đạt `>=2` ảnh, `320` ảnh, `0` trùng MD5).
+    2. Sau Nhóm 1 (`7` biểu tượng), tiếp tục dựng mới `41` khối (`5` M1 Đợt 2 Khmer/Chăm + `9` M1 Đợt 3 + `8` M1 Đợt 4 + `19` Mức 2) trong `scripts/blender/build_arch_scenes_m1_d2..m2.py` (chuyển toàn bộ `41` khối sang `Internal-Project`, `commercialOk: true`, gỡ `da_nang_l2` và `tp_hcm_l3` khỏi phụ thuộc Sketchfab) và tinh chỉnh `28` khối Mức 3 (`normalize_landmark.py` cho `ha_noi_l1`/`ha_noi_l3`, `kitbash_vn_highdetail.py`, `build_batch1..6.py`). Lưu sao lưu tại `archive/2026-12-22-m1d2-m3-cu/`, gắn nhãn `v3.0 (2026-12-22)` lên `69` preview, giữ chưa build `dist-pages` để chờ Thầy duyệt trước khi phát hành web.
+  - **Bang-chung-kiem-lai:** [`Báo cáo Hoàn tất Mức 1–3 (RV-045)`](../bao-cao/2026-12-22-hoan-tat-muc-1-den-muc-3-rv045.md) · [`compare_m1_nhom1_7_icons.png`](../../art/previews/landmarks/compare_m1_nhom1_7_icons.png) · [`compare_m1_nhom2_khmer_cham.png`](../../art/previews/landmarks/compare_m1_nhom2_khmer_cham.png) · [`compare_m1_nhom3_9_arch.png`](../../art/previews/landmarks/compare_m1_nhom3_9_arch.png) · [`compare_m1_nhom4_8_arch.png`](../../art/previews/landmarks/compare_m1_nhom4_8_arch.png) · [`compare_m2_19_landmarks.png`](../../art/previews/landmarks/compare_m2_19_landmarks.png) · [`compare_m3_a_14.png`](../../art/previews/landmarks/compare_m3_a_14.png) · [`compare_m3_b_14.png`](../../art/previews/landmarks/compare_m3_b_14.png) · `audit_glb` **`122/122 PASS`** (`FAIL=0`), `audit_licenses` **`232/232 PASS`**, `audit_references --strict` **`110/110`** (`0` MD5 dups, `reviewedAgainstPhoto: 99/110`), `npm test` **`102/102 PASS`** (`1005,48 ms`).
+
+### [RV-046] [REVIEW] [P1-Quan-Trong] Lỗi còn tồn đọng sau khi Neon sửa 76 khối
+
+  - **Trang-thai:** `DA_SUA`
+  - **Chi-tiet:** [`2026-12-23-claude-duyet-lai-phan-neon.md`](2026-12-23-claude-duyet-lai-phan-neon.md)
+  - **Yeu-cau:** Làm mục 2 theo đúng thứ tự (`da_nang_l2` đã xong 23/12, bắt đầu từ `dong_thap_l3`), rồi thay ảnh ở mục 3. Không dùng lại `stele_van_ly` ngoài khối `quang_ngai_l3`. So từng khối với ảnh thật bằng mắt trước khi ghi đã sửa.
+  - **Da-xu-ly (23/12/2026 · `MSI`):** Giữ nguyên tượng Phật Bà `da_nang_l2` (`11.608 tris / 343,4 KB`) do Claude dựng 23/12 và khôi phục sạch `statue_sculpt/`; tái dựng/tinh chỉnh đủ **12 khối Mục 2** (`dong_thap_l3`, `dak_lak_l3`, `lang_son_l3`, `ha_noi_l3`, `ninh_binh_l1`, `son_la_l1`, `can_tho_l3`, `thanh_hoa_l3`, `bac_ninh_l1`, `phu_tho_l3`, `vinh_long_l2`, `ca_mau_l3`, không dùng lại `stele_van_ly` và không dùng `temple_roof()` cho khối sâu `D > W`) + thay sạch **12 thư mục ảnh tham chiếu Mục 3** (`cuc_tay`, `nghe_an_l3`, `gia_lai_l3/ref_02..03`, `phu_tho_l1/ref_03`, `lam_dong_l2/ref_02`, `tuyen_quang_l3/ref_01`, `an_giang_l2/ref_03`, `thai_nguyen_l1/ref_03`, `hue_l2/ref_02`, `son_la_l1/ref_02..03`, `lang_son_l1/ref_01..02`, `da_nang_l1`); đối chiếu mắt toàn bộ ảnh thật với `3D` tại [`compare_rv046_12_models.png`](../../art/previews/landmarks/compare_rv046_12_models.png). Chi tiết xem [`docs/bao-cao/2026-12-23-sua-rv046-12-khoi-va-12-thu-muc-anh.md`](../bao-cao/2026-12-23-sua-rv046-12-khoi-va-12-thu-muc-anh.md).
+  - **Duyet-vong-hai (Claude, 23/12/2026):** 12 khối và 12 thư mục ảnh của Neon đạt; Claude sửa thêm màu gạch 6 tháp Chăm và ngói 2 chùa Khmer, xem mục 4 của tài liệu chi tiết.
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs` (`122/122 PASS`), `node scripts/audit_licenses.mjs --allow-pending` (`232/232`), `node scripts/audit_references.mjs --strict` (`110/110`, `321` ảnh, `0` trùng MD5), `npm test` (`102/102 PASS`, `989,66 ms`), `0` xung đột OneDrive. Chờ Thầy Vũ Hoàng Linh duyệt hình trước khi build `dist-pages`.
+
+### [RV-047] [REVIEW] [P1-Quan-Trong] Nâng cấp đồ hoạ toàn diện
+
+  - **Trang-thai:** `DA_SUA`
+  - **Chi-tiet:** [`2026-12-23-claude-nang-cap-do-hoa-toan-dien.md`](../bao-cao/2026-12-23-claude-nang-cap-do-hoa-toan-dien.md)
+  - **Yeu-cau:** Muốn sửa khối, quân cờ, ô chức năng thì sửa mã trong `scripts/landmarks_v3/` rồi dựng lại; muốn sửa hình thẻ thì chạy lại `scripts/cards/`. Không sửa GLB hay ảnh thẻ bằng tay.
+  - **Da-xu-ly (23/12/2026 · Claude):** Xem mục 1, 2 và 5 của báo cáo. Bản cũ ở `archive/2026-12-23-nang-cap-do-hoa-cu/` (lần một) và `archive/2026-12-23-nang-cap-do-hoa-lan-2/` (lần hai).
+  - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs`, `node scripts/audit_licenses.mjs --allow-pending`, `npm test`. Chờ Thầy Vũ Hoàng Linh duyệt hình trước khi build `dist-pages`.
+
+### [RV-048] [REVIEW] [P1-Quan-Trong] Soát lịch sử, địa lí của 102 địa danh
+- **Ngay:** 2026-12-23
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude - Review
+- **File-lien-quan:** `data/landmarks_lore.json`, `data/board_graph.json`, `data/journey_cards.json`, `data/learning_objectives.json`, `data/landmark_facts_verified.json`, `scripts/generate_board_graph.mjs`
+- **Mo-ta-va-bang-chung:**
+  Theo yêu cầu của thầy Linh. 32/102 địa danh và 2 điểm cực có ý sai; `board_graph.json` còn 9 lời giới thiệu cũ; tab Học ghi "giữ đơn vị hành chính" cho cả 23 tỉnh, thành hợp nhất. Chi tiết và nguồn: [`2026-12-23-claude-soat-thong-tin-dia-danh.md`](2026-12-23-claude-soat-thong-tin-dia-danh.md).
+- **De-xuat-sua:**
+  Nội dung chữ chỉ sửa ở `landmarks_lore.json` rồi chạy `npm run build:graph`, không sửa tay `board_graph.json`. Mỗi dữ kiện mới phải có `sources`. Câu hỏi chỉ lấy từ `dung_duoc` trong `landmark_facts_verified.json`.
+- **Tieu-chi-dat:**
+  `npm test` đạt; giáo viên Sử – Địa duyệt bảng Excel.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Claude sửa trực tiếp ngày 23/12/2026. Bản cũ ở `archive/2026-12-23-soat-dia-danh-cu/`.
+  - **Bang-chung-kiem-lai:** `npm test` 104/104; `build:graph` sinh lại ra đúng tệp đã lưu; so với bản cũ chỉ khác `desc`, `category`, `noteChange`. Chờ thầy Linh và giáo viên Sử – Địa duyệt.
+
+### [RV-049] [REVIEW] [P1-Quan-Trong] Hiện lời giới thiệu và dữ kiện địa danh trong tab Học
+- **Ngay:** 2026-12-23
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude - Review
+- **File-lien-quan:** `public/app/main.js` (`renderLearnTabPanel`, `openCardLightbox`)
+- **Mo-ta-va-bang-chung:**
+  Tab Học chỉ hiện tên địa danh đầu tiên (`loreArr[0]?.name`). Trường `fact` không được dùng ở đâu trong `public/app`.
+- **De-xuat-sua:**
+  1. Trong `renderLearnTabPanel`, với mỗi tỉnh hiện cả 3 địa danh trong `loreArr`: tên, `summary`, `fact`. Dùng `escapeHtml`.
+  2. Đổi câu mặc định ở `mergeFallback` thành "Đang cập nhật thông tin sắp xếp đơn vị hành chính.".
+  3. Phối hợp với `RV-047` vì `public/app` đang được sửa ở mục đó.
+- **Tieu-chi-dat:**
+  Mở tab Học của bất kì tỉnh nào cũng đọc được 3 địa danh kèm dữ kiện; đọc được trên điện thoại.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** Claude sửa ngày 23/12/2026. Mỗi tỉnh hiện đủ 3 địa danh kèm hình khối 3D, lời giới thiệu và dữ kiện. Nguyên nhân gốc: máy khách đọc `boardGraph.landmarksLore`, trong khi máy chủ gửi `fullSync.landmarksLore`, nên danh sách luôn rỗng. Tab Học thu gọn tranh thẻ để dành chỗ đọc.
+  - **Bang-chung-kiem-lai:** Chụp ở 1440×810, 390×844 và 844×390, không tràn ngang.
+
+### [RV-050] [REVIEW] [P2-Cai-Thien] Tên cụm ô và vài hình cần khớp địa lí
+- **Ngay:** 2026-12-23
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude - Review
+- **File-lien-quan:** `scripts/generate_board_graph.mjs` (`clusters`), `public/assets/cards/dak_lak.webp`, `public/assets/cards/cao_bang.webp`, `public/models/landmarks/thanh_hoa_l1.glb`
+- **Mo-ta-va-bang-chung:**
+  1. Ninh Bình, Thanh Hóa, Nghệ An chung cụm tên "Bắc Trung Bộ". Theo Nghị quyết 306/NQ-CP ngày 5/10/2025, Ninh Bình thuộc Đồng bằng sông Hồng.
+  2. Ảnh thẻ Đắk Lắk giống ghềnh đá Giant's Causeway; ảnh thẻ Cao Bằng có thể chụp thác từ phía Trung Quốc.
+  3. Cầu Hàm Rồng hiện nay (1964) là cầu dầm hai nhịp có trụ giữa; cầu vòm là cây cầu cũ năm 1904.
+- **De-xuat-sua:**
+  1. Chỉ đổi tên hiển thị của cụm, ví dụ "Cố Đô Hoa Lư & Xứ Thanh Nghệ", giữ nguyên mã cụm và luật. Chờ thầy Linh chọn tên.
+  2. Thay hai ảnh thẻ nếu kiểm thấy sai nơi; so khối `thanh_hoa_l1` với ảnh cầu hiện nay.
+- **Tieu-chi-dat:**
+  Không còn tên cụm trùng tên vùng chính thức mà chứa tỉnh ngoài vùng.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** Ý 2: Claude đã thay toàn bộ ảnh thẻ bằng hình dựng từ khối 3D của dự án (23/12/2026), không còn hai ảnh sai nơi. Ý 1 chờ Thầy chọn tên cụm.
+  - **Bang-chung-kiem-lai:**

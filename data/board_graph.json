@@ -333,7 +333,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi biệt thự Pháp cổ xây dựng năm 1919 gắn liền giai thoại hào phóng nổi danh Nam Kỳ lục tỉnh. Hình khối mặt tiền vòm cong đối xứng và hàng hiên cột trắng rất dễ nhận diện."
+          "desc": "Ngôi biệt thự kiểu Pháp xây năm 1919 gắn liền giai thoại hào phóng nổi danh Nam Kỳ lục tỉnh. Mặt tiền vòm cong đối xứng và hàng hiên cột trắng rất dễ nhận diện."
         },
         {
           "stage": 2,
@@ -345,7 +345,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Những trụ tuabin gió trắng vươn cao trên mặt biển Tây tạo thành biểu tượng hiện đại vùng cực Nam. Chuyển động cánh quạt quay là điểm nhấn sinh động trên sa bàn."
+          "desc": "Những trụ tuabin gió trắng vươn cao trên mặt Biển Đông ven bờ Bạc Liêu tạo thành biểu tượng hiện đại vùng cực Nam. Chuyển động cánh quạt quay là điểm nhấn sinh động trên sa bàn."
         },
         {
           "stage": 3,
@@ -360,7 +360,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngôi chùa Khmer hơn trăm năm tuổi nổi bật với mái tháp nhiều tầng vàng rực và tượng rắn thần Naga. Đường nét điêu khắc tinh xảo mang đậm bản sắc văn hóa Nam Bộ."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Cà Mau và Bạc Liêu (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.",
       "boardIndex": 1,
       "layout": {
         "side": 2,
@@ -484,12 +484,12 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cổng tam quan bề thế mang phong cách cổ truyền làm biểu tượng cửa ngõ thành phố biển Rạch Giá. Ba vòm cổng lớn cùng mái ngói uốn lượn nổi bật trên tuyến trục chính."
+          "desc": "Cổng tam quan bề thế phong cách cổ truyền, biểu tượng cửa ngõ đô thị biển Rạch Giá. Ba cửa cổng cùng hai tầng mái ngói uốn lượn nổi bật trên tuyến trục chính."
         },
         {
           "stage": 2,
           "title": "Miếu Bà Chúa Xứ Núi Sam",
-          "category": "Di tích tâm linh Quốc gia",
+          "category": "Di tích tâm linh Núi Sam",
           "upgradeCost": 40,
           "toll": 60,
           "modelKey": "an_giang_l2",
@@ -511,7 +511,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Hai nhánh cầu vươn ra mặt biển hoàng hôn kết hợp tháp đồng hồ phong cách Địa Trung Hải tại đảo ngọc Phú Quốc. Khối cầu đôi hở nhịp 30cm tạo hình khối 3D cực kỳ ấn tượng."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ An Giang và Kiên Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.",
       "boardIndex": 3,
       "layout": {
         "side": 2,
@@ -696,7 +696,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi nhà gỗ năm gian mặt tiền kiểu Pháp cổ của dòng họ Dương xây dựng từ năm 1870. Hàng rào sắt, cầu thang đôi và mái ngói âm dương tạo hình khối cân đối."
+          "desc": "Ngôi nhà cổ mặt tiền kiểu Pháp của dòng họ Dương, xây dựng từ năm 1870. Hàng rào sắt, cầu thang đôi và mái ngói âm dương tạo hình khối cân đối."
         },
         {
           "stage": 2,
@@ -708,7 +708,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chùa Khmer cổ kính gần 500 năm tuổi với mái cong chạm trổ rồng rắn uy nghi giữa khuôn viên rợp bóng cây. Từng chi tiết chánh điện nổi bật sắc vàng son đặc trưng."
+          "desc": "Ngôi chùa Khmer cổ kính hơn 450 năm tuổi với mái cong chạm trổ rồng rắn uy nghi giữa khuôn viên rợp bóng cây. Từng chi tiết chánh điện nổi bật sắc vàng son đặc trưng."
         },
         {
           "stage": 3,
@@ -720,10 +720,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cụm thuyền ghe treo cây bẹo tấp nập bên cầu đi bộ chữ S rực sáng ánh sen trên bến Ninh Kiều. Kết hợp nét sinh hoạt chợ nổi trăm năm và kiến trúc đô thị Tây Đô."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ghe thuyền treo cây bẹo rao hàng trên chợ nổi Cái Răng, cùng cầu đi bộ Ninh Kiều hình chữ S rực ánh đèn sen. Hai nơi cách xa nhau, được ghép chung trên một mô hình."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Cần Thơ, Sóc Trăng và Hậu Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.",
       "boardIndex": 6,
       "layout": {
         "side": 2,
@@ -862,7 +862,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chùa Khmer cổ hơn 1.000 năm tuổi cạnh Ao Bà Om với cổng tháp nhọn chạm khắc thần Kaynor và chánh điện mái chồng tầng."
+          "desc": "Ngôi chùa Khmer cổ cạnh Ao Bà Om, tương truyền có từ năm 990, nổi bật với cổng tháp nhọn chạm khắc và chánh điện mái chồng tầng."
         },
         {
           "stage": 3,
@@ -877,7 +877,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cây cầu dây văng hai trụ tháp chữ H vĩ đại bắc qua dòng sông Tiền nối liền miền Tây Nam Bộ. Kết cấu dây cáp tỏa quạt tạo đường nét thanh thoát bậc nhất miền sông nước."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Vĩnh Long, Bến Tre và Trà Vinh (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.",
       "boardIndex": 8,
       "layout": {
         "side": 2,
@@ -1028,7 +1028,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Công trình mộ phần và nhà sàn trưng bày mang hình dáng cánh hoa sen cách điệu chín rồng ôm ấp tại trung tâm Cao Lãnh."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Đồng Tháp và Tiền Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.",
       "boardIndex": 10,
       "layout": {
         "side": 2,
@@ -1098,7 +1098,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngọn tháp gạch nung hơn 1.000 năm tuổi với khối vuông giật cấp và cửa giả vòm nhọn mang dấu ấn văn hóa Chămpa - Óc Eo hiếm hoi còn nguyên vẹn tại Nam Bộ."
+          "desc": "Ngọn tháp gạch nung hơn 1.000 năm tuổi với khối vuông giật cấp và cửa giả, một trong số ít tháp cổ thuộc văn hóa Óc Eo còn lại ở Nam Bộ."
         },
         {
           "stage": 2,
@@ -1125,7 +1125,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Tượng Phật Bà bằng đồng cao 72m đứng uy nghiêm trên bệ sen trên đỉnh núi Bà Đen cao 986m nhìn xuống đồng bằng."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Tây Ninh và Long An (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.",
       "boardIndex": 11,
       "layout": {
         "side": 2,
@@ -1222,7 +1222,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Đập tràn bê tông sừng sững cùng các cửa xả nước và tua-bin phát điện trên dòng sông Đồng Nai cung cấp điện cho toàn vùng kinh tế trọng điểm phía Nam."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Đồng Nai và Bình Phước (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.",
       "boardIndex": 12,
       "layout": {
         "side": 2,
@@ -1292,7 +1292,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chợ biểu tượng hơn trăm năm với tháp đồng hồ cửa Nam ba mặt đồng hồ cùng mái vòm ngói đỏ đặc trưng giữa trung tâm Sài Gòn."
+          "desc": "Ngôi chợ biểu tượng hơn trăm năm với tháp đồng hồ ở cửa Nam cùng mái ngói đỏ đặc trưng giữa trung tâm Sài Gòn."
         },
         {
           "stage": 2,
@@ -1304,7 +1304,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Công trình kiến trúc hiện đại với mặt đứng rèm hoa đá chữ Cát (吉), ban công tầng cao và khoảng sân cỏ rộng gắn với ngày thống nhất đất nước 30/4/1975."
+          "desc": "Công trình kiến trúc hiện đại có mặt bằng hình chữ Cát (吉), rèm hoa đá cách điệu đốt trúc và khoảng sân cỏ rộng, gắn với ngày thống nhất đất nước 30/4/1975."
         },
         {
           "stage": 3,
@@ -1316,10 +1316,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Tòa nhà cao nhất Việt Nam tạo hình bó tre truyền thống gồm 25 ống khối cao dần chạm đỉnh 461,2m bên bờ sông Sài Gòn."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Tòa nhà cao nhất Việt Nam, lấy cảm hứng từ bó tre truyền thống với các khối ống cao dần lên tới đỉnh hơn 461 m bên bờ sông Sài Gòn."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ TP. Hồ Chí Minh, Bình Dương và Bà Rịa – Vũng Tàu (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.",
       "boardIndex": 13,
       "layout": {
         "side": 2,
@@ -1466,7 +1466,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Nhà ga cổ nhất Đông Dương nổi bật với ba chóp mái nhọn cách điệu ba đỉnh núi Langbiang cùng mặt đồng hồ cổ điển và đầu tàu hơi nước."
+          "desc": "Nhà ga từng được khen là đẹp nhất Đông Dương, nổi bật với ba chóp mái nhọn gợi hình núi Langbiang cùng mặt đồng hồ cổ điển và đầu tàu hơi nước."
         },
         {
           "stage": 3,
@@ -1481,7 +1481,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cặp khối kính khổng lồ hình Nụ hoa Atisô xoắn xanh và Bông hoa Dã Quỳ vàng rực ngay bên bờ hồ Xuân Hương."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Lâm Đồng, Đắk Nông và Bình Thuận (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 15,
       "layout": {
         "side": 3,
@@ -1551,7 +1551,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngọn tháp Chăm cao 23,5m xây dựng cuối thế kỷ XI trên đỉnh núi Nhạn bên cầu Đà Rằng với mái chóp bốn tầng thu nhỏ dần."
+          "desc": "Ngọn tháp Chăm cao hơn 23 m trên núi Nhạn, gần cầu Đà Rằng, với mái nhiều tầng thu nhỏ dần."
         },
         {
           "stage": 2,
@@ -1563,7 +1563,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Hai cụm cột đá bazan xếp lớp lấy cảm hứng từ Gành Đá Đĩa và truyền thuyết Trăm trứng nở trăm con tạo khe gió đón bình minh."
+          "desc": "Hai cột đá cao 35 m và 30 m tượng trưng cho Lạc Long Quân và Âu Cơ, lấy cảm hứng từ Gành Đá Đĩa và tạo khe gió đón bình minh."
         },
         {
           "stage": 3,
@@ -1575,10 +1575,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cụm năm khối mái vòm uốn lượn lấy cảm hứng từ hình dáng Nhà Dài truyền thống Tây Nguyên tại thủ phủ cà phê Buôn Ma Thuột."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cụm khối mái cong lấy cảm hứng từ Nhà Dài truyền thống Tây Nguyên tại thủ phủ cà phê Buôn Ma Thuột."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Đắk Lắk và Phú Yên (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 16,
       "layout": {
         "side": 3,
@@ -1702,7 +1702,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cặp hai ngọn tháp Chăm đứng song hành xây dựng từ cuối thế kỷ XII với thân vuông bo góc mềm và bộ mái cong nhiều tầng độc đáo."
+          "desc": "Hai ngọn tháp Chăm đứng song hành, xây khoảng cuối thế kỷ XII – đầu thế kỷ XIII, tháp lớn cao 20 m, bộ mái cong độc đáo."
         },
         {
           "stage": 2,
@@ -1714,7 +1714,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tượng đồng Hoàng đế Quang Trung uy nghi trên đỉnh đài đá cùng điện thờ Tam kiệt Tây Sơn lưu dấu hào khí khởi nghĩa thế kỷ XVIII."
+          "desc": "Tượng Hoàng đế Quang Trung uy nghi trên bệ cao cùng điện thờ Tây Sơn Tam Kiệt, lưu dấu hào khí khởi nghĩa thế kỷ XVIII."
         },
         {
           "stage": 3,
@@ -1726,10 +1726,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Mái nhà Rông truyền thống cao vút hình lưỡi rìu vươn lên trời xanh bên cụm tượng đài và núi đá chữ Quốc tạo hình bản sắc Tây Nguyên."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Mái nhà Rông truyền thống cao vút hình lưỡi rìu bên Quảng trường Đại Đoàn Kết ở Pleiku, nơi đặt tượng Bác Hồ với các dân tộc Tây Nguyên và phù điêu đá."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Gia Lai và Bình Định (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 18,
       "layout": {
         "side": 3,
@@ -1855,14 +1855,14 @@
         {
           "stage": 1,
           "title": "Tháp Bình Sơn",
-          "category": "Bảo tháp gạch cổ thời Trần",
+          "category": "Tháp gạch cổ thời Lý – Trần",
           "upgradeCost": 50,
           "toll": 45,
           "modelKey": "phu_tho_l1",
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngọn bảo tháp đất nung 11 tầng cao 16,5m còn nguyên vẹn từ thời Lý–Trần với toàn bộ bề mặt ốp gạch hoa văn rồng và lá đề."
+          "desc": "Ngọn tháp đất nung cao 16,5 m từ thời Lý – Trần, nay còn 11 tầng và một tầng bệ, bề mặt ốp gạch trang trí hoa văn. Phần chóp tháp đã mất."
         },
         {
           "stage": 2,
@@ -1874,7 +1874,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Con đập bê tông đồ sộ chắn ngang dòng sông Đà dữ dội cùng Tượng đài Bác Hồ sừng sững trên đỉnh đồi Ông Tượng."
+          "desc": "Con đập đá đổ đồ sộ kết hợp hệ thống đập tràn bê tông chắn ngang sông Đà, cùng Tượng đài Bác Hồ bằng bê tông granite cao 18 m chỉ tay xuống dòng sông trên đồi Ông Tượng."
         },
         {
           "stage": 3,
@@ -1886,10 +1886,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cổng đền hai tầng tám mái cổ kính dưới chân núi Nghĩa Lĩnh dẫn qua hàng trăm bậc đá lên Đền Thượng linh thiêng."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cổng đền hai tầng cổ kính dưới chân núi Nghĩa Lĩnh dẫn qua hàng trăm bậc đá lên Đền Thượng linh thiêng ở vị trí cao nhất."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Phú Thọ, Vĩnh Phúc và Hòa Bình (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 20,
       "layout": {
         "side": 3,
@@ -2039,10 +2039,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Hệ thống đập trọng lực khổng lồ với 12 cửa xả đáy tạo hình bậc thang hùng vĩ trên thượng nguồn sông Đà."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Đập trọng lực bê tông đầm lăn cao 138 m với 12 khoang xả sâu và 6 khoang xả mặt tạo hình bậc thang hùng vĩ trên sông Đà."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 22,
       "layout": {
         "side": 3,
@@ -2166,7 +2166,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cây cầu giàn thép bắc qua sông Nậm Rốm nơi bộ đội ta xung phong vào trung tâm tập đoàn cứ điểm chiều 7/5/1954."
+          "desc": "Cây cầu sắt bắc qua sông Nậm Rốm, nơi bộ đội ta xung phong vào trung tâm tập đoàn cứ điểm chiều 7/5/1954."
         },
         {
           "stage": 2,
@@ -2178,7 +2178,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Căn hầm bán âm mái vòm thép lợp bao cát và ván gỗ từng là sở chỉ huy tập đoàn cứ điểm Điện Biên Phủ năm 1954."
+          "desc": "Căn hầm bán âm dài 20 m, rộng 8 m, chia bốn gian, từng là sở chỉ huy tập đoàn cứ điểm Điện Biên Phủ năm 1954."
         },
         {
           "stage": 3,
@@ -2193,7 +2193,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Nhóm tượng đồng ba chiến sĩ giương cao lá cờ chiến thắng bế em bé dân tộc Thái đứng sừng sững trên bệ đài Đồi D1 nhìn xuống cánh đồng Mường Thanh."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 24,
       "layout": {
         "side": 3,
@@ -2263,7 +2263,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi đền cổ kính với mái đao cong hai tầng bảo vệ tấm bia đá khắc bài thơ chữ Hán của vua Lê Lợi trên vách đá sông Đà năm 1431."
+          "desc": "Ngôi đền cổ kính bảo vệ tấm bia khắc bài thơ chữ Hán của vua Lê Lợi năm 1431, vốn nằm trên vách đá bên sông Đà."
         },
         {
           "stage": 2,
@@ -2287,10 +2287,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Quần thể tượng đồng Bác Hồ đứng giữa 7 đại diện đồng bào các dân tộc Tây Bắc trên quảng trường Nhân Dân tựa lưng vào dãy núi xanh."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Quần thể tượng đài bằng đá xanh Thanh Hóa gồm 7 nhân vật (Chủ tịch Hồ Chí Minh ở trung tâm cùng 6 nhân vật đại diện lực lượng vũ trang, đồng bào các dân tộc Dao, Mông, Thái, Hà Nhì và các cháu thiếu nhi) trên quảng trường Nhân Dân."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 25,
       "layout": {
         "side": 3,
@@ -2353,19 +2353,19 @@
         {
           "stage": 1,
           "title": "Nhà Thờ Đá Sa Pa",
-          "category": "Kiến trúc đá Gothic cổ điển",
+          "category": "Kiến trúc đá Gothic – La Mã",
           "upgradeCost": 90,
           "toll": 75,
           "modelKey": "lao_cai_l1",
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi thánh đường xây hoàn toàn bằng đá đẽo ghép vôi cát từ năm 1926 với tháp chuông nhọn vươn cao giữa phố núi sương mù."
+          "desc": "Ngôi thánh đường xây bằng đá đẽo từ thời Pháp thuộc, tháp chuông vươn cao giữa phố núi sương mù."
         },
         {
           "stage": 2,
           "title": "Ga Cáp Treo Fansipan",
-          "category": "Kiến trúc ga đường sắt leo núi",
+          "category": "Kiến trúc ga cáp treo",
           "upgradeCost": 120,
           "toll": 185,
           "modelKey": "lao_cai_l2",
@@ -2387,7 +2387,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Chóp tam giác thép không gỉ 3.143m bên quần thể Đại Tượng Phật A Di Đà bằng đồng uy nghi giữa tầng mây đỉnh Hoàng Liên."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Lào Cai và Yên Bái (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 26,
       "layout": {
         "side": 3,
@@ -2457,7 +2457,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tường thành đá ong hình vuông xây dựng cuối thế kỷ XVI bên dòng sông Lô với các cổng vòm gạch cổ rêu phong."
+          "desc": "Tường thành xây bằng gạch, hình vuông, mỗi cạnh dài 275 m bên dòng sông Lô với các cổng vòm cổ rêu phong."
         },
         {
           "stage": 2,
@@ -2469,7 +2469,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Quần thể dinh thự ba tầng bằng đá xanh, gỗ quý và ngói âm dương tựa lưng vào đồi thông hình mai rùa ở Đồng Văn."
+          "desc": "Quần thể dinh thự hai tầng bằng đá xanh, gỗ quý và ngói âm dương giữa thung lũng Sà Phìn ở Đồng Văn."
         },
         {
           "stage": 3,
@@ -2484,7 +2484,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Mái đình sàn gỗ cột tròn bên gốc đa Tân Trào nơi diễn ra Quốc dân Đại hội tháng 8/1945 và lán Nà Nưa đơn sơ."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Tuyên Quang và Hà Giang (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 27,
       "layout": {
         "side": 3,
@@ -2636,7 +2636,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cửa hang đá vôi bên dòng suối Lê-nin xanh ngọc, hòn núi Các Mác và chiếc bàn đá chông chênh nơi Bác Hồ làm việc năm 1941."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 29,
       "layout": {
         "side": 0,
@@ -2718,7 +2718,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Nhà tưởng niệm Chủ tịch Hồ Chí Minh trên đỉnh đèo De thiết kế theo dáng chùa cổ cùng khu lán Tỉn Keo giữa rừng vầu."
+          "desc": "Nhà tưởng niệm Chủ tịch Hồ Chí Minh trên đèo De cùng khu lán Tỉn Keo giữa rừng vầu, nơi Trung ương ở và làm việc trong kháng chiến chống Pháp."
         },
         {
           "stage": 3,
@@ -2733,7 +2733,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Hòn đảo đá phủ cây xanh nổi giữa lòng hồ nước ngọt Ba Bể bao quanh bởi các vách núi đá vôi dựng đứng và thuyền độc mộc."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Thái Nguyên và Bắc Kạn (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 30,
       "layout": {
         "side": 0,
@@ -2869,7 +2869,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Hai đoạn tường thành đá nối sườn núi Phai Vệ và dãy núi đá vôi có khối tượng đá Nàng Tô Thị bồng con chờ chồng."
+          "desc": "Hai đoạn tường thành đá nối các ngọn núi đá vôi gần núi Tô Thị, nơi có khối đá Nàng Tô Thị bồng con chờ chồng."
         },
         {
           "stage": 3,
@@ -2884,7 +2884,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Tòa nhà Quốc Môn bề thế với mái vòm hai tầng chữ V ngược, quốc huy trang trọng ngay cột mốc 1116 biên giới Việt - Trung."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.",
       "boardIndex": 32,
       "layout": {
         "side": 0,
@@ -3016,12 +3016,12 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi đại danh lam cổ tự thế kỷ XI gồm cổng tam quan, tòa tiền đường, gác chuông hai tầng tám mái lưu giữ kho mộc bản quý giá."
+          "desc": "Ngôi chùa cổ gồm cổng tam quan, tòa tiền đường, gác chuông hai tầng tám mái, lưu giữ kho mộc bản quý giá của Phật giáo Trúc Lâm."
         },
         {
           "stage": 2,
           "title": "Tháp Hòa Phong (Chùa Dâu)",
-          "category": "Ngọn tháp gạch cổ nhất vùng Kinh Bắc",
+          "category": "Ngọn tháp gạch cổ xứ Kinh Bắc",
           "upgradeCost": 130,
           "toll": 205,
           "modelKey": "bac_ninh_l2",
@@ -3043,7 +3043,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Quần thể đền thờ tám vị vua triều Lý với ngũ long môn bề thế và nhà Thủy Đình giữa hồ bán nguyệt hát dân ca Quan họ."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Bắc Ninh và Bắc Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 34,
       "layout": {
         "side": 0,
@@ -3169,7 +3169,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chùa bằng gỗ dựng trên một cột đá tròn vươn lên giữa hồ Linh Chiểu tựa đóa hoa sen nở từ năm 1049 thời Lý Thái Tông."
+          "desc": "Ngôi chùa bằng gỗ dựng trên một cột đá vươn lên giữa hồ tựa đóa sen nở, khởi dựng năm 1049 thời vua Lý Thái Tông."
         },
         {
           "stage": 2,
@@ -3193,10 +3193,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngọn tháp cổ ba tầng trên gò đảo xanh giữa Hồ Gươm kết nối cùng cây cầu cong sơn đỏ Thê Húc dẫn vào Đền Ngọc Sơn."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngọn tháp cổ ba tầng trên gò đảo riêng giữa Hồ Gươm, cùng cây cầu gỗ cong sơn đỏ Thê Húc dẫn từ bờ vào Đền Ngọc Sơn trên Đảo Ngọc."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 36,
       "layout": {
         "side": 0,
@@ -3332,7 +3332,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi đền cổ kính hai tầng mái đao cong hình con thuyền rồng thờ Đức Thánh Chử Đồng Tử — một trong Tứ Bất Tử Việt Nam."
+          "desc": "Ngôi đền có 18 nóc nhà, mái đao cong, bên sông Hồng, thờ Đức Thánh Chử Đồng Tử — một trong Tứ Bất Tử Việt Nam."
         },
         {
           "stage": 3,
@@ -3344,10 +3344,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Gác chuông gỗ lim ba tầng mười hai mái cao gần 12m ghép hoàn toàn bằng mộng gỗ không dùng đinh sắt bên dòng sông Hồng."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Gác chuông gỗ ba tầng mười hai mái cao 11,04 m, ghép hoàn toàn bằng mộng, không dùng đinh kim loại."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Hưng Yên và Thái Bình (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 38,
       "layout": {
         "side": 0,
@@ -3417,7 +3417,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tòa nhà hát mặt tiền cột Corinth cân đối, mái vòm Baroque và quảng trường hoa phượng đỏ ngay trung tâm Hải Phòng."
+          "desc": "Tòa nhà hát kiểu châu Âu với mặt tiền cân đối bên quảng trường rợp hoa phượng đỏ ngay trung tâm Hải Phòng."
         },
         {
           "stage": 2,
@@ -3441,10 +3441,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cụm ba tượng đồng Ngô Quyền, Lê Hoàn, Trần Hưng Đạo hướng về bãi cọc gỗ lim dựng giữa lòng cửa sông Bạch Đằng."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ba tượng đồng Ngô Quyền, Lê Hoàn, Trần Hưng Đạo cao 11 m bên bãi cọc dựng mô phỏng trận địa xưa trên sông Bạch Đằng."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Hải Phòng và Hải Dương (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 39,
       "layout": {
         "side": 0,
@@ -3514,7 +3514,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Khối hộp lập phương kính đen bóng mô phỏng hòn than đá quý giá soi bóng bên bờ vịnh Hạ Long."
+          "desc": "Khối nhà kính đen bóng lấy cảm hứng từ hòn than đá, soi bóng bên bờ vịnh Hạ Long."
         },
         {
           "stage": 2,
@@ -3526,7 +3526,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chùa đúc hoàn toàn bằng đồng nguyên khối hình đài sen tọa lạc trên đỉnh núi Yên Tử cao 1.068m quanh năm mây phủ."
+          "desc": "Ngôi chùa bằng đồng tọa lạc trên đỉnh núi Yên Tử cao 1.068 m quanh năm mây phủ."
         },
         {
           "stage": 3,
@@ -3541,7 +3541,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cặp khối đá vôi tạo hình đôi gà đối mặt chênh vênh trên mặt biển ngọc bích bên cánh buồm nâu truyền thống Vịnh Hạ Long."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 40,
       "layout": {
         "side": 0,
@@ -3616,19 +3616,19 @@
         {
           "stage": 2,
           "title": "Bảo Tháp 13 Tầng Chùa Bái Đính",
-          "category": "Bảo tháp cao nhất Đông Nam Á",
+          "category": "Bảo tháp nổi bật quần thể Bái Đính",
           "upgradeCost": 150,
           "toll": 230,
           "modelKey": "ninh_binh_l2",
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngọn bảo tháp hình lục giác cao 100m gồm 13 tầng mái cong mạ đồng vàng rực rỡ nổi bật giữa quần thể chùa Bái Đính."
+          "desc": "Ngọn bảo tháp hình lục giác cao 100 m gồm 13 tầng, bên ngoài ốp gạch gốm Bát Tràng nâu đỏ nổi bật giữa quần thể chùa Bái Đính."
         },
         {
           "stage": 3,
           "title": "Hành Cung Vũ Lâm & Núi Đá Tràng An",
-          "category": "Di sản Kép Thế giới",
+          "category": "Di sản Hỗn hợp Thế giới",
           "upgradeCost": 215,
           "toll": 475,
           "modelKey": "ninh_binh_l3",
@@ -3638,7 +3638,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cụm đình gỗ nổi giữa mặt nước soi bóng những dãy núi đá vôi hình tháp nhọn trùng điệp của quần thể Tràng An."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Ninh Bình, Hà Nam và Nam Định (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.",
       "boardIndex": 41,
       "layout": {
         "side": 0,
@@ -3756,14 +3756,14 @@
         {
           "stage": 1,
           "title": "Cầu Hàm Rồng",
-          "category": "Cây cầu vòm thép anh hùng",
+          "category": "Cây cầu thép anh hùng",
           "upgradeCost": 100,
           "toll": 90,
           "modelKey": "thanh_hoa_l1",
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cây cầu giàn thép vòm uốn cong bắc qua sông Mã nối hai sườn núi Ngọc - núi Rồng gắn liền biểu tượng bất khuất bảo vệ giao thông miền Bắc."
+          "desc": "Cây cầu thép hai nhịp bắc qua sông Mã, nối núi Ngọc với núi Rồng, gắn với tinh thần bất khuất bảo vệ giao thông miền Bắc."
         },
         {
           "stage": 2,
@@ -3775,7 +3775,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tòa chính điện bằng gỗ lim xây dựng trên nền ba cấp chữ Công theo kiến trúc cổ Lam Sơn quê hương anh hùng Lê Lợi."
+          "desc": "Tòa chính điện gỗ được phục dựng trên nền cũ theo bố cục chữ Công, ở Lam Sơn quê hương vua Lê Lợi."
         },
         {
           "stage": 3,
@@ -3787,10 +3787,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ba vòm cổng cuốn bằng những khối đá xanh nặng hàng chục tấn ghép khít không vữa sừng sững giữa cánh đồng xứ Thanh từ năm 1397."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ba vòm cổng cuốn bằng những khối đá nặng hàng chục tấn ghép khít, sừng sững giữa cánh đồng xứ Thanh từ năm 1397."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.",
       "boardIndex": 43,
       "layout": {
         "side": 1,
@@ -3860,7 +3860,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cổng gạch cổ xây bằng đá ong và gạch vồ thời Nguyễn vòm cuốn vững chãi nhìn ra hào nước xanh quanh thành cổ Nghệ An."
+          "desc": "Cổng thành cổ thời Nguyễn vòm cuốn vững chãi nhìn ra hào nước. Thành có sáu cạnh và ba cổng: Tiền, Tả, Hữu."
         },
         {
           "stage": 2,
@@ -3872,7 +3872,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tượng đài bằng đá granite cao 18m chạm khắc Bác Hồ giơ tay vẫy chào bên cánh cung đá và bức phù điêu núi Chung quê hương."
+          "desc": "Tượng đài bằng đá granite Bình Định ghép từ 32 phiến đá, tượng cao 12 m đặt trên bệ 6 m (tổng chiều cao 18 m) khắc họa Bác Hồ giơ tay vẫy chào trước bức phù điêu núi Chung quê hương."
         },
         {
           "stage": 3,
@@ -3887,7 +3887,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngôi nhà gỗ năm gian mái tranh rạ giản dị sau hàng rào dâm bụt và rặng tre xanh tại làng Sen quê nội Chủ tịch Hồ Chí Minh."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.",
       "boardIndex": 44,
       "layout": {
         "side": 1,
@@ -4004,7 +4004,7 @@
         {
           "stage": 1,
           "title": "Khu Lưu Niệm Đại Thi Hào Nguyễn Du",
-          "category": "Di tích danh nhân văn hóa thế giới",
+          "category": "Di tích danh nhân văn hóa",
           "upgradeCost": 95,
           "toll": 85,
           "modelKey": "ha_tinh_l1",
@@ -4023,7 +4023,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngôi chùa cổ trên đỉnh núi Hồng Lĩnh có cổng tam quan đá uốn cong soi bóng giữa mây ngàn núi Hồng."
+          "desc": "Ngôi chùa cổ ở lưng chừng dãy Hồng Lĩnh, có cổng tam quan uốn cong giữa mây ngàn núi Hồng."
         },
         {
           "stage": 3,
@@ -4035,10 +4035,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngọn tháp chuông tám tầng hình búp sen vươn cao bên cụm tượng đài Mười cô gái Thanh niên xung phong Ngã Ba Đồng Lộc."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Ngọn tháp chuông 7 tầng, 8 mái hình bát giác cao 36,6 m vươn cao bên khu mộ 10 nữ liệt sĩ Thanh niên xung phong Ngã Ba Đồng Lộc."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.",
       "boardIndex": 46,
       "layout": {
         "side": 1,
@@ -4108,7 +4108,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tòa thành hình vuông kiến trúc Vauban bằng gạch cổ cùng Đài tưởng niệm trung tâm hình cây hương và 81 ngọn đèn tri ân bên dòng Thạch Hãn."
+          "desc": "Tòa thành hình vuông xây bằng gạch cổ cùng Đài tưởng niệm trung tâm bên dòng Thạch Hãn; đài cũng là ngôi mộ chung của các chiến sĩ."
         },
         {
           "stage": 2,
@@ -4120,12 +4120,12 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Tượng đài chính bằng đá trắng vút cao hình tượng bàn tay nâng niu trên đỉnh đồi Bến Tắt hướng nhìn hàng vạn phần mộ dọc dãy Trường Sơn."
+          "desc": "Tượng đài chính dáng ba chân kiềng vút cao trên đồi Bến Tắt, giữa hàng nghìn phần mộ dọc dãy Trường Sơn."
         },
         {
           "stage": 3,
           "title": "Hang Sơn Đoòng",
-          "category": "Kỳ quan hang động lớn nhất thế giới",
+          "category": "Hang động lớn nhất thế giới",
           "upgradeCost": 230,
           "toll": 510,
           "modelKey": "quang_tri_l3",
@@ -4135,7 +4135,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Vòm hang đá vôi khổng lồ cao hơn 200m với hai hố sụt giếng trời rọi tia nắng thẳng xuống khu rừng nguyên sinh và khối nhũ đá Vạn Lý Trường Thành."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Quảng Trị và Quảng Bình (từ 01/7/2025). Thuộc vùng Bắc Trung Bộ.",
       "boardIndex": 47,
       "layout": {
         "side": 1,
@@ -4349,10 +4349,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cổng thành năm cửa chữ U bằng đá xanh thanh lịch đỡ tòa Lầu Ngũ Phụng lợp ngói thanh lưu ly và hoàng lưu ly uy nghi."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cổng thành chữ U có năm lối đi, nền đài bằng gạch và đá đỡ tòa Lầu Ngũ Phụng lợp ngói lưu ly vàng và xanh uy nghi."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.",
       "boardIndex": 50,
       "layout": {
         "side": 1,
@@ -4500,10 +4500,10 @@
           "glassDomeShowcase": true,
           "isLockedWonder": true,
           "heritagePoints": 1,
-          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cây cầu gỗ có mái che uốn cong Nhật - Việt - Hoa bắc qua lạch sông Hoài giữa dãy nhà cổ tường vàng rêu phong."
+          "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Cây cầu có mái che do thương nhân Nhật Bản xây khoảng cuối thế kỷ XVI – đầu thế kỷ XVII, bắc qua lạch sông Hoài giữa dãy nhà cổ tường vàng rêu phong."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Đà Nẵng và Quảng Nam (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 52,
       "layout": {
         "side": 1,
@@ -4638,7 +4638,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Vòm đá nham thạch núi lửa tự nhiên uốn cong bên ngọn hải đăng trắng sừng sững trên đảo tiền tiêu Lý Sơn."
+          "desc": "Vòm đá núi lửa tự nhiên cao khoảng 2,5 m bên bờ biển Lý Sơn, cùng ngọn hải đăng của đảo tiền tiêu."
         },
         {
           "stage": 3,
@@ -4653,7 +4653,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Nhóm tượng ba người lính hùng binh Hoàng Sa đứng trên mũi thuyền đá hướng thẳng về phía quần đảo Hoàng Sa giữa biển khơi."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Quảng Ngãi và Kon Tum (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 54,
       "layout": {
         "side": 1,
@@ -4723,7 +4723,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Cụm ba ngọn tháp gạch đỏ thẫm dựng trên đồi Trầu với tháp chính cao 20,5m chạm khắc hình tượng nhảy múa tinh tế."
+          "desc": "Cụm ba ngọn tháp gạch đỏ thẫm (tháp chính, tháp cổng, tháp lửa) trên đồi Trầu, tháp chính cao hơn 20 m, chạm khắc tinh tế."
         },
         {
           "stage": 2,
@@ -4735,7 +4735,7 @@
           "glassDomeShowcase": false,
           "isLockedWonder": false,
           "heritagePoints": 0,
-          "desc": "Ngọn tháp sáu tầng cánh hoa hồng cam cách điệu ngọn hải đăng và nụ trầm tỏa hương ngay trên quảng trường biển Nha Trang."
+          "desc": "Ngọn tháp sáu tầng màu hồng ngay trên quảng trường biển Nha Trang, tầng trên cùng có dáng lõi trầm hương."
         },
         {
           "stage": 3,
@@ -4750,7 +4750,7 @@
           "desc": "Kỳ quan Lồng Kính — Khóa độc quyền: Quần thể tháp gạch đỏ cao 23m trên đồi Cù Lao nhìn xuống cửa sông Cái nơi hàng cột trụ Mandapa cổ đứng hàng ngang ấn tượng."
         }
       ],
-      "noteChange": null,
+      "noteChange": "Hợp nhất từ Khánh Hòa và Ninh Thuận (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
       "boardIndex": 55,
       "layout": {
         "side": 1,

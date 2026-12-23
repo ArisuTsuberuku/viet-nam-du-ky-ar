@@ -1,0 +1,752 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-23",
+  "landmarks": {
+    "an_giang_l1": {
+      "url": "./models/landmarks/an_giang_l1.glb",
+      "version": 5,
+      "tris": 7092,
+      "sizeKB": 314.7
+    },
+    "an_giang_l2": {
+      "url": "./models/landmarks/an_giang_l2.glb",
+      "version": 5,
+      "tris": 6931,
+      "sizeKB": 342.0
+    },
+    "an_giang_l3": {
+      "url": "./models/landmarks/an_giang_l3.glb",
+      "version": 5,
+      "tris": 10046,
+      "sizeKB": 394.8
+    },
+    "bac_ninh_l1": {
+      "url": "./models/landmarks/bac_ninh_l1.glb",
+      "version": 5,
+      "tris": 9572,
+      "sizeKB": 423.1
+    },
+    "bac_ninh_l2": {
+      "url": "./models/landmarks/bac_ninh_l2.glb",
+      "version": 5,
+      "tris": 7323,
+      "sizeKB": 340.0
+    },
+    "bac_ninh_l3": {
+      "url": "./models/landmarks/bac_ninh_l3.glb",
+      "version": 5,
+      "tris": 8854,
+      "sizeKB": 407.4
+    },
+    "ca_mau_l1": {
+      "url": "./models/landmarks/ca_mau_l1.glb",
+      "version": 5,
+      "tris": 8338,
+      "sizeKB": 401.5
+    },
+    "ca_mau_l2": {
+      "url": "./models/landmarks/ca_mau_l2.glb",
+      "version": 3,
+      "tris": 10986,
+      "sizeKB": 359.0
+    },
+    "ca_mau_l3": {
+      "url": "./models/landmarks/ca_mau_l3.glb",
+      "version": 5,
+      "tris": 7645,
+      "sizeKB": 335.0
+    },
+    "can_tho_l1": {
+      "url": "./models/landmarks/can_tho_l1.glb",
+      "version": 6,
+      "tris": 8208,
+      "sizeKB": 381.0
+    },
+    "can_tho_l2": {
+      "url": "./models/landmarks/can_tho_l2.glb",
+      "version": 5,
+      "tris": 7710,
+      "sizeKB": 319.3
+    },
+    "can_tho_l3": {
+      "url": "./models/landmarks/can_tho_l3.glb",
+      "version": 4,
+      "tris": 11528,
+      "sizeKB": 427.2
+    },
+    "cao_bang_l1": {
+      "url": "./models/landmarks/cao_bang_l1.glb",
+      "version": 5,
+      "tris": 10121,
+      "sizeKB": 420.9
+    },
+    "cao_bang_l2": {
+      "url": "./models/landmarks/cao_bang_l2.glb",
+      "version": 3,
+      "tris": 11396,
+      "sizeKB": 445.3
+    },
+    "cao_bang_l3": {
+      "url": "./models/landmarks/cao_bang_l3.glb",
+      "version": 3,
+      "tris": 9290,
+      "sizeKB": 433.5
+    },
+    "da_nang_l1": {
+      "url": "./models/landmarks/da_nang_l1.glb",
+      "version": 5,
+      "tris": 7519,
+      "sizeKB": 324.5
+    },
+    "da_nang_l2": {
+      "url": "./models/landmarks/da_nang_l2.glb",
+      "version": 5,
+      "tris": 11919,
+      "sizeKB": 445.5
+    },
+    "da_nang_l3": {
+      "url": "./models/landmarks/da_nang_l3.glb",
+      "version": 4,
+      "tris": 9204,
+      "sizeKB": 345.5
+    },
+    "dak_lak_l1": {
+      "url": "./models/landmarks/dak_lak_l1.glb",
+      "version": 5,
+      "tris": 6667,
+      "sizeKB": 329.4
+    },
+    "dak_lak_l2": {
+      "url": "./models/landmarks/dak_lak_l2.glb",
+      "version": 4,
+      "tris": 7100,
+      "sizeKB": 320.9
+    },
+    "dak_lak_l3": {
+      "url": "./models/landmarks/dak_lak_l3.glb",
+      "version": 5,
+      "tris": 8686,
+      "sizeKB": 336.6
+    },
+    "dien_bien_l1": {
+      "url": "./models/landmarks/dien_bien_l1.glb",
+      "version": 4,
+      "tris": 7282,
+      "sizeKB": 298.0
+    },
+    "dien_bien_l2": {
+      "url": "./models/landmarks/dien_bien_l2.glb",
+      "version": 4,
+      "tris": 7485,
+      "sizeKB": 354.3
+    },
+    "dien_bien_l3": {
+      "url": "./models/landmarks/dien_bien_l3.glb",
+      "version": 4,
+      "tris": 11040,
+      "sizeKB": 448.5
+    },
+    "dong_nai_l1": {
+      "url": "./models/landmarks/dong_nai_l1.glb",
+      "version": 5,
+      "tris": 7960,
+      "sizeKB": 390.5
+    },
+    "dong_nai_l2": {
+      "url": "./models/landmarks/dong_nai_l2.glb",
+      "version": 4,
+      "tris": 9994,
+      "sizeKB": 433.7
+    },
+    "dong_nai_l3": {
+      "url": "./models/landmarks/dong_nai_l3.glb",
+      "version": 4,
+      "tris": 5632,
+      "sizeKB": 218.3
+    },
+    "dong_thap_l1": {
+      "url": "./models/landmarks/dong_thap_l1.glb",
+      "version": 3,
+      "tris": 11834,
+      "sizeKB": 416.8
+    },
+    "dong_thap_l2": {
+      "url": "./models/landmarks/dong_thap_l2.glb",
+      "version": 5,
+      "tris": 6396,
+      "sizeKB": 324.0
+    },
+    "dong_thap_l3": {
+      "url": "./models/landmarks/dong_thap_l3.glb",
+      "version": 5,
+      "tris": 6988,
+      "sizeKB": 320.0
+    },
+    "gia_lai_l1": {
+      "url": "./models/landmarks/gia_lai_l1.glb",
+      "version": 5,
+      "tris": 7632,
+      "sizeKB": 373.0
+    },
+    "gia_lai_l2": {
+      "url": "./models/landmarks/gia_lai_l2.glb",
+      "version": 4,
+      "tris": 10596,
+      "sizeKB": 437.8
+    },
+    "gia_lai_l3": {
+      "url": "./models/landmarks/gia_lai_l3.glb",
+      "version": 4,
+      "tris": 4698,
+      "sizeKB": 254.8
+    },
+    "ha_noi_l1": {
+      "url": "./models/landmarks/ha_noi_l1.glb",
+      "version": 5,
+      "tris": 6848,
+      "sizeKB": 347.8
+    },
+    "ha_noi_l2": {
+      "url": "./models/landmarks/ha_noi_l2.glb",
+      "version": 5,
+      "tris": 6032,
+      "sizeKB": 324.3
+    },
+    "ha_noi_l3": {
+      "url": "./models/landmarks/ha_noi_l3.glb",
+      "version": 5,
+      "tris": 10345,
+      "sizeKB": 410.8
+    },
+    "ha_tinh_l1": {
+      "url": "./models/landmarks/ha_tinh_l1.glb",
+      "version": 6,
+      "tris": 6230,
+      "sizeKB": 333.1
+    },
+    "ha_tinh_l2": {
+      "url": "./models/landmarks/ha_tinh_l2.glb",
+      "version": 5,
+      "tris": 7618,
+      "sizeKB": 341.6
+    },
+    "ha_tinh_l3": {
+      "url": "./models/landmarks/ha_tinh_l3.glb",
+      "version": 3,
+      "tris": 10769,
+      "sizeKB": 444.3
+    },
+    "hai_phong_l1": {
+      "url": "./models/landmarks/hai_phong_l1.glb",
+      "version": 4,
+      "tris": 6970,
+      "sizeKB": 293.5
+    },
+    "hai_phong_l2": {
+      "url": "./models/landmarks/hai_phong_l2.glb",
+      "version": 5,
+      "tris": 6988,
+      "sizeKB": 336.2
+    },
+    "hai_phong_l3": {
+      "url": "./models/landmarks/hai_phong_l3.glb",
+      "version": 4,
+      "tris": 10416,
+      "sizeKB": 436.7
+    },
+    "hue_l1": {
+      "url": "./models/landmarks/hue_l1.glb",
+      "version": 5,
+      "tris": 10597,
+      "sizeKB": 414.5
+    },
+    "hue_l2": {
+      "url": "./models/landmarks/hue_l2.glb",
+      "version": 5,
+      "tris": 8298,
+      "sizeKB": 427.9
+    },
+    "hue_l3": {
+      "url": "./models/landmarks/hue_l3.glb",
+      "version": 5,
+      "tris": 9430,
+      "sizeKB": 401.8
+    },
+    "hung_yen_l1": {
+      "url": "./models/landmarks/hung_yen_l1.glb",
+      "version": 5,
+      "tris": 8380,
+      "sizeKB": 394.6
+    },
+    "hung_yen_l2": {
+      "url": "./models/landmarks/hung_yen_l2.glb",
+      "version": 5,
+      "tris": 7882,
+      "sizeKB": 381.5
+    },
+    "hung_yen_l3": {
+      "url": "./models/landmarks/hung_yen_l3.glb",
+      "version": 4,
+      "tris": 7682,
+      "sizeKB": 372.8
+    },
+    "khanh_hoa_l1": {
+      "url": "./models/landmarks/khanh_hoa_l1.glb",
+      "version": 5,
+      "tris": 8394,
+      "sizeKB": 346.3
+    },
+    "khanh_hoa_l2": {
+      "url": "./models/landmarks/khanh_hoa_l2.glb",
+      "version": 4,
+      "tris": 9784,
+      "sizeKB": 339.8
+    },
+    "khanh_hoa_l3": {
+      "url": "./models/landmarks/khanh_hoa_l3.glb",
+      "version": 5,
+      "tris": 9572,
+      "sizeKB": 443.3
+    },
+    "lai_chau_l1": {
+      "url": "./models/landmarks/lai_chau_l1.glb",
+      "version": 6,
+      "tris": 8196,
+      "sizeKB": 328.7
+    },
+    "lai_chau_l2": {
+      "url": "./models/landmarks/lai_chau_l2.glb",
+      "version": 3,
+      "tris": 8668,
+      "sizeKB": 431.7
+    },
+    "lai_chau_l3": {
+      "url": "./models/landmarks/lai_chau_l3.glb",
+      "version": 4,
+      "tris": 11443,
+      "sizeKB": 443.9
+    },
+    "lam_dong_l1": {
+      "url": "./models/landmarks/lam_dong_l1.glb",
+      "version": 5,
+      "tris": 8291,
+      "sizeKB": 384.9
+    },
+    "lam_dong_l2": {
+      "url": "./models/landmarks/lam_dong_l2.glb",
+      "version": 5,
+      "tris": 6117,
+      "sizeKB": 315.1
+    },
+    "lam_dong_l3": {
+      "url": "./models/landmarks/lam_dong_l3.glb",
+      "version": 4,
+      "tris": 6835,
+      "sizeKB": 303.1
+    },
+    "lang_son_l1": {
+      "url": "./models/landmarks/lang_son_l1.glb",
+      "version": 5,
+      "tris": 8916,
+      "sizeKB": 350.3
+    },
+    "lang_son_l2": {
+      "url": "./models/landmarks/lang_son_l2.glb",
+      "version": 4,
+      "tris": 8698,
+      "sizeKB": 438.1
+    },
+    "lang_son_l3": {
+      "url": "./models/landmarks/lang_son_l3.glb",
+      "version": 4,
+      "tris": 4100,
+      "sizeKB": 227.9
+    },
+    "lao_cai_l1": {
+      "url": "./models/landmarks/lao_cai_l1.glb",
+      "version": 6,
+      "tris": 6271,
+      "sizeKB": 327.1
+    },
+    "lao_cai_l2": {
+      "url": "./models/landmarks/lao_cai_l2.glb",
+      "version": 4,
+      "tris": 11685,
+      "sizeKB": 419.0
+    },
+    "lao_cai_l3": {
+      "url": "./models/landmarks/lao_cai_l3.glb",
+      "version": 3,
+      "tris": 10752,
+      "sizeKB": 434.7
+    },
+    "nghe_an_l1": {
+      "url": "./models/landmarks/nghe_an_l1.glb",
+      "version": 6,
+      "tris": 5106,
+      "sizeKB": 289.3
+    },
+    "nghe_an_l2": {
+      "url": "./models/landmarks/nghe_an_l2.glb",
+      "version": 4,
+      "tris": 11121,
+      "sizeKB": 427.5
+    },
+    "nghe_an_l3": {
+      "url": "./models/landmarks/nghe_an_l3.glb",
+      "version": 4,
+      "tris": 6268,
+      "sizeKB": 324.4
+    },
+    "ninh_binh_l1": {
+      "url": "./models/landmarks/ninh_binh_l1.glb",
+      "version": 5,
+      "tris": 7952,
+      "sizeKB": 399.3
+    },
+    "ninh_binh_l2": {
+      "url": "./models/landmarks/ninh_binh_l2.glb",
+      "version": 5,
+      "tris": 7928,
+      "sizeKB": 393.7
+    },
+    "ninh_binh_l3": {
+      "url": "./models/landmarks/ninh_binh_l3.glb",
+      "version": 3,
+      "tris": 10544,
+      "sizeKB": 435.2
+    },
+    "phu_tho_l1": {
+      "url": "./models/landmarks/phu_tho_l1.glb",
+      "version": 6,
+      "tris": 6812,
+      "sizeKB": 358.7
+    },
+    "phu_tho_l2": {
+      "url": "./models/landmarks/phu_tho_l2.glb",
+      "version": 4,
+      "tris": 11981,
+      "sizeKB": 436.4
+    },
+    "phu_tho_l3": {
+      "url": "./models/landmarks/phu_tho_l3.glb",
+      "version": 5,
+      "tris": 7662,
+      "sizeKB": 337.8
+    },
+    "quang_ngai_l1": {
+      "url": "./models/landmarks/quang_ngai_l1.glb",
+      "version": 4,
+      "tris": 8707,
+      "sizeKB": 379.8
+    },
+    "quang_ngai_l2": {
+      "url": "./models/landmarks/quang_ngai_l2.glb",
+      "version": 5,
+      "tris": 8658,
+      "sizeKB": 272.1
+    },
+    "quang_ngai_l3": {
+      "url": "./models/landmarks/quang_ngai_l3.glb",
+      "version": 4,
+      "tris": 8738,
+      "sizeKB": 392.2
+    },
+    "quang_ninh_l1": {
+      "url": "./models/landmarks/quang_ninh_l1.glb",
+      "version": 3,
+      "tris": 4394,
+      "sizeKB": 287.0
+    },
+    "quang_ninh_l2": {
+      "url": "./models/landmarks/quang_ninh_l2.glb",
+      "version": 3,
+      "tris": 8289,
+      "sizeKB": 394.2
+    },
+    "quang_ninh_l3": {
+      "url": "./models/landmarks/quang_ninh_l3.glb",
+      "version": 3,
+      "tris": 11737,
+      "sizeKB": 444.1
+    },
+    "quang_tri_l1": {
+      "url": "./models/landmarks/quang_tri_l1.glb",
+      "version": 6,
+      "tris": 4862,
+      "sizeKB": 313.9
+    },
+    "quang_tri_l2": {
+      "url": "./models/landmarks/quang_tri_l2.glb",
+      "version": 5,
+      "tris": 8998,
+      "sizeKB": 400.3
+    },
+    "quang_tri_l3": {
+      "url": "./models/landmarks/quang_tri_l3.glb",
+      "version": 3,
+      "tris": 9404,
+      "sizeKB": 432.5
+    },
+    "son_la_l1": {
+      "url": "./models/landmarks/son_la_l1.glb",
+      "version": 4,
+      "tris": 9054,
+      "sizeKB": 289.1
+    },
+    "son_la_l2": {
+      "url": "./models/landmarks/son_la_l2.glb",
+      "version": 5,
+      "tris": 7048,
+      "sizeKB": 351.0
+    },
+    "son_la_l3": {
+      "url": "./models/landmarks/son_la_l3.glb",
+      "version": 4,
+      "tris": 7154,
+      "sizeKB": 261.6
+    },
+    "tay_ninh_l1": {
+      "url": "./models/landmarks/tay_ninh_l1.glb",
+      "version": 5,
+      "tris": 5595,
+      "sizeKB": 287.0
+    },
+    "tay_ninh_l2": {
+      "url": "./models/landmarks/tay_ninh_l2.glb",
+      "version": 5,
+      "tris": 10521,
+      "sizeKB": 438.9
+    },
+    "tay_ninh_l3": {
+      "url": "./models/landmarks/tay_ninh_l3.glb",
+      "version": 4,
+      "tris": 11975,
+      "sizeKB": 418.7
+    },
+    "thai_nguyen_l1": {
+      "url": "./models/landmarks/thai_nguyen_l1.glb",
+      "version": 5,
+      "tris": 5104,
+      "sizeKB": 260.3
+    },
+    "thai_nguyen_l2": {
+      "url": "./models/landmarks/thai_nguyen_l2.glb",
+      "version": 5,
+      "tris": 8008,
+      "sizeKB": 335.2
+    },
+    "thai_nguyen_l3": {
+      "url": "./models/landmarks/thai_nguyen_l3.glb",
+      "version": 3,
+      "tris": 9061,
+      "sizeKB": 435.4
+    },
+    "thanh_hoa_l1": {
+      "url": "./models/landmarks/thanh_hoa_l1.glb",
+      "version": 3,
+      "tris": 8448,
+      "sizeKB": 387.1
+    },
+    "thanh_hoa_l2": {
+      "url": "./models/landmarks/thanh_hoa_l2.glb",
+      "version": 6,
+      "tris": 6916,
+      "sizeKB": 313.5
+    },
+    "thanh_hoa_l3": {
+      "url": "./models/landmarks/thanh_hoa_l3.glb",
+      "version": 5,
+      "tris": 5202,
+      "sizeKB": 283.8
+    },
+    "tp_hcm_l1": {
+      "url": "./models/landmarks/tp_hcm_l1.glb",
+      "version": 3,
+      "tris": 8994,
+      "sizeKB": 354.2
+    },
+    "tp_hcm_l2": {
+      "url": "./models/landmarks/tp_hcm_l2.glb",
+      "version": 4,
+      "tris": 5324,
+      "sizeKB": 261.9
+    },
+    "tp_hcm_l3": {
+      "url": "./models/landmarks/tp_hcm_l3.glb",
+      "version": 5,
+      "tris": 6480,
+      "sizeKB": 316.5
+    },
+    "tuyen_quang_l1": {
+      "url": "./models/landmarks/tuyen_quang_l1.glb",
+      "version": 5,
+      "tris": 5028,
+      "sizeKB": 233.1
+    },
+    "tuyen_quang_l2": {
+      "url": "./models/landmarks/tuyen_quang_l2.glb",
+      "version": 3,
+      "tris": 6878,
+      "sizeKB": 278.9
+    },
+    "tuyen_quang_l3": {
+      "url": "./models/landmarks/tuyen_quang_l3.glb",
+      "version": 5,
+      "tris": 7022,
+      "sizeKB": 334.1
+    },
+    "vinh_long_l1": {
+      "url": "./models/landmarks/vinh_long_l1.glb",
+      "version": 5,
+      "tris": 10106,
+      "sizeKB": 395.2
+    },
+    "vinh_long_l2": {
+      "url": "./models/landmarks/vinh_long_l2.glb",
+      "version": 5,
+      "tris": 6510,
+      "sizeKB": 312.3
+    },
+    "vinh_long_l3": {
+      "url": "./models/landmarks/vinh_long_l3.glb",
+      "version": 4,
+      "tris": 7382,
+      "sizeKB": 284.7
+    }
+  },
+  "specials": {
+    "cuc_bac": {
+      "url": "./models/specials/cuc_bac.glb",
+      "version": 2,
+      "tris": 9672,
+      "sizeKB": 348.7
+    },
+    "cuc_dong": {
+      "url": "./models/specials/cuc_dong.glb",
+      "version": 3,
+      "tris": 8589,
+      "sizeKB": 375.4
+    },
+    "cuc_nam": {
+      "url": "./models/specials/cuc_nam.glb",
+      "version": 2,
+      "tris": 5991,
+      "sizeKB": 300.9
+    },
+    "cuc_tay": {
+      "url": "./models/specials/cuc_tay.glb",
+      "version": 2,
+      "tris": 6858,
+      "sizeKB": 248.9
+    },
+    "sb_cam_ranh": {
+      "url": "./models/specials/sb_cam_ranh.glb",
+      "version": 3,
+      "tris": 7134,
+      "sizeKB": 387.3
+    },
+    "sb_da_nang": {
+      "url": "./models/specials/sb_da_nang.glb",
+      "version": 3,
+      "tris": 5509,
+      "sizeKB": 406.2
+    },
+    "sb_noi_bai": {
+      "url": "./models/specials/sb_noi_bai.glb",
+      "version": 3,
+      "tris": 5697,
+      "sizeKB": 362.3
+    },
+    "sb_tan_son_nhat": {
+      "url": "./models/specials/sb_tan_son_nhat.glb",
+      "version": 3,
+      "tris": 6625,
+      "sizeKB": 419.5
+    },
+    "khi_van_nam": {
+      "url": "./models/specials/khi_van_nam.glb",
+      "version": 1,
+      "tris": 8566,
+      "sizeKB": 202.5
+    },
+    "khi_van_tay": {
+      "url": "./models/specials/khi_van_tay.glb",
+      "version": 1,
+      "tris": 7386,
+      "sizeKB": 179.4
+    },
+    "khi_van_bac": {
+      "url": "./models/specials/khi_van_bac.glb",
+      "version": 1,
+      "tris": 9128,
+      "sizeKB": 227.8
+    },
+    "khi_van_dong": {
+      "url": "./models/specials/khi_van_dong.glb",
+      "version": 1,
+      "tris": 8178,
+      "sizeKB": 202.6
+    },
+    "co_hoi_nam": {
+      "url": "./models/specials/co_hoi_nam.glb",
+      "version": 1,
+      "tris": 2050,
+      "sizeKB": 130.6
+    },
+    "co_hoi_tay": {
+      "url": "./models/specials/co_hoi_tay.glb",
+      "version": 1,
+      "tris": 2238,
+      "sizeKB": 168.2
+    },
+    "co_hoi_bac": {
+      "url": "./models/specials/co_hoi_bac.glb",
+      "version": 1,
+      "tris": 1868,
+      "sizeKB": 140.2
+    },
+    "co_hoi_dong": {
+      "url": "./models/specials/co_hoi_dong.glb",
+      "version": 1,
+      "tris": 4339,
+      "sizeKB": 233.3
+    },
+    "thue_thu_nhap": {
+      "url": "./models/specials/thue_thu_nhap.glb",
+      "version": 1,
+      "tris": 6426,
+      "sizeKB": 151.3
+    },
+    "thue_di_san": {
+      "url": "./models/specials/thue_di_san.glb",
+      "version": 1,
+      "tris": 3772,
+      "sizeKB": 165.0
+    },
+    "go_khoi_hanh": {
+      "url": "./models/specials/go_khoi_hanh.glb",
+      "version": 1,
+      "tris": 5564,
+      "sizeKB": 223.9
+    },
+    "lo_chuyen_pha": {
+      "url": "./models/specials/lo_chuyen_pha.glb",
+      "version": 1,
+      "tris": 5161,
+      "sizeKB": 208.6
+    },
+    "tram_dung_nghi_cao_toc": {
+      "url": "./models/specials/tram_dung_nghi_cao_toc.glb",
+      "version": 1,
+      "tris": 4221,
+      "sizeKB": 168.7
+    },
+    "ben_pha_cho_gio": {
+      "url": "./models/specials/ben_pha_cho_gio.glb",
+      "version": 1,
+      "tris": 4009,
+      "sizeKB": 184.3
+    }
+  }
+}

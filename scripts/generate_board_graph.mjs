@@ -173,6 +173,47 @@ const META_CONFIG = {
   }
 };
 
+/**
+ * Ghi chú sắp xếp cấp tỉnh từ 01/7/2025 và vùng kinh tế - xã hội theo Nghị quyết 306/NQ-CP (05/10/2025).
+ * Hiện ở tab Học; không dùng cho luật chơi.
+ */
+const PROVINCE_NOTES = {
+  ca_mau: 'Hợp nhất từ Cà Mau và Bạc Liêu (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.',
+  an_giang: 'Hợp nhất từ An Giang và Kiên Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.',
+  can_tho: 'Hợp nhất từ Cần Thơ, Sóc Trăng và Hậu Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.',
+  vinh_long: 'Hợp nhất từ Vĩnh Long, Bến Tre và Trà Vinh (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.',
+  dong_thap: 'Hợp nhất từ Đồng Tháp và Tiền Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Cửu Long.',
+  tay_ninh: 'Hợp nhất từ Tây Ninh và Long An (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.',
+  dong_nai: 'Hợp nhất từ Đồng Nai và Bình Phước (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.',
+  tp_hcm: 'Hợp nhất từ TP. Hồ Chí Minh, Bình Dương và Bà Rịa – Vũng Tàu (từ 01/7/2025). Thuộc vùng Đông Nam Bộ.',
+  lam_dong: 'Hợp nhất từ Lâm Đồng, Đắk Nông và Bình Thuận (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
+  dak_lak: 'Hợp nhất từ Đắk Lắk và Phú Yên (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
+  gia_lai: 'Hợp nhất từ Gia Lai và Bình Định (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
+  phu_tho: 'Hợp nhất từ Phú Thọ, Vĩnh Phúc và Hòa Bình (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.',
+  son_la: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.',
+  dien_bien: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.',
+  lai_chau: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.',
+  lao_cai: 'Hợp nhất từ Lào Cai và Yên Bái (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.',
+  tuyen_quang: 'Hợp nhất từ Tuyên Quang và Hà Giang (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.',
+  cao_bang: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.',
+  thai_nguyen: 'Hợp nhất từ Thái Nguyên và Bắc Kạn (từ 01/7/2025). Thuộc vùng Trung du và miền núi phía Bắc.',
+  lang_son: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Trung du và miền núi phía Bắc.',
+  bac_ninh: 'Hợp nhất từ Bắc Ninh và Bắc Giang (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.',
+  ha_noi: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Đồng bằng sông Hồng.',
+  hung_yen: 'Hợp nhất từ Hưng Yên và Thái Bình (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.',
+  hai_phong: 'Hợp nhất từ Hải Phòng và Hải Dương (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.',
+  quang_ninh: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Đồng bằng sông Hồng.',
+  ninh_binh: 'Hợp nhất từ Ninh Bình, Hà Nam và Nam Định (từ 01/7/2025). Thuộc vùng Đồng bằng sông Hồng.',
+  thanh_hoa: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.',
+  nghe_an: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.',
+  ha_tinh: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.',
+  quang_tri: 'Hợp nhất từ Quảng Trị và Quảng Bình (từ 01/7/2025). Thuộc vùng Bắc Trung Bộ.',
+  hue: 'Giữ nguyên đơn vị hành chính cấp tỉnh trong đợt sắp xếp năm 2025. Thuộc vùng Bắc Trung Bộ.',
+  da_nang: 'Hợp nhất từ Đà Nẵng và Quảng Nam (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
+  quang_ngai: 'Hợp nhất từ Quảng Ngãi và Kon Tum (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.',
+  khanh_hoa: 'Hợp nhất từ Khánh Hòa và Ninh Thuận (từ 01/7/2025). Thuộc vùng Duyên hải Nam Trung Bộ và Tây Nguyên.'
+};
+
 function makeProvinceStages(id, price) {
   const loreList = landmarksLore.provinces[id];
   if (!Array.isArray(loreList) || loreList.length !== 3) {
@@ -225,7 +266,7 @@ function buildProvince(spec) {
     baseToll,
     seaCrossing: Boolean(spec.seaCrossing),
     stages: makeProvinceStages(spec.id, spec.price),
-    noteChange: spec.noteChange || null
+    noteChange: spec.noteChange || PROVINCE_NOTES[spec.id] || null
   };
 }
 

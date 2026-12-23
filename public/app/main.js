@@ -1,4 +1,5 @@
-import { MonopolyLivingScene } from './scene3d.js?v=58';
+import { MonopolyLivingScene } from './scene3d.js?v=62';
+import { paintDeckCard } from './deckCard.js?v=60';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -50,6 +51,13 @@ const els = {
   btnThemeLobby: document.getElementById('btn-theme-lobby'),
   btnTime: document.getElementById('btn-time'),
   btnQuality: document.getElementById('btn-quality'),
+  btnWeather: document.getElementById('btn-weather'),
+  btnViewTools: document.getElementById('btn-view-tools'),
+  btnAlmanac: document.getElementById('btn-almanac'),
+  hudAlmanac: document.getElementById('hud-almanac'),
+  almanacPopover: document.getElementById('almanac-popover'),
+  almanacTitle: document.getElementById('almanac-title'),
+  almanacBody: document.getElementById('almanac-body'),
   btnOpenLogSettings: document.getElementById('btn-open-log-settings'),
   btnOpenCredits: document.getElementById('btn-open-credits'),
   btnOpenCreditsLobby: document.getElementById('btn-open-credits-lobby'),
@@ -280,6 +288,70 @@ function updateSovereigntyInsetUi(status) {
   refreshQaSovereigntyStatus();
 }
 
+const SOUND_ICONS = {
+  on: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>',
+  off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'
+};
+
+/** Đồng bộ lịch thời tiết và lễ hội trong tháng lên thanh trên và bảng lịch. */
+function renderAlmanac(info) {
+  if (!info || !els.almanacBody) return;
+  state.almanac = info;
+  const landName = state.nodeById?.get?.(info.landfall)?.name;
+  const top = info.storm ? '🌀' : info.zones[2]?.icon || '🗓️';
+  if (els.hudAlmanac) els.hudAlmanac.innerHTML = `T<span class="lbl">háng </span>${info.month}`;
+  if (els.btnAlmanac) {
+    els.btnAlmanac.firstChild.textContent = `${top} `;
+    els.btnAlmanac.classList.toggle('is-storm', info.storm);
+    els.btnAlmanac.title = info.storm ? `Bão đổ bộ ${landName || ''}` : 'Thời tiết và lễ hội tháng này';
+  }
+  els.almanacTitle.textContent = `🗓️ Tháng ${info.month}${info.storm ? ` · Bão đổ bộ ${landName || 'đất liền'}` : ''}`;
+  const zones = info.zones
+    .map((z) => `<div class="almanac-zone"><span>${z.icon}</span><b>${escapeHtml(z.name)}</b><span>${escapeHtml(z.label)}</span></div>`)
+    .join('');
+  const fests = info.festivals
+    .map((f) => {
+      const where = f.nodeId ? state.nodeById?.get?.(f.nodeId)?.name || '' : 'cả nước';
+      return `<button type="button" class="almanac-fest" data-fest-node="${f.nodeId || ''}">${escapeHtml(f.title)}<small>${escapeHtml([where, f.when].filter(Boolean).join(' · '))}</small></button>`;
+    })
+    .join('');
+  els.almanacBody.innerHTML = `<div class="almanac-grid">${zones}</div>${fests ? `<div class="almanac-sub">Lễ hội trong tháng</div><div class="almanac-grid">${fests}</div>` : ''}`;
+  els.almanacBody.querySelectorAll('[data-fest-node]').forEach((btn) => {
+    btn.onclick = () => {
+      if (!btn.dataset.festNode) return;
+      toggleAlmanac(false);
+      scene3d?.setInspectedNode(btn.dataset.festNode);
+      scene3d?.lookAtProvince?.(btn.dataset.festNode);
+    };
+  });
+}
+
+function toggleAlmanac(open = els.almanacPopover?.classList.contains('hidden')) {
+  els.almanacPopover?.classList.toggle('hidden', !open);
+  els.btnAlmanac?.setAttribute('aria-expanded', String(open));
+}
+
+function toggleViewTools(open = !document.body.classList.contains('show-view-tools')) {
+  document.body.classList.toggle('show-view-tools', open);
+  els.btnViewTools?.setAttribute('aria-expanded', String(open));
+}
+
+/** Báo cho cảnh 3D biết phần màn hình bị giao diện che, để bàn cờ nằm giữa vùng còn trống. */
+function syncUiInsets() {
+  if (!scene3d?.setUiInsets) return;
+  const h = window.innerHeight || 720;
+  const portrait = window.innerWidth < h;
+  const topEl = portrait ? els.playersDock : document.querySelector('.hud-top');
+  const top = topEl?.getBoundingClientRect().bottom || 0;
+  const bar = els.actionBar?.getBoundingClientRect();
+  const bottom = bar && bar.height > 4 ? h - bar.top : 0;
+  const next = { top: Math.min(0.3, (top + 6) / h), bottom: Math.min(0.32, (portrait ? bottom + 40 : h <= 540 ? 0 : bottom * 0.45) / h) };
+  const old = state.uiInsets;
+  if (old && Math.abs(old.top - next.top) < 0.02 && Math.abs(old.bottom - next.bottom) < 0.045) return;
+  state.uiInsets = next;
+  scene3d.setUiInsets(next);
+}
+
 function updateSpeedUi(mult = 1.0) {
   state.speedMultiplier = Number(mult) || 1.0;
   document.querySelectorAll('[data-speed]').forEach((btn) => {
@@ -338,13 +410,13 @@ function applyBrandDataUi(brand) {
     els.lobbyBrandTagline.textContent = `“${BRAND_INFO.tagline}”`;
   }
   if (els.lobbyBrandSubtitle && BRAND_INFO.currencyName) {
-    els.lobbyBrandSubtitle.textContent = `Bàn gỗ 56 ô chuẩn Tabletop (3 dải chống chồng chéo), quay Vòng Quay Di Sản 14 ô điều khiển bi thép và mở khóa từng mảnh tỉnh Việt Nam nhô lơ lửng trên Biển Đông (Đơn vị: ${BRAND_INFO.currencyName}, vốn khởi đầu ${fmtMoney(1500)}).`;
+    els.lobbyBrandSubtitle.textContent = `Quay Vòng Quay Di Sản đi khắp 34 tỉnh thành, mua địa danh, dựng kỳ quan và mở câu chuyện sử, địa của từng vùng đất. Mỗi người khởi đầu với ${fmtMoney(1500)}.`;
   }
   if (els.welcomeLogItem && BRAND_INFO.name) {
     els.welcomeLogItem.textContent = `Chào mừng bạn đến với ${BRAND_INFO.name}!`;
   }
   if (els.hudPot && !state.patch) {
-    els.hudPot.textContent = `🎁 Quỹ: ${fmtMoney(100)}`;
+    els.hudPot.innerHTML = `🎁 <span class="lbl">Quỹ:</span> ${fmtMoney(100)}`;
   }
 }
 
@@ -519,7 +591,13 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
 
   els.eventCardShell.className = `event-card-3d ${isChest ? 'is-chest' : 'is-chance'}`;
   els.eventCardBadge.textContent = isChest ? '🏮 THẺ LỄ HỘI' : '🎒 THẺ HÀNH TRÌNH';
-  els.eventCardIcon.textContent = isChest ? '🏮' : '🎒';
+  const actorNode = state.patch?.players?.find((pl) => pl.name === actorName)?.nodeId || '';
+  const artPrefix = isChest ? 'khi_van_' : 'co_hoi_';
+  const artRegions = ['nam', 'tay', 'bac', 'dong'];
+  const artNode = actorNode.startsWith(artPrefix)
+    ? actorNode
+    : artPrefix + artRegions[[...String(cardId)].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 4];
+  els.eventCardIcon.innerHTML = `<img src="./assets/cards/tranh_${artNode}.webp" alt="" width="640" height="360" decoding="async" />`;
   els.eventCardTitle.textContent = card.title || 'Thẻ Sự Kiện';
   els.eventCardDesc.textContent = card.desc || '';
 
@@ -608,11 +686,11 @@ function setConnectionModeUi(modeOrLocal) {
   if (els.lobbyModeBadge) {
     els.lobbyModeBadge.className = `mode-badge ${isLocalMode ? 'is-local' : ''}`;
     if (mode === 'local') {
-      els.lobbyModeBadge.textContent = '🎮 Chế độ Chơi Ngay Cục Bộ (1 Người + Bot AI ngay trên trình duyệt)';
+      els.lobbyModeBadge.textContent = '🎮 Chơi ngay trên máy này với 3 bot';
     } else if (mode === 'online') {
-      els.lobbyModeBadge.textContent = '🌐 Chế độ Online Vercel (Mã phòng 4 ký tự · Chơi 2–4 người qua Internet)';
+      els.lobbyModeBadge.textContent = '🌐 Chơi qua Internet: 2 đến 4 người, chung mã phòng';
     } else {
-      els.lobbyModeBadge.textContent = '🌐 Đã kết nối Máy chủ WebSocket Đa Người Chơi (Nhập mã phòng 4 ký tự)';
+      els.lobbyModeBadge.textContent = '🌐 Đã kết nối: chơi chung bằng mã phòng';
     }
   }
   if (els.lobbyJoinSection) {
@@ -654,6 +732,7 @@ async function applyFullSync(res) {
 
   if (!state.boardGraph && res.fullSync?.boardGraph) {
     state.boardGraph = res.fullSync.boardGraph;
+    state.landmarksLore = res.fullSync.landmarksLore || null;
     state.nodeById = new Map(state.boardGraph.nodes.map((n) => [n.id, n]));
     state.cardsCatalog = res.fullSync.cardsCatalog || { journeyItems: [], chance: [], chest: [] };
     await scene3d.loadBoard(state.boardGraph);
@@ -786,7 +865,7 @@ function renderEventLogOnly() {
 
 function updateHudPotOnly(patch) {
   if (els.hudPot && patch) {
-    els.hudPot.textContent = `🎁 Quỹ: ${fmtMoney(patch.festivalPot)}`;
+    els.hudPot.innerHTML = `🎁 <span class="lbl">Quỹ:</span> ${fmtMoney(patch.festivalPot)}`;
   }
 }
 
@@ -849,6 +928,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     const base = wPl ? wPl.money : getDisplayedMoney({ id: pid, money: 0 });
     const nextVal = base + delta;
     if (wPl) wPl.money = nextVal;
+    scene3d?.setPlayerCash?.(pid, nextVal);
     animateDisplayMoney(pid, nextVal, delta);
   };
 
@@ -1499,10 +1579,14 @@ function renderAll() {
 
   els.hudRoomCode.textContent = state.roomCode || '----';
   const maxR = state.boardGraph?.meta?.economy?.maxRounds || 24;
-  els.hudRound.textContent = `Vòng ${p.round}/${maxR}`;
+  els.hudRound.innerHTML = `<span class="lbl">Vòng</span> ${p.round}/${maxR}`;
+  if (state.almanac && !state.almanacNamed && state.nodeById?.size) {
+    state.almanacNamed = true;
+    renderAlmanac(state.almanac);
+  }
   updateHudPotOnly(p);
 
-  if (p.phase === 'WAITING') {
+  if (p.phase === 'WAITING' && !state.qaPilotMode) {
     els.lobbyModal.classList.remove('hidden');
     els.sovereigntyInset?.classList.add('hidden');
     els.lobbySetupBox.classList.add('hidden');
@@ -1561,6 +1645,35 @@ function renderAll() {
   }
 }
 
+/** Mat lung la bai trong hop rut the: ve cung mau voi xap bai 3D tren ban. */
+function paintDeckBack(btn, isChest) {
+  if (!btn) return;
+  let cv = btn.querySelector('canvas');
+  if (!cv) {
+    cv = document.createElement('canvas');
+    cv.className = 'deck-top-art';
+    cv.width = 560;
+    cv.height = 776;
+    btn.prepend(cv);
+  }
+  const kind = isChest ? 'chest' : 'chance';
+  if (cv.dataset.kind === kind) return;
+  cv.dataset.kind = kind;
+  paintDeckCard(cv.getContext('2d'), isChest ? 'LỄ HỘI' : 'HÀNH TRÌNH', isChest ? 'lantern' : 'backpack', isChest ? '#2D6C8F' : '#C8102E');
+}
+
+const NODE_TYPE_LABEL = {
+  airport: 'Sân bay',
+  extreme_point: 'Điểm cực',
+  chance: 'Thẻ Hành Trình',
+  chest: 'Thẻ Lễ Hội',
+  tax: 'Ô thuế',
+  go: 'Ô xuất phát',
+  jail: 'Ô góc',
+  go_to_jail: 'Ô góc',
+  parking: 'Ô góc'
+};
+
 function openDeedModalForNode(nodeId, defaultTab = 'postcard', archId = null) {
   if (!nodeId) return;
   state.inspectedNodeId = nodeId;
@@ -1575,10 +1688,31 @@ function openDeedModalForNode(nodeId, defaultTab = 'postcard', archId = null) {
 function setDeedTabUi(tabName = 'postcard') {
   const isLearn = tabName === 'learn';
   state.deedActiveTab = isLearn ? 'learn' : 'postcard';
+  document.getElementById('landing-deed-shell')?.classList.toggle('is-learn', isLearn);
   els.deedTabPostcard?.classList.toggle('is-on', !isLearn);
   els.deedTabLearn?.classList.toggle('is-on', isLearn);
   els.deedPostcardPanel?.classList.toggle('hidden', isLearn);
   els.deedLearnPanel?.classList.toggle('hidden', !isLearn);
+}
+
+/** Ba dia danh cua tinh: hinh khoi 3D, ten, gioi thieu va mot du kien (data/landmarks_lore.json). */
+function learnLandmarksHtml(loreArr) {
+  if (!loreArr.length) return '';
+  return `<div class="learn-landmarks">${loreArr
+    .slice(0, 3)
+    .map(
+      (l) => `
+      <article class="learn-landmark">
+        <img src="./assets/landmark_thumbs/${encodeURIComponent(l.id)}.webp" alt="" width="320" height="240" loading="lazy" decoding="async" />
+        <div>
+          <span class="learn-landmark-stage">Công trình cấp ${Number(l.level) || 1}</span>
+          <strong>${escapeHtml(l.name)}</strong>
+          <p>${escapeHtml(l.summary || '')}</p>
+          ${l.fact ? `<p class="learn-landmark-fact">${escapeHtml(l.fact)}</p>` : ''}
+        </div>
+      </article>`
+    )
+    .join('')}</div>`;
 }
 
 function renderLearnTabPanel(node) {
@@ -1623,8 +1757,9 @@ function renderLearnTabPanel(node) {
   }
 
   const pLearn = loData.provinces?.[node.id] || null;
-  const loreArr = state.boardGraph?.landmarksLore?.provinces?.[node.id] || [];
-  const mergeFallback = node.noteChange || 'Giữ đơn vị hành chính cấp tỉnh theo sắp xếp mới 2025.';
+  const loreArr = state.landmarksLore?.provinces?.[node.id] || [];
+  const mergeFallback = node.noteChange || 'Đang cập nhật thông tin sắp xếp đơn vị hành chính.';
+  const landmarksHtml = learnLandmarksHtml(loreArr);
   const archButtonsHtml = archList.length
     ? `<div class="learn-archipelago-pills">${archList
         .map((a) => `<button type="button" class="mini-btn" data-learn-arch="${escapeHtml(a.id)}">🏝️ ${escapeHtml(a.name)}</button>`)
@@ -1650,6 +1785,7 @@ function renderLearnTabPanel(node) {
       <div class="learn-box"><strong>Tiếp giáp:</strong> ${escapeHtml(pLearn.giapRanh)}</div>
       <div class="learn-box"><strong>🏛️ Di tích lịch sử:</strong> ${escapeHtml(pLearn.diTich)}</div>
       <div class="learn-box"><strong>⛰️ Đặc điểm địa lí:</strong> ${escapeHtml(pLearn.dacDiemDiaLi)}</div>
+      ${landmarksHtml}
       <div style="display:flex;gap:5px;flex-wrap:wrap">${objChips}</div>
       ${
         quiz
@@ -1682,15 +1818,14 @@ function renderLearnTabPanel(node) {
       });
     }
   } else if (node.type === 'province') {
-    const firstLandmark = loreArr[0]?.name || 'Đang cập nhật địa danh lịch sử – địa lí';
     els.deedLearnPanel.innerHTML = `
       ${archButtonsHtml}
       <div class="learn-box">
         <strong>${escapeHtml(node.name)}</strong><br/>
         <div>• <strong>Thông tin sáp nhập:</strong> ${escapeHtml(mergeFallback)}</div>
         <div>• <strong>Cụm trên sa bàn:</strong> ${escapeHtml(node.clusterName || '')}</div>
-        <div>• <strong>Địa danh gợi ý:</strong> ${escapeHtml(firstLandmark)}</div>
       </div>
+      ${landmarksHtml || '<div class="learn-box">Đang cập nhật địa danh lịch sử – địa lí.</div>'}
       <div class="learn-box" style="color:var(--muted)">
         📚 Bộ dữ liệu chi tiết theo Chương trình GDPT 2018 (sửa đổi theo Thông tư 17/2025/TT-BGDĐT) cho tỉnh này đang chờ học sinh biên soạn và giáo viên Lịch sử – Địa lí kiểm duyệt.
       </div>`;
@@ -1780,7 +1915,7 @@ function openCardLightbox(node) {
     ${imgUrl ? `<img class="lightbox-photo" src="${imgUrl}" alt="${node.name}" />` : ''}
     <div class="lightbox-info">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="badge-chip">${node.clusterName || node.type.toUpperCase()}</span>
+        <span class="badge-chip">${node.clusterName || NODE_TYPE_LABEL[node.type] || 'Ô chức năng'}</span>
         <span class="badge-chip" style="border:1px solid #f5b82e">${owner ? `Chủ: ${owner.name} (S${own.s})` : node.price ? `Giá: ${fmtMoney(node.price)}` : 'An toàn'}</span>
       </div>
       ${node.trait ? `<div style="font-size:12px;color:var(--muted)">✨ ${state.boardGraph?.meta?.traits?.[node.trait] || node.trait}</div>` : ''}
@@ -1865,7 +2000,7 @@ function renderLandingDeedModal(p) {
   setDeedPhotoSmooth(photoUrl);
   els.deedModalPhoto.onclick = () => openCardLightbox(node);
   els.deedModalTitle.textContent = node.name;
-  els.deedModalCluster.textContent = node.clusterName || node.type.toUpperCase();
+  els.deedModalCluster.textContent = node.clusterName || NODE_TYPE_LABEL[node.type] || 'Ô chức năng';
   els.deedModalStatus.textContent = owner
     ? `Chủ: ${owner.name}${own.m ? ' (Cầm cố)' : node.type === 'province' ? ` (S${own.s})` : ''}`
     : node.price
@@ -2139,7 +2274,8 @@ function renderCardPickModal(p, isMyTurn) {
   els.cardPickShell.className = `modal-card card-pick-panel ${isChest ? 'is-chest' : 'is-chance'}`;
   els.cardPickBadge.textContent = isChest ? '🏮 THẺ LỄ HỘI' : '🎒 THẺ HÀNH TRÌNH';
   els.deckTopTag.textContent = isChest ? 'LỄ HỘI' : 'HÀNH TRÌNH';
-  els.deckTopEmblem.textContent = isChest ? '🏮' : '🎒';
+  els.deckTopEmblem.textContent = '';
+  paintDeckBack(els.deckTopTag.parentElement, isChest);
 
   const stackEl = els.cardPickDeckWrap?.querySelector('.shuffle-stack');
 
@@ -2206,8 +2342,8 @@ function renderActionBar() {
   if (state.animStage === 'busy') {
     renderCardPickModal(null, false);
     if (els.phaseGuide) {
-      els.phaseGuide.classList.remove('hidden');
-      els.phaseGuide.textContent = state.animStatusText || '🎬 Đang trình diễn lượt chơi...';
+      // Thanh hành động bên dưới đã ghi trạng thái này rồi
+      els.phaseGuide.classList.add('hidden');
     }
     els.journeyTray.innerHTML = '';
     els.actionBar.innerHTML = `
@@ -2252,7 +2388,7 @@ function renderActionBar() {
   if (els.phaseGuide) {
     els.phaseGuide.classList.remove('hidden');
     if (!isMyTurn) {
-      els.phaseGuide.textContent = `👁️ Lượt của ${active ? active.name : '...'} (${p.phase})`;
+      els.phaseGuide.classList.add('hidden');
     } else if (p.phase === 'PRE_ROLL') {
       els.phaseGuide.textContent = me.inJail
         ? `⛵ Đang ở Bến Phà Chờ Gió (${me.jailTurns}/3): Quay trúng 12⭐ hoặc đóng ${fmtMoney(state.boardGraph?.meta?.economy?.jailBailFee || 50)} vé phà đêm`
@@ -2643,10 +2779,26 @@ els.btnTime?.addEventListener('click', () => {
   els.btnTime.textContent = tm.label;
 });
 
+if (els.btnSound) els.btnSound.innerHTML = SOUND_ICONS.on;
+els.btnAlmanac?.addEventListener('click', () => toggleAlmanac());
+document.getElementById('btn-close-almanac')?.addEventListener('click', () => toggleAlmanac(false));
+els.btnViewTools?.addEventListener('click', () => toggleViewTools());
+els.btnWeather?.addEventListener('click', () => {
+  state.weatherOn = state.weatherOn === false;
+  scene3d?.weatherRig?.setEnabled(state.weatherOn);
+  els.btnWeather.classList.toggle('is-on', state.weatherOn);
+  els.btnWeather.textContent = `🌦️ Thời tiết trên bản đồ: ${state.weatherOn ? 'BẬT' : 'TẮT'}`;
+});
+// Chạm ra ngoài thì đóng các bảng nổi
+els.viewport?.addEventListener('pointerdown', () => {
+  toggleAlmanac(false);
+  toggleViewTools(false);
+});
+
 els.btnSound?.addEventListener('click', () => {
   state.soundEnabled = !state.soundEnabled;
   scene3d?.soundFx?.setEnabled(state.soundEnabled);
-  els.btnSound.textContent = state.soundEnabled ? '🔊' : '🔇';
+  els.btnSound.innerHTML = state.soundEnabled ? SOUND_ICONS.on : SOUND_ICONS.off;
 });
 
 const toggleUiTheme = () => {
@@ -2794,10 +2946,10 @@ async function bootstrap() {
   let preset = null;
   try {
     const [pRes, bRes, licRes, loRes] = await Promise.all([
-      fetch('./art/preset.json?v=56'),
+      fetch('./art/preset.json?v=60'),
       fetch('./data/brand.json?v=56'),
-      fetch('./data/asset_licenses.json?v=56'),
-      fetch('./data/learning_objectives.json?v=56')
+      fetch('./data/asset_licenses.json?v=62'),
+      fetch('./data/learning_objectives.json?v=62')
     ]);
     if (pRes.ok) {
       preset = await pRes.json();
@@ -2828,7 +2980,7 @@ async function bootstrap() {
     onPlaymatMoneyClick: (playerId, denom, count) => {
       const pl = state.patch?.players?.find((x) => x.id === playerId);
       if (pl) {
-        showToast(`💵 ${pl.name}: Tổng ${fmtMoney(pl.money)} · Cọc ${denom} ${CURRENCY_SHORT} × ${count} lá`);
+        showToast(`🪙 ${pl.name}: tổng ${fmtMoney(pl.money)}${denom ? ` · xu ${denom} × ${count}` : ''}`);
       }
     },
     onPlaymatHeldClick: (playerId, label) => {
@@ -2842,10 +2994,16 @@ async function bootstrap() {
       const txt = `🪙 ${sign}${fmtMoney(Math.abs(deltaAmt))}`;
       spawnFloatingDom(worldPos, txt, deltaAmt > 0 ? 'gain' : 'loss');
     },
-    onSovereigntyStatus: (status) => updateSovereigntyInsetUi(status)
+    onSovereigntyStatus: (status) => updateSovereigntyInsetUi(status),
+    onAlmanac: (info) => renderAlmanac(info)
   });
   scene3d.setCameraMode('overview', true);
   window.__monopolyScene = scene3d;
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => syncUiInsets());
+    [els.actionBar, els.playersDock].forEach((el) => el && ro.observe(el));
+  }
+  window.addEventListener('resize', () => syncUiInsets());
 
   const urlParams = new URLSearchParams(window.location.search);
   const prefillRoom = (urlParams.get('room') || '').trim().toUpperCase();
@@ -2994,6 +3152,30 @@ async function bootstrap() {
   scene3d._loadTerrainGlb().catch(() => {
     // fallback box handled inside scene3d
   });
+
+  if (urlParams.get('qa') === 'pilot1' && netClient?.emit) {
+    try {
+      state.qaPilotMode = true;
+      const cRes = await netClient.emit('room:create', { name: 'QA Pilot' });
+      if (cRes?.ok) {
+        await applyFullSync(cRes);
+        els.lobbyModal?.classList.add('hidden');
+        els.turnOrderModal?.classList.add('hidden');
+        const lvParam = Number(urlParams.get('s'));
+        const overrides = lvParam === 1
+          ? { ha_noi: 1, da_nang: 2, tp_hcm: 1 }
+          : lvParam === 2
+            ? { ha_noi: 2, da_nang: 2, tp_hcm: 2 }
+            : { ha_noi: 3, da_nang: 3, tp_hcm: 3 };
+        scene3d?.showcaseBatch1Pilot?.(overrides);
+        if (urlParams.get('cam') === 'top') {
+          scene3d?.setCameraMode?.('topdown');
+        }
+      }
+    } catch {
+      // ignore QA auto-showcase errors
+    }
+  }
 }
 
 bootstrap();

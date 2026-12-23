@@ -26,37 +26,37 @@
   },
   "light": {
     "day": {
-      "sunColor": "#FFE6C4",
-      "sunIntensity": 0.96,
-      "hemiSky": "#FFF6E8",
-      "hemiGround": "#7A634A",
-      "hemiIntensity": 0.84,
-      "envIntensity": 0.24,
-      "exposure": 0.94
+      "sunColor": "#FFE3BC",
+      "sunIntensity": 2.5,
+      "hemiSky": "#FFF4E2",
+      "hemiGround": "#8A6F52",
+      "hemiIntensity": 0.82,
+      "envIntensity": 0.55,
+      "exposure": 0.98
     },
     "night": {
-      "sunColor": "#4E6AA8",
-      "sunIntensity": 0.42,
-      "hemiSky": "#1E2B4D",
-      "hemiGround": "#120E0B",
-      "hemiIntensity": 0.30,
-      "envIntensity": 0.16,
-      "exposure": 0.88
+      "sunColor": "#FFD2A0",
+      "sunIntensity": 1.25,
+      "hemiSky": "#6C7BB0",
+      "hemiGround": "#5A3A20",
+      "hemiIntensity": 0.95,
+      "envIntensity": 1.1,
+      "exposure": 1.08
     },
     "storm": {
-      "sunColor": "#B7CBE0",
-      "sunIntensity": 0.88,
-      "hemiSky": "#9CB0C4",
-      "hemiGround": "#46515C",
-      "hemiIntensity": 0.72,
-      "envIntensity": 0.22,
-      "exposure": 0.90
+      "sunColor": "#B9CBE0",
+      "sunIntensity": 1.15,
+      "hemiSky": "#A9BACB",
+      "hemiGround": "#55504A",
+      "hemiIntensity": 0.95,
+      "envIntensity": 0.42,
+      "exposure": 0.94
     }
   },
   "post": {
-    "bloomThreshold": 1.35,
-    "bloomStrength": 0.14,
-    "bloomRadius": 0.24
+    "bloomThreshold": 1.25,
+    "bloomStrength": 0.16,
+    "bloomRadius": 0.3
   },
   "camera": {
     "fov": 35,
@@ -80,6 +80,22 @@
     "MAT_TOKEN_1": { "roughness": 0.25, "metallic": 0.35 },
     "MAT_TOKEN_2": { "roughness": 0.25, "metallic": 0.35 },
     "MAT_TOKEN_3": { "roughness": 0.25, "metallic": 0.35 },
+    "MAT_FIX_DA": { "roughness": 0.7, "metallic": 0 },
+    "MAT_FIX_XANH": { "roughness": 0.8, "metallic": 0 },
+    "MAT_FIX_HONG": { "roughness": 0.7, "metallic": 0 },
+    "MAT_FIX_TOC": { "roughness": 0.6, "metallic": 0 },
+    "MAT_FIX_DO": { "roughness": 0.6, "metallic": 0 },
+    "MAT_FIX_LA": { "roughness": 0.8, "metallic": 0 },
+    "MAT_FIX_TRANG": { "roughness": 0.7, "metallic": 0 },
+    "MAT_FIX_GOLD": { "roughness": 0.35, "metallic": 0.6 },
+    "MAT_FIX_GO": { "roughness": 0.65, "metallic": 0 },
+    "MAT_FIX_NUOC": { "roughness": 0.25, "metallic": 0 },
+    "MAT_KIT_WHITE": { "roughness": 0.45, "metallic": 0 },
+    "MAT_KIT_NAVY": { "roughness": 0.5, "metallic": 0 },
+    "MAT_KIT_RED": { "roughness": 0.55, "metallic": 0 },
+    "MAT_KIT_YELLOW": { "roughness": 0.6, "metallic": 0 },
+    "MAT_KIT_GOLD": { "roughness": 0.38, "metallic": 0.55 },
+    "MAT_KIT_WOOD": { "roughness": 0.65, "metallic": 0 },
     "MAT_STONE": { "roughness": 0.7, "metallic": 0.0 },
     "MAT_FLAG_RED": { "roughness": 0.45, "metallic": 0.0 },
     "MAT_GOLD": { "roughness": 0.25, "metallic": 0.8, "emissive": true },
@@ -122,6 +138,15 @@
     "MAT_SOCKET_FLOOR": { "roughness": 0.65, "metallic": 0.05 },
     "MAT_PLAYMAT_FELT": { "roughness": 0.78, "metallic": 0.02 },
     "MAT_JAIL_FLOOR": { "roughness": 0.65, "metallic": 0.05 },
-    "MAT_JAIL_IRON": { "roughness": 0.34, "metallic": 0.88 }
+    "MAT_JAIL_IRON": { "roughness": 0.34, "metallic": 0.88 },
+    "PH_GACH": { "roughness": 1.00, "metallic": 0.0 },
+    "PH_GO": { "roughness": 1.00, "metallic": 0.0 },
+    "PH_GO_DAM": { "roughness": 1.00, "metallic": 0.0 },
+    "PH_VUA": { "roughness": 0.95, "metallic": 0.0 },
+    "PH_TRAN": { "roughness": 0.95, "metallic": 0.0 },
+    "PH_MAU": { "roughness": 0.42, "metallic": 0.0 },
+    "PH_TRANH": { "roughness": 0.60, "metallic": 0.0 },
+    "PH_NGOAI": { "roughness": 1.00, "metallic": 0.0 },
+    "PH_DEN": { "roughness": 1.00, "metallic": 0.0 }
   }
 }

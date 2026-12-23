@@ -12,6 +12,7 @@
 | **Google Antigravity / Gemini** *(tên hiển thị: Gemini 4 Neon)* | Hỗ trợ lập trình lõi trò chơi, máy chủ nhiều phòng, giao diện web 3D Three.js, script Blender dựng mô hình cơ sở, kiểm thử tự động và quy chuẩn tài liệu kỹ thuật | Toàn bộ mã nguồn phần mềm & công cụ đóng gói dưới sự chỉ đạo và kiểm duyệt của giáo viên hướng dẫn |
 | **Claude (Anthropic)** | Hỗ trợ rà soát độc lập, phản biện pháp lý bản quyền, đối chiếu quy định Thông tư 17/2025/TT-BGDĐT và gợi ý kế hoạch kiểm thử | Tài liệu review & sổ cái kiểm tra chất lượng trong `docs/review-va-phan-bien/` |
 | **Nano Banana (Image Generator trong Antigravity)** | Tạo ảnh ý tưởng sa bàn gỗ 3D và ảnh mẫu texture địa hình thử nghiệm cho nghiên cứu quy trình Blender | Chỉ dùng làm **ảnh tham chiếu ý tưởng** nội bộ tại `art/references/nano_banana_diorama/`, **không** đưa làm tài sản thương mại khi chưa có quyền sử dụng rõ ràng |
+| **rembg (`bria-rmbg-2.0`) & Thử nghiệm Hunyuan3D-2** | Tách nền ảnh tham chiếu Wikimedia (`art/references/landmarks/`) và kiểm thử API miễn phí Image-to-3D trên Hugging Face Spaces | Chỉ dùng nội bộ để chuẩn bị ảnh tham chiếu; `Hunyuan3D-2` từ chối gọi ẩn danh nên **8 mô hình Đợt 1 đều dựng trực tiếp 100% bằng Blender 5.1.2** |
 
 ---
 

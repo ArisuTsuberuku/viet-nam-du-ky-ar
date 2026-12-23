@@ -17,6 +17,7 @@ Trước khi thực hiện bất kỳ thay đổi nào, mọi Agent (**Antigravi
 | Thứ tự giai đoạn (GĐ-0 → GĐ-7) và tiêu chí nghiệm thu bằng số | `docs/01-lo-trinh-phat-trien-game.md` và `TIEN_TRINH.md` |
 | Luật chơi, đồ thị 54 Node đa nhánh (12 ô an toàn), Pop-up 3 cấp, Nội tại 6 vùng | `docs/02-dac-ta-gameplay-sa-ban-chu-s.md` |
 | Dựng mô hình Blender (`bpy`), Weighted Normals, Bake, KTX2/Meshopt | `docs/03-quy-chuan-3d-blender-webgl.md` |
+| **Tượng đài, hình người, tượng đá, vách đá (làm mới hoặc sửa)** | `docs/09-huong-dan-tac-tuong-3d-chi-tiet.md` |
 | Cài đặt công cụ, MCP, hoặc tra cứu skill Three.js / R3F / Blender | `docs/04-cong-cu-va-repo-ai-game-dev.md` + `.agents/external-skills/` |
 | **Review, Test, Phản biện, Hướng dẫn, Dùng thử & Cú pháp mẫu** | `docs/review-va-phan-bien/00-HUONG-DAN-VA-CU-PHAP-MAU.md` và `BAO-CAO-TONG-HOP-DE-NEON-SUA.md` |
 

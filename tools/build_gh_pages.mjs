@@ -11,6 +11,7 @@ const RUNTIME_MODELS = [
   'board_tabletop_56.glb',
   'vietnam_provinces_34.glb',
   'bronze_drum_wheel.glb',
+  'room_dong_duong.glb',
   'houses_kit.glb',
   'tokens.glb'
 ];
@@ -20,6 +21,7 @@ const RUNTIME_DATA_FILES = [
   'board_graph.json',
   'journey_cards.json',
   'landmarks_lore.json',
+  'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
   'province_lifted_layout.json'
@@ -121,7 +123,7 @@ function main() {
   copyDirRecursive(path.join(REPO_ROOT, 'public/vendor'), path.join(outDir, 'vendor'));
   copyDirRecursive(path.join(REPO_ROOT, 'public/proto'), path.join(outDir, 'proto'));
 
-  // 3. 5 file .glb runtime cần thiết (bỏ các .glb legacy không dùng ở runtime)
+  // 3. Các file .glb runtime cần thiết (bỏ các .glb legacy không dùng ở runtime)
   for (const modelName of RUNTIME_MODELS) {
     const srcModel = path.join(REPO_ROOT, 'public/models', modelName);
     if (!fs.existsSync(srcModel)) {
@@ -129,6 +131,8 @@ function main() {
     }
     copyFileEnsureDir(srcModel, path.join(outDir, 'models', modelName));
   }
+  copyDirRecursive(path.join(REPO_ROOT, 'public/models/landmarks'), path.join(outDir, 'models/landmarks'));
+  copyDirRecursive(path.join(REPO_ROOT, 'public/models/specials'), path.join(outDir, 'models/specials'));
 
   // 4. Preset, JSON dữ liệu & Engine Core thuần trình duyệt
   copyFileEnsureDir(path.join(REPO_ROOT, 'art/preset.json'), path.join(outDir, 'art/preset.json'));
@@ -139,12 +143,23 @@ function main() {
     copyFileEnsureDir(path.join(REPO_ROOT, 'src/engine', engineName), path.join(outDir, 'engine', engineName));
   }
 
+  // 5. Mọi tệp mà mã giao diện gọi thẳng đều phải có trong gói (trước đây sót tệp phòng 3D mà không ai báo)
+  const missing = new Set();
+  for (const jsName of fs.readdirSync(path.join(outDir, 'app')).filter((n) => n.endsWith('.js') || n.endsWith('.css'))) {
+    const src = fs.readFileSync(path.join(outDir, 'app', jsName), 'utf8');
+    for (const m of src.matchAll(/\.{1,2}\/((?:models|assets|data|art|vendor|engine)\/[\w./-]+\.(?:glb|json|webp|png|jpg|svg|mp3|woff2|mjs))/g)) {
+      if (!fs.existsSync(path.join(outDir, m[1]))) missing.add(`${m[1]} (${jsName})`);
+    }
+  }
+  if (missing.size) throw new Error(`Gói web thiếu tệp mà giao diện cần: ${[...missing].join(', ')}`);
+
   const stats = measureDir(outDir);
   const mb = (stats.bytes / (1024 * 1024)).toFixed(2);
   console.log(`[build_gh_pages] Đã đóng gói thành công vào: ${outDir}`);
   console.log(`[build_gh_pages] Tổng số file: ${stats.files} | Tổng dung lượng: ${mb} MB`);
-  if (stats.bytes > 25 * 1024 * 1024) {
-    throw new Error(`Dung lượng gói GitHub Pages (${mb} MB) vượt ngưỡng an toàn 25 MB!`);
+  // Các mô hình High-Detail được lazy-load theo từng tỉnh nên giữ ngưỡng tổng 55 MB (GitHub Pages giới hạn 1 GB)
+  if (stats.bytes > 55 * 1024 * 1024) {
+    throw new Error(`Dung lượng gói GitHub Pages (${mb} MB) vượt ngưỡng an toàn 55 MB!`);
   }
 }
 

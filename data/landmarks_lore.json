@@ -14,8 +14,11 @@
         "level": 1,
         "name": "Nhà Công tử Bạc Liêu",
         "category": "Kiến trúc cổ Nam Bộ",
-        "summary": "Ngôi biệt thự Pháp cổ xây dựng năm 1919 gắn liền giai thoại hào phóng nổi danh Nam Kỳ lục tỉnh. Hình khối mặt tiền vòm cong đối xứng và hàng hiên cột trắng rất dễ nhận diện.",
-        "fact": "Xây dựng hoàn toàn bằng vật liệu chở từ Pháp sang vào đầu thế kỷ XX.",
+        "summary": "Ngôi biệt thự kiểu Pháp xây năm 1919 gắn liền giai thoại hào phóng nổi danh Nam Kỳ lục tỉnh. Mặt tiền vòm cong đối xứng và hàng hiên cột trắng rất dễ nhận diện.",
+        "fact": "Phần lớn vật liệu xây nhà được chở từ Pháp sang, theo bản vẽ của một kĩ sư người Pháp.",
+        "sources": [
+          "https://thanhnien.vn/tham-nha-cong-tu-bac-lieu-185121698.htm"
+        ],
         "localOffset": [0.22, -0.22],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ca_mau_l1.glb",
@@ -26,8 +29,12 @@
         "level": 2,
         "name": "Cánh đồng Điện gió Bạc Liêu",
         "category": "Công trình năng lượng ven biển",
-        "summary": "Những trụ tuabin gió trắng vươn cao trên mặt biển Tây tạo thành biểu tượng hiện đại vùng cực Nam. Chuyển động cánh quạt quay là điểm nhấn sinh động trên sa bàn.",
+        "summary": "Những trụ tuabin gió trắng vươn cao trên mặt Biển Đông ven bờ Bạc Liêu tạo thành biểu tượng hiện đại vùng cực Nam. Chuyển động cánh quạt quay là điểm nhấn sinh động trên sa bàn.",
         "fact": "Dự án điện gió ngoài khơi đầu tiên của khu vực Đồng bằng sông Cửu Long.",
+        "sources": [
+          "https://vi.wikipedia.org/wiki/%C4%90i%E1%BB%87n_gi%C3%B3_B%E1%BA%A1c_Li%C3%AAu",
+          "https://dtinews.dantri.com.vn/print/20121005085109463.htm"
+        ],
         "localOffset": [0.34, 0.16],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ca_mau_l2.glb",
@@ -39,7 +46,10 @@
         "name": "Chùa Xiêm Cán",
         "category": "Chùa Khmer rực rỡ",
         "summary": "Ngôi chùa Khmer hơn trăm năm tuổi nổi bật với mái tháp nhiều tầng vàng rực và tượng rắn thần Naga. Đường nét điêu khắc tinh xảo mang đậm bản sắc văn hóa Nam Bộ.",
-        "fact": "Khởi công năm 1887, là một trong những ngôi chùa Khmer lớn nhất vùng cực Nam.",
+        "fact": "Khởi công năm 1887, là một trong những ngôi chùa Khmer lớn và đẹp nhất Nam Bộ.",
+        "sources": [
+          "https://www.vietnamplus.vn/chiem-nguong-ve-dep-an-tuong-cua-ngoi-chua-kien-truc-khmer-o-bac-lieu-post862544.vnp"
+        ],
         "localOffset": [-0.20, 0.24],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/ca_mau_l3.glb",
@@ -52,8 +62,11 @@
         "level": 1,
         "name": "Cổng Tam Quan Rạch Giá",
         "category": "Cổng chào truyền thống",
-        "summary": "Cổng tam quan bề thế mang phong cách cổ truyền làm biểu tượng cửa ngõ thành phố biển Rạch Giá. Ba vòm cổng lớn cùng mái ngói uốn lượn nổi bật trên tuyến trục chính.",
-        "fact": "Công trình biểu tượng tiêu biểu của đô thị biển Tây tỉnh An Giang sau sáp nhập.",
+        "summary": "Cổng tam quan bề thế phong cách cổ truyền, biểu tượng cửa ngõ đô thị biển Rạch Giá. Ba cửa cổng cùng hai tầng mái ngói uốn lượn nổi bật trên tuyến trục chính.",
+        "fact": "Xây năm 1955, là biểu tượng quen thuộc của Rạch Giá (tỉnh Kiên Giang cũ, nay thuộc An Giang).",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/den-cong-tam-quan-rach-gia-kham-pha-kien-truc-doc-nhat-vo-nhi-11732"
+        ],
         "localOffset": [-0.28, 0.24],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/an_giang_l1.glb",
@@ -63,9 +76,13 @@
         "id": "an_giang_l2",
         "level": 2,
         "name": "Miếu Bà Chúa Xứ Núi Sam",
-        "category": "Di tích tâm linh Quốc gia",
+        "category": "Di tích tâm linh Núi Sam",
         "summary": "Quần thể kiến trúc hình hoa sen nở với mái ngói xanh ngọc rực rỡ dưới chân núi Sam Châu Đốc. Đây là trung tâm hành hương lễ hội Vía Bà nổi tiếng nhất miền Tây.",
-        "fact": "Lễ hội Vía Bà Chúa Xứ Núi Sam được UNESCO ghi danh Di sản văn hóa phi vật thể đại diện nhân loại.",
+        "fact": "Lễ hội Vía Bà Chúa Xứ Núi Sam được UNESCO ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại ngày 4/12/2024.",
+        "sources": [
+          "https://daidoanket.vn/ly-ky-cau-chuyen-luu-truyen-ve-mieu-ba-chua-xu-nui-sam-10296091.html",
+          "https://daibieunhandan.vn/di-san-le-hoi-via-ba-chua-xu-nui-sam-duoc-unesco-ghi-danh-10353756.html"
+        ],
         "localOffset": [0.18, -0.26],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/an_giang_l2.glb",
@@ -77,7 +94,10 @@
         "name": "Cầu Hôn & Tháp Đồng Hồ Phú Quốc",
         "category": "Kiến trúc biển đảo hiện đại",
         "summary": "Hai nhánh cầu vươn ra mặt biển hoàng hôn kết hợp tháp đồng hồ phong cách Địa Trung Hải tại đảo ngọc Phú Quốc. Khối cầu đôi hở nhịp 30cm tạo hình khối 3D cực kỳ ấn tượng.",
-        "fact": "Biểu tượng du lịch biển đảo mới của Việt Nam tại đặc khu Phú Quốc.",
+        "fact": "Cầu Hôn khánh thành ngày 22/12/2023; hai nhánh cầu không chạm nhau mà cách nhau 30 cm.",
+        "sources": [
+          "https://vnexpress.net/cau-hon-di-vao-hoat-dong-4692322.html"
+        ],
         "localOffset": [-0.36, -0.10],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/an_giang_l3.glb",
@@ -90,8 +110,11 @@
         "level": 1,
         "name": "Nhà cổ Bình Thủy",
         "category": "Kiến trúc giao thoa Đông - Tây",
-        "summary": "Ngôi nhà gỗ năm gian mặt tiền kiểu Pháp cổ của dòng họ Dương xây dựng từ năm 1870. Hàng rào sắt, cầu thang đôi và mái ngói âm dương tạo hình khối cân đối.",
+        "summary": "Ngôi nhà cổ mặt tiền kiểu Pháp của dòng họ Dương, xây dựng từ năm 1870. Hàng rào sắt, cầu thang đôi và mái ngói âm dương tạo hình khối cân đối.",
         "fact": "Được công nhận Di tích kiến trúc nghệ thuật cấp Quốc gia từ năm 2009.",
+        "sources": [
+          "https://www.vietnamplus.vn/kham-pha-kien-truc-phap-co-trong-ngoi-nha-gan-150-tuoi-o-can-tho-post395704.vnp"
+        ],
         "localOffset": [-0.18, -0.22],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/can_tho_l1.glb",
@@ -102,8 +125,11 @@
         "level": 2,
         "name": "Chùa Dơi (Chùa Mã Tộc)",
         "category": "Kiến trúc chùa Khmer cổ",
-        "summary": "Ngôi chùa Khmer cổ kính gần 500 năm tuổi với mái cong chạm trổ rồng rắn uy nghi giữa khuôn viên rợp bóng cây. Từng chi tiết chánh điện nổi bật sắc vàng son đặc trưng.",
-        "fact": "Khởi dựng từ thế kỷ XVI, là điểm tựa văn hóa Khmer lâu đời vùng sông Hậu.",
+        "summary": "Ngôi chùa Khmer cổ kính hơn 450 năm tuổi với mái cong chạm trổ rồng rắn uy nghi giữa khuôn viên rợp bóng cây. Từng chi tiết chánh điện nổi bật sắc vàng son đặc trưng.",
+        "fact": "Hình thành từ năm 1569, là Di tích nghệ thuật cấp Quốc gia từ năm 1999 (Sóc Trăng cũ, nay thuộc Cần Thơ).",
+        "sources": [
+          "https://vnexpress.net/chua-doi-o-soc-trang-4059264.html"
+        ],
         "localOffset": [0.22, 0.24],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/can_tho_l2.glb",
@@ -114,8 +140,11 @@
         "level": 3,
         "name": "Chợ Nổi Cái Răng & Cầu Đi Bộ Ninh Kiều",
         "category": "Di sản văn hóa sông nước",
-        "summary": "Cụm thuyền ghe treo cây bẹo tấp nập bên cầu đi bộ chữ S rực sáng ánh sen trên bến Ninh Kiều. Kết hợp nét sinh hoạt chợ nổi trăm năm và kiến trúc đô thị Tây Đô.",
-        "fact": "Văn hóa Chợ Nổi Cái Răng là Di sản văn hóa phi vật thể Quốc gia.",
+        "summary": "Ghe thuyền treo cây bẹo rao hàng trên chợ nổi Cái Răng, cùng cầu đi bộ Ninh Kiều hình chữ S rực ánh đèn sen. Hai nơi cách xa nhau, được ghép chung trên một mô hình.",
+        "fact": "Văn hóa Chợ nổi Cái Răng là Di sản văn hóa phi vật thể Quốc gia từ năm 2016.",
+        "sources": [
+          "https://www.vietnamplus.vn/cho-noi-cai-rang-net-doc-dao-trong-van-hoa-song-nuoc-can-tho-post806275.vnp"
+        ],
         "localOffset": [-0.04, 0.04],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/can_tho_l3.glb",
@@ -129,7 +158,10 @@
         "name": "Lò Gạch Cổ Mang Thít",
         "category": "Di sản công nghiệp truyền thống",
         "summary": "Những tháp lò nung gạch gốm hình nón cụt bằng gạch đỏ nung xếp dọc bờ sông Cổ Chiên tạo nên khung cảnh Vương quốc gốm đỏ độc nhất vô nhị. Hình khối tháp gạch cực kỳ bắt mắt ở tỷ lệ sa bàn.",
-        "fact": "Làng nghề gốm đỏ Mang Thít có lịch sử hơn một thế kỷ bên dòng Tiền Giang - Cổ Chiên.",
+        "fact": "Làng nghề gạch gốm hơn trăm năm tuổi bên sông Cổ Chiên, thời cực thịnh có hơn 3.000 lò.",
+        "sources": [
+          "https://vnexpress.net/lang-gach-gom-tram-nam-o-vinh-long-4805154.html"
+        ],
         "localOffset": [0.18, -0.22],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/vinh_long_l1.glb",
@@ -140,8 +172,11 @@
         "level": 2,
         "name": "Chùa Âng (Trà Vinh)",
         "category": "Di tích kiến trúc Khmer cổ",
-        "summary": "Ngôi chùa Khmer cổ hơn 1.000 năm tuổi cạnh Ao Bà Om với cổng tháp nhọn chạm khắc thần Kaynor và chánh điện mái chồng tầng.",
-        "fact": "Di tích lịch sử - văn hóa cấp Quốc gia lưu giữ văn hóa Phật giáo Nam tông lâu đời.",
+        "summary": "Ngôi chùa Khmer cổ cạnh Ao Bà Om, tương truyền có từ năm 990, nổi bật với cổng tháp nhọn chạm khắc và chánh điện mái chồng tầng.",
+        "fact": "Chánh điện ngày nay được xây lại năm 1842; chùa lưu giữ văn hóa Phật giáo Nam tông Khmer lâu đời.",
+        "sources": [
+          "https://www.vietnamplus.vn/tra-vinh-tham-ngoi-chua-co-nghin-nam-cua-nguoi-khmer-o-viet-nam-post1041883.vnp"
+        ],
         "localOffset": [0.26, 0.22],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/vinh_long_l2.glb",
@@ -153,7 +188,11 @@
         "name": "Cầu Mỹ Thuận",
         "category": "Công trình giao thông lịch sử",
         "summary": "Cây cầu dây văng hai trụ tháp chữ H vĩ đại bắc qua dòng sông Tiền nối liền miền Tây Nam Bộ. Kết cấu dây cáp tỏa quạt tạo đường nét thanh thoát bậc nhất miền sông nước.",
-        "fact": "Khánh thành năm 2000, là cây cầu dây văng đầu tiên của Việt Nam bắc qua sông Mê Kông.",
+        "fact": "Khánh thành ngày 21/5/2000, là cây cầu dây văng đầu tiên của Việt Nam.",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/kham-pha-cau-my-thuan-cau-day-vang-dau-tien-tai-viet-nam-5309",
+          "https://en.wikipedia.org/wiki/M%E1%BB%B9_Thu%E1%BA%ADn_Bridge"
+        ],
         "localOffset": [-0.26, -0.14],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/vinh_long_l3.glb",
@@ -167,7 +206,10 @@
         "name": "Chùa Vĩnh Tràng",
         "category": "Kiến trúc Phật giáo Á - Âu",
         "summary": "Ngôi chùa xây đầu thế kỷ XIX kết hợp hài hòa cột vòm La Mã, phù điêu chạm trổ Việt Nam và tượng Phật lộ thiên uy nghiêm.",
-        "fact": "Là ngôi chùa lớn và nổi tiếng nhất vùng Mỹ Tho - sông Tiền.",
+        "fact": "Khởi dựng đầu thế kỷ XIX, là Di tích cấp Quốc gia từ năm 1984 ở Mỹ Tho (Tiền Giang cũ, nay thuộc Đồng Tháp).",
+        "sources": [
+          "https://www.vietnamplus.vn/kham-pha-chua-vinh-trang-tuyet-tac-kien-truc-giao-thoa-a-au-o-nam-bo-post1141699.vnp"
+        ],
         "localOffset": [0.28, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dong_thap_l1.glb",
@@ -179,7 +221,10 @@
         "name": "Nhà cổ Huỳnh Thủy Lê",
         "category": "Di tích kiến trúc văn hóa",
         "summary": "Ngôi nhà cổ bên sông Sa Đéc kết hợp mái ngói ba gian Việt Nam với mặt tiền vòm cuốn kiểu Pháp, từng đi vào tiểu thuyết nổi tiếng Người Tình.",
-        "fact": "Xây dựng năm 1895 và được xếp hạng Di tích lịch sử - văn hóa Quốc gia.",
+        "fact": "Xây dựng năm 1895, là Di tích cấp Quốc gia từ năm 2009 ở Sa Đéc.",
+        "sources": [
+          "https://nhandan.vn/ve-dep-kien-truc-nha-co-huynh-thuy-le-post812367.html"
+        ],
         "localOffset": [-0.22, 0.20],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dong_thap_l2.glb",
@@ -191,7 +236,10 @@
         "name": "Lăng Cụ Phó bảng Nguyễn Sinh Sắc",
         "category": "Di tích lịch sử Quốc gia đặc biệt",
         "summary": "Công trình mộ phần và nhà sàn trưng bày mang hình dáng cánh hoa sen cách điệu chín rồng ôm ấp tại trung tâm Cao Lãnh.",
-        "fact": "Nơi an nghỉ của thân sinh Chủ tịch Hồ Chí Minh, khánh thành năm 1977.",
+        "fact": "Nơi an nghỉ của cụ Nguyễn Sinh Sắc, thân sinh Chủ tịch Hồ Chí Minh; là Di tích Quốc gia đặc biệt từ tháng 9/2025.",
+        "sources": [
+          "https://www.sggp.org.vn/mo-cu-pho-bang-nguyen-sinh-sac-duoc-xep-hang-di-tich-quoc-gia-dac-biet-post829000.html"
+        ],
         "localOffset": [-0.24, -0.22],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/dong_thap_l3.glb",
@@ -204,8 +252,11 @@
         "level": 1,
         "name": "Tháp cổ Bình Thạnh",
         "category": "Kiến trúc Óc Eo cổ đại",
-        "summary": "Ngọn tháp gạch nung hơn 1.000 năm tuổi với khối vuông giật cấp và cửa giả vòm nhọn mang dấu ấn văn hóa Chămpa - Óc Eo hiếm hoi còn nguyên vẹn tại Nam Bộ.",
+        "summary": "Ngọn tháp gạch nung hơn 1.000 năm tuổi với khối vuông giật cấp và cửa giả, một trong số ít tháp cổ thuộc văn hóa Óc Eo còn lại ở Nam Bộ.",
         "fact": "Có niên đại khoảng thế kỷ VIII–IX bên bờ sông Vàm Cỏ Đông.",
+        "sources": [
+          "https://www.vietnamplus.vn/thap-co-binh-thanh-chung-nhan-hon-nghin-nam-van-hoa-oc-eo-tren-dat-tay-ninh-post1139333.vnp"
+        ],
         "localOffset": [-0.12, 0.28],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tay_ninh_l1.glb",
@@ -217,7 +268,10 @@
         "name": "Tòa Thánh Tây Ninh",
         "category": "Quần thể kiến trúc tôn giáo",
         "summary": "Công trình tôn giáo đồ sộ nổi bật với hai tháp chuông trống cao vút mặt tiền, Nghinh Phong Đài và hàng cột rồng xanh rực rỡ sắc màu.",
-        "fact": "Khởi công năm 1933 theo bản thiết kế kết hợp tam giáo đặc sắc của đạo Cao Đài.",
+        "fact": "Tòa thánh của đạo Cao Đài, dài gần 100 m, cột bê tông cốt tre; phần lớn được xây trong thập niên 1930–1940.",
+        "sources": [
+          "https://vnexpress.net/qua-trinh-xay-toa-thanh-tay-ninh-gan-100-nam-truoc-4816661.html"
+        ],
         "localOffset": [-0.14, -0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tay_ninh_l2.glb",
@@ -229,7 +283,10 @@
         "name": "Tượng Phật Bà Tây Bổ Đà Sơn (Núi Bà Đen)",
         "category": "Tượng đài đỉnh núi cao nhất Đông Nam Bộ",
         "summary": "Tượng Phật Bà bằng đồng cao 72m đứng uy nghiêm trên bệ sen trên đỉnh núi Bà Đen cao 986m nhìn xuống đồng bằng.",
-        "fact": "Đạt kỷ lục Tượng Phật Bà bằng đồng cao nhất châu Á tọa lạc trên đỉnh núi.",
+        "fact": "Đúc từ hơn 170 tấn đồng đỏ, được ghi nhận là tượng Phật Bà bằng đồng cao nhất châu Á tọa lạc trên đỉnh núi.",
+        "sources": [
+          "https://baovanhoa.vn/du-lich/it-ai-biet-viet-nam-so-huu-cong-trinh-bang-170-tan-dong-do-lap-ky-luc-chau-a-223694.html"
+        ],
         "localOffset": [0.22, -0.26],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/tay_ninh_l3.glb",
@@ -243,7 +300,10 @@
         "name": "Văn Miếu Trấn Biên",
         "category": "Di tích Nho học phương Nam",
         "summary": "Văn Miếu đầu tiên được xây dựng ở vùng đất Nam Bộ từ năm 1715 với cổng tam quan, Khuê Văn Các và nhà thờ Khổng Tử mái ngói lưu ly xanh.",
-        "fact": "Chúa Nguyễn Phúc Chu cho lập năm 1715 để tôn vinh truyền thống hiếu học phương Nam.",
+        "fact": "Chúa Nguyễn Phúc Chu cho lập năm 1715; bị quân Pháp phá năm 1861 và được khôi phục trong những năm 1998–2002.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tr%E1%BA%A5n_Bi%C3%AAn_Temple_of_Literature"
+        ],
         "localOffset": [-0.26, 0.22],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dong_nai_l1.glb",
@@ -255,7 +315,10 @@
         "name": "Tượng đài Chiến thắng Đồng Xoài",
         "category": "Di tích lịch sử kháng chiến",
         "summary": "Cụm tượng đài sừng sững với nhóm tượng chiến sĩ giương cao cờ chiến thắng trên bệ đài vươn thẳng mang ý nghĩa hào hùng vùng đất đỏ miền Đông.",
-        "fact": "Ghi dấu Chiến dịch Đồng Xoài lịch sử năm 1965.",
+        "fact": "Ghi dấu chiến thắng Đồng Xoài tháng 6/1965 (Bình Phước cũ, nay thuộc Đồng Nai).",
+        "sources": [
+          "https://www.qdnd.vn/xa-hoi/chinh-sach/am-vang-dong-xoai-647211"
+        ],
         "localOffset": [0.16, -0.28],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dong_nai_l2.glb",
@@ -267,7 +330,10 @@
         "name": "Nhà Máy Thủy Điện Trị An",
         "category": "Công trình thủy điện lịch sử",
         "summary": "Đập tràn bê tông sừng sững cùng các cửa xả nước và tua-bin phát điện trên dòng sông Đồng Nai cung cấp điện cho toàn vùng kinh tế trọng điểm phía Nam.",
-        "fact": "Công trình hợp tác Việt - Xô khởi công năm 1984 và hòa lưới điện năm 1988.",
+        "fact": "Công trình hợp tác Việt - Xô khởi công năm 1984, bắt đầu phát điện năm 1988, công suất 400 MW.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tr%E1%BB%8B_An_Dam"
+        ],
         "localOffset": [0.12, 0.08],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/dong_nai_l3.glb",
@@ -280,8 +346,11 @@
         "level": 1,
         "name": "Chợ Bến Thành",
         "category": "Di sản kiến trúc đô thị",
-        "summary": "Ngôi chợ biểu tượng hơn trăm năm với tháp đồng hồ cửa Nam ba mặt đồng hồ cùng mái vòm ngói đỏ đặc trưng giữa trung tâm Sài Gòn.",
-        "fact": "Khánh thành năm 1914, là hình ảnh quen thuộc bậc nhất của TP. Hồ Chí Minh.",
+        "summary": "Ngôi chợ biểu tượng hơn trăm năm với tháp đồng hồ ở cửa Nam cùng mái ngói đỏ đặc trưng giữa trung tâm Sài Gòn.",
+        "fact": "Xây dựng trong những năm 1912–1914, là hình ảnh quen thuộc bậc nhất của TP. Hồ Chí Minh.",
+        "sources": [
+          "https://plo.vn/cho-ben-thanh-mien-ky-uc-dac-biet-cua-do-thi-sai-gon-tphcm-post758369.html"
+        ],
         "localOffset": [-0.24, 0.08],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tp_hcm_l1.glb",
@@ -292,8 +361,11 @@
         "level": 2,
         "name": "Dinh Độc Lập",
         "category": "Di tích lịch sử Quốc gia đặc biệt",
-        "summary": "Công trình kiến trúc hiện đại với mặt đứng rèm hoa đá chữ Cát (吉), ban công tầng cao và khoảng sân cỏ rộng gắn với ngày thống nhất đất nước 30/4/1975.",
-        "fact": "Do kiến trúc sư Ngô Viết Thụ thiết kế, hoàn thành năm 1966.",
+        "summary": "Công trình kiến trúc hiện đại có mặt bằng hình chữ Cát (吉), rèm hoa đá cách điệu đốt trúc và khoảng sân cỏ rộng, gắn với ngày thống nhất đất nước 30/4/1975.",
+        "fact": "Do kiến trúc sư Ngô Viết Thụ thiết kế, khởi công năm 1962 và khánh thành ngày 31/10/1966.",
+        "sources": [
+          "https://dinhdoclap.gov.vn/en/?p=409"
+        ],
         "localOffset": [0.06, -0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tp_hcm_l2.glb",
@@ -304,8 +376,11 @@
         "level": 3,
         "name": "Tòa Tháp Landmark 81",
         "category": "Tòa tháp chọc trời biểu tượng",
-        "summary": "Tòa nhà cao nhất Việt Nam tạo hình bó tre truyền thống gồm 25 ống khối cao dần chạm đỉnh 461,2m bên bờ sông Sài Gòn.",
+        "summary": "Tòa nhà cao nhất Việt Nam, lấy cảm hứng từ bó tre truyền thống với các khối ống cao dần lên tới đỉnh hơn 461 m bên bờ sông Sài Gòn.",
         "fact": "Hoàn thành năm 2018 với 81 tầng nổi, cao nhất Đông Nam Á tại thời điểm khánh thành.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Landmark_81"
+        ],
         "localOffset": [0.28, 0.14],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/tp_hcm_l3.glb",
@@ -319,7 +394,11 @@
         "name": "Tháp Chăm Pô Sah Inư",
         "category": "Di tích văn hóa Chămpa cổ",
         "summary": "Nhóm tháp gạch nung đỏ theo phong cách Hòa Lai cuối thế kỷ VIII trên đồi Bà Nài nhìn ra vịnh Phan Thiết.",
-        "fact": "Một trong những cụm tháp Chăm cổ xưa nhất còn tồn tại tại duyên hải Nam Trung Bộ.",
+        "fact": "Xây khoảng cuối thế kỷ VIII – đầu thế kỷ IX, là một trong những cụm tháp Chăm cổ còn lại (Bình Thuận cũ, nay thuộc Lâm Đồng).",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/giai-thoai-thap-cham-poshanu-va-net-kien-truc-dac-sac-noi-day-12122",
+          "https://baolamdong.vn/nhon-nhip-du-khach-den-thap-po-sah-inu-382108.html"
+        ],
         "localOffset": [0.24, 0.28],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lam_dong_l1.glb",
@@ -330,8 +409,12 @@
         "level": 2,
         "name": "Ga Đà Lạt (Ga Xe Lửa Cổ)",
         "category": "Kiến trúc đường sắt cổ điển",
-        "summary": "Nhà ga cổ nhất Đông Dương nổi bật với ba chóp mái nhọn cách điệu ba đỉnh núi Langbiang cùng mặt đồng hồ cổ điển và đầu tàu hơi nước.",
-        "fact": "Khởi công năm 1932, từng gắn với tuyến đường sắt răng cưa leo núi hiếm có trên thế giới.",
+        "summary": "Nhà ga từng được khen là đẹp nhất Đông Dương, nổi bật với ba chóp mái nhọn gợi hình núi Langbiang cùng mặt đồng hồ cổ điển và đầu tàu hơi nước.",
+        "fact": "Khởi công năm 1932, hoàn thành năm 1938; từng gắn với tuyến đường sắt răng cưa leo núi hiếm có trên thế giới.",
+        "sources": [
+          "https://nhandan.vn/doc-dao-kien-truc-ga-da-lat-post968689.html",
+          "https://en.wikipedia.org/wiki/Da_Lat_station"
+        ],
         "localOffset": [-0.14, -0.06],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lam_dong_l2.glb",
@@ -343,7 +426,10 @@
         "name": "Quảng Trường Lâm Viên (Nụ Hoa Atisô)",
         "category": "Biểu tượng kiến trúc cao nguyên",
         "summary": "Cặp khối kính khổng lồ hình Nụ hoa Atisô xoắn xanh và Bông hoa Dã Quỳ vàng rực ngay bên bờ hồ Xuân Hương.",
-        "fact": "Khánh thành năm 2016, trở thành biểu tượng kiến trúc trẻ trung của thành phố ngàn hoa.",
+        "fact": "Khối hoa dã quỳ cao 17 m, nụ atisô cao 15 m, là biểu tượng trẻ trung của Đà Lạt.",
+        "sources": [
+          "https://tuoitre.vn/xay-quang-truong-lam-vien-da-lat-xong-du-111-ti-983047.htm"
+        ],
         "localOffset": [-0.24, -0.26],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/lam_dong_l3.glb",
@@ -356,8 +442,11 @@
         "level": 1,
         "name": "Tháp Nhạn (Tuy Hòa)",
         "category": "Kiến trúc tháp Chăm ven biển",
-        "summary": "Ngọn tháp Chăm cao 23,5m xây dựng cuối thế kỷ XI trên đỉnh núi Nhạn bên cầu Đà Rằng với mái chóp bốn tầng thu nhỏ dần.",
+        "summary": "Ngọn tháp Chăm cao hơn 23 m trên núi Nhạn, gần cầu Đà Rằng, với mái nhiều tầng thu nhỏ dần.",
         "fact": "Di tích kiến trúc nghệ thuật cấp Quốc gia đặc biệt tại vùng Đông Đắk Lắk (Phú Yên cũ).",
+        "sources": [
+          "https://plo.vn/can-canh-di-tich-quoc-gia-dac-biet-thap-nhan-o-dak-lak-post890809.html"
+        ],
         "localOffset": [0.34, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dak_lak_l1.glb",
@@ -368,8 +457,11 @@
         "level": 2,
         "name": "Tháp Nghinh Phong",
         "category": "Quảng trường kiến trúc sóng biển",
-        "summary": "Hai cụm cột đá bazan xếp lớp lấy cảm hứng từ Gành Đá Đĩa và truyền thuyết Trăm trứng nở trăm con tạo khe gió đón bình minh.",
+        "summary": "Hai cột đá cao 35 m và 30 m tượng trưng cho Lạc Long Quân và Âu Cơ, lấy cảm hứng từ Gành Đá Đĩa và tạo khe gió đón bình minh.",
         "fact": "Công trình đạt giải thưởng Cảnh quan đô thị châu Á năm 2023.",
+        "sources": [
+          "https://nhandan.vn/quang-truong-thap-nghinh-phong-phu-yen-dat-giai-canh-quan-do-thi-chau-a-nam-2023-post783184.html"
+        ],
         "localOffset": [0.36, 0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dak_lak_l2.glb",
@@ -380,8 +472,11 @@
         "level": 3,
         "name": "Bảo Tàng Thế Giới Cà Phê",
         "category": "Kiến trúc Nhà Dài Tây Nguyên hiện đại",
-        "summary": "Cụm năm khối mái vòm uốn lượn lấy cảm hứng từ hình dáng Nhà Dài truyền thống Tây Nguyên tại thủ phủ cà phê Buôn Ma Thuột.",
-        "fact": "Lưu giữ hàng chục nghìn hiện vật về lịch sử văn hóa cà phê nhân loại.",
+        "summary": "Cụm khối mái cong lấy cảm hứng từ Nhà Dài truyền thống Tây Nguyên tại thủ phủ cà phê Buôn Ma Thuột.",
+        "fact": "Mở cửa năm 2018, lưu giữ hơn 11.000 hiện vật về lịch sử và văn hóa cà phê.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/The_World_Coffee_Museum"
+        ],
         "localOffset": [-0.28, 0.08],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/dak_lak_l3.glb",
@@ -394,8 +489,11 @@
         "level": 1,
         "name": "Tháp Đôi Quy Nhơn",
         "category": "Di tích văn hóa Chămpa",
-        "summary": "Cặp hai ngọn tháp Chăm đứng song hành xây dựng từ cuối thế kỷ XII với thân vuông bo góc mềm và bộ mái cong nhiều tầng độc đáo.",
-        "fact": "Mang phong cách chuyển tiếp Chămpa - Khmer hiếm có tại Quy Nhơn.",
+        "summary": "Hai ngọn tháp Chăm đứng song hành, xây khoảng cuối thế kỷ XII – đầu thế kỷ XIII, tháp lớn cao 20 m, bộ mái cong độc đáo.",
+        "fact": "Mang dấu ấn nghệ thuật Khmer trong kiến trúc Chămpa, hiếm có ở Quy Nhơn (Bình Định cũ, nay thuộc Gia Lai).",
+        "sources": [
+          "https://www.vietnamplus.vn/can-canh-net-kien-truc-co-kinh-cua-thap-doi-champa-giua-long-thanh-pho-quy-nhon-post936098.vnp"
+        ],
         "localOffset": [0.34, 0.24],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/gia_lai_l1.glb",
@@ -406,8 +504,12 @@
         "level": 2,
         "name": "Bảo Tàng & Tượng Đài Hoàng Đế Quang Trung",
         "category": "Di tích lịch sử Tây Sơn",
-        "summary": "Tượng đồng Hoàng đế Quang Trung uy nghi trên đỉnh đài đá cùng điện thờ Tam kiệt Tây Sơn lưu dấu hào khí khởi nghĩa thế kỷ XVIII.",
-        "fact": "Đặt ngay trên quê hương phong trào Tây Sơn tại vùng đất võ Bình Định - Gia Lai.",
+        "summary": "Tượng Hoàng đế Quang Trung uy nghi trên bệ cao cùng điện thờ Tây Sơn Tam Kiệt, lưu dấu hào khí khởi nghĩa thế kỷ XVIII.",
+        "fact": "Trong khu di tích còn cây me hơn 300 tuổi và giếng nước cổ của nhà Tây Sơn; Đền thờ Tây Sơn Tam Kiệt là Di tích Quốc gia đặc biệt từ năm 2014.",
+        "sources": [
+          "https://baovanhoa.vn/di-san/ve-bao-tang-quang-trung-tham-cay-me-gieng-co-cua-nha-tay-son-13686.html",
+          "https://mia.vn/cam-nang-du-lich/bao-tang-quang-trung-quy-nhon-14148"
+        ],
         "localOffset": [0.16, 0.06],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/gia_lai_l2.glb",
@@ -418,8 +520,12 @@
         "level": 3,
         "name": "Nhà Rông Tây Nguyên & Quảng Trường Đại Đoàn Kết",
         "category": "Biểu tượng văn hóa đại ngàn",
-        "summary": "Mái nhà Rông truyền thống cao vút hình lưỡi rìu vươn lên trời xanh bên cụm tượng đài và núi đá chữ Quốc tạo hình bản sắc Tây Nguyên.",
-        "fact": "Không gian bảo tồn văn hóa Cồng chiêng Tây Nguyên — Di sản UNESCO.",
+        "summary": "Mái nhà Rông truyền thống cao vút hình lưỡi rìu bên Quảng trường Đại Đoàn Kết ở Pleiku, nơi đặt tượng Bác Hồ với các dân tộc Tây Nguyên và phù điêu đá.",
+        "fact": "Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO vinh danh năm 2005; tượng Bác Hồ ở quảng trường bằng đồng, cao 10,8 m.",
+        "sources": [
+          "https://nhandan.vn/noi-the-hien-tinh-than-dai-doan-ket-cac-dan-toc-tay-nguyen-post743363.html",
+          "https://en.wikipedia.org/wiki/Space_of_gong_culture"
+        ],
         "localOffset": [-0.26, -0.14],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/gia_lai_l3.glb",
@@ -431,9 +537,13 @@
         "id": "phu_tho_l1",
         "level": 1,
         "name": "Tháp Bình Sơn",
-        "category": "Bảo tháp gạch cổ thời Trần",
-        "summary": "Ngọn bảo tháp đất nung 11 tầng cao 16,5m còn nguyên vẹn từ thời Lý–Trần với toàn bộ bề mặt ốp gạch hoa văn rồng và lá đề.",
-        "fact": "Di tích Quốc gia đặc biệt hơn 700 năm tuổi với 13.200 viên gạch nung lắp ghép không vữa.",
+        "category": "Tháp gạch cổ thời Lý – Trần",
+        "summary": "Ngọn tháp đất nung cao 16,5 m từ thời Lý – Trần, nay còn 11 tầng và một tầng bệ, bề mặt ốp gạch trang trí hoa văn. Phần chóp tháp đã mất.",
+        "fact": "Di tích Quốc gia đặc biệt, xây bằng khoảng 13.200 viên gạch nung (Vĩnh Phúc cũ, nay thuộc Phú Thọ).",
+        "sources": [
+          "https://baovanhoa.vn/van-hoa/phat-huy-gia-tri-di-tich-quoc-gia-dac-biet-thap-binh-son-gan-voi-phat-trien-du-lich-98547.html",
+          "https://mia.vn/cam-nang-du-lich/thap-binh-son-vinh-phuc-20798"
+        ],
         "localOffset": [0.22, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/phu_tho_l1.glb",
@@ -444,8 +554,13 @@
         "level": 2,
         "name": "Đập Thủy Điện Hòa Bình & Tượng Đài Bác Hồ",
         "category": "Công trình thế kỷ sông Đà",
-        "summary": "Con đập bê tông đồ sộ chắn ngang dòng sông Đà dữ dội cùng Tượng đài Bác Hồ sừng sững trên đỉnh đồi Ông Tượng.",
-        "fact": "Khởi công năm 1979, từng là nhà máy thủy điện lớn nhất Đông Nam Á suốt nhiều thập kỷ.",
+        "summary": "Con đập đá đổ đồ sộ kết hợp hệ thống đập tràn bê tông chắn ngang sông Đà, cùng Tượng đài Bác Hồ bằng bê tông granite cao 18 m chỉ tay xuống dòng sông trên đồi Ông Tượng.",
+        "fact": "Khởi công năm 1979, hoàn thành năm 1994, công suất 1.920 MW; là nhà máy thủy điện lớn nhất Việt Nam cho tới khi có thủy điện Sơn La năm 2012.",
+        "sources": [
+          "https://www.baohoabinh.com.vn/en/17/661/Uncle-Ho-m111nument-architectural-landmark-111n-Hoa-Binh-hydro112ower-plant.htm",
+          "https://en.baohoabinh.com.vn/17/661/Uncle-Ho-m111nument-architectural-landmark-111n-Hoa-Binh-hydro112ower-plant.htm",
+          "https://en.wikipedia.org/wiki/H%C3%B2a_B%C3%ACnh_Dam"
+        ],
         "localOffset": [-0.24, 0.26],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/phu_tho_l2.glb",
@@ -456,8 +571,12 @@
         "level": 3,
         "name": "Đền Hùng (Cổng Đền & Đền Thượng)",
         "category": "Di tích Lịch sử Quốc gia đặc biệt",
-        "summary": "Cổng đền hai tầng tám mái cổ kính dưới chân núi Nghĩa Lĩnh dẫn qua hàng trăm bậc đá lên Đền Thượng linh thiêng.",
-        "fact": "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ là Di sản văn hóa phi vật thể đại diện của nhân loại.",
+        "summary": "Cổng đền hai tầng cổ kính dưới chân núi Nghĩa Lĩnh dẫn qua hàng trăm bậc đá lên Đền Thượng linh thiêng ở vị trí cao nhất.",
+        "fact": "Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ được UNESCO ghi danh Di sản văn hóa phi vật thể đại diện của nhân loại năm 2012.",
+        "sources": [
+          "https://vnexpress.net/cam-nang-du-lich-den-hung-4595429.html",
+          "https://ich.unesco.org/en/RL/00735"
+        ],
         "localOffset": [-0.04, -0.18],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/phu_tho_l3.glb",
@@ -471,7 +590,10 @@
         "name": "Cầu Pá Uôn",
         "category": "Công trình cầu trụ cao kỷ lục",
         "summary": "Cây cầu bê tông vươn qua lòng hồ thủy điện sông Đà với các trụ cầu thẳng tắp cao kỷ lục hơn 98m.",
-        "fact": "Đạt kỷ lục Việt Nam là cây cầu có trụ cầu cao nhất cả nước.",
+        "fact": "Được xác lập kỷ lục cầu có trụ cao nhất Việt Nam năm 2015.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pa_Uon_Bridge"
+        ],
         "localOffset": [-0.24, -0.20],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/son_la_l1.glb",
@@ -483,7 +605,12 @@
         "name": "Di Tích Sơn La & Cây Đào Tô Hiệu",
         "category": "Di tích lịch sử cách mạng",
         "summary": "Khu di tích tường đá cổ trên đồi Khau Cả gắn liền với câu chuyện cây đào do đồng chí Tô Hiệu trồng nở hoa kiên trung giữa núi rừng Tây Bắc.",
-        "fact": "Di tích Quốc gia đặc biệt nơi rèn luyện nhiều nhà lãnh đạo cách mạng tiền bối.",
+        "fact": "Nơi thực dân Pháp lập ra năm 1908 để giam giữ tù chính trị; nay là Di tích Quốc gia đặc biệt.",
+        "sources": [
+          "https://nhandan.vn/di-tich-nha-tu-son-la-post767250.html",
+          "https://nhandan.vn/ocop/bieu-tuong-sang-ngoi-ve-y-chi-cach-mang-post903309.html",
+          "https://vietnamnet.vn/en/son-la-prison-a-special-national-relic-527708.html"
+        ],
         "localOffset": [0.10, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/son_la_l2.glb",
@@ -494,8 +621,13 @@
         "level": 3,
         "name": "Nhà Máy Thủy Điện Sơn La",
         "category": "Thủy điện lớn nhất Đông Nam Á",
-        "summary": "Hệ thống đập trọng lực khổng lồ với 12 cửa xả đáy tạo hình bậc thang hùng vĩ trên thượng nguồn sông Đà.",
+        "summary": "Đập trọng lực bê tông đầm lăn cao 138 m với 12 khoang xả sâu và 6 khoang xả mặt tạo hình bậc thang hùng vĩ trên sông Đà.",
         "fact": "Công suất lắp đặt 2.400 MW, lớn nhất khu vực Đông Nam Á khi hoàn thành năm 2012.",
+        "sources": [
+          "https://vawr.org.vn/",
+          "https://vietnamnet.vn/nhung-ky-luc-o-thuy-dien-son-la-102008.html",
+          "https://en.wikipedia.org/wiki/S%C6%A1n_La_Dam"
+        ],
         "localOffset": [0.02, -0.24],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/son_la_l3.glb",
@@ -508,8 +640,11 @@
         "level": 1,
         "name": "Cầu Mường Thanh",
         "category": "Cây cầu chứng nhân lịch sử",
-        "summary": "Cây cầu giàn thép bắc qua sông Nậm Rốm nơi bộ đội ta xung phong vào trung tâm tập đoàn cứ điểm chiều 7/5/1954.",
-        "fact": "Cầu dã chiến bằng thép vẫn được bảo tồn nguyên vẹn giữa lòng thành phố Điện Biên Phủ.",
+        "summary": "Cây cầu sắt bắc qua sông Nậm Rốm, nơi bộ đội ta xung phong vào trung tâm tập đoàn cứ điểm chiều 7/5/1954.",
+        "fact": "Cầu lắp ghép dài 40 m, rộng 5 m, do quân Pháp xây năm 1953, nay vẫn được bảo tồn ở Điện Biên Phủ.",
+        "sources": [
+          "https://special.nhandan.vn/Muong-Thanh-cay-cau-lich-su/index.html"
+        ],
         "localOffset": [-0.14, 0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dien_bien_l1.glb",
@@ -520,8 +655,11 @@
         "level": 2,
         "name": "Hầm Chỉ Huy Đờ Cát",
         "category": "Di tích Chiến trường Điện Biên Phủ",
-        "summary": "Căn hầm bán âm mái vòm thép lợp bao cát và ván gỗ từng là sở chỉ huy tập đoàn cứ điểm Điện Biên Phủ năm 1954.",
-        "fact": "Nơi lá cờ Quyết chiến Quyết thắng tung bay chiều ngày 7/5/1954.",
+        "summary": "Căn hầm bán âm dài 20 m, rộng 8 m, chia bốn gian, từng là sở chỉ huy tập đoàn cứ điểm Điện Biên Phủ năm 1954.",
+        "fact": "17 giờ 30 phút ngày 7/5/1954, tướng Đờ Cát (De Castries) bị bắt sống tại đây.",
+        "sources": [
+          "https://www.vietnamplus.vn/can-canh-di-tich-ham-de-castries-dau-an-ghi-lai-chien-thang-lich-su-hao-hung-post942530.vnp"
+        ],
         "localOffset": [0.18, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/dien_bien_l2.glb",
@@ -533,7 +671,11 @@
         "name": "Tượng Đài Chiến Thắng Điện Biên Phủ (Đồi D1)",
         "category": "Biểu tượng Chiến thắng Lừng lẫy năm châu",
         "summary": "Nhóm tượng đồng ba chiến sĩ giương cao lá cờ chiến thắng bế em bé dân tộc Thái đứng sừng sững trên bệ đài Đồi D1 nhìn xuống cánh đồng Mường Thanh.",
-        "fact": "Cao 16,6m bằng đồng nặng hơn 220 tấn, khánh thành dịp kỷ niệm 50 năm Chiến thắng Điện Biên Phủ.",
+        "fact": "Cả bệ cao 16,2 m, đúc bằng khoảng 220 tấn đồng, khánh thành ngày 30/4/2004 nhân 50 năm Chiến thắng Điện Biên Phủ.",
+        "sources": [
+          "https://nhandan.vn/post-800818.html",
+          "https://vietnam.vnanet.vn/english/dien-bien-phu-victory-monument/17837.html"
+        ],
         "localOffset": [0.02, -0.18],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/dien_bien_l3.glb",
@@ -546,8 +688,12 @@
         "level": 1,
         "name": "Đền Vua Lê Thái Tổ (Nậm Nhùn)",
         "category": "Di tích lịch sử biên cương",
-        "summary": "Ngôi đền cổ kính với mái đao cong hai tầng bảo vệ tấm bia đá khắc bài thơ chữ Hán của vua Lê Lợi trên vách đá sông Đà năm 1431.",
-        "fact": "Bia cổ Lê Lợi là Bảo vật Quốc gia khẳng định chủ quyền vùng biên viễn Tây Bắc.",
+        "summary": "Ngôi đền cổ kính bảo vệ tấm bia khắc bài thơ chữ Hán của vua Lê Lợi năm 1431, vốn nằm trên vách đá bên sông Đà.",
+        "fact": "Bia Lê Lợi là Bảo vật Quốc gia từ năm 2016; năm 2012 bia được dời khoảng 500 m để tránh ngập lòng hồ thủy điện.",
+        "sources": [
+          "https://vietnamnews.vn/life-style/423963/two-stelae-named-national-treasures.html",
+          "https://baophapluat.vn/chiem-bai-bao-vat-quoc-gia-o-den-tho-le-loi-lai-chau-post352888.html"
+        ],
         "localOffset": [-0.26, 0.12],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lai_chau_l1.glb",
@@ -560,6 +706,9 @@
         "category": "Công trình cầu kính trên mây",
         "summary": "Hệ thống thang máy lồng kính 300m áp vách núi kết hợp hành lang cầu kính vươn thẳng ra biển mây đỉnh đèo Hoàng Liên Sơn.",
         "fact": "Tọa lạc ở độ cao hơn 2.200m so với mực nước biển tại đèo Ô Quy Hồ.",
+        "sources": [
+          "https://nguoiquansat.vn/cau-kinh-cao-nhat-viet-nam-sap-tam-dung-hoat-dong-316550.html"
+        ],
         "localOffset": [0.28, 0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lai_chau_l2.glb",
@@ -570,8 +719,12 @@
         "level": 3,
         "name": "Tượng Đài Bác Hồ Với Đồng Bào Lai Châu",
         "category": "Công trình văn hóa - lịch sử",
-        "summary": "Quần thể tượng đồng Bác Hồ đứng giữa 7 đại diện đồng bào các dân tộc Tây Bắc trên quảng trường Nhân Dân tựa lưng vào dãy núi xanh.",
+        "summary": "Quần thể tượng đài bằng đá xanh Thanh Hóa gồm 7 nhân vật (Chủ tịch Hồ Chí Minh ở trung tâm cùng 6 nhân vật đại diện lực lượng vũ trang, đồng bào các dân tộc Dao, Mông, Thái, Hà Nhì và các cháu thiếu nhi) trên quảng trường Nhân Dân.",
         "fact": "Ghi khắc bức thư lịch sử Chủ tịch Hồ Chí Minh gửi đồng bào và cán bộ Lai Châu năm 1953.",
+        "sources": [
+          "https://tienphong.vn/uy-nghiem-tuong-dai-bac-ho-voi-dong-bao-cac-dan-toc-lai-chau-post1519067.tpo",
+          "https://tuoitre.vn/lai-chau-dat-nhieu-thanh-tuu-sau-70-nam-hoc-tap-va-lam-theo-thu-bac-ho-20231212195507458.htm"
+        ],
         "localOffset": [0.02, -0.18],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/lai_chau_l3.glb",
@@ -583,9 +736,12 @@
         "id": "lao_cai_l1",
         "level": 1,
         "name": "Nhà Thờ Đá Sa Pa",
-        "category": "Kiến trúc đá Gothic cổ điển",
-        "summary": "Ngôi thánh đường xây hoàn toàn bằng đá đẽo ghép vôi cát từ năm 1926 với tháp chuông nhọn vươn cao giữa phố núi sương mù.",
-        "fact": "Một trong những công trình kiến trúc đá nguyên vẹn nhất tại vùng cao Tây Bắc.",
+        "category": "Kiến trúc đá Gothic – La Mã",
+        "summary": "Ngôi thánh đường xây bằng đá đẽo từ thời Pháp thuộc, tháp chuông vươn cao giữa phố núi sương mù.",
+        "fact": "Công trình kiến trúc đá tiêu biểu của Sa Pa, mang phong cách Gothic – La Mã.",
+        "sources": [
+          "https://baolaocai.vn/nha-tho-da-co-diem-du-lich-hap-dan-cua-sa-pa-post350972.html"
+        ],
         "localOffset": [-0.24, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lao_cai_l1.glb",
@@ -595,9 +751,12 @@
         "id": "lao_cai_l2",
         "level": 2,
         "name": "Ga Cáp Treo Fansipan",
-        "category": "Kiến trúc ga đường sắt leo núi",
+        "category": "Kiến trúc ga cáp treo",
         "summary": "Nhà ga đá vòm lớn cùng những cabin cáp treo ba dây lướt trên biển mây thung lũng Mường Hoa.",
-        "fact": "Tuyến cáp treo đạt hai kỷ lục Guinness thế giới khi khai trương năm 2016.",
+        "fact": "Khánh thành ngày 2/2/2016 với hai kỷ lục Guinness: cáp treo ba dây dài nhất (6.292,5 m) và có độ chênh hai ga lớn nhất (1.410 m) thế giới.",
+        "sources": [
+          "https://vnexpress.net/fansipan-khanh-thanh-tuyen-cap-treo-3-day-dai-nhat-the-gioi-3351824.html"
+        ],
         "localOffset": [-0.04, 0.12],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lao_cai_l2.glb",
@@ -609,7 +768,10 @@
         "name": "Chóp Đỉnh Fansipan 3.143m & Đại Tượng Phật",
         "category": "Nóc Nhà Đông Dương",
         "summary": "Chóp tam giác thép không gỉ 3.143m bên quần thể Đại Tượng Phật A Di Đà bằng đồng uy nghi giữa tầng mây đỉnh Hoàng Liên.",
-        "fact": "Điểm cao nhất Việt Nam và ba nước Đông Dương ở độ cao 3.143m.",
+        "fact": "Điểm cao nhất Việt Nam và ba nước Đông Dương; con số quen thuộc là 3.143 m, đo lại năm 2019 là 3.147,3 m.",
+        "sources": [
+          "https://baolaocai.vn/do-cao-chinh-xac-cua-dinh-fansipan-la-31473-met-post665611.html"
+        ],
         "localOffset": [-0.28, -0.30],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/lao_cai_l3.glb",
@@ -622,8 +784,11 @@
         "level": 1,
         "name": "Thành Nhà Mạc Tuyên Quang",
         "category": "Thành cổ thời phong kiến",
-        "summary": "Tường thành đá ong hình vuông xây dựng cuối thế kỷ XVI bên dòng sông Lô với các cổng vòm gạch cổ rêu phong.",
-        "fact": "Công trình quân sự quan trọng trấn giữ vùng thượng du sông Lô thế kỷ XVI.",
+        "summary": "Tường thành xây bằng gạch, hình vuông, mỗi cạnh dài 275 m bên dòng sông Lô với các cổng vòm cổ rêu phong.",
+        "fact": "Tường cao 3–3,5 m; gắn với nhà Mạc thế kỷ XVI, từng trấn giữ vùng thượng du sông Lô.",
+        "sources": [
+          "https://baophapluat.vn/phen-dau-thep-co-ben-dong-song-lo-chi-con-trong-hoai-niem-post207935.html"
+        ],
         "localOffset": [-0.14, 0.28],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tuyen_quang_l1.glb",
@@ -634,8 +799,11 @@
         "level": 2,
         "name": "Dinh Thự Vua Mèo (Họ Vương)",
         "category": "Dinh thự đá cổ cao nguyên",
-        "summary": "Quần thể dinh thự ba tầng bằng đá xanh, gỗ quý và ngói âm dương tựa lưng vào đồi thông hình mai rùa ở Đồng Văn.",
-        "fact": "Khởi công đầu thế kỷ XX tại thung lũng Sà Phìn, Di tích kiến trúc nghệ thuật Quốc gia.",
+        "summary": "Quần thể dinh thự hai tầng bằng đá xanh, gỗ quý và ngói âm dương giữa thung lũng Sà Phìn ở Đồng Văn.",
+        "fact": "Khởi công đầu thế kỷ XX, xây trong khoảng 8 năm (Hà Giang cũ, nay thuộc Tuyên Quang).",
+        "sources": [
+          "https://vov.vn/nha-dep/dinh-thu-ho-vuong-huyen-thoai-vung-cao-nguyen-da-dong-van-804118.vov"
+        ],
         "localOffset": [0.22, -0.28],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/tuyen_quang_l2.glb",
@@ -647,7 +815,10 @@
         "name": "Đình Tân Trào & Lán Nà Nưa",
         "category": "Thủ đô Khu Giải phóng 1945",
         "summary": "Mái đình sàn gỗ cột tròn bên gốc đa Tân Trào nơi diễn ra Quốc dân Đại hội tháng 8/1945 và lán Nà Nưa đơn sơ.",
-        "fact": "Di tích lịch sử Quốc gia đặc biệt — cái nôi của Tổng khởi nghĩa Cách mạng Tháng Tám.",
+        "fact": "Ngày 16 và 17/8/1945, Quốc dân Đại hội họp tại đình Tân Trào, ngay trước Tổng khởi nghĩa.",
+        "sources": [
+          "https://nhandan.vn/ve-noi-dien-ra-quoc-dan-dai-hoi-tan-trao-post762305.html"
+        ],
         "localOffset": [0.06, 0.16],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/tuyen_quang_l3.glb",
@@ -661,7 +832,10 @@
         "name": "Chùa Phật Tích Trúc Lâm Bản Giốc",
         "category": "Ngôi chùa biên cương",
         "summary": "Ngôi chùa kiến trúc gỗ truyền thống Việt Nam tọa lạc trên sườn núi Phia Nhằm nhìn thẳng xuống toàn cảnh thác Bản Giốc.",
-        "fact": "Ngôi chùa đầu tiên được xây dựng nơi vùng biên cương Đông Bắc Cao Bằng.",
+        "fact": "Khởi công tháng 6/2013 trên núi Phia Nhằm, bên thác Bản Giốc.",
+        "sources": [
+          "https://vnexpress.net/ngoi-chua-ben-thac-ban-gioc-3118057.html"
+        ],
         "localOffset": [0.28, -0.02],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/cao_bang_l1.glb",
@@ -673,7 +847,10 @@
         "name": "Thác Bản Giốc 3 Tầng",
         "category": "Thác nước biên giới hùng vĩ",
         "summary": "Ba tầng thác đá vôi trắng xóa đổ qua các bậc núi xanh ngắt dòng Quây Sơn tạo nên khối cảnh quan 3D sống động bậc nhất Đông Bắc.",
-        "fact": "Thác nước tự nhiên lớn thứ tư thế giới trong các thác nằm trên đường biên giới quốc gia.",
+        "fact": "Thác nằm trên biên giới Việt Nam – Trung Quốc, lớn thứ tư thế giới trong các thác nằm trên đường biên giới quốc gia.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ban_Gioc%E2%80%93Detian_Falls"
+        ],
         "localOffset": [0.34, 0.16],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/cao_bang_l2.glb",
@@ -685,7 +862,10 @@
         "name": "Khu Di Tích Pác Bó (Hang Cốc Bó)",
         "category": "Di tích Lịch sử Quốc gia đặc biệt",
         "summary": "Cửa hang đá vôi bên dòng suối Lê-nin xanh ngọc, hòn núi Các Mác và chiếc bàn đá chông chênh nơi Bác Hồ làm việc năm 1941.",
-        "fact": "Nơi Chủ tịch Hồ Chí Minh đặt chân về Tổ quốc sau 30 năm tìm đường cứu nước (28/1/1941).",
+        "fact": "Ngày 28/1/1941, Bác Hồ về nước qua mốc 108 sau 30 năm đi tìm đường cứu nước, rồi ở và làm việc tại Pác Bó.",
+        "sources": [
+          "https://nhandan.vn/85-nam-ngay-bac-ho-tro-ve-to-quoc-mo-ra-thoi-ky-moi-cua-cach-mang-viet-nam-post939544.html"
+        ],
         "localOffset": [-0.24, -0.20],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/cao_bang_l3.glb",
@@ -699,7 +879,10 @@
         "name": "Bảo Tàng Văn Hóa Các Dân Tộc Việt Nam",
         "category": "Kiến trúc văn hóa dân tộc",
         "summary": "Tòa nhà mái cách điệu với các phù điêu hoa văn trống đồng và cột totem trưng bày di sản 54 dân tộc anh em.",
-        "fact": "Bảo tàng cấp Quốc gia đặt tại trung tâm Thủ đô Gió ngàn Thái Nguyên.",
+        "fact": "Bảo tàng cấp quốc gia, thành lập năm 1960, đặt tại trung tâm Thái Nguyên.",
+        "sources": [
+          "https://baovanhoa.vn/van-hoa/ky-niem-65-nam-ngay-thanh-lap-bao-tang-van-hoa-cac-dan-toc-viet-nam-189907.html"
+        ],
         "localOffset": [0.06, 0.24],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/thai_nguyen_l1.glb",
@@ -710,8 +893,11 @@
         "level": 2,
         "name": "Khu Di Tích ATK Định Hóa",
         "category": "Thủ đô Kháng chiến Việt Bắc",
-        "summary": "Nhà tưởng niệm Chủ tịch Hồ Chí Minh trên đỉnh đèo De thiết kế theo dáng chùa cổ cùng khu lán Tỉn Keo giữa rừng vầu.",
-        "fact": "An toàn khu Trung ương trong suốt 9 năm kháng chiến chống thực dân Pháp.",
+        "summary": "Nhà tưởng niệm Chủ tịch Hồ Chí Minh trên đèo De cùng khu lán Tỉn Keo giữa rừng vầu, nơi Trung ương ở và làm việc trong kháng chiến chống Pháp.",
+        "fact": "Ngày 6/12/1953, tại Tỉn Keo, Bộ Chính trị quyết định mở Chiến dịch Điện Biên Phủ.",
+        "sources": [
+          "https://nhandan.vn/ky-niem-75-nam-ngay-bac-ho-ve-atk-dinh-hoa-post698066.html"
+        ],
         "localOffset": [-0.22, 0.04],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/thai_nguyen_l2.glb",
@@ -723,7 +909,11 @@
         "name": "Đảo Bà Góa & Hồ Ba Bể",
         "category": "Hồ tự nhiên trên núi độc đáo",
         "summary": "Hòn đảo đá phủ cây xanh nổi giữa lòng hồ nước ngọt Ba Bể bao quanh bởi các vách núi đá vôi dựng đứng và thuyền độc mộc.",
-        "fact": "Một trong 20 hồ nước ngọt đặc biệt của thế giới cần được bảo vệ, thuộc Vườn Quốc gia Ba Bể.",
+        "fact": "Hồ rộng khoảng 450 ha ở độ cao gần 150 m; Vườn quốc gia Ba Bể là khu Ramsar (đất ngập nước quan trọng quốc tế) từ năm 2011 (Bắc Kạn cũ, nay thuộc Thái Nguyên).",
+        "sources": [
+          "https://nhandan.vn/ho-ba-be-thien-duong-xanh-tren-nui-post960391.html",
+          "https://daibieunhandan.vn/vuon-quoc-gia-ba-be-khu-ramsar-thu-3-cua-viet-nam-10096313.html"
+        ],
         "localOffset": [0.12, -0.26],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/thai_nguyen_l3.glb",
@@ -737,7 +927,10 @@
         "name": "Đền & Cầu Kỳ Cùng",
         "category": "Danh thắng xứ Lạng",
         "summary": "Ngôi đền cổ soi bóng bên cây cầu Kỳ Cùng bắc qua dòng sông chảy ngược nổi tiếng đất Lạng Sơn.",
-        "fact": "Sông Kỳ Cùng là dòng sông hiếm hoi ở Việt Nam chảy theo hướng ngược từ Đông Nam lên Tây Bắc.",
+        "fact": "Sông Kỳ Cùng chảy ngược theo hướng Đông Nam – Tây Bắc rồi sang Trung Quốc, nhập với sông Bằng Giang.",
+        "sources": [
+          "https://vnexpress.net/song-ky-cung-chay-nguoc-thuoc-tinh-nao-3619808-p2.html"
+        ],
         "localOffset": [-0.14, 0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lang_son_l1.glb",
@@ -748,8 +941,11 @@
         "level": 2,
         "name": "Thành Nhà Mạc & Nàng Tô Thị",
         "category": "Di tích thành lũy đá núi",
-        "summary": "Hai đoạn tường thành đá nối sườn núi Phai Vệ và dãy núi đá vôi có khối tượng đá Nàng Tô Thị bồng con chờ chồng.",
-        "fact": "Xây dựng cuối thế kỷ XVI bằng đá khối ghép mạch dọc thung lũng Lạng Sơn.",
+        "summary": "Hai đoạn tường thành đá nối các ngọn núi đá vôi gần núi Tô Thị, nơi có khối đá Nàng Tô Thị bồng con chờ chồng.",
+        "fact": "Thành xây khoảng cuối thế kỷ XVI, nay còn khoảng 300 m tường đá hộc cao chừng 4 m.",
+        "sources": [
+          "https://vnexpress.net/dau-tich-thanh-nha-mac-tai-lang-son-3293194.html"
+        ],
         "localOffset": [0.18, 0.16],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/lang_son_l2.glb",
@@ -762,6 +958,9 @@
         "category": "Cổng Quốc môn biên giới",
         "summary": "Tòa nhà Quốc Môn bề thế với mái vòm hai tầng chữ V ngược, quốc huy trang trọng ngay cột mốc 1116 biên giới Việt - Trung.",
         "fact": "Điểm đầu Quốc lộ 1A — tuyến đường bộ xương sống xuyên suốt chiều dài Việt Nam.",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/cua-khau-huu-nghi-lang-son-21441"
+        ],
         "localOffset": [0.02, -0.26],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/lang_son_l3.glb",
@@ -774,8 +973,12 @@
         "level": 1,
         "name": "Chùa Vĩnh Nghiêm",
         "category": "Trung tâm Phật giáo Trúc Lâm",
-        "summary": "Ngôi đại danh lam cổ tự thế kỷ XI gồm cổng tam quan, tòa tiền đường, gác chuông hai tầng tám mái lưu giữ kho mộc bản quý giá.",
-        "fact": "Kho mộc bản chùa Vĩnh Nghiêm được UNESCO công nhận Di sản Tư liệu khu vực châu Á - Thái Bình Dương.",
+        "summary": "Ngôi chùa cổ gồm cổng tam quan, tòa tiền đường, gác chuông hai tầng tám mái, lưu giữ kho mộc bản quý giá của Phật giáo Trúc Lâm.",
+        "fact": "Kho hơn 3.000 mộc bản được UNESCO ghi danh Di sản tư liệu khu vực châu Á – Thái Bình Dương năm 2012; năm 2025 chùa thuộc quần thể Di sản Thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc.",
+        "sources": [
+          "https://www.vietnamplus.vn/moc-ban-chua-vinh-nghiem-luu-giu-lan-toa-tinh-hoa-tu-tuong-phat-giao-truc-lam-post1153943.vnp",
+          "https://nhandan.vn/ocop/unesco-ghi-danh-quan-the-di-tich-va-danh-thang-yen-tu-vinh-nghiem-con-son-kiep-bac-vao-danh-muc-di-san-the-gioi-post893341.html"
+        ],
         "localOffset": [0.22, -0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/bac_ninh_l1.glb",
@@ -785,9 +988,13 @@
         "id": "bac_ninh_l2",
         "level": 2,
         "name": "Tháp Hòa Phong (Chùa Dâu)",
-        "category": "Ngọn tháp gạch cổ nhất vùng Kinh Bắc",
+        "category": "Ngọn tháp gạch cổ xứ Kinh Bắc",
         "summary": "Bảo tháp ba tầng xây bằng gạch mộc cỡ lớn đứng sừng sững giữa sân chùa Dâu — trung tâm Phật giáo cổ xưa bậc nhất Việt Nam.",
-        "fact": "Chùa Dâu có lịch sử từ thế kỷ II–III, gắn liền với hệ thống Tứ Pháp Kinh Bắc.",
+        "fact": "Tháp vốn có chín tầng, nay còn ba tầng, cao khoảng 17 m; chùa Dâu gắn liền với hệ thống Tứ Pháp.",
+        "sources": [
+          "https://kienthuc.net.vn/kho-tri-thuc/ba-toa-bao-thap-co-xua-cuc-noi-tieng-cua-manh-dat-bac-ninh-1743372.html",
+          "https://en.wikipedia.org/wiki/D%C3%A2u_Temple"
+        ],
         "localOffset": [-0.22, 0.20],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/bac_ninh_l2.glb",
@@ -799,7 +1006,11 @@
         "name": "Đền Đô & Thủy Đình Quan Họ",
         "category": "Di tích lịch sử triều Lý",
         "summary": "Quần thể đền thờ tám vị vua triều Lý với ngũ long môn bề thế và nhà Thủy Đình giữa hồ bán nguyệt hát dân ca Quan họ.",
-        "fact": "Di tích Quốc gia đặc biệt gắn với Chiếu dời đô năm 1010 của vua Lý Thái Tổ.",
+        "fact": "Khu lăng mộ và đền thờ các vị vua triều Lý là Di tích Quốc gia đặc biệt từ năm 2014; Lý Công Uẩn là vị vua đầu tiên của triều Lý.",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/kham-pha-den-do-bac-ninh-15038",
+          "https://nhandan.vn/le-hoi-den-do-huong-ve-nguon-coi-post693318.html"
+        ],
         "localOffset": [-0.18, -0.16],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/bac_ninh_l3.glb",
@@ -812,8 +1023,13 @@
         "level": 1,
         "name": "Chùa Một Cột",
         "category": "Kiến trúc gỗ độc bản",
-        "summary": "Ngôi chùa bằng gỗ dựng trên một cột đá tròn vươn lên giữa hồ Linh Chiểu tựa đóa hoa sen nở từ năm 1049 thời Lý Thái Tông.",
-        "fact": "Biểu tượng kiến trúc độc đáo nhất châu Á với kết cấu cột trụ gỗ đỡ toàn bộ đài sen.",
+        "summary": "Ngôi chùa bằng gỗ dựng trên một cột đá vươn lên giữa hồ tựa đóa sen nở, khởi dựng năm 1049 thời vua Lý Thái Tông.",
+        "fact": "Năm 1954 chùa bị quân Pháp phá trước khi rút khỏi Hà Nội, sau đó được dựng lại; cột đá đường kính 1,2 m.",
+        "sources": [
+          "https://vi.wikipedia.org/wiki/Ch%C3%B9a_M%E1%BB%99t_C%E1%BB%99t",
+          "https://nhandan.vn/toa-sen-mot-cot-post498677.html",
+          "https://www.vietnamplus.vn/chua-mot-cot-bieu-tuong-cua-thu-do-ha-noi/17108.vnp"
+        ],
         "localOffset": [-0.24, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ha_noi_l1.glb",
@@ -825,7 +1041,10 @@
         "name": "Khuê Văn Các (Văn Miếu – Quốc Tử Giám)",
         "category": "Biểu tượng Thủ đô Hà Nội",
         "summary": "Gác vuông hai tầng tám mái bằng gỗ sơn son thếp vàng đặt trên bốn trụ gạch vuông, nổi bật với bốn cửa sổ tròn hình mặt trời tỏa sáng.",
-        "fact": "Xây dựng năm 1805 trong Văn Miếu Quốc Tử Giám — trường đại học đầu tiên của Việt Nam.",
+        "fact": "Xây năm 1805 thời Nguyễn; từ năm 1997 là biểu tượng chính thức của Hà Nội.",
+        "sources": [
+          "https://www.vietnamplus.vn/khue-van-cac-hon-cot-van-hien-cua-thu-do-nghin-nam-tuoi-post1145743.vnp"
+        ],
         "localOffset": [-0.14, 0.16],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ha_noi_l2.glb",
@@ -836,8 +1055,13 @@
         "level": 3,
         "name": "Tháp Rùa & Cầu Thê Húc (Hồ Hoàn Kiếm)",
         "category": "Trái tim Thủ đô ngàn năm văn hiến",
-        "summary": "Ngọn tháp cổ ba tầng trên gò đảo xanh giữa Hồ Gươm kết nối cùng cây cầu cong sơn đỏ Thê Húc dẫn vào Đền Ngọc Sơn.",
-        "fact": "Quần thể di tích trung tâm gắn với truyền thuyết vua Lê Thái Tổ trả gươm thần.",
+        "summary": "Ngọn tháp cổ ba tầng trên gò đảo riêng giữa Hồ Gươm, cùng cây cầu gỗ cong sơn đỏ Thê Húc dẫn từ bờ vào Đền Ngọc Sơn trên Đảo Ngọc.",
+        "fact": "Tháp Rùa ba tầng xây năm 1886; hồ gắn với truyền thuyết vua Lê Thái Tổ trả gươm thần.",
+        "sources": [
+          "https://vi.wikipedia.org/wiki/Th%C3%A1p_R%C3%B9a",
+          "https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Th%C3%AA_H%C3%BAc",
+          "https://mia.vn/cam-nang-du-lich/ve-tham-thap-rua-bieu-tuong-du-lich-tam-linh-giua-long-ha-noi-2911"
+        ],
         "localOffset": [0.22, -0.04],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/ha_noi_l3.glb",
@@ -851,7 +1075,10 @@
         "name": "Văn Miếu Xích Đằng",
         "category": "Di tích văn hiến Phố Hiến",
         "summary": "Quần thể cổng Nghi Môn, gác Chuông, gác Khánh và tòa Đại Bái xây bằng gạch đỏ sơn truyền thống tôn vinh truyền thống hiếu học Phố Hiến.",
-        "fact": "Khởi dựng từ thế kỷ XVII, trùng tu lớn năm 1839 với 9 tấm bia tiến sĩ cổ.",
+        "fact": "Trùng tu lớn năm 1839; lưu giữ 9 tấm bia ghi danh 161 vị đại khoa.",
+        "sources": [
+          "https://www.vietnamplus.vn/van-mieu-xich-dang-dau-an-khoa-bang-tren-dat-hung-yen-post1141055.vnp"
+        ],
         "localOffset": [-0.24, -0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hung_yen_l1.glb",
@@ -862,8 +1089,12 @@
         "level": 2,
         "name": "Đền Đa Hòa (Chử Đồng Tử)",
         "category": "Di tích truyền thuyết Tứ Bất Tử",
-        "summary": "Ngôi đền cổ kính hai tầng mái đao cong hình con thuyền rồng thờ Đức Thánh Chử Đồng Tử — một trong Tứ Bất Tử Việt Nam.",
-        "fact": "Lưu giữ chiếc nón và cây gậy thần trong truyền thuyết tình yêu Tiên Dung bên sông Hồng.",
+        "summary": "Ngôi đền có 18 nóc nhà, mái đao cong, bên sông Hồng, thờ Đức Thánh Chử Đồng Tử — một trong Tứ Bất Tử Việt Nam.",
+        "fact": "Tiến sĩ Chu Mạnh Trinh đứng ra dựng lại đền năm 1894; đền còn giữ đôi lọ Bách Thọ quý.",
+        "sources": [
+          "https://tuoitre.vn/den-chu-dong-tu---linh-thieng-mot-tinh-yeu-107896.htm",
+          "https://mia.vn/cam-nang-du-lich/den-chu-dong-tu-tien-dung-hung-yen-17962"
+        ],
         "localOffset": [-0.16, 0.12],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hung_yen_l2.glb",
@@ -874,8 +1105,11 @@
         "level": 3,
         "name": "Gác Chuông Chùa Keo",
         "category": "Tuyệt tác kiến trúc gỗ cổ Việt Nam",
-        "summary": "Gác chuông gỗ lim ba tầng mười hai mái cao gần 12m ghép hoàn toàn bằng mộng gỗ không dùng đinh sắt bên dòng sông Hồng.",
-        "fact": "Kiệt tác kiến trúc thế kỷ XVII đứng đầu danh sách Di tích Quốc gia đặc biệt đồng bằng Bắc Bộ.",
+        "summary": "Gác chuông gỗ ba tầng mười hai mái cao 11,04 m, ghép hoàn toàn bằng mộng, không dùng đinh kim loại.",
+        "fact": "Chùa dựng trong những năm 1630–1632, là Di tích Quốc gia đặc biệt từ năm 2012 (Thái Bình cũ, nay thuộc Hưng Yên).",
+        "sources": [
+          "https://www.vietnamplus.vn/gac-chuong-chua-keo-kien-truc-go-dac-sac-gan-400-nam-tuoi-tai-hung-yen-post1145533.vnp"
+        ],
         "localOffset": [0.24, 0.14],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/hung_yen_l3.glb",
@@ -888,8 +1122,11 @@
         "level": 1,
         "name": "Nhà Hát Lớn Hải Phòng",
         "category": "Kiến trúc cổ điển thành phố Cảng",
-        "summary": "Tòa nhà hát mặt tiền cột Corinth cân đối, mái vòm Baroque và quảng trường hoa phượng đỏ ngay trung tâm Hải Phòng.",
-        "fact": "Hoàn thành năm 1912, là một trong ba nhà hát lớn xây dựng thời Pháp tại Việt Nam.",
+        "summary": "Tòa nhà hát kiểu châu Âu với mặt tiền cân đối bên quảng trường rợp hoa phượng đỏ ngay trung tâm Hải Phòng.",
+        "fact": "Xây trong những năm 1904–1912, là một trong những nhà hát lớn thời Pháp thuộc ở Việt Nam.",
+        "sources": [
+          "https://vnexpress.net/nha-hat-tay-o-hai-phong-3326556.html"
+        ],
         "localOffset": [0.22, 0.12],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hai_phong_l1.glb",
@@ -901,7 +1138,11 @@
         "name": "Đền Kiếp Bạc",
         "category": "Di tích lịch sử Quốc gia đặc biệt",
         "summary": "Đền thờ Hưng Đạo Đại Vương Trần Quốc Tuấn bên núi Rồng sông Lục Đầu với cổng tứ trụ, sân chầu và điện thờ uy nghi.",
-        "fact": "Nơi đặt đại bản doanh Vạn Kiếp trong cuộc kháng chiến chống quân Nguyên-Mông thế kỷ XIII.",
+        "fact": "Nơi Trần Hưng Đạo lập phủ đệ và qua đời; năm 2025 thuộc quần thể Di sản Thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (Hải Dương cũ, nay thuộc Hải Phòng).",
+        "sources": [
+          "https://vnexpress.net/5-di-tich-hai-phong-thuoc-quan-the-di-san-the-gioi-moi-4913494.html",
+          "https://nhandan.vn/ocop/unesco-ghi-danh-quan-the-di-tich-va-danh-thang-yen-tu-vinh-nghiem-con-son-kiep-bac-vao-danh-muc-di-san-the-gioi-post893341.html"
+        ],
         "localOffset": [-0.26, -0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hai_phong_l2.glb",
@@ -912,8 +1153,11 @@
         "level": 3,
         "name": "Bãi Cọc & Tượng Đài Bạch Đằng Giang",
         "category": "Quần thể chiến thắng lịch sử",
-        "summary": "Cụm ba tượng đồng Ngô Quyền, Lê Hoàn, Trần Hưng Đạo hướng về bãi cọc gỗ lim dựng giữa lòng cửa sông Bạch Đằng.",
+        "summary": "Ba tượng đồng Ngô Quyền, Lê Hoàn, Trần Hưng Đạo cao 11 m bên bãi cọc dựng mô phỏng trận địa xưa trên sông Bạch Đằng.",
         "fact": "Ghi dấu ba chiến công thủy chiến lẫy lừng bảo vệ nền độc lập dân tộc năm 938, 981 và 1288.",
+        "sources": [
+          "https://daidoanket.vn/tranh-luan-xung-quanh-di-tich-bach-dang-giang-bai-1-bach-dang-la-bach-dang-nao-10123824.html"
+        ],
         "localOffset": [0.12, -0.22],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/hai_phong_l3.glb",
@@ -926,8 +1170,11 @@
         "level": 1,
         "name": "Bảo Tàng Quảng Ninh (Khối Than Đá)",
         "category": "Kiến trúc kính đen hiện đại",
-        "summary": "Khối hộp lập phương kính đen bóng mô phỏng hòn than đá quý giá soi bóng bên bờ vịnh Hạ Long.",
-        "fact": "Công trình kiến trúc hiện đại biểu trưng cho truyền thống vùng mỏ Quảng Ninh.",
+        "summary": "Khối nhà kính đen bóng lấy cảm hứng từ hòn than đá, soi bóng bên bờ vịnh Hạ Long.",
+        "fact": "Do kiến trúc sư người Tây Ban Nha Salvador Perez Arroyo thiết kế, khánh thành tháng 10/2013.",
+        "sources": [
+          "https://vietnamnews.vn/sunday/features/1095452/provincial-pride-showcased-at-quang-ninh-museum.html"
+        ],
         "localOffset": [-0.04, 0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_ninh_l1.glb",
@@ -938,8 +1185,12 @@
         "level": 2,
         "name": "Chùa Đồng Yên Tử",
         "category": "Ngôi chùa đồng trên đỉnh non thiêng",
-        "summary": "Ngôi chùa đúc hoàn toàn bằng đồng nguyên khối hình đài sen tọa lạc trên đỉnh núi Yên Tử cao 1.068m quanh năm mây phủ.",
-        "fact": "Đạt kỷ lục Ngôi chùa bằng đồng lớn nhất châu Á tọa lạc ở độ cao trên 1.000m.",
+        "summary": "Ngôi chùa bằng đồng tọa lạc trên đỉnh núi Yên Tử cao 1.068 m quanh năm mây phủ.",
+        "fact": "Nặng khoảng 70 tấn, ghép từ hơn 3.500 chi tiết đồng, khánh thành ngày 30/1/2007.",
+        "sources": [
+          "https://tuoitre.vn/chua-dong-moi-tren-dinh-thieng-yen-tu-184753.htm",
+          "https://nhandan.vn/ocop/unesco-ghi-danh-quan-the-di-tich-va-danh-thang-yen-tu-vinh-nghiem-con-son-kiep-bac-vao-danh-muc-di-san-the-gioi-post893341.html"
+        ],
         "localOffset": [-0.30, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_ninh_l2.glb",
@@ -951,7 +1202,11 @@
         "name": "Hòn Trống Mái & Du Thuyền Vịnh Hạ Long",
         "category": "Kỳ quan Thiên nhiên Thế giới",
         "summary": "Cặp khối đá vôi tạo hình đôi gà đối mặt chênh vênh trên mặt biển ngọc bích bên cánh buồm nâu truyền thống Vịnh Hạ Long.",
-        "fact": "Di sản Thiên nhiên Thế giới được UNESCO nhiều lần vinh danh.",
+        "fact": "UNESCO ghi danh Di sản Thiên nhiên Thế giới năm 1994 và 2000; năm 2023 mở rộng thành Vịnh Hạ Long – Quần đảo Cát Bà.",
+        "sources": [
+          "https://baodautu.vn/vinh-ha-long--quan-dao-cat-ba-chinh-thuc-la-di-san-thien-nhien-the-gioi-d198775.html",
+          "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Vietnam"
+        ],
         "localOffset": [0.28, 0.24],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/quang_ninh_l3.glb",
@@ -965,7 +1220,10 @@
         "name": "Tháp Phổ Minh",
         "category": "Bảo tháp gạch cổ thời Trần",
         "summary": "Ngọn bảo tháp 14 tầng cao gần 20m xây từ năm 1305 trên đài sen đá chạm khắc tinh xảo tại cố hương nhà Trần.",
-        "fact": "Lưu giữ xá lị Phật hoàng Trần Nhân Tông, là Di tích Quốc gia đặc biệt.",
+        "fact": "Tháp cao 19,51 m, hai tầng dưới bằng đá, các tầng trên bằng gạch (Nam Định cũ, nay thuộc Ninh Bình).",
+        "sources": [
+          "https://tienphong.vn/ngoi-chua-thap-co-gan-800-nam-tuoi-luu-giu-bao-vat-quoc-gia-post1624943.tpo"
+        ],
         "localOffset": [0.24, 0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ninh_binh_l1.glb",
@@ -975,9 +1233,13 @@
         "id": "ninh_binh_l2",
         "level": 2,
         "name": "Bảo Tháp 13 Tầng Chùa Bái Đính",
-        "category": "Bảo tháp cao nhất Đông Nam Á",
-        "summary": "Ngọn bảo tháp hình lục giác cao 100m gồm 13 tầng mái cong mạ đồng vàng rực rỡ nổi bật giữa quần thể chùa Bái Đính.",
-        "fact": "Tòa bảo tháp tôn trí Xá lợi Phật và là bảo tháp cao nhất khu vực Đông Nam Á.",
+        "category": "Bảo tháp nổi bật quần thể Bái Đính",
+        "summary": "Ngọn bảo tháp hình lục giác cao 100 m gồm 13 tầng, bên ngoài ốp gạch gốm Bát Tràng nâu đỏ nổi bật giữa quần thể chùa Bái Đính.",
+        "fact": "Tòa bảo tháp tôn trí Xá lợi Phật và là điểm nhấn kiến trúc đặc trưng của khu văn hóa tâm linh Bái Đính.",
+        "sources": [
+          "https://baonghean.vn/en/bai-dinh-ninh-binh-hanh-trinh-len-bao-thap-cao-100m-10316084.html",
+          "https://mia.vn/cam-nang-du-lich/chua-bai-dinh-chon-tu-tap-an-yen-giua-non-cao-trung-diep-3047"
+        ],
         "localOffset": [-0.24, -0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ninh_binh_l2.glb",
@@ -987,9 +1249,12 @@
         "id": "ninh_binh_l3",
         "level": 3,
         "name": "Hành Cung Vũ Lâm & Núi Đá Tràng An",
-        "category": "Di sản Kép Thế giới",
+        "category": "Di sản Hỗn hợp Thế giới",
         "summary": "Cụm đình gỗ nổi giữa mặt nước soi bóng những dãy núi đá vôi hình tháp nhọn trùng điệp của quần thể Tràng An.",
-        "fact": "Di sản Văn hóa và Thiên nhiên Thế giới kép duy nhất tại Đông Nam Á.",
+        "fact": "UNESCO ghi danh năm 2014, là di sản hỗn hợp (văn hóa và thiên nhiên) đầu tiên của Việt Nam và Đông Nam Á.",
+        "sources": [
+          "https://nhandan.vn/post-806814.html"
+        ],
         "localOffset": [-0.04, 0.22],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/ninh_binh_l3.glb",
@@ -1001,9 +1266,13 @@
         "id": "thanh_hoa_l1",
         "level": 1,
         "name": "Cầu Hàm Rồng",
-        "category": "Cây cầu vòm thép anh hùng",
-        "summary": "Cây cầu giàn thép vòm uốn cong bắc qua sông Mã nối hai sườn núi Ngọc - núi Rồng gắn liền biểu tượng bất khuất bảo vệ giao thông miền Bắc.",
-        "fact": "Đứng vững qua hàng trăm trận đánh bảo vệ tuyến đường chi viện miền Nam 1965–1972.",
+        "category": "Cây cầu thép anh hùng",
+        "summary": "Cây cầu thép hai nhịp bắc qua sông Mã, nối núi Ngọc với núi Rồng, gắn với tinh thần bất khuất bảo vệ giao thông miền Bắc.",
+        "fact": "Cầu khánh thành ngày 19/5/1964, hứng chịu nhiều đợt đánh phá, bị đánh sập tháng 10/1972 và được khôi phục năm 1973.",
+        "sources": [
+          "https://viettimes.vn/cau-ham-rong-bi-danh-sap-nhu-the-nao-post155778.html",
+          "https://en.wikipedia.org/wiki/Thanh_Hoa_Bridge"
+        ],
         "localOffset": [0.22, 0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/thanh_hoa_l1.glb",
@@ -1014,8 +1283,12 @@
         "level": 2,
         "name": "Chính Điện Cố Đô Lam Kinh",
         "category": "Di tích lịch sử triều Hậu Lê",
-        "summary": "Tòa chính điện bằng gỗ lim xây dựng trên nền ba cấp chữ Công theo kiến trúc cổ Lam Sơn quê hương anh hùng Lê Lợi.",
-        "fact": "Khu di tích Quốc gia đặc biệt tưởng niệm Thái tổ Lê Lợi và cuộc khởi nghĩa Lam Sơn.",
+        "summary": "Tòa chính điện gỗ được phục dựng trên nền cũ theo bố cục chữ Công, ở Lam Sơn quê hương vua Lê Lợi.",
+        "fact": "Phục dựng từ năm 2010, mở cửa đón khách tháng 4/2022; Lam Kinh là Di tích Quốc gia đặc biệt từ năm 2012.",
+        "sources": [
+          "https://www.vietnamplus.vn/kham-pha-lam-kinh-dau-an-co-do-suc-song-di-san-xu-thanh-post1144874.vnp",
+          "https://vietnamnet.vn/en/lam-kinh-s-golden-throne-room-restored-after-centuries-of-ruin-2413211.html"
+        ],
         "localOffset": [-0.24, 0.04],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/thanh_hoa_l2.glb",
@@ -1026,8 +1299,13 @@
         "level": 3,
         "name": "Cổng Nam Thành Nhà Hồ",
         "category": "Di sản Văn hóa Thế giới",
-        "summary": "Ba vòm cổng cuốn bằng những khối đá xanh nặng hàng chục tấn ghép khít không vữa sừng sững giữa cánh đồng xứ Thanh từ năm 1397.",
-        "fact": "Kỳ tích kiến trúc đá lớn duy nhất còn lại ở Đông Nam Á được UNESCO công nhận năm 2011.",
+        "summary": "Ba vòm cổng cuốn bằng những khối đá nặng hàng chục tấn ghép khít, sừng sững giữa cánh đồng xứ Thanh từ năm 1397.",
+        "fact": "Hồ Quý Ly cho xây năm 1397; UNESCO ghi danh Di sản Thế giới năm 2011.",
+        "sources": [
+          "https://vnexpress.net/thanh-nha-ho-cong-trinh-doc-nhat-vo-nhi-tai-viet-nam-2198740.html",
+          "https://nhandan.vn/ve-voi-di-san-xu-thanh-post921888.html",
+          "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Vietnam"
+        ],
         "localOffset": [-0.02, -0.22],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/thanh_hoa_l3.glb",
@@ -1040,8 +1318,12 @@
         "level": 1,
         "name": "Cổng Tiền Môn Thành Cổ Vinh",
         "category": "Di tích thành cổ xứ Nghệ",
-        "summary": "Cổng gạch cổ xây bằng đá ong và gạch vồ thời Nguyễn vòm cuốn vững chãi nhìn ra hào nước xanh quanh thành cổ Nghệ An.",
-        "fact": "Khởi dựng thời vua Gia Long năm 1804 bằng đá ong Nam Đàn.",
+        "summary": "Cổng thành cổ thời Nguyễn vòm cuốn vững chãi nhìn ra hào nước. Thành có sáu cạnh và ba cổng: Tiền, Tả, Hữu.",
+        "fact": "Thành đắp bằng đất năm 1804 thời Gia Long, được xây lại kiên cố năm 1831 thời Minh Mạng.",
+        "sources": [
+          "https://tienphong.vn/thanh-co-222-nam-tuoi-truoc-ngay-trung-tu-post1902354.tpo",
+          "https://vnexpress.net/tan-tich-thanh-co-vinh-3304878.html"
+        ],
         "localOffset": [0.26, 0.24],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/nghe_an_l1.glb",
@@ -1052,8 +1334,11 @@
         "level": 2,
         "name": "Tượng Đài Bác Hồ (Quảng Trường Vinh)",
         "category": "Công trình văn hóa trung tâm xứ Nghệ",
-        "summary": "Tượng đài bằng đá granite cao 18m chạm khắc Bác Hồ giơ tay vẫy chào bên cánh cung đá và bức phù điêu núi Chung quê hương.",
-        "fact": "Đặt tại Quảng trường Hồ Chí Minh trung tâm thành phố Vinh, khánh thành năm 2003.",
+        "summary": "Tượng đài bằng đá granite Bình Định ghép từ 32 phiến đá, tượng cao 12 m đặt trên bệ 6 m (tổng chiều cao 18 m) khắc họa Bác Hồ giơ tay vẫy chào trước bức phù điêu núi Chung quê hương.",
+        "fact": "Đặt tại Quảng trường Hồ Chí Minh ở Vinh, khánh thành năm 2003.",
+        "sources": [
+          "https://baonghean.vn/en/quang-truong-ho-chi-minh-va-tuong-dai-bac-ho-dia-chi-do-gop-phan-lan-toa-gia-tri-di-san-van-hoa-ho-chi-minh-10254067.html"
+        ],
         "localOffset": [0.16, 0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/nghe_an_l2.glb",
@@ -1065,7 +1350,10 @@
         "name": "Nhà Tranh Làng Sen (Khu Di Tích Kim Liên)",
         "category": "Di tích Lịch sử Quốc gia đặc biệt",
         "summary": "Ngôi nhà gỗ năm gian mái tranh rạ giản dị sau hàng rào dâm bụt và rặng tre xanh tại làng Sen quê nội Chủ tịch Hồ Chí Minh.",
-        "fact": "Nơi lưu giữ nguyên vẹn không gian tuổi thơ của Chủ tịch Hồ Chí Minh tại Nam Đàn.",
+        "fact": "Dân làng Sen góp quỹ công dựng ngôi nhà để mừng cụ Nguyễn Sinh Sắc, thân sinh Bác Hồ, đỗ Phó bảng năm 1901.",
+        "sources": [
+          "https://vnexpress.net/ngoi-nha-la-5-gian-don-hang-trieu-khach-ghe-tham-o-nghe-an-3838472.html"
+        ],
         "localOffset": [-0.06, 0.14],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/nghe_an_l3.glb",
@@ -1077,9 +1365,12 @@
         "id": "ha_tinh_l1",
         "level": 1,
         "name": "Khu Lưu Niệm Đại Thi Hào Nguyễn Du",
-        "category": "Di tích danh nhân văn hóa thế giới",
+        "category": "Di tích danh nhân văn hóa",
         "summary": "Quần thể nhà thờ dòng họ Nguyễn Tiên Điền mái ngói mũi hài cổ, cây muỗm cổ thụ và nhà trưng bày Truyện Kiều.",
-        "fact": "Tôn vinh Đại thi hào Nguyễn Du — Danh nhân văn hóa thế giới được UNESCO vinh danh.",
+        "fact": "UNESCO ra nghị quyết vinh danh Nguyễn Du năm 2013; khu lưu niệm là Di tích Quốc gia đặc biệt từ năm 2012.",
+        "sources": [
+          "https://hatinh.gov.vn/vi/page/du-lich/diem-den/khu-di-tich-quoc-gia-dac-biet-dai-thi-hao-nguyen-du"
+        ],
         "localOffset": [-0.22, -0.26],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ha_tinh_l1.glb",
@@ -1090,8 +1381,11 @@
         "level": 2,
         "name": "Cổng Vòm Chùa Hương Tích",
         "category": "Hoan Châu đệ nhất danh lam",
-        "summary": "Ngôi chùa cổ trên đỉnh núi Hồng Lĩnh có cổng tam quan đá uốn cong soi bóng giữa mây ngàn núi Hồng.",
+        "summary": "Ngôi chùa cổ ở lưng chừng dãy Hồng Lĩnh, có cổng tam quan uốn cong giữa mây ngàn núi Hồng.",
         "fact": "Nằm trên độ cao gần 650m dãy Hồng Lĩnh với truyền thuyết Công chúa Diệu Thiện.",
+        "sources": [
+          "https://hatinh.gov.vn/vi/page/du-lich/diem-den/chua-huong-tich-mien-an-yen-giua-dai-ngan-hong-linh"
+        ],
         "localOffset": [0.06, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/ha_tinh_l2.glb",
@@ -1102,8 +1396,12 @@
         "level": 3,
         "name": "Tháp Chuông & Đài Tưởng Niệm Ngã Ba Đồng Lộc",
         "category": "Di tích lịch sử huyền thoại",
-        "summary": "Ngọn tháp chuông tám tầng hình búp sen vươn cao bên cụm tượng đài Mười cô gái Thanh niên xung phong Ngã Ba Đồng Lộc.",
-        "fact": "Biểu tượng bất tử của tuyến đường huyết mạch Trường Sơn chi viện miền Nam.",
+        "summary": "Ngọn tháp chuông 7 tầng, 8 mái hình bát giác cao 36,6 m vươn cao bên khu mộ 10 nữ liệt sĩ Thanh niên xung phong Ngã Ba Đồng Lộc.",
+        "fact": "Mười nữ thanh niên xung phong hi sinh tại đây ngày 24/7/1968 khi giữ tuyến đường chi viện miền Nam.",
+        "sources": [
+          "https://baohatinh.vn/vong-mai-tieng-chuong-dong-loc-post251827.html",
+          "https://hatinh.gov.vn/vi/page/du-lich/diem-den/nga-ba-dong-loc"
+        ],
         "localOffset": [0.16, 0.22],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/ha_tinh_l3.glb",
@@ -1116,8 +1414,11 @@
         "level": 1,
         "name": "Thành cổ Quảng Trị",
         "category": "Di tích Quốc gia đặc biệt",
-        "summary": "Tòa thành hình vuông kiến trúc Vauban bằng gạch cổ cùng Đài tưởng niệm trung tâm hình cây hương và 81 ngọn đèn tri ân bên dòng Thạch Hãn.",
-        "fact": "Chứng nhân 81 ngày đêm mùa hè đỏ lửa năm 1972 bảo vệ Thành cổ Quảng Trị.",
+        "summary": "Tòa thành hình vuông xây bằng gạch cổ cùng Đài tưởng niệm trung tâm bên dòng Thạch Hãn; đài cũng là ngôi mộ chung của các chiến sĩ.",
+        "fact": "Thành xây trong những năm 1809–1837; mùa hè năm 1972 diễn ra 81 ngày đêm chiến đấu bảo vệ Thành cổ.",
+        "sources": [
+          "https://vnexpress.net/thanh-co-quang-tri-xua-va-nay-4938680.html"
+        ],
         "localOffset": [0.28, 0.34],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_tri_l1.glb",
@@ -1128,8 +1429,12 @@
         "level": 2,
         "name": "Nghĩa trang Liệt sĩ Trường Sơn",
         "category": "Di tích lịch sử đường Hồ Chí Minh",
-        "summary": "Tượng đài chính bằng đá trắng vút cao hình tượng bàn tay nâng niu trên đỉnh đồi Bến Tắt hướng nhìn hàng vạn phần mộ dọc dãy Trường Sơn.",
-        "fact": "Nơi quy tụ yên nghỉ của hơn 10.200 anh hùng liệt sĩ hy sinh trên tuyến đường Trường Sơn.",
+        "summary": "Tượng đài chính dáng ba chân kiềng vút cao trên đồi Bến Tắt, giữa hàng nghìn phần mộ dọc dãy Trường Sơn.",
+        "fact": "Nơi yên nghỉ của 10.263 liệt sĩ, xây dựng từ năm 1975 đến năm 1977.",
+        "sources": [
+          "https://special.nhandan.vn/nghiatrang_truongson/index.html",
+          "https://www.vietnamplus.vn/khong-gian-kien-truc-dac-biet-giua-dai-ngan-truong-son-post1126068.vnp"
+        ],
         "localOffset": [-0.10, 0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_tri_l2.glb",
@@ -1139,9 +1444,13 @@
         "id": "quang_tri_l3",
         "level": 3,
         "name": "Hang Sơn Đoòng",
-        "category": "Kỳ quan hang động lớn nhất thế giới",
+        "category": "Hang động lớn nhất thế giới",
         "summary": "Vòm hang đá vôi khổng lồ cao hơn 200m với hai hố sụt giếng trời rọi tia nắng thẳng xuống khu rừng nguyên sinh và khối nhũ đá Vạn Lý Trường Thành.",
-        "fact": "Hang động tự nhiên lớn nhất hành tinh được công bố tại Phong Nha - Kẻ Bàng năm 2009.",
+        "fact": "Được đoàn thám hiểm hang động Anh khảo sát năm 2009, xác định là hang có thể tích lớn nhất thế giới (khoảng 38,5 triệu m³); ở Phong Nha - Kẻ Bàng (Quảng Bình cũ, nay thuộc Quảng Trị).",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Hang_S%C6%A1n_%C4%90o%C3%B2ng",
+          "https://vnexpress.net/5-dieu-ky-thu-o-son-doong-2930170.html"
+        ],
         "localOffset": [-0.34, -0.34],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/quang_tri_l3.glb",
@@ -1155,7 +1464,11 @@
         "name": "Cầu Trường Tiền",
         "category": "Cây cầu biểu tượng sông Hương",
         "summary": "Sáu nhịp dầm thép uốn vòng cung thanh thoát như sáu chiếc lược bạc bắc ngang dòng sông Hương thơ mộng.",
-        "fact": "Xây dựng năm 1899 do hãng Eiffel thiết kế, gắn liền lịch sử cố đô Huế hơn 125 năm.",
+        "fact": "Khởi công năm 1899, do hãng Schneider et Cie và Letellier của Pháp xây dựng; cầu dài hơn 400 m.",
+        "sources": [
+          "https://www.historicvietnam.com/debunking-the-eiffel-myth/",
+          "https://en.wikipedia.org/wiki/Truong_Tien_Bridge"
+        ],
         "localOffset": [0.18, 0.10],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hue_l1.glb",
@@ -1167,7 +1480,11 @@
         "name": "Tháp Phước Duyên (Chùa Thiên Mụ)",
         "category": "Biểu tượng cổ tự xứ Huế",
         "summary": "Bảo tháp hình bát giác cao 21m gồm bảy tầng gạch đỏ soi bóng trên đồi Hà Khê nhìn xuống dòng Hương Giang.",
-        "fact": "Vua Thiệu Trị cho xây năm 1844, là biểu tượng không chính thức của cố đô Huế.",
+        "fact": "Vua Thiệu Trị cho xây năm 1844; chùa Thiên Mụ do chúa Nguyễn Hoàng lập năm 1601.",
+        "sources": [
+          "https://vnexpress.net/chua-hon-400-nam-tuoi-o-hue-luu-giu-hai-bao-vat-quoc-gia-5151342.html",
+          "https://www.wikiwand.com/vi/Ch%C3%B9a_Thi%C3%AAn_M%E1%BB%A5"
+        ],
         "localOffset": [-0.22, -0.14],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/hue_l2.glb",
@@ -1178,8 +1495,12 @@
         "level": 3,
         "name": "Ngọ Môn & Lầu Ngũ Phụng (Đại Nội Huế)",
         "category": "Di sản Văn hóa Thế giới",
-        "summary": "Cổng thành năm cửa chữ U bằng đá xanh thanh lịch đỡ tòa Lầu Ngũ Phụng lợp ngói thanh lưu ly và hoàng lưu ly uy nghi.",
-        "fact": "Trung tâm Quần thể Di tích Cố đô Huế được UNESCO ghi danh Di sản Thế giới năm 1993.",
+        "summary": "Cổng thành chữ U có năm lối đi, nền đài bằng gạch và đá đỡ tòa Lầu Ngũ Phụng lợp ngói lưu ly vàng và xanh uy nghi.",
+        "fact": "Ngọ Môn xây năm 1833 thời vua Minh Mạng; Quần thể di tích Cố đô Huế là Di sản Thế giới từ năm 1993.",
+        "sources": [
+          "https://wikiwand.com/vi/Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)",
+          "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Vietnam"
+        ],
         "localOffset": [0.02, -0.04],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/hue_l3.glb",
@@ -1193,7 +1514,12 @@
         "name": "Cù Lao Chàm (Chùa Hải Tạng & Cầu Tàu)",
         "category": "Khu Dự trữ Sinh quyển biển đảo",
         "summary": "Cụm đảo xanh ngọc ngoài khơi nổi bật mái chùa Hải Tạng cổ kính bên cầu tàu gỗ và thuyền thúng vùng biển Hội An.",
-        "fact": "Đảo tiền tiêu gắn liền với con đường tơ lụa trên biển và khu dự trữ sinh quyển thế giới.",
+        "fact": "Cụm tám đảo ngoài khơi Hội An, là Khu dự trữ sinh quyển thế giới từ năm 2009; chùa Hải Tạng dựng năm 1758 (Quảng Nam cũ, nay thuộc Đà Nẵng).",
+        "sources": [
+          "https://www.vietnamplus.vn/cu-lao-cham-tu-hon-dao-di-san-den-vung-loi-sinh-hoc-ven-bien-post1042508.vnp",
+          "https://vietnamnet.vn/ngoi-chua-4-khong-o-cu-lao-cham-2528229.html",
+          "https://vnexpress.net/cam-nang-du-lich-cu-lao-cham-4751193.html"
+        ],
         "localOffset": [0.46, 0.16],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/da_nang_l1.glb",
@@ -1205,7 +1531,10 @@
         "name": "Bán đảo Sơn Trà (Chùa Linh Ứng & Tượng Phật Bà)",
         "category": "Tượng Phật Quan Âm hướng biển",
         "summary": "Tượng Phật Bà Quan Âm cao 67m đứng trên tòa sen trắng muốt tại bán đảo Sơn Trà trông ra toàn cảnh vịnh Đà Nẵng.",
-        "fact": "Tượng Phật Quan Âm cao nhất Việt Nam đứng trên ngọn đồi xanh ven biển Đà Nẵng.",
+        "fact": "Tượng cao 67 m, từng nổi tiếng là tượng Phật Bà cao nhất Việt Nam trước khi có những pho tượng cao hơn ở Tây Ninh và Quảng Ngãi.",
+        "sources": [
+          "https://www.vietnamplus.vn/den-quang-ngai-chiem-bai-tuong-phat-quan-am-cao-nhat-viet-nam-post1141878.vnp"
+        ],
         "localOffset": [0.22, -0.34],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/da_nang_l2.glb",
@@ -1216,8 +1545,13 @@
         "level": 3,
         "name": "Phố cổ Hội An (Chùa Cầu)",
         "category": "Di sản Văn hóa Thế giới",
-        "summary": "Cây cầu gỗ có mái che uốn cong Nhật - Việt - Hoa bắc qua lạch sông Hoài giữa dãy nhà cổ tường vàng rêu phong.",
-        "fact": "Đô thị cổ thương cảng quốc tế thế kỷ XVI–XVIII được UNESCO công nhận Di sản Thế giới năm 1999.",
+        "summary": "Cây cầu có mái che do thương nhân Nhật Bản xây khoảng cuối thế kỷ XVI – đầu thế kỷ XVII, bắc qua lạch sông Hoài giữa dãy nhà cổ tường vàng rêu phong.",
+        "fact": "Thương cảng quốc tế xưa, được UNESCO ghi danh Di sản Thế giới năm 1999 (Quảng Nam cũ, nay thuộc Đà Nẵng).",
+        "sources": [
+          "https://vnexpress.net/khanh-thanh-trung-tu-chua-cau-4777443.html",
+          "https://en.wikipedia.org/wiki/Japanese_Bridge",
+          "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Vietnam"
+        ],
         "localOffset": [0.28, 0.08],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/da_nang_l3.glb",
@@ -1231,7 +1565,11 @@
         "name": "Nhà Thờ Gỗ Kon Tum",
         "category": "Kiến trúc gỗ Ba Na & Roman",
         "summary": "Ngôi thánh đường dựng hoàn toàn bằng gỗ cà chít với mái nhọn vươn cao, cột gỗ chạm khắc và nhà rông gắn kết phía tây.",
-        "fact": "Hoàn thành năm 1918 kết hợp kiến trúc Roman châu Âu với nhà sàn Tây Nguyên.",
+        "fact": "Xây từ năm 1913 đến 1918, kết hợp kiến trúc Roman châu Âu với nhà sàn Ba Na (Kon Tum cũ, nay thuộc Quảng Ngãi).",
+        "sources": [
+          "https://en.nhandan.vn/unique-architecture-of-kon-tum-wooden-church-post93467.html",
+          "https://en.vietnamplus.vn/hundred-year-old-wooden-cathedral-in-kon-tum-post220640.vnp"
+        ],
         "localOffset": [-0.30, -0.06],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_ngai_l1.glb",
@@ -1242,8 +1580,12 @@
         "level": 2,
         "name": "Cổng Tò Vò & Hải Đăng Đảo Lý Sơn",
         "category": "Kỳ quan núi lửa biển đảo",
-        "summary": "Vòm đá nham thạch núi lửa tự nhiên uốn cong bên ngọn hải đăng trắng sừng sững trên đảo tiền tiêu Lý Sơn.",
-        "fact": "Vòm đá hình thành từ dòng dung nham núi lửa Giếng Tiền hàng triệu năm trước.",
+        "summary": "Vòm đá núi lửa tự nhiên cao khoảng 2,5 m bên bờ biển Lý Sơn, cùng ngọn hải đăng của đảo tiền tiêu.",
+        "fact": "Vòm đá hình thành từ dung nham núi lửa khoảng 3.000–4.000 năm trước, là Di tích Quốc gia từ tháng 9/2025.",
+        "sources": [
+          "https://www.sggp.org.vn/thang-canh-cong-to-vo-dac-khu-ly-son-duoc-xep-hang-di-tich-quoc-gia-post812339.html",
+          "https://znews.vn/tuyet-tac-nui-lua-4000-nam-o-ly-son-thanh-di-tich-quoc-gia-post1584095.html"
+        ],
         "localOffset": [0.42, -0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/quang_ngai_l2.glb",
@@ -1255,7 +1597,10 @@
         "name": "Tượng Đài Hải Đội Hoàng Sa Kiêm Quản Bắc Hải",
         "category": "Biểu tượng chủ quyền Biển Đông",
         "summary": "Nhóm tượng ba người lính hùng binh Hoàng Sa đứng trên mũi thuyền đá hướng thẳng về phía quần đảo Hoàng Sa giữa biển khơi.",
-        "fact": "Ghi công đội hùng binh Hoàng Sa vâng lệnh triều đình đi đo đạc, cắm mốc chủ quyền từ thế kỷ XVII.",
+        "fact": "Đội Hoàng Sa hoạt động từ thế kỷ XVII thời chúa Nguyễn đến giữa thế kỷ XIX, đi đo đạc, cắm mốc, dựng bia chủ quyền.",
+        "sources": [
+          "https://vnexpress.net/tuong-niem-hai-doi-hoang-sa-2227738.html"
+        ],
         "localOffset": [0.34, 0.08],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/quang_ngai_l3.glb",
@@ -1268,8 +1613,11 @@
         "level": 1,
         "name": "Tháp Chăm Po Klong Garai",
         "category": "Quần thể tháp Chăm nguyên vẹn nhất",
-        "summary": "Cụm ba ngọn tháp gạch đỏ thẫm dựng trên đồi Trầu với tháp chính cao 20,5m chạm khắc hình tượng nhảy múa tinh tế.",
-        "fact": "Xây dựng cuối thế kỷ XIII, Di tích Quốc gia đặc biệt tại vùng Nam Khánh Hòa (Ninh Thuận cũ).",
+        "summary": "Cụm ba ngọn tháp gạch đỏ thẫm (tháp chính, tháp cổng, tháp lửa) trên đồi Trầu, tháp chính cao hơn 20 m, chạm khắc tinh tế.",
+        "fact": "Xây khoảng cuối thế kỷ XIII – đầu thế kỷ XIV, là Di tích Quốc gia đặc biệt (Ninh Thuận cũ, nay thuộc Khánh Hòa).",
+        "sources": [
+          "https://tienphong.vn/ve-dep-co-kinh-cua-thap-po-klong-garai-hon-700-tuoi-tren-doi-trau-post1825982.html"
+        ],
         "localOffset": [-0.14, 0.30],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/khanh_hoa_l1.glb",
@@ -1280,8 +1628,11 @@
         "level": 2,
         "name": "Tháp Trầm Hương (Nha Trang)",
         "category": "Biểu tượng thành phố biển",
-        "summary": "Ngọn tháp sáu tầng cánh hoa hồng cam cách điệu ngọn hải đăng và nụ trầm tỏa hương ngay trên quảng trường biển Nha Trang.",
-        "fact": "Biểu tượng văn hóa đặc trưng tôn vinh sản vật gỗ trầm và yến sào Khánh Hòa.",
+        "summary": "Ngọn tháp sáu tầng màu hồng ngay trên quảng trường biển Nha Trang, tầng trên cùng có dáng lõi trầm hương.",
+        "fact": "Mở cửa cuối năm 2008, là biểu tượng tôn vinh sản vật trầm hương của Khánh Hòa.",
+        "sources": [
+          "https://mia.vn/cam-nang-du-lich/thap-tram-huong-trai-tim-cua-vinh-bien-nha-trang-thay-ao-moi-12103"
+        ],
         "localOffset": [0.20, -0.18],
         "glassDomeShowcase": false,
         "modelUrl": "/models/landmarks/khanh_hoa_l2.glb",
@@ -1293,7 +1644,10 @@
         "name": "Quần Thể Tháp Bà Ponagar",
         "category": "Di tích văn hóa Chămpa bên cửa biển",
         "summary": "Quần thể tháp gạch đỏ cao 23m trên đồi Cù Lao nhìn xuống cửa sông Cái nơi hàng cột trụ Mandapa cổ đứng hàng ngang ấn tượng.",
-        "fact": "Xây dựng từ thế kỷ VIII–XIII để thờ nữ thần Thiên Y A Na — Thánh mẫu xứ sở.",
+        "fact": "Xây trong thế kỷ VIII–XIII để thờ nữ thần Ponagar (Thiên Y A Na); là Di tích Quốc gia đặc biệt từ tháng 1/2025.",
+        "sources": [
+          "https://nhandan.vn/thap-ba-ponagar-di-san-ngan-nam-duoc-vinh-danh-di-tich-quoc-gia-dac-biet-post857184.html"
+        ],
         "localOffset": [0.10, -0.28],
         "glassDomeShowcase": true,
         "modelUrl": "/models/landmarks/khanh_hoa_l3.glb",
@@ -1348,6 +1702,9 @@
       "category": "Địa danh Văn hóa – Lịch sử Biển Đảo",
       "summary": "Quần đảo tiền tiêu phía Đông Nam Tổ quốc thuộc TP. Hồ Chí Minh, lưu dấu tinh thần bất khuất, lòng yêu nước son sắt của các chiến sĩ cách mạng qua nhiều thế hệ và hệ sinh thái vườn quốc gia biển đảo phong phú.",
       "fact": "Côn Đảo gồm 16 hòn đảo với Nghĩa trang Hàng Dương và Bảo tàng Côn Đảo là điểm đến giáo dục truyền thống thiêng liêng.",
+      "sources": [
+        "https://nhandan.vn/post-921638.html"
+      ],
       "glassDomeShowcase": false,
       "modelUrl": "/models/specials/con_dao_prison.glb",
       "referenceQuery": "Con Dao island coastline historical heritage museum"
@@ -1356,8 +1713,11 @@
       "id": "cuc_nam",
       "name": "Điểm Cực Nam (Mũi Cà Mau)",
       "category": "Cột Mốc Tọa Độ Quốc Gia GPS 0001",
-      "summary": "Biểu tượng Con tàu hướng ra Biển Đông và Cột cờ Đất Mũi bằng đá đỏ nơi tận cùng cực Nam đất liền Việt Nam.",
-      "fact": "Vĩ độ 8°37′30″ Bắc — nơi duy nhất trên đất liền thấy mặt trời mọc ở Biển Đông và lặn ở Biển Tây.",
+      "summary": "Biểu tượng Con tàu hướng ra Biển Đông và cột cờ Đất Mũi ở tận cùng cực Nam đất liền Việt Nam.",
+      "fact": "Vĩ độ 8°37′30″ Bắc — nơi có thể ngắm mặt trời mọc ở Biển Đông và lặn ở Biển Tây.",
+      "sources": [
+        "https://www.sggp.org.vn/4-cuc-cua-to-quoc-post675518.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/cuc_nam.glb",
       "referenceQuery": "Mui Ca Mau GPS 0001 boat monument flagpole"
@@ -1366,8 +1726,12 @@
       "id": "cuc_tay",
       "name": "Điểm Cực Tây (A Pa Chải)",
       "category": "Cột Mốc Ngã Ba Biên Giới Số 0",
-      "summary": "Cột mốc đá hoa cương ba mặt hình chóp tam giác trên đỉnh Khoang La San tại ngã ba biên giới Việt Nam - Lào - Trung Quốc.",
-      "fact": "Độ cao 1.864m — nơi một tiếng gà gáy ba nước cùng nghe.",
+      "summary": "Cột mốc đá hoa cương ba mặt trên đỉnh Khoan La San tại ngã ba biên giới Việt Nam - Lào - Trung Quốc.",
+      "fact": "Ngã ba biên giới trên đỉnh Khoan La San cao hơn 1.866 m, được ví là nơi một tiếng gà gáy ba nước cùng nghe.",
+      "sources": [
+        "https://www.sggp.org.vn/4-cuc-cua-to-quoc-post675518.html",
+        "https://nhandan.vn/len-cot-moc-so-0-tren-dinh-khoan-la-san-post806402.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/cuc_tay.glb",
       "referenceQuery": "A Pa Chai border milestone zero monument"
@@ -1376,8 +1740,12 @@
       "id": "cuc_bac",
       "name": "Điểm Cực Bắc (Cột Cờ Lũng Cú)",
       "category": "Cột Cờ Địa Đầu Tổ Quốc",
-      "summary": "Tháp đá bát giác cao 34,85m gắn trống đồng dưới chân đỉnh núi Rồng giương cao lá cờ đỏ sao vàng 54m² biểu trưng 54 dân tộc.",
-      "fact": "Khởi dựng từ thời Lý Thường Kiệt bảo vệ phên dậu cực Bắc Hà Giang - Tuyên Quang.",
+      "summary": "Tháp cờ hình bát giác cao 34,85 m, chân tháp gắn trống đồng, trên đỉnh núi Rồng giương cao lá cờ đỏ sao vàng 54 m² biểu trưng 54 dân tộc.",
+      "fact": "Tương truyền có từ thời Lý, cột cờ hiện nay khánh thành năm 2010; điểm cực Bắc thật cách cột cờ khoảng 3 km (Hà Giang cũ, nay thuộc Tuyên Quang).",
+      "sources": [
+        "https://baolaocai.vn/cot-co-quoc-gia-lung-cu-nay-thuoc-tinh-tuyen-quang-viec-tiep-don-du-khach-se-linh-hoat-nhanh-chong-hon-truoc-post647819.html",
+        "https://mia.vn/cam-nang-du-lich/cot-co-lung-cu-dau-an-thieng-thieng-noi-dia-dau-to-quoc-3458"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/cuc_bac.glb",
       "referenceQuery": "Lung Cu Flagpole Dong Van octagon tower"
@@ -1386,8 +1754,12 @@
       "id": "cuc_dong",
       "name": "Điểm Cực Đông (Mũi Đôi — Hòn Đầu)",
       "category": "Bình Minh Đầu Tiên Trên Đất Liền",
-      "summary": "Chóp inox tam giác gắn trên tảng đá hoa cương sừng sững giữa sóng biển nơi đón tia nắng bình minh đầu tiên trên đất liền Việt Nam.",
+      "summary": "Bia đá tam giác Mũi Đôi – Hòn Đầu cùng chóp mốc inox trên khối đá hoa cương ven biển Khánh Hòa nơi đón tia nắng bình minh đầu tiên trên đất liền Việt Nam.",
       "fact": "Tọa lạc tại bán đảo Hòn Gốm, vịnh Vân Phong, tỉnh Khánh Hòa.",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:MuiDoi2019.jpg",
+        "https://www.sggp.org.vn/4-cuc-cua-to-quoc-post675518.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/cuc_dong.glb",
       "referenceQuery": "Mui Doi Cape Khanh Hoa easternmost landmark"
@@ -1398,6 +1770,9 @@
       "category": "Cảng Hàng Không Miền Nam",
       "summary": "Nhà ga mái vòm cong hiện đại kết hợp đài kiểm soát không lưu cao vút đặt trong lồng kính trưng bày ngay khi mua.",
       "fact": "Cửa ngõ hàng không nhộn nhịp nhất Việt Nam kết nối cả 4 sân bay trên sa bàn.",
+      "sources": [
+        "https://vietnamnet.vn/en/long-thanh-airport-opening-delayed-until-2027-construction-ministry-2586709.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
       "referenceQuery": "Tan Son Nhat International Airport terminal and ATC tower"
@@ -1408,6 +1783,9 @@
       "category": "Cảng Hàng Không Duyên Hải",
       "summary": "Nhà ga T2 lấy cảm hứng từ hình dáng tổ yến sào Khánh Hòa bên vịnh biển xanh ngọc đặt trong lồng kính trưng bày.",
       "fact": "Cầu nối bay thẳng du lịch Nam Trung Bộ - Tây Nguyên.",
+      "sources": [
+        "https://vnexpress.net/4-000-ty-dong-xay-nha-ga-hinh-to-yen-san-bay-cam-ranh-3465122.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
       "referenceQuery": "Cam Ranh International Airport T2 bird nest roof"
@@ -1416,8 +1794,11 @@
       "id": "sb_noi_bai",
       "name": "Sân Bay Quốc Tế Nội Bài",
       "category": "Cảng Hàng Không Thủ Đô",
-      "summary": "Nhà ga T2 mái cánh chim sải dài kết hợp tháp không lưu biểu tượng cửa ngõ bầu trời miền Bắc trong lồng kính trưng bày.",
+      "summary": "Nhà ga T2 mái cong sải dài kết hợp tháp không lưu, biểu tượng cửa ngõ bầu trời miền Bắc trong lồng kính trưng bày.",
       "fact": "Cảng hàng không quốc tế lớn nhất khu vực Bắc Bộ.",
+      "sources": [
+        "https://nhandan.vn/can-canh-nha-ga-hanh-khach-t2-san-bay-noi-bai-post221895.html"
+      ],
       "glassDomeShowcase": true,
       "modelUrl": "/models/specials/airport_terminal.glb",
       "referenceQuery": "Noi Bai International Airport Terminal 2 architecture"

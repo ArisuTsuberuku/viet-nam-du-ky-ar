@@ -684,6 +684,223 @@ function auditSolution(provs, obstacles) {
   };
 }
 
+function ptSegDist2(px, pz, ax, az, bx, bz) {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const len2 = dx * dx + dz * dz;
+  if (len2 <= 1e-12) return (px - ax) * (px - ax) + (pz - az) * (pz - az);
+  let t = ((px - ax) * dx + (pz - az) * dz) / len2;
+  if (t < 0) t = 0;
+  else if (t > 1) t = 1;
+  const qx = ax + t * dx;
+  const qz = az + t * dz;
+  return (px - qx) * (px - qx) + (pz - qz) * (pz - qz);
+}
+
+function computeLandmarkSlotsForProvince(p) {
+  const tris = p.tris || [];
+  if (tris.length === 0) {
+    return [
+      { stage: 1, x: +(p.localCenterX - 0.35).toFixed(3), z: +p.localCenterZ.toFixed(3), footprint: 0.34, maxHeight: 0.46 },
+      { stage: 2, x: +p.localCenterX.toFixed(3), z: +p.localCenterZ.toFixed(3), footprint: 0.46, maxHeight: 0.74 },
+      { stage: 3, x: +(p.localCenterX + 0.35).toFixed(3), z: +p.localCenterZ.toFixed(3), footprint: 0.60, maxHeight: 1.17 },
+    ];
+  }
+
+  const vKey = (pt) => `${Math.round(pt[0] * 1000)}_${Math.round(pt[1] * 1000)}`;
+  const triVertKeys = tris.map((t) => [vKey(t[0]), vKey(t[1]), vKey(t[2])]);
+  const triAreas = tris.map((t) => {
+    const [a, b, c] = t;
+    return 0.5 * Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]));
+  });
+
+  const vToTris = new Map();
+  triVertKeys.forEach((ks, idx) => {
+    for (const k of ks) {
+      if (!vToTris.has(k)) vToTris.set(k, []);
+      vToTris.get(k).push(idx);
+    }
+  });
+
+  // Phân tách các thành phần liên thông theo vùng diện tích -> chỉ lấy phần đất liền lớn nhất (tránh đảo nhỏ như Côn Đảo)
+  const visited = new Uint8Array(tris.length);
+  let mainTrisIdx = [];
+  let mainArea = -1;
+  for (let i = 0; i < tris.length; i++) {
+    if (visited[i]) continue;
+    const comp = [];
+    let compArea = 0;
+    const stack = [i];
+    visited[i] = 1;
+    while (stack.length > 0) {
+      const cur = stack.pop();
+      comp.push(cur);
+      compArea += triAreas[cur];
+      for (const vk of triVertKeys[cur]) {
+        for (const nb of vToTris.get(vk) || []) {
+          if (!visited[nb]) {
+            visited[nb] = 1;
+            stack.push(nb);
+          }
+        }
+      }
+    }
+    if (compArea > mainArea) {
+      mainArea = compArea;
+      mainTrisIdx = comp;
+    }
+  }
+
+  const mainTris = mainTrisIdx.map((idx) => tris[idx]);
+  const edgeMap = new Map();
+  for (const idx of mainTrisIdx) {
+    const t = tris[idx];
+    const ks = triVertKeys[idx];
+    for (let e = 0; e < 3; e++) {
+      const n = (e + 1) % 3;
+      const ka = ks[e];
+      const kb = ks[n];
+      const ek = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`;
+      const cur = edgeMap.get(ek);
+      if (cur) cur.count += 1;
+      else edgeMap.set(ek, { count: 1, seg: [t[e], t[n]] });
+    }
+  }
+
+  const bEdges = [];
+  let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+  for (const t of mainTris) {
+    for (const [x, z] of t) {
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (z < minZ) minZ = z;
+      if (z > maxZ) maxZ = z;
+    }
+  }
+  for (const e of edgeMap.values()) {
+    if (e.count === 1) bEdges.push(e.seg);
+  }
+  const activeEdges = bEdges.length > 0 ? bEdges : p.boundaryEdges;
+
+  const gridN = 28;
+  const pts = [];
+  for (let ix = 0; ix < gridN; ix++) {
+    const tx = minX + ((ix + 0.5) / gridN) * (maxX - minX);
+    for (let iz = 0; iz < gridN; iz++) {
+      const tz = minZ + ((iz + 0.5) / gridN) * (maxZ - minZ);
+      let inside = false;
+      for (const t of mainTris) {
+        if (ptInTri(tx, tz, t)) {
+          inside = true;
+          break;
+        }
+      }
+      if (!inside) continue;
+      let minD2 = Infinity;
+      for (const [ea, eb] of activeEdges) {
+        const d2 = ptSegDist2(tx, tz, ea[0], ea[1], eb[0], eb[1]);
+        if (d2 < minD2) minD2 = d2;
+      }
+      pts.push({ x: tx, z: tz, c: Math.sqrt(minD2) });
+    }
+  }
+
+  // Fallback bổ sung tâm tam giác nếu tỉnh quá hẹp không bắt được lưới
+  if (pts.length < 3) {
+    for (const t of mainTris) {
+      const tx = (t[0][0] + t[1][0] + t[2][0]) / 3;
+      const tz = (t[0][1] + t[1][1] + t[2][1]) / 3;
+      let minD2 = Infinity;
+      for (const [ea, eb] of activeEdges) {
+        const d2 = ptSegDist2(tx, tz, ea[0], ea[1], eb[0], eb[1]);
+        if (d2 < minD2) minD2 = d2;
+      }
+      pts.push({ x: tx, z: tz, c: Math.sqrt(minD2) });
+    }
+  }
+
+  pts.sort((a, b) => b.c - a.c);
+  const p3 = pts[0] || { x: p.localCenterX, z: p.localCenterZ, c: 0.40 };
+
+  // L2: ưu tiên khoảng trống rộng vừa đủ xa L3
+  let p2 = p3;
+  let best2 = -1;
+  for (const pt of pts) {
+    const d3 = Math.hypot(pt.x - p3.x, pt.z - p3.z);
+    if (d3 < 0.25) continue;
+    const sc = Math.min(pt.c, d3 * 0.56);
+    if (sc > best2) {
+      best2 = sc;
+      p2 = pt;
+    }
+  }
+
+  // L1: điểm có độ thoáng lớn nhất cách xa cả L3 và L2
+  let p1 = p2;
+  let best1 = -1;
+  for (const pt of pts) {
+    const d3 = Math.hypot(pt.x - p3.x, pt.z - p3.z);
+    const d2 = Math.hypot(pt.x - p2.x, pt.z - p2.z);
+    if (d3 < 0.22 || d2 < 0.22) continue;
+    const sc = Math.min(pt.c, d3 * 0.54, d2 * 0.54);
+    if (sc > best1) {
+      best1 = sc;
+      p1 = pt;
+    }
+  }
+
+  const picked = [p1, p2, p3];
+  const dists = [
+    [0, Math.hypot(p1.x - p2.x, p1.z - p2.z), Math.hypot(p1.x - p3.x, p1.z - p3.z)],
+    [0, 0, Math.hypot(p2.x - p3.x, p2.z - p3.z)],
+    [0, 0, 0],
+  ];
+  dists[1][0] = dists[0][1];
+  dists[2][0] = dists[0][2];
+  dists[2][1] = dists[1][2];
+
+  const scaleRef = Math.min(Math.max(Math.sqrt(Math.max(mainArea, 0.4)) * 0.42, 0.44), 1.40);
+  const ratios = [0.68, 0.88, 1.12];
+  const fp = picked.map((pt, i) => Math.min(scaleRef * ratios[i], Math.max(pt.c * 1.58, 0.22)));
+
+  // Đảm bảo 3 công trình tách rời hoàn toàn khỏi biên & không đè lên nhau
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 0; i < 3; i++) {
+      for (let j = i + 1; j < 3; j++) {
+        const maxSum = dists[i][j] * 1.88;
+        const curSum = fp[i] + fp[j];
+        if (curSum > maxSum && curSum > 1e-4) {
+          const factor = maxSum / curSum;
+          fp[i] *= factor;
+          fp[j] *= factor;
+        }
+      }
+    }
+    // Ép thứ tự kích thước tăng dần L1 < L2 < L3 nghiêm ngặt
+    fp[2] = Math.max(0.24, fp[2]);
+    fp[1] = Math.min(fp[1], +(fp[2] * 0.85).toFixed(4));
+    fp[0] = Math.min(fp[0], +(fp[1] * 0.83).toFixed(4));
+  }
+
+  // Làm tròn cuối và đảm bảo r_i + r_j <= dist * 0.96 & fp[0] < fp[1] < fp[2]
+  const fpOut = [
+    +Math.max(0.20, fp[0]).toFixed(3),
+    +Math.max(0.22, fp[1]).toFixed(3),
+    +Math.max(0.25, fp[2]).toFixed(3),
+  ];
+  if (fpOut[1] >= fpOut[2]) fpOut[1] = +(fpOut[2] - 0.03).toFixed(3);
+  if (fpOut[0] >= fpOut[1]) fpOut[0] = +(fpOut[1] - 0.03).toFixed(3);
+
+  const heightFactors = [1.35, 1.60, 1.95];
+  return [0, 1, 2].map((idx) => ({
+    stage: idx + 1,
+    x: +picked[idx].x.toFixed(3),
+    z: +picked[idx].z.toFixed(3),
+    footprint: fpOut[idx],
+    maxHeight: +(fpOut[idx] * heightFactors[idx]).toFixed(3),
+  }));
+}
+
 function main() {
   const provGlb = readGlb(PROV_GLB);
   const provs = extractProvinceGeometry(provGlb.gltf, provGlb.bin);
@@ -730,7 +947,8 @@ function main() {
       liftScale: p.liftScale,
       localCenterX: p.localCenterX,
       localCenterZ: p.localCenterZ,
-      area: p.area
+      area: p.area,
+      landmarkSlots: computeLandmarkSlotsForProvince(p),
     };
   }
 

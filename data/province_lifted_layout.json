@@ -25,7 +25,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.2489,
       "localCenterZ": 0.7617,
-      "area": 5.8193
+      "area": 5.8193,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 1.307,
+          "z": 0.91,
+          "footprint": 0.632,
+          "maxHeight": 0.853
+        },
+        {
+          "stage": 2,
+          "x": 1.181,
+          "z": 1.657,
+          "footprint": 0.761,
+          "maxHeight": 1.218
+        },
+        {
+          "stage": 3,
+          "x": 0.043,
+          "z": 0.037,
+          "footprint": 0.974,
+          "maxHeight": 1.899
+        }
+      ]
     },
     "bac_ninh": {
       "baseX": -6.8705,
@@ -35,7 +58,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.436,
       "localCenterZ": 0.5453,
-      "area": 3.0198
+      "area": 3.0198,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.428,
+          "z": 0.543,
+          "footprint": 0.448,
+          "maxHeight": 0.605
+        },
+        {
+          "stage": 2,
+          "x": -0.879,
+          "z": 1.1,
+          "footprint": 0.642,
+          "maxHeight": 1.027
+        },
+        {
+          "stage": 3,
+          "x": 0.024,
+          "z": -0.014,
+          "footprint": 0.817,
+          "maxHeight": 1.593
+        }
+      ]
     },
     "ca_mau": {
       "baseX": 11.267,
@@ -45,7 +91,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.124,
       "localCenterZ": -0.1168,
-      "area": 4.5476
+      "area": 4.5476,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.484,
+          "z": 0.707,
+          "footprint": 0.553,
+          "maxHeight": 0.747
+        },
+        {
+          "stage": 2,
+          "x": 0.393,
+          "z": -0.689,
+          "footprint": 0.707,
+          "maxHeight": 1.131
+        },
+        {
+          "stage": 3,
+          "x": 0.033,
+          "z": 0.073,
+          "footprint": 0.876,
+          "maxHeight": 1.708
+        }
+      ]
     },
     "can_tho": {
       "baseX": 11.6854,
@@ -55,7 +124,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.2311,
       "localCenterZ": -0.0963,
-      "area": 3.7558
+      "area": 3.7558,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.291,
+          "z": -0.481,
+          "footprint": 0.546,
+          "maxHeight": 0.737
+        },
+        {
+          "stage": 2,
+          "x": 0.778,
+          "z": -0.036,
+          "footprint": 0.705,
+          "maxHeight": 1.128
+        },
+        {
+          "stage": 3,
+          "x": -0.074,
+          "z": -0.036,
+          "footprint": 0.897,
+          "maxHeight": 1.749
+        }
+      ]
     },
     "cao_bang": {
       "baseX": -9.6869,
@@ -65,7 +157,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.7426,
       "localCenterZ": 0.2878,
-      "area": 4.3429
+      "area": 4.3429,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.939,
+          "z": 0.805,
+          "footprint": 0.595,
+          "maxHeight": 0.803
+        },
+        {
+          "stage": 2,
+          "x": -0.839,
+          "z": 0.337,
+          "footprint": 0.77,
+          "maxHeight": 1.232
+        },
+        {
+          "stage": 3,
+          "x": 0.015,
+          "z": -0.038,
+          "footprint": 0.949,
+          "maxHeight": 1.851
+        }
+      ]
     },
     "da_nang": {
       "baseX": 5.8031,
@@ -75,7 +190,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.1306,
       "localCenterZ": 0.0574,
-      "area": 7.0924
+      "area": 7.0924,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.922,
+          "z": -0.409,
+          "footprint": 0.741,
+          "maxHeight": 1
+        },
+        {
+          "stage": 2,
+          "x": -1.118,
+          "z": 0.552,
+          "footprint": 0.984,
+          "maxHeight": 1.574
+        },
+        {
+          "stage": 3,
+          "x": -0.03,
+          "z": 0.018,
+          "footprint": 1.221,
+          "maxHeight": 2.381
+        }
+      ]
     },
     "dak_lak": {
       "baseX": 11.5419,
@@ -85,7 +223,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.209,
       "localCenterZ": -0.6882,
-      "area": 10.7389
+      "area": 10.7389,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.83,
+          "z": -2.037,
+          "footprint": 0.936,
+          "maxHeight": 1.264
+        },
+        {
+          "stage": 2,
+          "x": -1.378,
+          "z": -0.258,
+          "footprint": 1.184,
+          "maxHeight": 1.894
+        },
+        {
+          "stage": 3,
+          "x": 0.041,
+          "z": -0.08,
+          "footprint": 1.506,
+          "maxHeight": 2.937
+        }
+      ]
     },
     "dien_bien": {
       "baseX": -14.2884,
@@ -95,7 +256,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.4445,
       "localCenterZ": 0.4499,
-      "area": 6.0711
+      "area": 6.0711,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.861,
+          "z": 0.167,
+          "footprint": 0.579,
+          "maxHeight": 0.782
+        },
+        {
+          "stage": 2,
+          "x": 0.543,
+          "z": 1.164,
+          "footprint": 0.911,
+          "maxHeight": 1.458
+        },
+        {
+          "stage": 3,
+          "x": 0.016,
+          "z": 0.056,
+          "footprint": 1.083,
+          "maxHeight": 2.112
+        }
+      ]
     },
     "dong_nai": {
       "baseX": 10.3704,
@@ -105,7 +289,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.7094,
       "localCenterZ": 0.5622,
-      "area": 7.5823
+      "area": 7.5823,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 1.712,
+          "z": 1.485,
+          "footprint": 0.767,
+          "maxHeight": 1.035
+        },
+        {
+          "stage": 2,
+          "x": 1.401,
+          "z": 0.602,
+          "footprint": 0.992,
+          "maxHeight": 1.587
+        },
+        {
+          "stage": 3,
+          "x": -0.001,
+          "z": 0.014,
+          "footprint": 1.295,
+          "maxHeight": 2.525
+        }
+      ]
     },
     "dong_thap": {
       "baseX": 10.3307,
@@ -115,7 +322,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.0871,
       "localCenterZ": -0.3631,
-      "area": 3.3611
+      "area": 3.3611,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.812,
+          "z": -0.716,
+          "footprint": 0.521,
+          "maxHeight": 0.703
+        },
+        {
+          "stage": 2,
+          "x": -0.895,
+          "z": -0.186,
+          "footprint": 0.647,
+          "maxHeight": 1.035
+        },
+        {
+          "stage": 3,
+          "x": 0.036,
+          "z": -0.009,
+          "footprint": 0.763,
+          "maxHeight": 1.488
+        }
+      ]
     },
     "gia_lai": {
       "baseX": 9.813,
@@ -125,7 +355,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.1778,
       "localCenterZ": 0.7032,
-      "area": 13.0068
+      "area": 13.0068,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.206,
+          "z": 1.404,
+          "footprint": 0.937,
+          "maxHeight": 1.265
+        },
+        {
+          "stage": 2,
+          "x": -0.999,
+          "z": 1.771,
+          "footprint": 1.232,
+          "maxHeight": 1.971
+        },
+        {
+          "stage": 3,
+          "x": -0.095,
+          "z": 0.12,
+          "footprint": 1.543,
+          "maxHeight": 3.009
+        }
+      ]
     },
     "ha_noi": {
       "baseX": -8.1468,
@@ -135,7 +388,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.0217,
       "localCenterZ": 0.1411,
-      "area": 2.1661
+      "area": 2.1661,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.466,
+          "z": 0.284,
+          "footprint": 0.403,
+          "maxHeight": 0.544
+        },
+        {
+          "stage": 2,
+          "x": 0.529,
+          "z": 0.422,
+          "footprint": 0.544,
+          "maxHeight": 0.87
+        },
+        {
+          "stage": 3,
+          "x": 0.031,
+          "z": 0.01,
+          "footprint": 0.665,
+          "maxHeight": 1.297
+        }
+      ]
     },
     "ha_tinh": {
       "baseX": -3.3893,
@@ -145,7 +421,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.0092,
       "localCenterZ": -0.0022,
-      "area": 3.6905
+      "area": 3.6905,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 1.212,
+          "z": -0.33,
+          "footprint": 0.549,
+          "maxHeight": 0.741
+        },
+        {
+          "stage": 2,
+          "x": -0.844,
+          "z": 0.299,
+          "footprint": 0.71,
+          "maxHeight": 1.136
+        },
+        {
+          "stage": 3,
+          "x": -0.021,
+          "z": 0.019,
+          "footprint": 0.904,
+          "maxHeight": 1.763
+        }
+      ]
     },
     "hai_phong": {
       "baseX": -6.3566,
@@ -155,7 +454,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.0264,
       "localCenterZ": 0.0423,
-      "area": 1.8649
+      "area": 1.8649,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.418,
+          "z": -0.024,
+          "footprint": 0.357,
+          "maxHeight": 0.482
+        },
+        {
+          "stage": 2,
+          "x": -0.51,
+          "z": 0.43,
+          "footprint": 0.485,
+          "maxHeight": 0.776
+        },
+        {
+          "stage": 3,
+          "x": -0.082,
+          "z": 0.033,
+          "footprint": 0.588,
+          "maxHeight": 1.147
+        }
+      ]
     },
     "hue": {
       "baseX": 3.3413,
@@ -165,7 +487,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.2023,
       "localCenterZ": -0.1075,
-      "area": 3.0264
+      "area": 3.0264,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.32,
+          "z": -0.466,
+          "footprint": 0.402,
+          "maxHeight": 0.543
+        },
+        {
+          "stage": 2,
+          "x": 0.721,
+          "z": -0.129,
+          "footprint": 0.562,
+          "maxHeight": 0.899
+        },
+        {
+          "stage": 3,
+          "x": -0.008,
+          "z": 0.006,
+          "footprint": 0.662,
+          "maxHeight": 1.291
+        }
+      ]
     },
     "hung_yen": {
       "baseX": -6.1375,
@@ -175,7 +520,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.2747,
       "localCenterZ": -0.0481,
-      "area": 1.5674
+      "area": 1.5674,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.524,
+          "z": 0.071,
+          "footprint": 0.334,
+          "maxHeight": 0.451
+        },
+        {
+          "stage": 2,
+          "x": -1.158,
+          "z": -0.209,
+          "footprint": 0.461,
+          "maxHeight": 0.738
+        },
+        {
+          "stage": 3,
+          "x": 0.057,
+          "z": 0.024,
+          "footprint": 0.549,
+          "maxHeight": 1.071
+        }
+      ]
     },
     "khanh_hoa": {
       "baseX": 13.8627,
@@ -185,7 +553,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.3217,
       "localCenterZ": -0.7884,
-      "area": 3.051
+      "area": 3.051,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.787,
+          "z": -1.068,
+          "footprint": 0.324,
+          "maxHeight": 0.437
+        },
+        {
+          "stage": 2,
+          "x": 0.034,
+          "z": -0.342,
+          "footprint": 0.391,
+          "maxHeight": 0.626
+        },
+        {
+          "stage": 3,
+          "x": -0.479,
+          "z": -0.487,
+          "footprint": 0.612,
+          "maxHeight": 1.193
+        }
+      ]
     },
     "lai_chau": {
       "baseX": -15.2613,
@@ -195,7 +586,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.1797,
       "localCenterZ": 0.3704,
-      "area": 5.7579
+      "area": 5.7579,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.476,
+          "z": 0.75,
+          "footprint": 0.668,
+          "maxHeight": 0.902
+        },
+        {
+          "stage": 2,
+          "x": -1.501,
+          "z": 0.935,
+          "footprint": 0.805,
+          "maxHeight": 1.288
+        },
+        {
+          "stage": 3,
+          "x": 0.036,
+          "z": 0.008,
+          "footprint": 0.947,
+          "maxHeight": 1.847
+        }
+      ]
     },
     "lam_dong": {
       "baseX": 12.6262,
@@ -205,7 +619,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.088,
       "localCenterZ": 0.035,
-      "area": 14.4351
+      "area": 14.4351,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.305,
+          "z": -0.449,
+          "footprint": 0.952,
+          "maxHeight": 1.285
+        },
+        {
+          "stage": 2,
+          "x": 0.549,
+          "z": 1.327,
+          "footprint": 1.232,
+          "maxHeight": 1.971
+        },
+        {
+          "stage": 3,
+          "x": -0.007,
+          "z": -0.055,
+          "footprint": 1.568,
+          "maxHeight": 3.058
+        }
+      ]
     },
     "lang_son": {
       "baseX": -8.3803,
@@ -215,7 +652,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.5884,
       "localCenterZ": -0.1512,
-      "area": 5.1763
+      "area": 5.1763,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.479,
+          "z": 0.699,
+          "footprint": 0.65,
+          "maxHeight": 0.878
+        },
+        {
+          "stage": 2,
+          "x": 1.048,
+          "z": -0.316,
+          "footprint": 0.841,
+          "maxHeight": 1.346
+        },
+        {
+          "stage": 3,
+          "x": -0.09,
+          "z": -0.039,
+          "footprint": 1.07,
+          "maxHeight": 2.087
+        }
+      ]
     },
     "lao_cai": {
       "baseX": -11.8189,
@@ -225,7 +685,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.8862,
       "localCenterZ": 0.0195,
-      "area": 8.3844
+      "area": 8.3844,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.685,
+          "z": -0.453,
+          "footprint": 0.788,
+          "maxHeight": 1.064
+        },
+        {
+          "stage": 2,
+          "x": 0.3,
+          "z": -0.238,
+          "footprint": 0.959,
+          "maxHeight": 1.534
+        },
+        {
+          "stage": 3,
+          "x": -0.783,
+          "z": 0.192,
+          "footprint": 1.231,
+          "maxHeight": 2.4
+        }
+      ]
     },
     "nghe_an": {
       "baseX": -6.7399,
@@ -235,7 +718,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.1363,
       "localCenterZ": -0.043,
-      "area": 10.1632
+      "area": 10.1632,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.218,
+          "z": 0.559,
+          "footprint": 0.889,
+          "maxHeight": 1.2
+        },
+        {
+          "stage": 2,
+          "x": 1.361,
+          "z": -0.054,
+          "footprint": 1.071,
+          "maxHeight": 1.714
+        },
+        {
+          "stage": 3,
+          "x": 0.071,
+          "z": 0.069,
+          "footprint": 1.364,
+          "maxHeight": 2.66
+        }
+      ]
     },
     "ninh_binh": {
       "baseX": -6.2736,
@@ -245,7 +751,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.0371,
       "localCenterZ": -0.0834,
-      "area": 2.3526
+      "area": 2.3526,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.465,
+          "z": -0.232,
+          "footprint": 0.388,
+          "maxHeight": 0.524
+        },
+        {
+          "stage": 2,
+          "x": -0.53,
+          "z": -0.345,
+          "footprint": 0.511,
+          "maxHeight": 0.818
+        },
+        {
+          "stage": 3,
+          "x": -0.032,
+          "z": -0.005,
+          "footprint": 0.601,
+          "maxHeight": 1.172
+        }
+      ]
     },
     "phu_tho": {
       "baseX": -8.5737,
@@ -255,7 +784,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.4524,
       "localCenterZ": -0.5407,
-      "area": 5.915
+      "area": 5.915,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.774,
+          "z": -0.198,
+          "footprint": 0.668,
+          "maxHeight": 0.902
+        },
+        {
+          "stage": 2,
+          "x": -1.351,
+          "z": -0.978,
+          "footprint": 0.859,
+          "maxHeight": 1.374
+        },
+        {
+          "stage": 3,
+          "x": 0.09,
+          "z": 0.024,
+          "footprint": 1.011,
+          "maxHeight": 1.971
+        }
+      ]
     },
     "quang_ngai": {
       "baseX": 7.2569,
@@ -265,7 +817,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.2633,
       "localCenterZ": -0.6335,
-      "area": 8.9644
+      "area": 8.9644,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.5,
+          "z": -0.707,
+          "footprint": 0.635,
+          "maxHeight": 0.857
+        },
+        {
+          "stage": 2,
+          "x": 0.815,
+          "z": -1.683,
+          "footprint": 0.918,
+          "maxHeight": 1.469
+        },
+        {
+          "stage": 3,
+          "x": 0.027,
+          "z": 0.073,
+          "footprint": 1.081,
+          "maxHeight": 2.108
+        }
+      ]
     },
     "quang_ninh": {
       "baseX": -5.5993,
@@ -275,7 +850,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.087,
       "localCenterZ": -0.2618,
-      "area": 3.4771
+      "area": 3.4771,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.321,
+          "z": -1.321,
+          "footprint": 0.376,
+          "maxHeight": 0.508
+        },
+        {
+          "stage": 2,
+          "x": 0.029,
+          "z": -0.927,
+          "footprint": 0.546,
+          "maxHeight": 0.874
+        },
+        {
+          "stage": 3,
+          "x": 0.029,
+          "z": -0.008,
+          "footprint": 0.753,
+          "maxHeight": 1.468
+        }
+      ]
     },
     "quang_tri": {
       "baseX": 1.1925,
@@ -285,7 +883,30 @@
       "liftScale": 1.045,
       "localCenterX": -1.1656,
       "localCenterZ": -0.1535,
-      "area": 7.9132
+      "area": 7.9132,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -2.084,
+          "z": -0.339,
+          "footprint": 0.765,
+          "maxHeight": 1.033
+        },
+        {
+          "stage": 2,
+          "x": -1.043,
+          "z": -0.132,
+          "footprint": 0.921,
+          "maxHeight": 1.474
+        },
+        {
+          "stage": 3,
+          "x": 0.207,
+          "z": 0.075,
+          "footprint": 1.24,
+          "maxHeight": 2.418
+        }
+      ]
     },
     "son_la": {
       "baseX": -12.3437,
@@ -295,7 +916,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.5997,
       "localCenterZ": -0.1636,
-      "area": 8.9198
+      "area": 8.9198,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.03,
+          "z": 0.986,
+          "footprint": 0.754,
+          "maxHeight": 1.018
+        },
+        {
+          "stage": 2,
+          "x": 1.698,
+          "z": -0.739,
+          "footprint": 1.056,
+          "maxHeight": 1.69
+        },
+        {
+          "stage": 3,
+          "x": 0.03,
+          "z": -0.076,
+          "footprint": 1.242,
+          "maxHeight": 2.422
+        }
+      ]
     },
     "tay_ninh": {
       "baseX": 9.203,
@@ -305,7 +949,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.814,
       "localCenterZ": 0.8646,
-      "area": 5.0947
+      "area": 5.0947,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.538,
+          "z": 0.459,
+          "footprint": 0.493,
+          "maxHeight": 0.666
+        },
+        {
+          "stage": 2,
+          "x": 1.071,
+          "z": 1.958,
+          "footprint": 0.609,
+          "maxHeight": 0.974
+        },
+        {
+          "stage": 3,
+          "x": 0.006,
+          "z": -0.002,
+          "footprint": 0.831,
+          "maxHeight": 1.62
+        }
+      ]
     },
     "thai_nguyen": {
       "baseX": -10.0298,
@@ -315,7 +982,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.3398,
       "localCenterZ": 0.3479,
-      "area": 5.2735
+      "area": 5.2735,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 0.67,
+          "z": 0.229,
+          "footprint": 0.494,
+          "maxHeight": 0.667
+        },
+        {
+          "stage": 2,
+          "x": 0.783,
+          "z": 0.992,
+          "footprint": 0.718,
+          "maxHeight": 1.149
+        },
+        {
+          "stage": 3,
+          "x": -0.008,
+          "z": 0.01,
+          "footprint": 0.844,
+          "maxHeight": 1.646
+        }
+      ]
     },
     "thanh_hoa": {
       "baseX": -6.6035,
@@ -325,7 +1015,30 @@
       "liftScale": 1.045,
       "localCenterX": -0.6834,
       "localCenterZ": 0.0637,
-      "area": 6.8669
+      "area": 6.8669,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -1.978,
+          "z": 0.162,
+          "footprint": 0.734,
+          "maxHeight": 0.991
+        },
+        {
+          "stage": 2,
+          "x": -1.101,
+          "z": -0.023,
+          "footprint": 0.95,
+          "maxHeight": 1.52
+        },
+        {
+          "stage": 3,
+          "x": 0.126,
+          "z": 0.07,
+          "footprint": 1.233,
+          "maxHeight": 2.404
+        }
+      ]
     },
     "tp_hcm": {
       "baseX": 10.7809,
@@ -335,7 +1048,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.8857,
       "localCenterZ": 0.2427,
-      "area": 3.8463
+      "area": 3.8463,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.565,
+          "z": -0.007,
+          "footprint": 0.413,
+          "maxHeight": 0.558
+        },
+        {
+          "stage": 2,
+          "x": 0.597,
+          "z": 0.621,
+          "footprint": 0.577,
+          "maxHeight": 0.923
+        },
+        {
+          "stage": 3,
+          "x": 0.016,
+          "z": -0.007,
+          "footprint": 0.68,
+          "maxHeight": 1.326
+        }
+      ]
     },
     "tuyen_quang": {
       "baseX": -11.9963,
@@ -345,7 +1081,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.047,
       "localCenterZ": 0.0089,
-      "area": 8.6809
+      "area": 8.6809,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": -0.978,
+          "z": 0.52,
+          "footprint": 0.781,
+          "maxHeight": 1.054
+        },
+        {
+          "stage": 2,
+          "x": 1.222,
+          "z": 0.803,
+          "footprint": 0.964,
+          "maxHeight": 1.542
+        },
+        {
+          "stage": 3,
+          "x": -0.035,
+          "z": -0.047,
+          "footprint": 1.287,
+          "maxHeight": 2.51
+        }
+      ]
     },
     "vinh_long": {
       "baseX": 11.4787,
@@ -355,7 +1114,30 @@
       "liftScale": 1.045,
       "localCenterX": 0.5735,
       "localCenterZ": -0.2714,
-      "area": 3.3649
+      "area": 3.3649,
+      "landmarkSlots": [
+        {
+          "stage": 1,
+          "x": 1.417,
+          "z": 0.147,
+          "footprint": 0.481,
+          "maxHeight": 0.649
+        },
+        {
+          "stage": 2,
+          "x": 0.832,
+          "z": 0.075,
+          "footprint": 0.627,
+          "maxHeight": 1.003
+        },
+        {
+          "stage": 3,
+          "x": 0.052,
+          "z": 0.003,
+          "footprint": 0.747,
+          "maxHeight": 1.457
+        }
+      ]
     }
   }
 }

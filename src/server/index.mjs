@@ -18,6 +18,7 @@ const ALLOWED_DATA_FILES = new Set([
   'board_graph.json',
   'journey_cards.json',
   'landmarks_lore.json',
+  'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
   'province_lifted_layout.json'

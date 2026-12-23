@@ -206,13 +206,15 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
     assert.ok(sceneJs.includes('_tileHitMeshes'));
     assert.ok(sceneJs.includes('_provinceHitMeshes'));
     assert.ok(sceneJs.includes('_pickBoardTarget'));
-    assert.ok(sceneJs.includes('CoinTransferRig3D'));
+    assert.ok(sceneJs.includes('CoinTable3D'));
     assert.ok(sceneJs.includes('_createGoldStarBeacon'));
     assert.ok(sceneJs.includes('province_lifted_layout.json'));
 
-    const animJs = fs.readFileSync(path.join(ROOT, 'public/app/animPresets.js'), 'utf8');
-    assert.ok(animJs.includes('export class CoinTransferRig3D'));
-    assert.ok(/duration\s*\?\?\s*1\.1[0-9]/.test(animJs), 'Đồng xu Đông Sơn 3D phải bay chậm rõ >= 1.1s');
+    const coinJs = fs.readFileSync(path.join(ROOT, 'public/app/coins3d.js'), 'utf8');
+    assert.ok(coinJs.includes('export class CoinTable3D'));
+    const [, legMax, legMin, legPer] = coinJs.match(/c\.T = Math\.min\(([\d.]+), ([\d.]+) \+ dist \* ([\d.]+)\)/).map(Number);
+    // Xu trả tiền đi ít nhất hai chặng (thảm người trả → ô đất → thảm người nhận), cộng lại phải bay chậm rõ >= 1.1s
+    assert.ok(2 * Math.min(legMax, legMin + 10 * legPer) >= 1.1, 'Đồng xu Đông Sơn 3D phải bay chậm rõ >= 1.1s');
 
     const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
     assert.ok(indexHtml.includes('viewport-fit=cover'));
@@ -256,6 +258,72 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
         entry.liftScale >= 1.03 && entry.liftScale <= 1.15,
         `${pid} cần hệ số phóng to đồng đều [1.03, 1.15] (hiện tại ${entry.liftScale})`
       );
+    }
+  });
+
+  it('8. [3D-Showcase & Map-Core] 34 tỉnh có đủ 3 landmarkSlots tăng dần không chồng lấn, 9 GLB Đợt 1 tách CORE_MAIN/ENV_SURROUND & scene3d tách chế độ Lồng kính / Sa bàn', () => {
+    const layout = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/province_lifted_layout.json'), 'utf8'));
+    const provIds = Object.keys(layout.provinces || {});
+    assert.equal(provIds.length, 34);
+
+    for (const pid of provIds) {
+      const slots = layout.provinces[pid].landmarkSlots;
+      assert.ok(Array.isArray(slots) && slots.length === 3, `${pid} thiếu landmarkSlots (3 hốc)`);
+      assert.deepEqual(slots.map((s) => s.stage), [1, 2, 3], `${pid} phải có đủ stage 1, 2, 3`);
+      for (const s of slots) {
+        assert.ok(typeof s.x === 'number' && typeof s.z === 'number', `${pid} stage ${s.stage} thiếu x/z`);
+        assert.ok(s.footprint >= 0.20, `${pid} stage ${s.stage} footprint phải >= 0.20 (hiện tại ${s.footprint})`);
+        assert.ok(s.maxHeight > 0, `${pid} stage ${s.stage} maxHeight phải > 0`);
+      }
+      assert.ok(
+        slots[0].footprint < slots[1].footprint && slots[1].footprint < slots[2].footprint,
+        `${pid} footprint phải tăng dần L1 < L2 < L3: ${slots.map((s) => s.footprint).join(', ')}`
+      );
+      assert.ok(
+        slots[0].maxHeight < slots[1].maxHeight && slots[1].maxHeight < slots[2].maxHeight,
+        `${pid} maxHeight phải tăng dần L1 < L2 < L3: ${slots.map((s) => s.maxHeight).join(', ')}`
+      );
+      for (let i = 0; i < 3; i++) {
+        for (let j = i + 1; j < 3; j++) {
+          const dist = Math.hypot(slots[i].x - slots[j].x, slots[i].z - slots[j].z);
+          assert.ok(
+            0.5 * (slots[i].footprint + slots[j].footprint) <= dist * 1.001,
+            `${pid} slot ${i + 1} chồng lấn slot ${j + 1} (dist=${dist.toFixed(3)})`
+          );
+        }
+      }
+    }
+
+    const sceneJs = fs.readFileSync(path.join(ROOT, 'public/app/scene3d.js'), 'utf8');
+    for (const token of ['_stripSurroundForMap', 'mapCoreOnly', 'ENV_SURROUND', 'mapLandmarks']) {
+      assert.ok(sceneJs.includes(token), `scene3d.js thiếu ${token}`);
+    }
+    assert.ok(
+      /vis\.node\.type === 'province' \? own\.s >= 1 : true/.test(sceneJs),
+      'scene3d.js cần bật vis.glassDome từ own.s >= 1 cho ô tỉnh'
+    );
+
+    const glbPaths = [
+      ...fs.readdirSync(path.join(ROOT, 'public/models/specials'))
+        .filter((f) => f.endsWith('.glb'))
+        .sort()
+        .map((f) => path.join(ROOT, 'public/models/specials', f)),
+      ...fs.readdirSync(path.join(ROOT, 'public/models/landmarks'))
+        .filter((f) => f.endsWith('.glb'))
+        .sort()
+        .map((f) => path.join(ROOT, 'public/models/landmarks', f))
+    ];
+    assert.ok(glbPaths.length >= 9, `Phải có ít nhất 9 GLB công trình thật, hiện tại ${glbPaths.length}`);
+    for (const fp of glbPaths) {
+      const buf = fs.readFileSync(fp);
+      const jlen = buf.readUInt32LE(12);
+      const gltf = JSON.parse(buf.slice(20, 20 + jlen).toString('utf8'));
+      const nodes = gltf.nodes || [];
+      const coreNode = nodes.find((n) => n.name === 'CORE_MAIN');
+      const envNode = nodes.find((n) => n.name === 'ENV_SURROUND');
+      const name = path.basename(fp);
+      assert.ok(coreNode && Array.isArray(coreNode.children) && coreNode.children.length > 0, `${name} thiếu CORE_MAIN có phần tử con`);
+      assert.ok(envNode && Array.isArray(envNode.children) && envNode.children.length > 0, `${name} thiếu ENV_SURROUND có phần tử con`);
     }
   });
 });

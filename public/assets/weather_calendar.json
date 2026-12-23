@@ -1,0 +1,665 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Climate_of_Vietnam",
+  "https://en.wikipedia.org/wiki/Tropical_cyclones_in_Vietnam",
+  "https://vietnam.travel/vi/things-to-do/weather-and-climate-vietnam/",
+  "https://www.vietnamtourism.com/vi/vietnam-weather-by-month-the-best-time-to-visit-each-region",
+  "https://daibieunhandan.vn/print/10139888.html"
+ ],
+ "note": "Lịch thời tiết và lễ hội để HIỂN THỊ (không ảnh hưởng luật chơi). Tháng dương của lễ hội âm lịch là gần đúng.",
+ "conditions": {
+  "nang": {
+   "label": "nắng đẹp",
+   "icon": "☀️",
+   "cloud": 0.28,
+   "dark": 0,
+   "rain": 0,
+   "mist": 0,
+   "sun": 0
+  },
+  "nang_gat": {
+   "label": "nắng gắt",
+   "icon": "🥵",
+   "cloud": 0.1,
+   "dark": 0,
+   "rain": 0,
+   "mist": 0,
+   "sun": 1
+  },
+  "nhieu_may": {
+   "label": "nhiều mây",
+   "icon": "⛅",
+   "cloud": 0.72,
+   "dark": 0.18,
+   "rain": 0,
+   "mist": 0,
+   "sun": 0
+  },
+  "suong": {
+   "label": "sương mù, săn mây",
+   "icon": "🌫️",
+   "cloud": 0.35,
+   "dark": 0.04,
+   "rain": 0,
+   "mist": 1,
+   "sun": 0
+  },
+  "ret": {
+   "label": "rét, trời u ám",
+   "icon": "🥶",
+   "cloud": 0.75,
+   "dark": 0.3,
+   "rain": 0,
+   "mist": 0.45,
+   "sun": 0
+  },
+  "mua_phun": {
+   "label": "mưa phùn",
+   "icon": "🌦️",
+   "cloud": 0.7,
+   "dark": 0.26,
+   "rain": 0.3,
+   "mist": 0.55,
+   "sun": 0
+  },
+  "mua_rao": {
+   "label": "mưa rào",
+   "icon": "🌦️",
+   "cloud": 0.68,
+   "dark": 0.36,
+   "rain": 0.62,
+   "mist": 0,
+   "sun": 0
+  },
+  "mua_lon": {
+   "label": "mưa lớn",
+   "icon": "🌧️",
+   "cloud": 0.92,
+   "dark": 0.62,
+   "rain": 0.9,
+   "mist": 0,
+   "sun": 0
+  },
+  "dong": {
+   "label": "mưa dông, sấm chớp",
+   "icon": "⛈️",
+   "cloud": 0.92,
+   "dark": 0.78,
+   "rain": 0.85,
+   "mist": 0,
+   "sun": 0,
+   "thunder": 1
+  },
+  "bao": {
+   "label": "gió bão",
+   "icon": "🌀",
+   "cloud": 1,
+   "dark": 0.9,
+   "rain": 1,
+   "mist": 0.2,
+   "sun": 0,
+   "thunder": 0.5,
+   "wind": 1
+  }
+ },
+ "zones": {
+  "tay_bac": {
+   "name": "Tây Bắc Bắc Bộ",
+   "provinces": [
+    "lao_cai",
+    "lai_chau",
+    "dien_bien",
+    "son_la"
+   ],
+   "months": [
+    "suong",
+    "suong",
+    "nang",
+    "nang_gat",
+    "dong",
+    "mua_lon",
+    "mua_lon",
+    "mua_lon",
+    "mua_rao",
+    "nang",
+    "suong",
+    "suong"
+   ]
+  },
+  "dong_bac": {
+   "name": "Đông Bắc Bắc Bộ",
+   "provinces": [
+    "tuyen_quang",
+    "cao_bang",
+    "thai_nguyen",
+    "lang_son",
+    "quang_ninh",
+    "phu_tho"
+   ],
+   "months": [
+    "ret",
+    "mua_phun",
+    "mua_phun",
+    "nhieu_may",
+    "dong",
+    "dong",
+    "mua_lon",
+    "mua_lon",
+    "mua_rao",
+    "nang",
+    "nang",
+    "ret"
+   ]
+  },
+  "dong_bang_bac_bo": {
+   "name": "Đồng bằng Bắc Bộ",
+   "provinces": [
+    "ha_noi",
+    "bac_ninh",
+    "hung_yen",
+    "hai_phong",
+    "ninh_binh"
+   ],
+   "months": [
+    "ret",
+    "mua_phun",
+    "mua_phun",
+    "nhieu_may",
+    "dong",
+    "nang_gat",
+    "dong",
+    "mua_lon",
+    "mua_rao",
+    "nang",
+    "nang",
+    "ret"
+   ]
+  },
+  "bac_trung_bo": {
+   "name": "Bắc Trung Bộ",
+   "provinces": [
+    "thanh_hoa",
+    "nghe_an",
+    "ha_tinh",
+    "quang_tri",
+    "hue"
+   ],
+   "months": [
+    "ret",
+    "mua_phun",
+    "nhieu_may",
+    "nang",
+    "nang_gat",
+    "nang_gat",
+    "nang_gat",
+    "mua_rao",
+    "mua_lon",
+    "mua_lon",
+    "mua_lon",
+    "nhieu_may"
+   ]
+  },
+  "nam_trung_bo": {
+   "name": "Duyên hải Nam Trung Bộ",
+   "provinces": [
+    "da_nang",
+    "quang_ngai",
+    "khanh_hoa"
+   ],
+   "months": [
+    "nhieu_may",
+    "nang",
+    "nang",
+    "nang",
+    "nang_gat",
+    "nang_gat",
+    "nang_gat",
+    "nang",
+    "mua_rao",
+    "mua_lon",
+    "mua_lon",
+    "mua_rao"
+   ]
+  },
+  "tay_nguyen": {
+   "name": "Tây Nguyên",
+   "provinces": [
+    "gia_lai",
+    "dak_lak",
+    "lam_dong"
+   ],
+   "months": [
+    "suong",
+    "nang",
+    "nang_gat",
+    "nang_gat",
+    "dong",
+    "mua_rao",
+    "mua_lon",
+    "mua_lon",
+    "mua_lon",
+    "mua_rao",
+    "nang",
+    "suong"
+   ]
+  },
+  "nam_bo": {
+   "name": "Nam Bộ",
+   "provinces": [
+    "tay_ninh",
+    "dong_nai",
+    "tp_hcm",
+    "dong_thap",
+    "vinh_long",
+    "can_tho",
+    "an_giang",
+    "ca_mau"
+   ],
+   "months": [
+    "nang",
+    "nang",
+    "nang_gat",
+    "nang_gat",
+    "dong",
+    "mua_rao",
+    "mua_rao",
+    "mua_rao",
+    "mua_lon",
+    "mua_lon",
+    "mua_rao",
+    "nang"
+   ]
+  }
+ },
+ "typhoon": {
+  "note": "Mùa bão lùi dần từ Bắc vào Nam",
+  "landfall": {
+   "6": "quang_ninh",
+   "7": "quang_ninh",
+   "8": "hai_phong",
+   "9": "ha_tinh",
+   "10": "da_nang",
+   "11": "khanh_hoa",
+   "12": "khanh_hoa"
+  }
+ },
+ "snow": {
+  "note": "Vùng núi cao có thể có băng tuyết",
+  "months": [
+   12,
+   1
+  ],
+  "provinces": [
+   "lao_cai"
+  ]
+ },
+ "festivals": [
+  {
+   "id": "tet",
+   "title": "Tết Nguyên đán",
+   "months": [
+    1,
+    2
+   ],
+   "kind": "hoa",
+   "when": "cuối tháng 1 đến giữa tháng 2",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "lim",
+   "title": "Hội Lim",
+   "nodeId": "bac_ninh",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "13 tháng Giêng âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "chua_huong",
+   "title": "Lễ hội chùa Hương",
+   "nodeId": "ha_noi",
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "kind": "hoi",
+   "when": "6 tháng Giêng đến hết tháng 3 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "yen_tu",
+   "title": "Hội xuân Yên Tử",
+   "nodeId": "quang_ninh",
+   "months": [
+    2,
+    3,
+    4
+   ],
+   "kind": "hoi",
+   "when": "10 tháng Giêng đến hết tháng 3 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "nui_ba_den",
+   "title": "Hội xuân Núi Bà Đen",
+   "nodeId": "tay_ninh",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "từ mùng 4 tháng Giêng âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "long_tong",
+   "title": "Lễ hội Lồng Tồng",
+   "nodeId": "tuyen_quang",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "mùng 8 tháng Giêng âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "den_tran",
+   "title": "Khai ấn đền Trần",
+   "nodeId": "ninh_binh",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "11 đến 16 tháng Giêng âm lịch",
+   "source": "https://vinwonders.com/vi/wonderpedia/news/tong-hop-cac-le-hoi-o-viet-nam/"
+  },
+  {
+   "id": "den_thuong",
+   "title": "Hội đền Thượng",
+   "nodeId": "lao_cai",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "15 tháng Giêng âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "vat_sinh",
+   "title": "Hội vật làng Sình",
+   "nodeId": "hue",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "10 tháng Giêng âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "ba_thien_hau",
+   "title": "Hội chùa Bà Thiên Hậu",
+   "nodeId": "tp_hcm",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "rằm tháng Giêng âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "ca_phe",
+   "title": "Lễ hội Cà phê Buôn Ma Thuột",
+   "nodeId": "dak_lak",
+   "months": [
+    3
+   ],
+   "kind": "hoi",
+   "when": "đầu đến giữa tháng 3",
+   "source": "https://mia.vn/cam-nang-du-lich/cac-le-hoi-o-tay-nguyen-20211"
+  },
+  {
+   "id": "quan_the_am",
+   "title": "Lễ hội Quán Thế Âm Ngũ Hành Sơn",
+   "nodeId": "da_nang",
+   "months": [
+    3
+   ],
+   "kind": "hoi",
+   "when": "18 đến 20 tháng 2 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "den_cuong",
+   "title": "Lễ hội đền Cuông",
+   "nodeId": "nghe_an",
+   "months": [
+    3
+   ],
+   "kind": "hoi",
+   "when": "14 đến 16 tháng 2 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "gio_to",
+   "title": "Giỗ Tổ Hùng Vương",
+   "nodeId": "phu_tho",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "10 tháng 3 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "khao_le",
+   "title": "Khao lề thế lính Hoàng Sa",
+   "nodeId": "quang_ngai",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "15 và 16 tháng 3 âm lịch",
+   "source": "https://www.greensm.com/vn-vi/news/le-khao-le-the-linh-hoang-sa"
+  },
+  {
+   "id": "ponagar",
+   "title": "Lễ hội Tháp Bà Ponagar",
+   "nodeId": "khanh_hoa",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "20 đến 23 tháng 3 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "hoa_lu",
+   "title": "Lễ hội Trường Yên, Hoa Lư",
+   "nodeId": "ninh_binh",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "10 tháng 3 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "chu_dong_tu",
+   "title": "Lễ hội Chử Đồng Tử",
+   "nodeId": "hung_yen",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "10 đến 12 tháng 3 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "thong_nhat",
+   "title": "Ngày Giải phóng miền Nam, thống nhất đất nước 30/4",
+   "nodeId": "tp_hcm",
+   "months": [
+    4
+   ],
+   "kind": "phao_hoa",
+   "when": "30 tháng 4",
+   "source": "ngày lễ quốc gia"
+  },
+  {
+   "id": "ba_chua_xu",
+   "title": "Vía Bà Chúa Xứ Núi Sam",
+   "nodeId": "an_giang",
+   "months": [
+    5
+   ],
+   "kind": "hoi",
+   "when": "22 đến 27 tháng 4 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "giong",
+   "title": "Hội Gióng",
+   "nodeId": "ha_noi",
+   "months": [
+    5
+   ],
+   "kind": "hoi",
+   "when": "7 đến 9 tháng 4 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "diff",
+   "title": "Lễ hội Pháo hoa Quốc tế Đà Nẵng",
+   "nodeId": "da_nang",
+   "months": [
+    6,
+    7
+   ],
+   "kind": "phao_hoa",
+   "when": "tháng 6 đến tháng 7",
+   "source": "https://mia.vn/cam-nang-du-lich/top-le-hoi-mua-he-16330"
+  },
+  {
+   "id": "trung_thu",
+   "title": "Tết Trung thu",
+   "months": [
+    9
+   ],
+   "kind": "den",
+   "when": "rằm tháng 8 âm lịch",
+   "source": "lịch âm"
+  },
+  {
+   "id": "quoc_khanh",
+   "title": "Quốc khánh 2/9",
+   "nodeId": "ha_noi",
+   "months": [
+    9
+   ],
+   "kind": "phao_hoa",
+   "when": "2 tháng 9",
+   "source": "ngày lễ quốc gia"
+  },
+  {
+   "id": "choi_trau",
+   "title": "Lễ hội chọi trâu Đồ Sơn",
+   "nodeId": "hai_phong",
+   "months": [
+    9
+   ],
+   "kind": "hoi",
+   "when": "9 tháng 8 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "nghinh_ong_cm",
+   "title": "Lễ hội Nghinh Ông Sông Đốc",
+   "nodeId": "ca_mau",
+   "months": [
+    9
+   ],
+   "kind": "hoi",
+   "when": "14 đến 16 tháng 8 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-viet-nam-22089"
+  },
+  {
+   "id": "nghinh_ong_cg",
+   "title": "Lễ hội Nghinh Ông Cần Giờ",
+   "nodeId": "tp_hcm",
+   "months": [
+    9
+   ],
+   "kind": "hoi",
+   "when": "15 đến 17 tháng 8 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-viet-nam-22089"
+  },
+  {
+   "id": "lam_kinh",
+   "title": "Lễ hội Lam Kinh",
+   "nodeId": "thanh_hoa",
+   "months": [
+    9
+   ],
+   "kind": "hoi",
+   "when": "22 tháng 8 âm lịch",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "kate",
+   "title": "Lễ hội Katê của người Chăm",
+   "nodeId": "khanh_hoa",
+   "months": [
+    10
+   ],
+   "kind": "hoi",
+   "when": "mùng 1 tháng 7 lịch Chăm, khoảng tháng 10",
+   "source": "https://vinpearl.com/vi/tong-hop-cac-le-hoi-o-viet-nam-noi-tieng-dac-sac-nhat-3-mien"
+  },
+  {
+   "id": "chua_keo",
+   "title": "Hội chùa Keo",
+   "nodeId": "hung_yen",
+   "months": [
+    10
+   ],
+   "kind": "hoi",
+   "when": "13 đến 15 tháng 9 âm lịch",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "ok_om_bok",
+   "title": "Lễ hội Ok Om Bok",
+   "nodeId": "can_tho",
+   "months": [
+    11
+   ],
+   "kind": "den",
+   "when": "ngày trăng tròn, khoảng tháng 11",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  },
+  {
+   "id": "nghinh_ong_ls",
+   "title": "Lễ hội Nghinh Ông Lại Sơn",
+   "nodeId": "an_giang",
+   "months": [
+    11
+   ],
+   "kind": "hoi",
+   "when": "15 và 16 tháng 10 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-viet-nam-22089"
+  },
+  {
+   "id": "hoa_da_lat",
+   "title": "Festival Hoa Đà Lạt",
+   "nodeId": "lam_dong",
+   "months": [
+    12
+   ],
+   "kind": "hoa",
+   "when": "tháng 12, hai năm một lần",
+   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+  }
+ ]
+}
