@@ -1,0 +1,10 @@
+{
+  "note": "Bộ nhân vật quân cờ. file nằm trong public/models/nhan_vat/. boat: 'row' = đứng chèo ở đuôi thuyền, mặc định ngồi. active: động tác khi tới lượt ('drum' = đánh trống, 'swing' = đung đưa đồ cầm tay). Bốn người đầu là mặc định cho người chơi 1–4.",
+  "scale": 1.25,
+  "characters": [
+    { "id": "co_gai", "name": "Cô gái áo dài", "file": "co_gai.glb", "active": "swing" },
+    { "id": "lai_do", "name": "Bác lái đò", "file": "lai_do.glb", "boat": "row", "active": "swing" },
+    { "id": "dong_son", "name": "Người Đông Sơn", "file": "dong_son.glb", "active": "drum" },
+    { "id": "em_be", "name": "Em bé rước đèn", "file": "em_be.glb", "active": "swing" }
+  ]
+}

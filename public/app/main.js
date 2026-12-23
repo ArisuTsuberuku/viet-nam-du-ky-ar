@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=63';
+import { MonopolyLivingScene } from './scene3d.js?v=64';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
@@ -1029,7 +1029,9 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (move.mode === 'jail') {
       // Để NHỊP 4 diễn hoạt ảnh bay vòng cung tới Bến Phà Chờ Gió
     } else {
-      setAnimStatus(`👣 ${actorName} đang di chuyển (${path.length} ô)...`);
+      const trip = scene3d.describeTravel(move.playerId, path);
+      const tripEnd = state.nodeById.get(landedNodeId)?.name || '';
+      setAnimStatus(`${trip.icon} ${actorName} ${trip.label} ${path.length} ô${tripEnd ? ` tới ${tripEnd}` : ''}...`);
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
         playerId: move.playerId,
         mode: 'tile',

@@ -3972,6 +3972,106 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Mẫu trên ô chức năng, sinh hoàn toàn bằng mã."
+    },
+    {
+      "file": "public/assets/sa_ban_mau_2048.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/sa_ban/ve_anh.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + CC-BY-4.0 (ESA WorldCover)",
+      "attribution": "Terrain Tiles (AWS Open Data: SRTM, GMTED2010, ETOPO1; NASA, USGS, NOAA); © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; Made with Natural Earth",
+      "commercialOk": true,
+      "note": "Màu mặt đất sa bàn, bản nhẹ. Vẽ bằng mã từ độ cao, lớp phủ đất và sông thật; ranh giới 34 tỉnh theo dữ liệu dự án. Không dùng ảnh vệ tinh."
+    },
+    {
+      "file": "public/assets/sa_ban_mau_4096.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/sa_ban/ve_anh.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + CC-BY-4.0 (ESA WorldCover)",
+      "attribution": "Terrain Tiles (AWS Open Data: SRTM, GMTED2010, ETOPO1; NASA, USGS, NOAA); © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; Made with Natural Earth",
+      "commercialOk": true,
+      "note": "Màu mặt đất sa bàn. Vẽ bằng mã từ độ cao, lớp phủ đất và sông thật; ranh giới 34 tỉnh theo dữ liệu dự án. Không dùng ảnh vệ tinh."
+    },
+    {
+      "file": "public/assets/sa_ban_phap_2048.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/sa_ban/ve_anh.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + CC-BY-4.0 (ESA WorldCover)",
+      "attribution": "Terrain Tiles (AWS Open Data: SRTM, GMTED2010, ETOPO1; NASA, USGS, NOAA); © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; Made with Natural Earth",
+      "commercialOk": true,
+      "note": "Pháp tuyến địa hình. Vẽ bằng mã từ độ cao, lớp phủ đất và sông thật; ranh giới 34 tỉnh theo dữ liệu dự án. Không dùng ảnh vệ tinh."
+    },
+    {
+      "file": "public/assets/sa_ban_phu_1024.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/sa_ban/ve_anh.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + CC-BY-4.0 (ESA WorldCover)",
+      "attribution": "Terrain Tiles (AWS Open Data: SRTM, GMTED2010, ETOPO1; NASA, USGS, NOAA); © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; Made with Natural Earth",
+      "commercialOk": true,
+      "note": "Bản đồ phụ: sáng đèn đô thị, độ ẩm, rừng. Vẽ bằng mã từ độ cao, lớp phủ đất và sông thật; ranh giới 34 tỉnh theo dữ liệu dự án. Không dùng ảnh vệ tinh."
+    },
+    {
+      "file": "public/models/nhan_vat/co_gai.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/nhan_vat.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật có khớp, tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/models/nhan_vat/dong_son.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/nhan_vat.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật có khớp, tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/models/nhan_vat/em_be.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/nhan_vat.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật có khớp, tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/models/nhan_vat/lai_do.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/nhan_vat.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật có khớp, tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/models/sa_ban_nen.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/sa_ban/dung_khoi.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + CC-BY-4.0 (ESA WorldCover)",
+      "attribution": "Terrain Tiles (AWS Open Data: SRTM, GMTED2010, ETOPO1; NASA, USGS, NOAA); © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; Made with Natural Earth",
+      "commercialOk": true,
+      "note": "Đất liền các nước láng giềng quanh sa bàn, dựng từ độ cao thật."
+    },
+    {
+      "file": "public/models/xe_co.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/xe_co.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Tàu hoả, toa tàu, ô tô, thuyền; tạc hoàn toàn bằng mã Python."
     }
   ]
 }

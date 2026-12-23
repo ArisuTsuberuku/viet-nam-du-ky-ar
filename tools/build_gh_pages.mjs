@@ -13,10 +13,12 @@ const RUNTIME_MODELS = [
   'bronze_drum_wheel.glb',
   'room_dong_duong.glb',
   'houses_kit.glb',
-  'tokens.glb'
+  'tokens.glb',
+  'sa_ban_nen.glb',
+  'xe_co.glb'
 ];
 
-const MODEL_GROUPS = ['landmarks', 'specials'];
+const MODEL_GROUPS = ['landmarks', 'specials', 'nhan_vat'];
 
 const RUNTIME_DATA_FILES = [
   'brand.json',
@@ -26,6 +28,7 @@ const RUNTIME_DATA_FILES = [
   'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
+  'characters.json',
   'province_lifted_layout.json'
 ];
 

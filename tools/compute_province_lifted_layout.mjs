@@ -20,7 +20,7 @@ const DRUM_GLB = path.join(REPO_ROOT, 'public/models/bronze_drum_wheel.glb');
 const OUT_JSON = path.join(REPO_ROOT, 'data/province_lifted_layout.json');
 
 const DRUM_CENTER = { x: 12.6, z: -12.6 };
-const MIN_REQUIRED_GAP = 0.19; // bờ biển theo số liệu thật lồi lõm hơn bản cũ nên khe hẹp nhất còn 0,195
+const MIN_REQUIRED_GAP = 0.20;
 const UNIFORM_LIFT_SCALE = 1.045;
 const MAP_ZOOM_FACTOR = 1.15;
 const MAP_SHIFT_X = 0.65;
@@ -908,7 +908,7 @@ function main() {
   const obstacles = readObstacles();
 
   let audit = null;
-  for (const targetGap of [0.25, 0.24, 0.26]) {
+  for (const targetGap of [0.25, 0.24, 0.26, 0.27, 0.28, 0.23, 0.29, 0.30]) {
     runSolver(provs, obstacles, neighborPairs, targetGap, 360);
     audit = auditSolution(provs, obstacles);
     if (audit.overlaps === 0 && audit.minGap >= MIN_REQUIRED_GAP && audit.obsHits === 0 && audit.outBounds === 0) {

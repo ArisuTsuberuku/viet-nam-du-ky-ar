@@ -16,13 +16,15 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=60';
+} from './animPresets.js?v=64';
 import { Terrain3D } from './terrain3d.js?v=64';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=60';
 import { WeatherRig3D } from './weather3d.js?v=64';
+import { CharacterRig, makeFootRing } from './characters3d.js?v=64';
+import { TravelRig, MODES, chooseMode } from './travel3d.js?v=64';
 
 // Kẹp ánh phản xạ quá gắt trên đồng/gỗ bóng để không loé trắng cả cạnh bàn khi nắng chiếu nghiêng
 THREE.ShaderChunk.lights_fragment_end += `
@@ -885,6 +887,8 @@ export class MonopolyLivingScene {
     this.kitTemplates = {};
     this.tokenVisuals = new Map();
     this.tokenTemplates = [];
+    this.characterTemplates = new Map();
+    this._chosenCharacters = new Map();
     this.popAnimations = [];
     this.ripples = [];
     this.cabinetLedMats = [];
@@ -978,6 +982,12 @@ export class MonopolyLivingScene {
       fontStack: FONT_STACK
     });
     this.airplaneRig = new AirplaneFlightRig3D(this.scene, this.particlePool, this.soundFx);
+    this.travel = new TravelRig(this.scene, {
+      particlePool: this.particlePool,
+      soundFx: this.soundFx,
+      loadModel: (url) => this._boardFirst(9000).then(() => this._loadGlb(url, LOAD_PRIORITY.prefetch))
+    });
+    this.travel.prepare();
     this.cardDrawRig = new CardDrawRig3D(this.scene, this.particlePool, this.soundFx);
 
     this._bindInteractions();
@@ -2609,30 +2619,108 @@ export class MonopolyLivingScene {
     return grp;
   }
 
+  /** Danh sách nhân vật (data/characters.json) và bốn người mặc định; thiếu tệp thì dùng quân cờ cũ tokens.glb. */
   async _loadTokenTemplatesGlb() {
     if (this._tokensPromise) return this._tokensPromise;
     this._tokensPromise = (async () => {
       try {
-        const gltf = await this._loadGlb('./models/tokens.glb?v=62');
-        for (let i = 0; i < 4; i++) {
-          const obj = gltf.scene.getObjectByName(`TOKEN_${i}`);
-          if (obj) {
-            obj.traverse((c) => {
-              if (c.isMesh) {
-                c.castShadow = true;
-                if (c.material && !c.material.name.startsWith('MAT_FIX_')) {
-                  c.material.color.setHex(this.playerHex[i % 4]);
-                }
-              }
-            });
-            this.tokenTemplates[i] = obj;
-          }
-        }
+        const res = await fetch('./data/characters.json?v=64');
+        this.characters = await res.json();
+        await Promise.all(this.characters.characters.slice(0, 4).map((c) => this._loadCharacter(c.id)));
       } catch {
-        this.tokenTemplates = [];
+        this.characters = null;
+        await this._loadLegacyTokens();
       }
     })();
     return this._tokensPromise;
+  }
+
+  async _loadLegacyTokens() {
+    try {
+      const gltf = await this._loadGlb('./models/tokens.glb?v=62');
+      for (let i = 0; i < 4; i++) {
+        const obj = gltf.scene.getObjectByName(`TOKEN_${i}`);
+        if (!obj) continue;
+        obj.traverse((c) => {
+          if (!c.isMesh) return;
+          c.castShadow = true;
+          if (c.material && !c.material.name.startsWith('MAT_FIX_')) c.material.color.setHex(this.playerHex[i % 4]);
+        });
+        this.tokenTemplates[i] = obj;
+      }
+    } catch {
+      this.tokenTemplates = [];
+    }
+  }
+
+  /** Tải một nhân vật theo mã (một lần), trả { def, node }. */
+  _loadCharacter(id) {
+    this._charPromises ||= new Map();
+    if (!this._charPromises.has(id)) {
+      const def = this.characters?.characters.find((c) => c.id === id);
+      if (!def) return Promise.reject(new Error(`Không có nhân vật ${id}`));
+      this._charPromises.set(id, this._loadGlb(`./models/nhan_vat/${def.file}?v=${def.version || 64}`).then((gltf) => {
+        const node = gltf.scene.getObjectByName('NV') || gltf.scene;
+        const entry = { def, node };
+        this.characterTemplates.set(id, entry);
+        return entry;
+      }));
+    }
+    return this._charPromises.get(id);
+  }
+
+  /** Dựng quân cờ từ mẫu nhân vật: áo mang màu người chơi, chân có vòng màu. */
+  _buildCharacter(entry, playerIdx) {
+    const hex = this.playerHex[playerIdx % 4];
+    const root = entry.node.clone(true);
+    const own = new Map();
+    root.traverse((c) => {
+      if (!c.isMesh) return;
+      c.castShadow = true;
+      c.receiveShadow = true;
+      c.raycast = () => {};
+      if (!c.material.name.startsWith('MAT_CHU')) return;
+      if (!own.has(c.material)) {
+        const m = c.material.clone();
+        m.color.setHex(hex);
+        own.set(c.material, m);
+      }
+      c.material = own.get(c.material);
+    });
+    const grp = new THREE.Group();
+    grp.add(root);
+    const ring = makeFootRing(hex);
+    ring.position.y = 0.03;
+    grp.add(ring);
+    grp.scale.setScalar(this.characters.scale || 1.25);
+    return { grp, rig: new CharacterRig(root, entry.def), ring, dispose: () => { own.forEach((m) => m.dispose()); ring.geometry.dispose(); ring.material.dispose(); } };
+  }
+
+  /**
+   * Đổi nhân vật của một người chơi. Gọi được cả trước khi bàn dựng xong; chỉ đổi hình, không đổi luật.
+   * characterId là mã trong data/characters.json. Trả false nếu không có mã đó.
+   */
+  async setPlayerCharacter(playerId, characterId) {
+    await this._loadTokenTemplatesGlb();
+    if (!this.characters?.characters.some((c) => c.id === characterId)) return false;
+    this._chosenCharacters.set(playerId, characterId);
+    const entry = await this._loadCharacter(characterId);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv || tv.characterId === characterId || this._chosenCharacters.get(playerId) !== characterId) return true;
+    const made = this._buildCharacter(entry, tv.idx);
+    made.grp.position.copy(tv.mesh.position);
+    made.grp.quaternion.copy(tv.mesh.quaternion);
+    made.grp.visible = tv.mesh.visible;
+    this.scene.remove(tv.mesh);
+    tv.dispose?.();
+    this.scene.add(made.grp);
+    Object.assign(tv, { mesh: made.grp, rig: made.rig, ring: made.ring, dispose: made.dispose, characterId, baseScale: made.grp.scale.x });
+    return true;
+  }
+
+  /** Biểu cảm ngắn của nhân vật: 'cheer' (mừng) hoặc 'sad' (tiếc). */
+  setEmote(playerId, name, sec = 1.5) {
+    this.tokenVisuals.get(playerId)?.rig?.play(name, sec);
   }
 
   /** Tủ kính trưng bày: nóc là kính trong để nhìn từ trên xuống vẫn thấy công trình (bản cũ nóc đồng đặc che kín). */
@@ -2902,7 +2990,7 @@ export class MonopolyLivingScene {
         }
         if (node.type === 'airport' || node.type === 'extreme_point') {
           glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.66, node.id);
-          glassDome.visible = node.type === 'airport';
+          glassDome.visible = false; // chỉ hiện khi đã có người mua
           houseAnchor.add(glassDome);
         }
       } else {
@@ -3012,8 +3100,7 @@ export class MonopolyLivingScene {
     players.forEach((p, idx) => {
       const tv = this.tokenVisuals.get(p.id);
       if (!tv) return;
-      tv.hopQueue.length = 0;
-      tv.activeHop = null;
+      this._stopToken(tv);
       tv.inJail = Boolean(p.inJail);
       const target = this._getTokenWorldPos(p.nodeId, idx, p);
       tv.mesh.position.copy(target);
@@ -3038,7 +3125,8 @@ export class MonopolyLivingScene {
   _ensurePlayerTokens(players = []) {
     players.forEach((p, idx) => {
       if (!this.tokenVisuals.has(p.id)) {
-        const mesh = this._createPlayerTokenMesh(idx);
+        const made = this._createPlayerTokenMesh(idx, p.id);
+        const mesh = made.grp;
         const startPos = this._getTokenWorldPos(p.nodeId, idx, p);
         mesh.position.copy(startPos);
         this.scene.add(mesh);
@@ -3061,7 +3149,12 @@ export class MonopolyLivingScene {
         this.tokenVisuals.set(p.id, {
           mesh,
           shadow,
-          baseScale: this.tokenTemplates[idx] ? 1.25 : 1.0,
+          rig: made.rig,
+          ring: made.ring,
+          dispose: made.dispose,
+          characterId: made.characterId,
+          trip: null,
+          baseScale: mesh.scale.x,
           nodeId: p.nodeId,
           inJail: Boolean(p.inJail),
           idx,
@@ -3108,7 +3201,7 @@ export class MonopolyLivingScene {
           vis.chipKey = '';
         }
         if (vis.glassDome) {
-          vis.glassDome.visible = vis.node.type === 'airport';
+          vis.glassDome.visible = false;
           vis.glassDome.userData.rimMat?.color.setHex(0xd8a23a);
         }
         if (d && d.owned) {
@@ -3158,6 +3251,7 @@ export class MonopolyLivingScene {
 
       if (vis.glassDome) {
         const showDome = vis.node.type === 'province' ? own.s >= 1 : true;
+        if (showDome && !vis.glassDome.visible && animateNew) vis.domeT = 0;
         vis.glassDome.visible = showDome;
         if (vis.glassDome.userData.rimMat) {
           vis.glassDome.userData.rimMat.color.setHex(own.m ? 0x64748b : (own.s >= 3 ? 0xfbbf24 : colorHex));
@@ -3329,7 +3423,7 @@ export class MonopolyLivingScene {
         tv.inJail = nextJail;
         tv.mesh.visible = !p.bankrupt && this._flyingPlayerId !== p.id;
         tv.shadow.visible = tv.mesh.visible;
-        if (!tv.activeHop && tv.hopQueue.length === 0 && this._flyingPlayerId !== p.id && posChanged) {
+        if (!this._tokenBusy(tv) && this._flyingPlayerId !== p.id && posChanged) {
           const target = this._getTokenWorldPos(p.nodeId, idx, p);
           tv.mesh.position.copy(target);
           tv.shadow.position.set(target.x, target.y + 0.025, target.z);
@@ -3531,6 +3625,66 @@ export class MonopolyLivingScene {
     });
   }
 
+  /** Một khung hình của chuyến đi: đặt nhân vật theo xe hoặc theo bước chân. */
+  _stepTrip(pid, tv, dt) {
+    const o = this.travel.step(tv.trip, dt, { rows: tv.rig?.def.boat === 'row' });
+    tv.mesh.position.copy(o.pos);
+    poseToken(tv.mesh, (tv.pose ||= {}), Math.sin(o.yaw), Math.cos(o.yaw), 0, dt, 16);
+    if (o.roll) tv.mesh.rotateZ(o.roll);
+    tv.rig?.update(dt, o.state, { move: o.move / tv.baseScale, tilt: o.roll });
+    const foot = tv.trip.mode === 'bo';
+    if (tv.ring) tv.ring.visible = foot;
+    tv.shadow.visible = tv.mesh.visible;
+    tv.shadow.position.set(o.pos.x, (foot ? o.pos.y : tv.trip.route.p[0].y) + 0.025, o.pos.z);
+    tv.shadow.scale.setScalar(foot ? 1 : 1.7);
+    if (this._shouldFollowPlayer(pid)) this.followTargetPos.copy(o.pos);
+    if (!o.done) return;
+    tv.trip = null;
+    if (tv.ring) tv.ring.visible = true;
+    tv.shadow.scale.setScalar(1);
+    this.particlePool.spawnDust(tv.mesh.position, 6, 0xfef3c7);
+    const doneCb = tv.onWalkDone;
+    tv.onWalkDone = null;
+    doneCb?.();
+  }
+
+  _tokenBusy(tv) {
+    return Boolean(tv.trip || tv.activeHop || tv.hopQueue.length);
+  }
+
+  /** Dừng mọi chuyển động đang dở của một quân cờ. */
+  _stopToken(tv) {
+    tv.hopQueue.length = 0;
+    tv.activeHop = null;
+    if (tv.trip) this.travel.cancel(tv.trip);
+    tv.trip = null;
+    if (tv.ring) tv.ring.visible = true;
+    tv.mesh.scale.setScalar(tv.baseScale);
+  }
+
+  /** Điểm giữa làn đi của một ô: lệch ra phía ngoài để không giẫm lên quân đang đứng. */
+  _lanePos(nodeId) {
+    const vis = this.nodeVisuals.get(nodeId);
+    const p = this._getTokenWorldPos(nodeId, 0);
+    if (!vis) return p;
+    const n = vis.node;
+    const lay = n.layout || {};
+    const c = n.coords;
+    if (lay.isCorner) {
+      const k = n.type === 'jail' ? 2.15 : 1.5;
+      return p.set(c.x + Math.sign(c.x) * k, p.y, c.z + Math.sign(c.z) * k);
+    }
+    const base = n.trackPos || c;
+    if (lay.side % 2 === 0) return p.set(base.x, p.y, base.z + Math.sign(base.z) * 0.78);
+    return p.set(base.x + Math.sign(base.x) * 0.78, p.y, base.z);
+  }
+
+  /** Phương tiện sẽ dùng cho một lượt đi: { mode, icon, label }. */
+  describeTravel(playerId, path = []) {
+    const mode = chooseMode(this.tokenVisuals.get(playerId)?.nodeId, path);
+    return { mode, ...MODES[mode] };
+  }
+
   playTokenWalk(playerId, path, { speedMult = 1.0, onStepLand = null } = {}) {
     this.setSpeedMultiplier(speedMult);
     const tv = this.tokenVisuals.get(playerId);
@@ -3540,29 +3694,33 @@ export class MonopolyLivingScene {
     this._prefetchLandmarkAt(path[path.length - 1]);
 
     this.followTargetPos.copy(tv.mesh.position);
-    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
-      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
-      this._actionHoldUntil = performance.now() + (path.length * 300) / speedMult + 750;
+    if (tv.onWalkDone) {
+      const prevResolve = tv.onWalkDone;
+      tv.onWalkDone = null;
+      prevResolve();
     }
-
+    this._stopToken(tv);
+    const mode = chooseMode(tv.nodeId, path);
+    const last = path.length - 1;
+    const points = [tv.mesh.position.clone(), ...path.map((id, i) => (i === last ? this._getTokenWorldPos(id, tv.idx) : this._lanePos(id)))];
     return new Promise((resolve) => {
-      if (tv.onWalkDone) {
-        const prevResolve = tv.onWalkDone;
-        tv.onWalkDone = null;
-        prevResolve();
-      }
-      tv.walkPaused = false;
-      tv.onStepLand = onStepLand;
       tv.onWalkDone = resolve;
-      path.forEach((targetNodeId, i) => {
-        tv.hopQueue.push({
-          targetNodeId,
-          stepIdx: i,
-          duration: 0.33,
-          arcHeight: 0.78,
-          isFly: false
-        });
+      tv.trip = this.travel.start(points, mode, {
+        hex: this.playerHex[tv.idx % 4],
+        seed: tv.idx * 1.7,
+        onStep: (i) => {
+          tv.nodeId = path[i];
+          const vis = this.nodeVisuals.get(path[i]);
+          if (vis) vis.bounceTimer = 0.22;
+          if (i === last) this._spawnRipple(points[i + 1].clone().setY(points[i + 1].y + 0.02), this.playerHex[tv.idx % 4]);
+          this.soundFx.playHop(i);
+          return onStepLand?.(path[i], i);
+        }
       });
+      if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
+        this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
+        this._actionHoldUntil = performance.now() + (tv.trip.route.len / tv.trip.M.speed) * 1000 / speedMult + 1700 / speedMult;
+      }
     });
   }
 
@@ -3584,8 +3742,7 @@ export class MonopolyLivingScene {
     }
 
     return new Promise((resolve) => {
-      tv.hopQueue.length = 0;
-      tv.activeHop = null;
+      this._stopToken(tv);
       tv.walkPaused = false;
       tv.inJail = true;
       tv.onStepLand = null;
@@ -3608,8 +3765,7 @@ export class MonopolyLivingScene {
     this._shakeTime = 0.22;
     this._spawnRipple(pos, 0xef4444);
     this.particlePool.spawnDust(pos, 18, 0xef4444);
-    tv.hopQueue.length = 0;
-    tv.activeHop = null;
+    this._stopToken(tv);
     tv.walkPaused = false;
     tv.mesh.visible = false;
     tv.shadow.visible = false;
@@ -3696,6 +3852,8 @@ export class MonopolyLivingScene {
       this.coinRig?.transfer(stops, { amount: absAmt, accentHex: colorHex });
       this.callbacks.onMoneyFloat?.(fromTv.mesh.position.clone().add(new THREE.Vector3(0, 1.5, 0)), -absAmt);
       this.callbacks.onMoneyFloat?.(toTv.mesh.position.clone().add(new THREE.Vector3(0, 1.7, 0)), absAmt);
+      this.setEmote(fromPlayerId, 'sad', 1.6);
+      this.setEmote(toPlayerId, 'cheer', 1.7);
       return;
     }
 
@@ -3730,6 +3888,7 @@ export class MonopolyLivingScene {
     this.particlePool.spawnBurstRing(pos, 0xfacc15, 22);
     this.particlePool.spawnFireworks(pos, 18);
     this._spawnRipple(pos, 0xfacc15);
+    this.setEmote(playerId, 'cheer', 1.6);
     if (tv && totalGain > 0) {
       this.coinRig?.transfer([{ pos }, { playerId }], { amount: totalGain, accentHex: 0xfacc15 });
     }
@@ -4116,11 +4275,14 @@ export class MonopolyLivingScene {
     });
   }
 
-  _createPlayerTokenMesh(idx) {
+  _createPlayerTokenMesh(idx, playerId = null) {
+    const want = this._chosenCharacters.get(playerId);
+    const entry = this.characterTemplates.get(want) || this.characterTemplates.get(this.characters?.characters[idx % 4]?.id);
+    if (entry) return { ...this._buildCharacter(entry, idx), characterId: entry.def.id };
     if (this.tokenTemplates[idx]) {
       const clone = this.tokenTemplates[idx].clone(true);
       clone.scale.setScalar(1.25);
-      return clone;
+      return { grp: clone, rig: null };
     }
     const mesh = new THREE.Mesh(
       new THREE.ConeGeometry(0.32, 0.85, 12),
@@ -4128,7 +4290,7 @@ export class MonopolyLivingScene {
     );
     mesh.position.y = 0.42;
     mesh.castShadow = true;
-    return mesh;
+    return { grp: mesh, rig: null };
   }
 
   _getTokenWorldPos(nodeId, playerIdx, playerObj = null) {
@@ -4455,6 +4617,15 @@ export class MonopolyLivingScene {
 
     // 1. Nhô nảy nhà trong khe ô vòng ngoài & độ lún nảy ô
     for (const vis of this.nodeVisuals.values()) {
+      if (vis.domeT !== undefined && vis.domeT < 1) {
+        // Tủ kính chụp xuống từ trên cao, nảy nhẹ một nhịp khi vừa mua
+        vis.domeT = Math.min(1, vis.domeT + dt / 0.75);
+        const u = vis.domeT;
+        const fall = Math.min(1, u / 0.6);
+        vis.glassDome.position.y = u < 0.6 ? 2.6 * (1 - fall * fall) : 0.16 * Math.sin(((u - 0.6) / 0.4) * Math.PI) * (1 - u);
+        vis.glassDome.scale.setScalar(u < 0.6 ? 0.9 + 0.1 * fall : 1);
+        if (u >= 1) vis.glassDome.position.y = 0;
+      }
       if (vis.bounceTimer > 0) {
         vis.bounceTimer = Math.max(0, vis.bounceTimer - dt);
         const bp = 1 - vis.bounceTimer / 0.22;
@@ -4502,15 +4673,26 @@ export class MonopolyLivingScene {
       }
     }
 
-    // 3. Quân cờ nhảy từng ô
+    // 3. Quân cờ: đi bộ, đi tàu xe, hoặc nhảy bổng (thẻ đưa đi, vào Bến Phà Chờ Gió)
     let anyTokenMoving = false;
     let movingPlayerId = null;
+    const tdt = dt * (this._speedMultiplier || 1.0);
+    this.travel.light = this.stage ? 1 - 0.45 * this.stage.mix : 1;
     for (const [pid, tv] of this.tokenVisuals.entries()) {
+      if (tv.trip) {
+        anyTokenMoving = true;
+        movingPlayerId = pid;
+        this._stepTrip(pid, tv, tdt);
+        continue;
+      }
       if (!tv.activeHop && !tv.hopQueue.length) {
         // Đứng yên thì quay mặt ra ngoài bàn, phía người chơi
         const q = tv.mesh.position;
         const ax = Math.abs(q.x) > Math.abs(q.z) ? Math.sign(q.x) : 0;
         poseToken(tv.mesh, (tv.pose ||= {}), ax, ax ? 0 : Math.sign(q.z) || 1, 0, dt, 5);
+      }
+      if (tv.rig && tv.mesh.visible) {
+        tv.rig.update(dt, tv.activeHop ? 'air' : tv.inJail ? 'sad' : pid === this._activePlayerId ? 'active' : 'idle');
       }
       if (!tv.activeHop && !tv.walkPaused && tv.hopQueue.length > 0) {
         const next = tv.hopQueue.shift();
@@ -4674,7 +4856,9 @@ export class MonopolyLivingScene {
       } else if (focusTv) {
         const tokenPos = focusTv.mesh.position;
         let stepDir;
-        if (focusTv.activeHop) {
+        if (focusTv.trip?.out) {
+          stepDir = new THREE.Vector3(Math.sin(focusTv.trip.out.yaw), 0, Math.cos(focusTv.trip.out.yaw));
+        } else if (focusTv.activeHop) {
           stepDir = new THREE.Vector3(
             focusTv.activeHop.toPos.x - focusTv.activeHop.fromPos.x,
             0,
