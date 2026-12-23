@@ -67,13 +67,13 @@ def tau_dau():
     B.add(kim, revolve([(0, 46), (7.4, 47), (6.6, 52), (6.4, 56), (3.6, 59.6), (0, 60.4)], (0, 0, 18)), VANG, 320, 54, .3)
     B.add(kim, union(cone((5.6, 48, 1), (5.6, 58, 1), 1.0, 1.0), ell((5.6, 59, 1), (1.7, 1.4, 1.7))), '#f3dc9a', 90, 34, .2)
     # buồng lái có mái cong, cửa sổ tròn
-    ca = box((0, 44, -36), (16.6, 24, 17), 2.2)
+    ca = inter(box((0, 45, -36), (16.6, 27, 17), 2.2), ell((0, 57.2, -36), (22.2, 17.9, 61))) if 0 else box((0, 42.5, -36), (16.6, 22.5, 17), 2.2)
     ca = cut(ca, box((0, 52, -36), (30, 8.6, 10.5), 3.0), box((0, 53, -20), (11.5, 7.6, 12), 3.0), box((0, 46, -52), (11.0, 18, 14), 2.0), box((0, 46, -36), (14.0, 21, 14.4), 1.2), k=.6)
     B.add(chu, ca, NC, 1300, 90, .9)
     for s in (-1, 1):
         B.add(kim, shell(inter(box((s * 16.8, 52, -36), (.6, 9.3, 11.2), .5), half(0, -1, -99)), .0) if 0 else box((s * 16.9, 42.6, -36), (.5, .7, 11), .4), VANG, 40, 40, 0)
         B.add(kim, box((s * 16.9, 27, -36), (.4, .6, 14), .3), VANG, 40, 40, 0)
-    B.add(son, inter(cut(ell((0, 55, -36), (22.5, 18.5, 60)), ell((0, 53.4, -36), (22, 17.4, 62))), box((0, 72, -36), (20.6, 9, 22), 1.4)), '#30323a', 500, 80, .5)
+    B.add(son, inter(cut(ell((0, 58, -36), (22.5, 18.5, 60)), ell((0, 56.2, -36), (22, 17.4, 62))), box((0, 75, -36), (20.6, 9, 22), 1.4)), '#30323a', 700, 80, .5)
     # gầm, thanh truyền, cản trước hình lưỡi cày
     for s in (-1, 1):
         B.add(kim, box((s * 19.6, 12.6, 2), (.8, 1.3, 27), .6), '#dcd8cf', 60, 60, .2)
@@ -126,29 +126,25 @@ def tau_toa():
     for s in (-1, 1):
         B.raw('MAT_CHUHIEU', *bang((s * 17.62, 31.2, 0), 33, 4.6, s), '#ffffff', 0, uv=A([[0, 1], [1, 1], [1, 0], [0, 0]], float))
     B.add('MAT_GO', box((0, 21.2, 0), (15.6, 1.0, 43.4), .3), lambda V, N: mix('#8a5a34', '#b98350', .5 + .5 * np.sin(V[:, 0] * 2.6)), 120, 70, .5)
-    for z in (-24, 24):     # hai ghế
-        B.add('MAT_GO', union(box((0, 28.6, z), (14.0, 1.3, 7), .8), box((0, 36.0, z - 7.2), (14.0, 8.0, 1.2), .8)), '#c98f55', 200, 60, .6)
-    # mái che kẻ sọc
-    for s in (-1, 1):
-        for z in (-42, 42):
-            B.add(kim, cone((s * 15.8, 38, z), (s * 15.8, 82, z), .95, .95), VANG, 50, 60, .1)
-
-    def mai(u, v):
-        z = (v - .5) * 98
-        return np.stack([u * 19.5, 88.5 - 6.5 * np.abs(u) ** 2.2 - .5 * np.abs(v - .5) ** 4 * 16, z], 1)
-    n = 7
-    for i in range(14):
-        B.vai(chu if i % 2 else son, lambda u, v, i=i: mai((-1 + (u + 1) / 14 + i / 7), v), 2, 7, NC if i % 2 else '#fbf4e4', .55, 0)
-    B.add(kim, tube([(0, 89.6, -49), (0, 90.4, 0), (0, 89.6, 49)], .7), VANG, 60, 80, 0)
-    for z in (-46.5, 46.5):  # đèn lồng nhỏ hai đầu
-        B.add('MAT_DEN2', ell((0, 78.5, z), (3.0, 3.8, 3.0)), '#ff5a36', 130, 26, 0)
-        B.add(kim, union(cone((0, 82, z), (0, 86, z), .3, .3), ell((0, 82.2, z), (1.5, .6, 1.5)), ell((0, 74.8, z), (1.5, .6, 1.5))), VANG, 80, 34, 0)
+    B.add('MAT_GO', union(box((0, 28.6, -7), (14.0, 1.4, 8), .8), box((0, 37.5, -15.4), (14.0, 9.6, 1.3), .8)), '#c98f55', 240, 60, .6)
+    B.add('MAT_VAI', union(box((0, 30.4, -6.6), (12.6, 1.2, 7), 1.0), box((0, 38.0, -13.6), (12.6, 7.4, 1.0), .9)), '#a8322a', 160, 50, .5)
+    # hành lí: vali, sọt chè
+    B.add('MAT_GO', box((-7, 27.4, 27), (6.4, 5.4, 9.5), 1.0), '#a86a38', 140, 44, .6)
+    B.add('MAT_VAI', revolve([(0, 22), (6.0, 22), (7.4, 31), (6.4, 31), (5.4, 24), (0, 24)], (8.0, 0, 28)), '#d2a55e', 220, 44, .6)
+    B.add('MAT_VAI', ell((8.0, 30.6, 28), (5.6, 3.6, 5.6)), lambda V, N: mix('#3f7d3c', '#83b85a', .5 + .5 * np.sin(V[:, 0] * 3) * np.sin(V[:, 2] * 3)), 160, 40, .4)
+    # hai vòm đồng treo đèn lồng, không có mái để nhìn từ trên thấy người ngồi
+    for z in (-42.5, 42.5):
+        g = np.linspace(0, np.pi, 15)
+        B.add(kim, union(tube(np.stack([15.8 * np.cos(g), 66 + 13 * np.sin(g), 0 * g + z], 1), .95), cone((15.8, 38, z), (15.8, 66, z), .95, .95), cone((-15.8, 38, z), (-15.8, 66, z), .95, .95)), VANG, 420, 80, .1)
+        for x, y in ((-8.6, 0), (0, 2.6), (8.6, 0)):
+            B.add('MAT_DEN2', ell((x, 65.4 + y, z), (2.9, 3.4, 2.9)), '#ff4a2a' if x == 0 else '#ffb13a', 90, 22, 0)
+            B.add(kim, union(cone((x, 68.4 + y, z), (x, 66 + 13 * np.sqrt(1 - (x / 15.8) ** 2), z), .25, .25), ell((x, 68.6 + y, z), (1.4, .6, 1.4)), ell((x, 62.2 + y, z), (1.4, .6, 1.4))), VANG, 60, 30, 0)
     B.add(kim, cone((0, 13.4, 44), (0, 13.4, 56), 1.4, 1.4), '#8a8d94', 50, 40, .2)
     W = []
     for i, z in enumerate((-33, -17, 17, 33)):
         for s in (-1, 1):
             W.append(banh(f'BANH_{2 * i + (s > 0)}', s * 15.4, 7.6, z, 7.4, 3.2, ray=True))
-    return [B, *W, neo('CHO', (0, 30, 24)), neo('CHO2', (0, 30, -24))]
+    return [B, *W, neo('CHO', (0, 31.4, -6))]
 
 
 def bang(c, w, h, s):
@@ -184,7 +180,7 @@ def o_to():
     Rk = rot('x', -16)
     kh = moved(cut(box((0, 0, 0), (16.2, 8.6, .9), .8), box((0, 0, 0), (14.4, 6.9, 4), .8)), (0, 47.0, 10.4), Rk)
     B.add(kim, kh, '#e7e3da', 240, 70, .2)
-    kinh(B, moved(box((0, 0, 0), (14.6, 7.1, .22), .1), (0, 47.0, 10.4), Rk), 40, 60)
+    B.raw('MAT_KINH', *(lambda V, N, T: (V @ Rk.T + A([0, 47.0, 10.4]), N @ Rk.T, T))(*dang((0, 0, 0), 14.5, 7.0)), '#cfeaf2')
     # ghế, vô lăng
     B.add(son, union(box((0, 25.6, -12), (14.4, 3.2, 8.4), 2.2), box((0, 34.5, -21.4), (14.4, 9.6, 2.6), 2.2), k=2), '#c98a4e', 420, 64, .7)
     B.add(son, union(box((0, 25.2, -31), (14.4, 2.6, 5.4), 2.0), box((0, 33.5, -37.0), (14.4, 8.6, 2.0), 1.8), k=1), '#b87a42', 260, 60, .6)
@@ -238,8 +234,6 @@ def thuyen():
         t = np.linspace(.0, 1., 22)
         q = vo(np.full(22, s * 1.0), t)
         B.add('MAT_CHU', tube(q + [0, .7, 0], 1.5), NC, 420, 110, .3)
-        q2 = vo(np.full(22, s * .86), t)
-        B.add(kim, tube(q2[2:-1] + [s * .8, 0, 0], .55), VANG, 220, 110, 0)
         e = vo(A([s * .84]), A([.90]))[0]
         n = A([s * .82, 0, .57])
         Rm = rot('y', np.degrees(np.arctan2(n[0], n[2])))
@@ -321,7 +315,7 @@ def mats():
     t = lambda i, r: {"pbrMetallicRoughness": {"roughnessFactor": r, "metallicFactor": 0, "baseColorTexture": {"index": i}}}
     return {'MAT_CHU': v(.34), 'MAT_SON': v(.5), 'MAT_KIM': v(.28, .8), 'MAT_GO': v(.62), 'MAT_VAI': v(.8), 'MAT_CO': {**t(0, .7), "doubleSided": True}, 'MAT_CHUHIEU': t(1, .6), 'MAT_BIEN': t(2, .5),
             'MAT_DEN': v(.3, 0., emissiveFactor=[.5, .38, .16]), 'MAT_DEN2': v(.35, 0., emissiveFactor=[.35, .05, .02]),
-            'MAT_KINH': {**v(.05), "alphaMode": "BLEND", "pbrMetallicRoughness": {"roughnessFactor": .05, "metallicFactor": 0., "baseColorFactor": [1, 1, 1, .28]}}}
+            'MAT_KINH': {**v(.05), "alphaMode": "BLEND", "doubleSided": True, "pbrMetallicRoughness": {"roughnessFactor": .05, "metallicFactor": 0., "baseColorFactor": [1, 1, 1, .28]}}}
 
 
 if __name__ == '__main__':

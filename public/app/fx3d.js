@@ -188,6 +188,15 @@ export class ParticlePool {
     });
   }
 
+  /** Một cuộn khói: ống khói tàu hoả, bụi sau bánh xe. */
+  spawnSmoke(pos, { size = 0.2, rise = 1, life = 1, color = 0xffffff, alpha = 0.42 } = {}) {
+    this._add({
+      kind: SMOKE, ...this._rgb(color), x: pos.x + (Math.random() - 0.5) * 0.06, y: pos.y, z: pos.z + (Math.random() - 0.5) * 0.06,
+      vx: (Math.random() - 0.5) * 0.35, vy: rise * (0.8 + Math.random() * 0.4), vz: (Math.random() - 0.5) * 0.35,
+      alpha, size: size * (0.7 + Math.random() * 0.4), grow: size * 2.6, max: life * (0.8 + Math.random() * 0.4), drag: 1.6, grav: -0.1, rot: Math.random() * 6, spin: Math.random() - 0.5, fade: 0.08
+    });
+  }
+
   /** Vệt sáng nối hai điểm (nâng cấp, nhận thưởng). */
   spawnCoinArc(fromPos, toPos, count = 8, colorHex = 0xffd257) {
     for (let i = 0; i < count; i++) {
