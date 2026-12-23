@@ -20,10 +20,12 @@ import {
 import { Terrain3D } from './terrain3d.js?v=65';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';
+import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=67';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=60';
 import { WeatherRig3D } from './weather3d.js?v=64';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=64';
+import { createGlassCase } from './glassCase3d.js?v=67';
+import { BoardFaces } from './boardFaces3d.js?v=67';
 import { TravelRig, MODES, chooseMode } from './travel3d.js?v=64';
 
 // Kẹp ánh phản xạ quá gắt trên đồng/gỗ bóng để không loé trắng cả cạnh bàn khi nắng chiếu nghiêng
@@ -80,18 +82,6 @@ const TYPE_ACCENT = {
   tax: '#475569'
 };
 
-const TYPE_ICON = {
-  go: '★',
-  chance: '🎒',
-  chest: '🏮',
-  airport: '✈',
-  extreme_point: '⚑',
-  parking: 'P',
-  jail: '⛵',
-  go_to_jail: '⚓',
-  tax: '🪙'
-};
-
 const DRUM_CENTER = { x: 12.6, y: 0.62, z: -12.6 };
 const DRUM_SEGMENTS_FALLBACK = [12, 5, 9, 6, 11, 7, 4, 8, 6, 10, 7, 8, 5, 3];
 const FONT_STACK = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
@@ -114,14 +104,6 @@ function slabGeometry(w, h, d) {
   return g;
 }
 
-/** Như slabGeometry nhưng một vật liệu: mặt bên lấy màu kem tại điểm (u, v) của ảnh mặt trên, bớt một lượt vẽ mỗi tấm. */
-function slabGeometryOneMat(w, h, d, u, v) {
-  const g = new THREE.BoxGeometry(w, h, d);
-  const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) if (i < 8 || i > 11) uv.setXY(i, u, v);
-  g.clearGroups();
-  return g;
-}
 
 function shortTileName(name) {
   return String(name || '')
@@ -368,15 +350,6 @@ function createArchipelagoChartTexture(title, subtitle) {
   });
 }
 
-function fitFontSize(ctx, text, maxW, startPx, minPx = 22) {
-  let px = startPx;
-  while (px > minPx) {
-    ctx.font = `800 ${px}px ${FONT_STACK}`;
-    if (ctx.measureText(text).width <= maxW) break;
-    px -= 2;
-  }
-  return px;
-}
 
 /** Thảm người chơi 33,2 × 10,2: nỉ xanh rêu, viền chỉ vàng, ba khay khớp hai vách đồng. */
 function createPlaymatTexture(currencyLabel = 'Xu Đông Sơn') {
@@ -444,366 +417,55 @@ function createPlaymatTexture(currencyLabel = 'Xu Đông Sơn') {
   });
 }
 
-function drawTileVectorEmblem(ctx, type, cx, cy, r, accentHex) {
-  ctx.save();
-  ctx.fillStyle = accentHex;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#FACC15';
-  ctx.lineWidth = 3;
-  ctx.stroke();
 
-  ctx.fillStyle = '#FFFDF5';
-  ctx.strokeStyle = '#FFFDF5';
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  if (type === 'airport') {
-    // Biểu tượng máy bay vector rõ nét
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 0.62);
-    ctx.lineTo(r * 0.14, -r * 0.12);
-    ctx.lineTo(r * 0.62, r * 0.18);
-    ctx.lineTo(r * 0.62, r * 0.34);
-    ctx.lineTo(r * 0.12, r * 0.18);
-    ctx.lineTo(r * 0.10, r * 0.48);
-    ctx.lineTo(r * 0.30, r * 0.62);
-    ctx.lineTo(0, r * 0.54);
-    ctx.lineTo(-r * 0.30, r * 0.62);
-    ctx.lineTo(-r * 0.10, r * 0.48);
-    ctx.lineTo(-r * 0.12, r * 0.18);
-    ctx.lineTo(-r * 0.62, r * 0.34);
-    ctx.lineTo(-r * 0.62, r * 0.18);
-    ctx.lineTo(-r * 0.14, -r * 0.12);
-    ctx.closePath();
-    ctx.fill();
-  } else if (type === 'extreme_point') {
-    // Ngôi sao 5 cánh Tổ quốc
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    for (let k = 0; k < 10; k++) {
-      const a = k * (Math.PI / 5) - Math.PI / 2;
-      const rr = k % 2 === 0 ? r * 0.62 : r * 0.27;
-      if (k === 0) ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
-      else ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    ctx.closePath();
-    ctx.fill();
-  } else if (type === 'chance') {
-    drawDeckEmblemVector(ctx, 'backpack', cx, cy, r * 0.62);
-  } else if (type === 'chest') {
-    drawDeckEmblemVector(ctx, 'lantern', cx, cy, r * 0.62);
-  } else if (type === 'jail' || type === 'go_to_jail') {
-    // Thuyền phà qua sông (Bến Phà Chờ Gió / Lỡ Chuyến Phà)
-    ctx.translate(cx, cy);
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.58, r * 0.12);
-    ctx.lineTo(r * 0.58, r * 0.12);
-    ctx.lineTo(r * 0.40, r * 0.40);
-    ctx.lineTo(-r * 0.40, r * 0.40);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillRect(-r * 0.32, -r * 0.24, r * 0.64, r * 0.30);
-    ctx.strokeStyle = '#FACC15';
-    ctx.lineWidth = Math.max(2, r * 0.09);
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.54, r * 0.54);
-    ctx.quadraticCurveTo(0, r * 0.44, r * 0.54, r * 0.54);
-    ctx.stroke();
-  } else {
-    const ch = TYPE_ICON[type] || '★';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = `900 ${Math.round(r * 1.25)}px ${FONT_STACK}`;
-    ctx.fillText(ch, cx, cy + 2);
-  }
-  ctx.restore();
-}
 
-function createTrackLaneTexture(node, accentHex) {
-  return makeCanvasTexture(320, 260, (ctx, w, h) => {
+
+/** Biển chủ đất tráng men: tên người chơi, số cấp xây bằng sao. */
+function createOwnerChipTexture({ name, stars, hex, mortgaged }) {
+  return makeCanvasTexture(512, 154, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#F5ECD8');
-    g.addColorStop(1, '#EADBC0');
+    const c = new THREE.Color(mortgaged ? '#475569' : hex);
+    const shade = (k) => `#${c.clone().lerp(new THREE.Color(k < 0 ? '#1b0d05' : '#ffffff'), Math.abs(k)).getHexString()}`;
+    g.addColorStop(0, shade(0.16));
+    g.addColorStop(0.5, shade(-0.06));
+    g.addColorStop(1, shade(-0.34));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-
-    // Đường chỉ đồng mảnh phân tách gọn với hốc Dải Trong (không lặp màu cụm gây rối mắt)
-    ctx.fillStyle = '#9A7B52';
-    ctx.fillRect(0, 0, w, 5);
-
-    // Vạch kẻ làn đường giữa Dải Giữa (không chữ để quân cờ đứng thoáng)
-    ctx.strokeStyle = 'rgba(138, 90, 52, 0.30)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([16, 14]);
-    ctx.beginPath();
-    ctx.moveTo(16, h * 0.52);
-    ctx.lineTo(w - 16, h * 0.52);
+    ctx.strokeStyle = '#E9C46A';
+    ctx.lineWidth = 9;
+    drawRoundedRect(ctx, 9, 9, w - 18, h - 18, 20);
     ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.strokeStyle = 'rgba(138, 90, 52, 0.24)';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(4, 8, w - 8, h - 12);
-
-    // Biểu tượng mờ chìm cho ô đặc biệt trên làn đường
-    if (node.type !== 'province') {
-      ctx.save();
-      ctx.globalAlpha = 0.20;
-      drawTileVectorEmblem(ctx, node.type, w * 0.5, h * 0.54, 42, accentHex);
-      ctx.restore();
-    }
-  });
-}
-
-function createOuterTextStripTexture(node, accentHex, priceLabel) {
-  return makeCanvasTexture(420, 310, (ctx, w, h) => {
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#FEF8E8');
-    bg.addColorStop(1, '#EFE0BE');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Dải màu cụm vùng đơn duy nhất, đậm nét phía trên Dải Ngoài
-    const barH = 56;
-    ctx.fillStyle = accentHex;
-    ctx.fillRect(0, 0, w, barH);
-    ctx.fillStyle = '#EAB308';
-    ctx.fillRect(0, barH, w, 4);
-
-    // Khung viền ngoài rõ nét
-    ctx.strokeStyle = '#5C3A16';
-    ctx.lineWidth = 6;
-    ctx.strokeRect(3, 3, w - 6, h - 6);
-
-    const isSpecial = node.type !== 'province';
-    if (isSpecial) {
-      drawTileVectorEmblem(ctx, node.type, w * 0.5, 29, 21, '#23150A');
-    }
-
-    const shortName = shortTileName(node.name);
-    const maxW = w - 28;
-    let fontPx = shortName.length > 11 ? 45 : 54;
-    ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
-    let lines = wrapTextLines(ctx, shortName, maxW);
-    if (lines.length > 2) {
-      fontPx = 38;
-      ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
-      lines = wrapTextLines(ctx, shortName, maxW).slice(0, 2);
-    }
-    for (const ln of lines) {
-      fontPx = Math.min(fontPx, fitFontSize(ctx, ln, maxW, fontPx, 30));
-    }
-
-    const lh = fontPx * 1.12;
-    const textMidY = 152;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = `800 ${fontPx}px ${FONT_STACK}`;
-    ctx.fillStyle = '#1E1207';
-    lines.forEach((ln, idx) => {
-      const ly = textMidY + (idx - (lines.length - 1) * 0.5) * lh;
-      ctx.fillText(ln, w * 0.5, ly);
-    });
-
-    const bottomTag = priceLabel
-      || (node.type === 'chance'
-        ? 'RÚT THẺ'
-        : node.type === 'chest'
-          ? 'RÚT THẺ'
-          : 'AN TOÀN');
-
-    const pillW = w - 44;
-    const pillH = 50;
-    const pillY = h - 14 - pillH;
-    ctx.fillStyle = node.type === 'province' ? '#23150A' : accentHex;
-    drawRoundedRect(ctx, 22, pillY, pillW, pillH, 12);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(253, 246, 227, 0.85)';
     ctx.lineWidth = 2.5;
+    drawRoundedRect(ctx, 20, 20, w - 40, h - 40, 13);
     ctx.stroke();
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `800 32px ${FONT_STACK}`;
-    ctx.fillText(bottomTag, w * 0.5, pillY + pillH * 0.5 + 1);
-  });
-}
-
-function createOwnerChipTexture(tag, accentHex, mortgaged = false) {
-  return makeCanvasTexture(256, 84, (ctx, w, h) => {
-    ctx.fillStyle = mortgaged ? '#475569' : accentHex;
-    drawRoundedRect(ctx, 2, 2, w - 4, h - 4, 14);
-    ctx.fill();
-
-    if (mortgaged) {
-      ctx.strokeStyle = 'rgba(248, 250, 252, 0.28)';
-      ctx.lineWidth = 8;
-      for (let x = -h; x < w + h; x += 26) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + h, h);
-        ctx.stroke();
-      }
-    }
-
-    ctx.strokeStyle = '#FFFDF5';
-    ctx.lineWidth = 4;
-    drawRoundedRect(ctx, 5, 5, w - 10, h - 10, 11);
-    ctx.stroke();
-
-    ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = `800 34px ${FONT_STACK}`;
-    ctx.fillText(tag, w * 0.5, h * 0.5 + 1);
-  });
-}
-
-function createCornerFaceTexture56(node, accentHex) {
-  return makeCanvasTexture(512, 512, (ctx, w, h) => {
-    const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.56);
-    grad.addColorStop(0, '#FEF8E6');
-    grad.addColorStop(1, '#E6CAA0');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.strokeStyle = accentHex;
-    ctx.lineWidth = 14;
-    drawRoundedRect(ctx, 12, 12, w - 24, h - 24, 18);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#7A4E24';
-    ctx.lineWidth = 3;
-    drawRoundedRect(ctx, 24, 24, w - 48, h - 48, 12);
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    if (node.type === 'jail') {
-      // Khu Neo Phà nằm ở góc phần tư Trên-Phải
-      const cx0 = 205;
-      const cy1 = 305;
-      ctx.fillStyle = '#0E7490';
-      ctx.fillRect(cx0, 26, w - cx0 - 26, cy1 - 26);
-      ctx.strokeStyle = '#23150A';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(cx0, 26, w - cx0 - 26, cy1 - 26);
-      drawTileVectorEmblem(ctx, 'jail', (cx0 + w - 26) * 0.5, 152, 46, '#0F4C5C');
-
-      // Làn chữ L Dạo Bến bên Trái
-      ctx.save();
-      ctx.translate(108, 174);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillStyle = '#23150A';
-      ctx.font = `800 36px ${FONT_STACK}`;
-      ctx.fillText('DẠO BẾN', 0, 0);
-      ctx.restore();
-
-      ctx.fillStyle = '#0E7490';
-      ctx.font = `800 22px ${FONT_STACK}`;
-      ctx.fillText('CHỜ CHUYẾN PHÀ', 340, 336);
-
-      ctx.fillStyle = '#23150A';
-      ctx.font = `800 34px ${FONT_STACK}`;
-      ctx.fillText('BẾN PHÀ CHỜ GIÓ', 298, 384);
-
-      drawRoundedRect(ctx, 168, 424, 260, 48, 12);
-      ctx.fillStyle = '#15803D';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 23px ${FONT_STACK}`;
-      ctx.fillText('AN TOÀN (0 XU)', 298, 449);
-      return;
-    }
-
-    if (node.type === 'go') {
-      // Góc Khởi Hành: xoay chéo -45° hướng ra ngoài góc Đông-Nam
-      ctx.save();
-      ctx.translate(256, 256);
-      ctx.rotate(-Math.PI / 4);
-      ctx.scale(0.84, 0.84);
-      ctx.translate(-256, -256);
-
-      drawTileVectorEmblem(ctx, 'go', 256, 114, 42, '#C8102E');
-
-      ctx.fillStyle = '#C8102E';
-      ctx.font = `800 50px ${FONT_STACK}`;
-      ctx.fillText('KHỞI HÀNH', 256, 204);
-
-      ctx.fillStyle = '#5C3A16';
-      ctx.font = `800 25px ${FONT_STACK}`;
-      ctx.fillText('CỘT MỐC KM 0', 256, 248);
-
-      // Họa tiết sóng gợn & la bàn dẫn hướng bản sắc (thay mũi tên đỏ cổ điển)
-      ctx.strokeStyle = '#B45309';
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
+    ctx.shadowColor = 'rgba(20, 8, 0, 0.55)';
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = '#FFFDF5';
+    const label = mortgaged ? 'Cầm cố' : name;
+    const y = stars == null || mortgaged ? h * 0.52 : h * 0.37;
+    let px = stars == null || mortgaged ? 62 : 52;
+    ctx.font = `800 ${px}px ${FONT_STACK}`;
+    while (px > 26 && ctx.measureText(label).width > w - 76) ctx.font = `800 ${(px -= 2)}px ${FONT_STACK}`;
+    ctx.fillText(label, w * 0.5, y);
+    if (stars == null || mortgaged) return;
+    for (let i = 0; i < 3; i++) {
+      const cx = w * 0.5 + (i - 1) * 62;
       ctx.beginPath();
-      ctx.moveTo(116, 324);
-      ctx.quadraticCurveTo(186, 302, 256, 324);
-      ctx.quadraticCurveTo(326, 346, 396, 324);
-      ctx.stroke();
-      ctx.fillStyle = '#0F766E';
-      ctx.font = `800 21px ${FONT_STACK}`;
-      ctx.fillText('← HÀNH TRÌNH 34 TỈNH', 256, 358);
-
-      drawRoundedRect(ctx, 88, 396, 336, 48, 12);
-      ctx.fillStyle = '#23150A';
+      for (let k = 0; k < 10; k++) {
+        const a = -Math.PI / 2 + k * Math.PI / 5;
+        const r = k % 2 ? 10 : 24;
+        ctx.lineTo(cx + Math.cos(a) * r, h * 0.71 + Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = i < stars ? '#FFD65A' : 'rgba(20, 8, 0, 0.34)';
       ctx.fill();
-      ctx.fillStyle = '#FACC15';
-      ctx.font = `800 22px ${FONT_STACK}`;
-      ctx.fillText('LƯƠNG +200 XU • NÂNG S1', 256, 421);
-      ctx.restore();
-      return;
     }
-
-    if (node.type === 'parking') {
-      ctx.save();
-      ctx.translate(256, 256);
-      ctx.rotate(-Math.PI / 4);
-      ctx.scale(0.84, 0.84);
-      ctx.translate(-256, -256);
-      drawTileVectorEmblem(ctx, 'parking', w * 0.5, 136, 56, accentHex);
-      ctx.fillStyle = '#14532D';
-      ctx.font = `800 44px ${FONT_STACK}`;
-      ctx.fillText('TRẠM DỪNG NGHỈ', w * 0.5, 256);
-      ctx.fillStyle = '#5C3A16';
-      ctx.font = `800 26px ${FONT_STACK}`;
-      ctx.fillText('CAO TỐC BẮC - NAM', w * 0.5, 310);
-      drawRoundedRect(ctx, 96, 368, 320, 52, 14);
-      ctx.fillStyle = accentHex;
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 26px ${FONT_STACK}`;
-      ctx.fillText('NHẬN QUỸ LỄ HỘI', w * 0.5, 395);
-      ctx.restore();
-      return;
-    }
-
-    // go_to_jail -> Lỡ Chuyến Phà: xoay +45° hướng ra ngoài góc Đông-Bắc
-    ctx.save();
-    ctx.translate(256, 256);
-    ctx.rotate(Math.PI / 4);
-    ctx.scale(0.84, 0.84);
-    ctx.translate(-256, -256);
-    drawTileVectorEmblem(ctx, 'go_to_jail', w * 0.5, 136, 56, accentHex);
-    ctx.fillStyle = '#7F1D1D';
-    ctx.font = `800 44px ${FONT_STACK}`;
-    ctx.fillText('LỠ CHUYẾN PHÀ', w * 0.5, 256);
-    ctx.fillStyle = '#5C3A16';
-    ctx.font = `800 25px ${FONT_STACK}`;
-    ctx.fillText('VỀ BẾN PHÀ CHỜ GIÓ', w * 0.5, 310);
-    drawRoundedRect(ctx, 76, 368, 360, 52, 14);
-    ctx.fillStyle = accentHex;
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `800 22px ${FONT_STACK}`;
-    ctx.fillText('CHỜ PHÀ (0 LƯƠNG)', w * 0.5, 395);
-    ctx.restore();
   });
 }
+
 
 /**
  * Cảnh 3D Bàn Cờ 56 Ô Thủ Công Mỹ Nghệ + Sa Bàn Việt Nam 34 Tỉnh Lơ Lửng + Trống Đồng 14 Ô.
@@ -1435,13 +1097,7 @@ export class MonopolyLivingScene {
       vis.labelDiv.classList.toggle('is-active', inspected);
       vis.labelDiv.style.opacity = inspected ? '1' : hovered ? '0.92' : '0';
       vis.labelDiv.style.visibility = show ? 'visible' : 'hidden';
-      if (vis.selectRing) {
-        vis.selectRing.visible = show;
-        if (vis.selectRingMat) {
-          vis.selectRingMat.color.setHex(inspected ? 0x38bdf8 : 0xfacc15);
-          vis.selectRingMat.opacity = inspected ? 0.94 : 0.72;
-        }
-      }
+      this.faces?.setGlow(id, inspected ? 0x38bdf8 : 0xffc94d, inspected ? 0.55 : hovered ? 0.32 : 0);
     }
     for (const [pid, d] of this.provinceDiorama.entries()) {
       d.isHoveredOrSelected = pid === this.inspectedNodeId || pid === this._hoveredNodeId;
@@ -2069,7 +1725,7 @@ export class MonopolyLivingScene {
           obj.material = this.stage.fineWood({ color: 0xcaa07c });
         } else if (obj.material?.name === 'MAT_BRASS_TRIM') {
           applyBoxUV(obj, 6);
-          obj.material = this.stage.brass();
+          obj.material = this.stage.brass({ color: 0xb8863f, plain: 0.4, env: 0.85 });
         } else if (obj.name === 'PLAYMATS_FELT_PAD') {
           obj.castShadow = false;
           obj.material = this.stage.felt(playmatTex);
@@ -2110,8 +1766,7 @@ export class MonopolyLivingScene {
             obj.material.envMapIntensity = 0.24;
           }
           if (obj.name === 'JAIL_CELL_PAD') {
-            obj.material.color.setHex(0x6495ab);
-            obj.castShadow = false;
+            obj.visible = false; // mặt nước đã vẽ trên ô góc
           }
         }
       });
@@ -2723,59 +2378,6 @@ export class MonopolyLivingScene {
     this.tokenVisuals.get(playerId)?.rig?.play(name, sec);
   }
 
-  /** Tủ kính trưng bày: nóc là kính trong để nhìn từ trên xuống vẫn thấy công trình (bản cũ nóc đồng đặc che kín). */
-  _createGlassDomeShowcase(boxW = 1.84, boxD = 1.54, boxH = 1.58, nodeId = '') {
-    const key = `${boxW}|${boxD}|${boxH}`;
-    this._domeGeoCache ||= new Map();
-    if (!this._domeGeoCache.has(key)) {
-      const parts = new THREE.Group();
-      const mat = new THREE.MeshBasicMaterial();
-      const bar = (w, h, d, x, y, z) => {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-        m.position.set(x, y, z);
-        parts.add(m);
-      };
-      const hw = boxW * 0.5;
-      const hd = boxD * 0.5;
-      const t = 0.042;
-      for (const sx of [-1, 1]) {
-        for (const sz of [-1, 1]) {
-          bar(t, boxH, t, sx * hw, boxH * 0.5, sz * hd);
-          const ball = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), mat);
-          ball.position.set(sx * hw, boxH + 0.03, sz * hd);
-          parts.add(ball);
-        }
-        bar(t, t, boxD, sx * hw, boxH, 0);
-        bar(t * 1.5, 0.05, boxD + t, sx * hw, 0.025, 0);
-        bar(boxW, t, t, 0, boxH, sx * hd);
-        bar(boxW + t, 0.05, t * 1.5, 0, 0.025, sx * hd);
-      }
-      const rim = mergeByMaterial(parts).children[0].geometry;
-      this._domeGeoCache.set(key, { rim, glass: new THREE.BoxGeometry(boxW - 0.03, boxH - 0.03, boxD - 0.03) });
-    }
-    const geos = this._domeGeoCache.get(key);
-    const grp = new THREE.Group();
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0xd8a23a, roughness: 0.3, metalness: 0.95 });
-    this._domeGlassMat ||= new THREE.MeshStandardMaterial({
-      color: 0xeaf6ff,
-      transparent: true,
-      opacity: 0.1,
-      roughness: 0.04,
-      metalness: 0.0,
-      depthWrite: false
-    });
-    const glass = new THREE.Mesh(geos.glass, this._domeGlassMat);
-    glass.position.y = boxH * 0.5 + 0.01;
-    glass.castShadow = false;
-    glass.userData.nodeId = nodeId;
-    const rim = new THREE.Mesh(geos.rim, rimMat);
-    rim.castShadow = true;
-    rim.userData.nodeId = nodeId;
-    grp.add(rim, glass);
-    grp.userData.rimMat = rimMat;
-    return grp;
-  }
-
   _buildBoardTiles56() {
     for (const vis of this.nodeVisuals.values()) {
       this.scene.remove(vis.group);
@@ -2783,7 +2385,6 @@ export class MonopolyLivingScene {
     this.nodeVisuals.clear();
     this._tileHitMeshes = [];
 
-    const sideMatTemplate = new THREE.MeshStandardMaterial({ color: 0xeadac0, roughness: 0.84, metalness: 0.01, envMapIntensity: 0.22 });
     const tileHitMat = new THREE.MeshBasicMaterial({
       transparent: true,
       opacity: 0,
@@ -2793,6 +2394,18 @@ export class MonopolyLivingScene {
     tileHitMat.visible = false; // chỉ dùng để bắt chuột, không tốn lượt vẽ
     const hSpec = this._getLayoutHeights();
     const { ringRaise, tileTopY, socketFloorY } = hSpec;
+    if (this.faces) {
+      this.scene.remove(this.faces.group);
+      this.faces.dispose();
+    }
+    this.faces = new BoardFaces({
+      nodes: this.boardNodes,
+      heights: hSpec,
+      lite: this.liteModels,
+      anisotropy: Math.min(16, this.renderer.capabilities.getMaxAnisotropy?.() || 4)
+    });
+    this.scene.add(this.faces.group);
+    const chipGeo = slabGeometry(2.26, 0.14, 0.68);
 
     for (const node of this.boardNodes) {
       const group = new THREE.Group();
@@ -2801,15 +2414,6 @@ export class MonopolyLivingScene {
 
       const lay = node.layout || { isCorner: false, width: 2.923, depth: 6.4, side: 2, textRotY: 0 };
       const nodeRotY = lay.textRotY ?? node.coords.rotationY ?? 0;
-      const clusterCol = node.cluster && this.boardMeta?.clusters?.[node.cluster]
-        ? this.boardMeta.clusters[node.cluster].color
-        : TYPE_ACCENT[node.type] || '#8A5A34';
-      const tileAmount = node.price || (node.type === 'tax' ? -(node.taxAmount || 100) : 0);
-      const priceLabel = tileAmount ? `${(tileAmount * this.currencyMult).toLocaleString('vi-VN')} ${this.currencyShort}` : '';
-
-      let ledMat = null;
-      let selectRing = null;
-      let selectRingMat = null;
       let ownerChip = null;
       let ownerChipSideMat = null;
 
@@ -2821,115 +2425,19 @@ export class MonopolyLivingScene {
       group.add(hitMesh);
       this._tileHitMeshes.push(hitMesh);
 
-      if (lay.isCorner) {
-        // Ô góc vuông 6.4 x 6.4 (tách cao độ sạch khỏi khay gỗ 2.27 và JAIL_CELL_PAD 2.40)
-        const plateSize = (lay.width || 6.4) - 0.34;
-        const tex = createCornerFaceTexture56(node, clusterCol);
-        const plate = new THREE.Mesh(
-          slabGeometry(plateSize, 0.06, plateSize),
-          [sideMatTemplate, new THREE.MeshStandardMaterial({
-              map: tex,
-              roughness: 0.90,
-              metalness: 0.0,
-              envMapIntensity: 0.20,
-              polygonOffset: true,
-              polygonOffsetFactor: -1,
-              polygonOffsetUnits: -1
-            })]
-        );
-        plate.position.y = ringRaise + 0.355;
-        plate.rotation.y = nodeRotY;
-        plate.receiveShadow = true;
-        plate.userData.nodeId = node.id;
-        group.add(plate);
-
-        selectRingMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.94 });
-        selectRing = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(plateSize + 0.14, 0.06, plateSize + 0.14)),
-          selectRingMat
-        );
-        selectRing.position.y = tileTopY - 0.02;
-        selectRing.visible = false;
-        group.add(selectRing);
-      } else {
-        // 52 Ô cạnh chia 3 dải chống chồng chéo + Chip Chủ Sở Hữu trên gờ ngoài (cao độ chuẩn tileTopY=2.45):
-        const spanW = Math.min(lay.width, lay.depth) - 0.14;
+      if (!lay.isCorner) {
+        // Biển chủ đất tráng men đặt trên mép tủ ngoài
         const faceGroup = new THREE.Group();
         faceGroup.rotation.y = nodeRotY;
         group.add(faceGroup);
-
-        // 1. Dải Giữa (Track Lane - 38%) dành riêng cho quân cờ di chuyển
-        const trackTex = createTrackLaneTexture(node, clusterCol);
-        const trackMesh = new THREE.Mesh(
-          slabGeometryOneMat(spanW, 0.06, 2.26, 0.06, 0.3),
-          new THREE.MeshStandardMaterial({
-            map: trackTex,
-            roughness: 0.90,
-            metalness: 0.0,
-            envMapIntensity: 0.20,
-            polygonOffset: true,
-            polygonOffsetFactor: -1,
-            polygonOffsetUnits: -1
-          })
-        );
-        trackMesh.position.set(0, tileTopY - 0.03, -0.20);
-        trackMesh.receiveShadow = true;
-        trackMesh.userData.nodeId = node.id;
-        faceGroup.add(trackMesh);
-
-        // 2. Dải LED phân cách giữa Track & Nhãn chữ
-        ledMat = new THREE.MeshStandardMaterial({
-          color: 0x334155,
-          emissive: 0x1e293b,
-          emissiveIntensity: 0.14,
-          roughness: 0.3
-        });
-        const ledBar = new THREE.Mesh(new THREE.BoxGeometry(spanW - 0.06, 0.07, 0.12), ledMat);
-        ledBar.position.set(0, tileTopY - 0.02, 1.00);
-        ledBar.userData.nodeId = node.id;
-        faceGroup.add(ledBar);
-
-        // 3. Dải Ngoài (Text & Price Strip - 34%) luôn quay mặt ra ngoài bàn để đọc rõ
-        const textTex = createOuterTextStripTexture(node, clusterCol, priceLabel);
-        const textMesh = new THREE.Mesh(
-          slabGeometryOneMat(spanW, 0.07, 2.06, 0.036, 0.74),
-          new THREE.MeshStandardMaterial({
-            map: textTex,
-            roughness: 0.90,
-            metalness: 0.0,
-            envMapIntensity: 0.20,
-            polygonOffset: true,
-            polygonOffsetFactor: -1,
-            polygonOffsetUnits: -1
-          })
-        );
-        textMesh.position.set(0, tileTopY - 0.025, 2.10);
-        textMesh.receiveShadow = true;
-        textMesh.userData.nodeId = node.id;
-        faceGroup.add(textMesh);
-
-        // 4. Chip Chủ Sở Hữu đặt gọn trên mép tủ ngoài (chipPos.y = 2.35 > gờ đồng tủ 2.24)
-        ownerChipSideMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4 });
-        const initChipTex = createOwnerChipTexture('P1', '#F5B82E', false);
-        ownerChip = new THREE.Mesh(
-          slabGeometry(2.26, 0.14, 0.68),
-          [ownerChipSideMat, new THREE.MeshStandardMaterial({ map: initChipTex, roughness: 0.45 })]
-        );
+        ownerChipSideMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.3, metalness: 0.2 });
+        ownerChip = new THREE.Mesh(chipGeo, [ownerChipSideMat, new THREE.MeshStandardMaterial({ roughness: 0.24, envMapIntensity: 0.7 })]);
         ownerChip.position.set(0, node.chipPos?.y ?? (ringRaise + 0.40), 3.65);
         ownerChip.castShadow = true;
         ownerChip.receiveShadow = true;
         ownerChip.visible = false;
         ownerChip.userData.nodeId = node.id;
         faceGroup.add(ownerChip);
-
-        selectRingMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.94 });
-        selectRing = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(lay.width - 0.06, 0.06, lay.depth - 0.06)),
-          selectRingMat
-        );
-        selectRing.position.y = tileTopY + 0.04;
-        selectRing.visible = false;
-        group.add(selectRing);
       }
 
       // Khung chứa nhà / công trình trong hốc Dải Trong (socketPos)
@@ -2958,7 +2466,7 @@ export class MonopolyLivingScene {
           houseAnchor.add(stageGrp);
           stageMeshes[idx] = stageGrp;
         });
-        glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.62, node.id);
+        glassDome = createGlassCase(1.88, 1.54, 1.62, node.id);
         glassDome.visible = false;
         houseAnchor.add(glassDome);
       } else if (node.type === 'go') {
@@ -2989,7 +2497,7 @@ export class MonopolyLivingScene {
           this._mountRealModelIntoSlot(specialSlot, this._modelUrl(realSpec), SPECIAL_MODEL_SCALE[node.type] || 1.02, node.id, { priority: this._specialPriority(node) });
         }
         if (node.type === 'airport' || node.type === 'extreme_point') {
-          glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.66, node.id);
+          glassDome = createGlassCase(1.88, 1.54, 1.66, node.id);
           glassDome.visible = false; // chỉ hiện khi đã có người mua
           houseAnchor.add(glassDome);
         }
@@ -3020,9 +2528,6 @@ export class MonopolyLivingScene {
         hitMesh,
         baseY: 0,
         bounceTimer: 0,
-        ledMat,
-        selectRing,
-        selectRingMat,
         ownerChip,
         ownerChipSideMat,
         chipKey: '',
@@ -3191,11 +2696,7 @@ export class MonopolyLivingScene {
             });
           }
         }
-        if (vis.ledMat) {
-          vis.ledMat.color.setHex(0x334155);
-          vis.ledMat.emissive.setHex(0x1e293b);
-          vis.ledMat.emissiveIntensity = 0.14;
-        }
+        this.faces?.setLed(nodeId, null);
         if (vis.ownerChip) {
           vis.ownerChip.visible = false;
           vis.chipKey = '';
@@ -3219,26 +2720,16 @@ export class MonopolyLivingScene {
       const colorHex = this.playerHex[pIdx % this.playerHex.length];
       const playerStyleHex = this.preset.palette?.players?.[pIdx % 4] || '#F5B82E';
 
-      if (vis.ledMat) {
-        vis.ledMat.color.setHex(colorHex);
-        vis.ledMat.emissive.setHex(colorHex);
-        vis.ledMat.emissiveIntensity = own.s >= 3 ? 2.2 : 1.35;
-      }
+      this.faces?.setLed(nodeId, own.m ? 0x64748b : colorHex, own.m ? 0.25 : own.s >= 3 ? 2.2 : 1.35);
 
       if (vis.ownerChip) {
-        const pCode = `P${pIdx + 1}`;
-        const tag = own.m
-          ? 'CẦM CỐ'
-          : vis.node.type === 'province'
-            ? own.s === 0
-              ? `${pCode}•ĐẤT`
-              : `${pCode}•S${own.s}`
-            : pCode;
-        const cKey = `${pIdx}|${tag}|${own.m ? 1 : 0}`;
+        const ownerName = String(players[pIdx]?.name || `Người chơi ${pIdx + 1}`);
+        const stars = vis.node.type === 'province' ? own.s || 0 : null;
+        const cKey = `${pIdx}|${ownerName}|${stars}|${own.m ? 1 : 0}`;
         if (vis.chipKey !== cKey) {
           let chipTex = this._chipTexCache.get(cKey);
           if (!chipTex) {
-            chipTex = createOwnerChipTexture(tag, playerStyleHex, Boolean(own.m));
+            chipTex = createOwnerChipTexture({ name: ownerName, stars, hex: playerStyleHex, mortgaged: Boolean(own.m) });
             this._chipTexCache.set(cKey, chipTex);
           }
           vis.ownerChip.material[1].map = chipTex;
@@ -4630,10 +4121,13 @@ export class MonopolyLivingScene {
         vis.bounceTimer = Math.max(0, vis.bounceTimer - dt);
         const bp = 1 - vis.bounceTimer / 0.22;
         vis.group.position.y = vis.baseY - Math.sin(bp * Math.PI) * 0.08;
-      } else {
+        this.faces.setLift(vis.node.id, vis.group.position.y);
+      } else if (vis.group.position.y !== vis.baseY) {
         vis.group.position.y = vis.baseY;
+        this.faces.setLift(vis.node.id, vis.baseY);
       }
     }
+    this.faces?.update(dt, elapsed);
 
     for (let i = this.popAnimations.length - 1; i >= 0; i--) {
       if (stepBuild(this.popAnimations[i], dt, this._buildFx)) this.popAnimations.splice(i, 1);
