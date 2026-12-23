@@ -1,0 +1,252 @@
+@dong_nai
+I: Vùng đất cửa ngõ phía đông Nam Bộ, có rừng Cát Tiên, hồ Trị An, vườn cao su và rất nhiều nhà máy. Từ ngày 30/4/2026, Đồng Nai là thành phố trực thuộc trung ương.
+Q: Lâm Đồng, TP. Hồ Chí Minh, Tây Ninh và Cam-pu-chia
+G: Địa hình và sông nước|Đất ở đây lượn sóng, cao dần từ đồng bằng lên vùng đồi giáp Tây Nguyên. Sông Đồng Nai chảy qua, trên sông có hồ thủy điện Trị An. Phía bắc giáp biên giới Cam-pu-chia.
+G: Khí hậu|Nóng quanh năm, có hai mùa rõ rệt. Mùa mưa từ tháng 5 đến tháng 11, mùa khô từ tháng 12 đến tháng 4. Ở đây ít bão hơn miền Trung.
+G: Rừng nhiều tầng|Vườn quốc gia Cát Tiên là rừng nhiệt đới có nhiều tầng cây, có Bàu Sấu là nơi sống của cá sấu nước ngọt. Phía bắc còn có vườn quốc gia Bù Gia Mập.
+G: Con người làm gì ở đây|Đồng Nai có nhiều khu công nghiệp vì gần TP. Hồ Chí Minh, cảng và sân bay. Vùng Bình Phước cũ trồng cao su, điều, hồ tiêu. Tân Triều nổi tiếng với bưởi. Người S’tiêng ở Sóc Bom Bo từng giã gạo nuôi quân thời chống Mỹ.
+G: Giữ sông cho hàng triệu người uống|Sông Đồng Nai cấp nước cho nhiều thành phố. Nhà máy phải xử lí nước thải trước khi xả, nếu không cả vùng phía dưới đều chịu hại.
+T: 1698|Chúa Nguyễn đặt bộ máy quản lí|Nguyễn Hữu Cảnh vào Nam lập phủ Gia Định, có huyện Phước Long ở vùng Đồng Nai.
+T: 1715|Dựng Văn miếu Trấn Biên|Nơi thờ Khổng Tử và đề cao việc học. Năm 1861 bị quân Pháp phá, công trình ngày nay là bản khôi phục.
+T: Đầu năm 1930|Phú Riềng Đỏ|Hàng nghìn công nhân đồn điền cao su đấu tranh đòi quyền lợi, đúng lúc Đảng Cộng sản Việt Nam ra đời.
+T: Tháng 6/1965|Chiến thắng Đồng Xoài|Quân giải phóng thắng lớn, góp phần làm thất bại chiến lược Chiến tranh đặc biệt.
+T: Tháng 4/1975|Trận Xuân Lộc|Phá vỡ “cánh cửa thép” ở phía đông, mở đường tiến vào Sài Gòn.
+T: 1984 – 1988|Xây thủy điện Trị An|Nhà máy công suất 400 MW, tổ máy đầu tiên phát điện năm 1988.
+T: 01/7/2025|Hợp nhất Đồng Nai và Bình Phước|Tỉnh mới mang tên Đồng Nai.
+T: 30/4/2026|Thành phố Đồng Nai|Đồng Nai trở thành thành phố trực thuộc trung ương.
+P: Nguyễn Hữu Cảnh (1650 – 1700)|Vị tướng của chúa Nguyễn, có công đặt nền quản lí ở vùng Đồng Nai – Gia Định.
+P: Trịnh Hoài Đức (1765 – 1825)|Nhà văn, nhà sử học lớn lên ở vùng Biên Hòa, viết “Gia Định thành thông chí”.
+P: Huỳnh Văn Nghệ (1914 – 1977)|Người chỉ huy đánh Pháp ở vùng Biên Hòa, cũng là nhà thơ với câu “Từ độ mang gươm đi mở cõi”.
+B: 8S6|Bài học nói về việc khai phá phía Nam. Năm 1698, phủ Gia Định được lập, dân cư ở Đồng Nai dần đông đúc.|Vì sao có dân ở ổn định rồi người ta mới dựng Văn miếu?|No đủ, yên ổn thì mới lo được việc học.
+B: 8S17|Sau khi chiếm Gia Định, quân Pháp đánh rộng ra Biên Hòa. Văn miếu Trấn Biên bị phá năm 1861.|Pháp phá một nơi thờ người thầy, em nghĩ người dân cảm thấy thế nào?|Văn miếu có ý nghĩa gì với họ?
+B: 9S6|Đầu năm 1930, phong trào công nhân lên cao. Công nhân cao su Phú Riềng đứng lên đấu tranh.|Công nhân cao su thời ấy sống ra sao mà có câu “Cao su đi dễ khó về”?|Bệnh sốt rét, đòn roi, công việc nặng.
+B: 9S17|Chiến thắng Đồng Xoài năm 1965 và trận Xuân Lộc năm 1975 đều diễn ra trên đất Đồng Nai ngày nay.|Nhìn bản đồ, vì sao Xuân Lộc được gọi là cửa ngõ của Sài Gòn?|Đường nào chạy qua đây?
+B: 6D24|Bài học nói về rừng nhiệt đới. Rừng Cát Tiên có nhiều tầng cây, dây leo và thú quý.|Vì sao dưới tán rừng lại mát và ẩm hơn ngoài trống?|Các tầng lá che nắng, giữ hơi nước.
+B: 7D16|Cây cao su vốn mọc ở rừng A-ma-dôn. Cây được đưa sang trồng ở nhiều nước nóng ẩm.|Đồng Nai và A-ma-dôn giống nhau ở điểm nào về khí hậu?|Nhiệt độ và lượng mưa.
+B: 8D6|Bài học nói về hệ thống sông của nước ta, trong đó có hệ thống sông Đồng Nai.|Hồ Trị An vừa làm điện, vừa giúp gì cho vùng dưới?|Mùa mưa và mùa khô, nước cần được điều tiết thế nào?
+B: 9D18|Đông Nam Bộ là vùng công nghiệp lớn nhất nước ta. Đồng Nai có nhiều khu công nghiệp và vùng cao su, điều.|Nhà máy mang lại việc làm nhưng cũng có thể gây ô nhiễm. Em sẽ đặt ra quy định gì?|Nước thải, khói bụi, cây xanh.
+W: Văn miếu|Nơi thờ Khổng Tử và tôn vinh việc học.
+W: Đồn điền|Vùng đất rộng trồng một loại cây để bán.
+W: Mủ cao su|Nhựa trắng chảy ra khi cạo vỏ cây, dùng làm lốp xe.
+W: Điều tiết nước|Giữ lại khi thừa, xả ra khi thiếu.
+W: Đàn đá|Nhạc cụ cổ làm bằng các thanh đá, từng tìm thấy ở Lộc Ninh.
+S: Tổng cục Du lịch: Đồng Nai|https://vietnam.travel/vi/place-to-go/southeastern-vietnam/dong-nai/
+S: Báo Đại biểu Nhân dân: Tỉnh Đồng Nai mới|https://daibieunhandan.vn/tinh-dong-nai-moi-co-95-don-vi-hanh-chinh-cap-xa-sau-sap-nhap-10371949.html
+S: Báo Nhân Dân: Thành lập thành phố Đồng Nai|https://nhandan.vn/thanh-lap-thanh-pho-dong-nai-tu-3042026-post958064.html
+L: 1 2 3
+
+@tay_ninh
+I: Vùng đất có núi Bà Đen đứng giữa đồng bằng, có Tòa Thánh Cao Đài và những cánh đồng Long An cũ ven sông Vàm Cỏ.
+Q: Đồng Nai, TP. Hồ Chí Minh, Đồng Tháp và Cam-pu-chia
+G: Địa hình và sông nước|Phần lớn đất đai bằng phẳng, riêng núi Bà Đen cao 986 m nổi bật lên nên từ rất xa đã thấy. Hai sông Vàm Cỏ Đông và Vàm Cỏ Tây chảy qua. Phía nam là vùng đất thấp của Đồng Tháp Mười.
+G: Hồ Dầu Tiếng|Con người đắp đập ngăn sông Sài Gòn để tạo nên hồ Dầu Tiếng. Đây là một trong những hồ thủy lợi lớn nhất nước, cấp nước tưới cho Tây Ninh và các vùng lân cận.
+G: Khí hậu|Nóng quanh năm, mưa nhiều vào khoảng tháng 5 đến tháng 11, khô vào khoảng tháng 12 đến tháng 4. Mùa khô nắng gắt, ruộng vườn dựa vào nước kênh từ hồ Dầu Tiếng.
+G: Con người làm gì ở đây|Tây Ninh cũ trồng cao su, mía, mì và mãng cầu quanh núi Bà Đen. Long An cũ trồng lúa, thanh long ở Châu Thành, chanh ở Bến Lức, có nhiều khu công nghiệp. Cửa khẩu Mộc Bài giúp buôn bán với Cam-pu-chia.
+G: Đất phèn và cây tràm|Vùng Đồng Tháp Mười có đất phèn chua. Cây tràm sống được ở đó, giữ nước và là nhà của chim, cá. Khu Láng Sen bảo vệ cảnh đất ngập nước này.
+T: Thế kỉ VIII – IX|Người xưa xây tháp Bình Thạnh|Ngôi tháp gạch cuối thời văn hóa Óc Eo.
+T: 10/12/1861|Trận Nhật Tảo|Nguyễn Trung Trực cho thuyền giả làm thuyền dân, áp sát rồi đốt tàu Hi Vọng của Pháp trên sông Vàm Cỏ Đông.
+T: 1926|Đạo Cao Đài ra mắt ở Tây Ninh|Tòa Thánh được xây trong những năm sau đó, là nơi thờ tự lớn nhất của đạo.
+T: Tháng 1/1960|Trận Tua Hai|Mở đầu phong trào Đồng khởi ở Tây Ninh.
+T: 1961 – 1975|Căn cứ Trung ương Cục miền Nam|Rừng phía bắc che chở cơ quan lãnh đạo kháng chiến.
+T: 1981 – 1985|Xây hồ Dầu Tiếng|Hàng vạn người góp sức đào kênh, đắp đập.
+T: 01/7/2025|Hợp nhất Tây Ninh và Long An|Tỉnh mới mang tên Tây Ninh, trung tâm đặt ở Tân An cũ.
+P: Nguyễn Trung Trực (1838 – 1868)|Anh hùng xuất thân dân chài, đốt tàu Hi Vọng, đánh đồn Rạch Giá.
+P: Nguyễn Hữu Thọ (1910 – 1996)|Luật sư quê ở Bến Lức, Chủ tịch Mặt trận Dân tộc Giải phóng miền Nam Việt Nam.
+P: Hoàng Lê Kha (1917 – 1960)|Cán bộ cách mạng hi sinh ở Tây Ninh, được nhiều trường học lấy tên.
+B: 6S20|Bài học kể về Vương quốc Phù Nam và văn hóa Óc Eo. Tháp Bình Thạnh là dấu tích muộn của nền văn hóa đó.|Nhà cửa bằng gỗ thì mất, tháp gạch còn lại. Vậy khi học về người xưa ta dễ bỏ sót điều gì?|Cuộc sống của người dân thường.
+B: 7S8|Bài học nói về Vương quốc Cam-pu-chia thời Ăng-co. Tây Ninh có đường biên giới với nước bạn.|Xây được Ăng-co Vát thì đất nước ấy phải mạnh ở những mặt nào?|Lương thực, người làm, kĩ thuật.
+B: 8S17|Nguyễn Trung Trực đốt tàu Hi Vọng năm 1861. Câu nói về cỏ nước Nam của ông rất nổi tiếng.|Nghĩa quân chỉ có thuyền nhỏ, dao và lửa. Vì sao họ vẫn thắng tàu sắt, súng lớn?|Yếu tố bất ngờ và sự giúp đỡ của dân.
+B: 9S16|Phong trào Đồng khởi những năm 1959 – 1960 lan khắp miền Nam. Ở Tây Ninh có trận Tua Hai.|Thu được vũ khí ở Tua Hai có ý nghĩa gì với lực lượng cách mạng lúc ấy?|Khi đó họ đang thiếu thứ gì nhất?
+B: 9S17|Thời chống Mỹ, căn cứ của Trung ương Cục đặt trong rừng Tây Ninh, gần đường chi viện từ miền Bắc.|Sống lâu trong rừng, cán bộ cần giải quyết những việc gì?|Ăn, ở, thuốc men, giữ bí mật.
+B: 6D13|Bài học dạy phân biệt núi, đồi, đồng bằng. Núi Bà Đen đứng một mình giữa vùng bằng phẳng.|Lên đỉnh núi cao 986 m, nhiệt độ giảm khoảng bao nhiêu so với dưới chân?|Cứ 100 m giảm khoảng 0,6 °C.
+B: 6D20|Bài học nói về sông và hồ. Hồ Dầu Tiếng là hồ nhân tạo.|So sánh hồ Dầu Tiếng với một hồ tự nhiên em biết.|Ai tạo ra, để làm gì, hình dạng ra sao?
+B: 9D18|Đông Nam Bộ có vị trí thuận lợi để buôn bán. Tây Ninh có cửa khẩu Mộc Bài gần TP. Hồ Chí Minh.|Hàng hóa đi qua cửa khẩu cần có những bước kiểm tra nào?|Giấy tờ, thuế, an toàn thực phẩm.
+W: Cửa khẩu|Nơi người và hàng hóa qua lại biên giới có kiểm tra.
+W: Thủy lợi|Việc đưa nước đến ruộng và thoát nước đi.
+W: Đất phèn|Đất chua, có nhiều chất sắt và nhôm, khó trồng trọt.
+W: Căn cứ|Nơi an toàn để làm việc, nghỉ ngơi và chuẩn bị chiến đấu.
+W: Tòa Thánh|Nơi thờ tự lớn nhất của đạo Cao Đài.
+S: Báo Nhân Dân: Mở rộng không gian phát triển|https://nhandan.vn/mo-rong-khong-gian-khoi-nguon-suc-manh-post877201.html
+S: Báo Tuổi Trẻ: Tỉnh Tây Ninh mới|https://tuoitre.vn/tinh-tay-ninh-moi-se-hoat-dong-tu-1-7-2025-20250613103416259.htm
+L: 1 2 3
+
+@tp_hcm
+I: Thành phố đông dân nhất nước ta, nơi có chợ Bến Thành, Dinh Độc Lập và Bến Nhà Rồng. Côn Đảo nay là đặc khu của thành phố.
+Q: Tây Ninh, Đồng Nai, Lâm Đồng, Đồng Tháp và Biển Đông
+G: Địa hình và sông nước|Đất thấp dần từ vùng Bình Dương cũ xuống Cần Giờ. Sông Sài Gòn, sông Đồng Nai và rất nhiều kênh rạch chảy qua. Vùng Bà Rịa – Vũng Tàu cũ có núi nhỏ sát biển và bãi tắm. Ngoài khơi có Côn Đảo.
+G: Khí hậu|Nóng quanh năm, trung bình khoảng 28 °C. Mùa mưa từ tháng 5 đến tháng 11, mùa khô từ tháng 12 đến tháng 4. Mưa thường rất to nhưng chóng tạnh.
+G: Rừng Cần Giờ, lá phổi xanh|Rừng ngập mặn Cần Giờ bị bom đạn, chất độc hóa học tàn phá trong chiến tranh, sau năm 1975 được trồng lại. Rừng lọc không khí, chắn gió, chắn sóng. Năm 2000, đây là khu dự trữ sinh quyển thế giới đầu tiên của Việt Nam.
+G: Con người làm gì ở đây|Khoảng 14 triệu người sống tại đây. Bình Dương cũ mạnh về khu công nghiệp, Vũng Tàu mạnh về dầu khí, cảng biển, du lịch, còn trung tâm thành phố mạnh về buôn bán, tài chính, công nghệ. Cảng Cái Mép – Thị Vải đón được tàu rất lớn.
+G: Ngập và kẹt xe|Mưa lớn, triều cường và đất lún làm nhiều đường bị ngập. Xe máy, ô tô quá đông thì kẹt xe. Tàu điện, xe buýt, hồ chứa nước mưa và cây xanh là những cách giải quyết lâu dài.
+T: 1698|Lập phủ Gia Định|Nguyễn Hữu Cảnh vào Nam đặt bộ máy quản lí. Năm này được xem là mốc ra đời của thành phố.
+T: Tháng 2/1859|Pháp đánh thành Gia Định|Sau khi bị chặn ở Đà Nẵng, quân Pháp chuyển vào Nam.
+T: 5/6/1911|Nguyễn Tất Thành ra đi|Người rời Bến Nhà Rồng để tìm đường cứu nước.
+T: 1912 – 1914|Xây chợ Bến Thành|Tháp đồng hồ ở cửa Nam trở thành biểu tượng của thành phố.
+T: Tết Mậu Thân 1968|Tổng tiến công và nổi dậy|Quân giải phóng đánh vào nhiều cơ quan đầu não ở Sài Gòn.
+T: 30/4/1975|Chiến dịch Hồ Chí Minh toàn thắng|Quân giải phóng tiến vào Dinh Độc Lập, đất nước thống nhất.
+T: 02/7/1976|Thành phố mang tên Bác|Quốc hội đổi tên Sài Gòn – Gia Định thành Thành phố Hồ Chí Minh.
+T: 01/7/2025|Hợp nhất với Bình Dương, Bà Rịa – Vũng Tàu|Thành phố rộng hơn, có thêm biển và Côn Đảo.
+P: Nguyễn Hữu Cảnh (1650 – 1700)|Người vâng lệnh chúa Nguyễn lập phủ Gia Định.
+P: Võ Thị Sáu (1933 – 1952)|Nữ anh hùng quê ở Đất Đỏ, hi sinh tại Côn Đảo khi chưa tròn 19 tuổi.
+P: Trần Văn Ơn (1931 – 1950)|Học sinh hi sinh trong cuộc biểu tình ngày 9/1/1950, nay là ngày Học sinh, sinh viên.
+P: Ngô Viết Thụ (1926 – 2000)|Kiến trúc sư thiết kế Dinh Độc Lập.
+B: 8S6|Bài học nói về việc khai phá phía Nam. Năm 1698, phủ Gia Định ra đời.|Vì sao phố chợ Sài Gòn mọc lên ở nơi nhiều sông rạch?|Thời ấy hàng hóa đi bằng gì?
+B: 8S17|Năm 1859, quân Pháp đánh thành Gia Định rồi dần chiếm cả Nam Kì.|Chiếm Gia Định, Pháp được lợi gì?|Lúa gạo, cảng sông, đường sang Cam-pu-chia.
+B: 9S6|Ngày 5/6/1911, Nguyễn Tất Thành rời Bến Nhà Rồng, bắt đầu hành trình tìm đường cứu nước.|Đi làm phụ bếp trên tàu, người thanh niên 21 tuổi có thể học được gì?|Ngôn ngữ, cuộc sống người lao động nhiều nước.
+B: 9S17|Bài học nói về Tết Mậu Thân 1968 và chiến dịch Hồ Chí Minh năm 1975, đều gắn với Sài Gòn.|Địa đạo Củ Chi nằm sát Sài Gòn. Vì sao đối phương khó phá?|Nhiều tầng, nhiều cửa và lòng dân.
+B: 6D21|Bài học nói về biển và đại dương, có hiện tượng thủy triều. Ở Cần Giờ nước lên xuống mỗi ngày.|Vì sao có hôm trời không mưa mà đường phố vẫn ngập?|Triều cường đẩy nước sông vào cống.
+B: 7D6|Các đô thị rất đông dân ở châu Á phần lớn nằm ở đồng bằng và ven biển.|Kể hai điều tiện và hai điều khó khi sống ở thành phố đông dân.|Trường học, việc làm, giao thông, không khí.
+B: 8D10|Bài học nói về sinh vật Việt Nam. Rừng ngập mặn Cần Giờ là hệ sinh thái đặc biệt.|Rễ cây đước giúp cây đứng vững trên bùn như thế nào?|Vẽ thử bộ rễ chống như nơm cá.
+B: 9D18|Đông Nam Bộ là vùng kinh tế lớn nhất nước, TP. Hồ Chí Minh là trung tâm.|Nếu là người quy hoạch, em sẽ làm gì để bớt kẹt xe?|Tàu điện, xe buýt, đi bộ, nhà gần chỗ làm.
+W: Triều cường|Lúc thủy triều lên cao nhất.
+W: Đất lún|Mặt đất hạ thấp dần, một phần do hút nước ngầm.
+W: Địa đạo|Đường hầm đào dưới lòng đất.
+W: Đô thị|Nơi dân sống tập trung đông, phần lớn không làm ruộng.
+W: Cơ quan đầu não|Nơi chỉ huy quan trọng nhất.
+S: Wikipedia: Thành phố Hồ Chí Minh (khí hậu, dân cư)|https://en.wikipedia.org/wiki/Ho_Chi_Minh_City
+S: Báo Đầu tư: Siêu đô thị biển và logistics|https://baodautu.vn/thanh-pho-ho-chi-minh-tam-voc-sieu-do-thi-bien-va-logistics-d579756.html
+L: 1 2 3
+
+@vinh_long
+I: Vùng cù lao xanh giữa sông Tiền và sông Hậu, có lò gạch Mang Thít, chùa Khmer cổ và rừng dừa Bến Tre.
+Q: Đồng Tháp, Cần Thơ và Biển Đông
+G: Địa hình và sông nước|Đất phù sa thấp và phẳng, nằm giữa sông Tiền và sông Hậu, được sông Mang Thít nối ngang. Sông Tiền chia thành nhiều nhánh như Cổ Chiên, Hàm Luông rồi ra biển. Vùng Trà Vinh cũ có những giồng cát cao.
+G: Cù lao từ đâu mà có|Nước sông chảy chậm lại, phù sa lắng xuống giữa dòng. Qua nhiều năm, bãi cát thành cù lao, có cây, có vườn, có nhà. Cù lao An Bình, cù lao Minh đều sinh ra như vậy.
+G: Khí hậu|Nóng ẩm quanh năm, trung bình khoảng 27 °C. Mùa mưa từ khoảng tháng 5 đến tháng 11, mùa khô từ khoảng tháng 12 đến tháng 4.
+G: Con người làm gì ở đây|Đây là vùng trồng dừa lớn nhất nước, chiếm hơn một nửa diện tích dừa cả nước. Người dân còn trồng bưởi, cam, lúa, nuôi tôm ven biển, nung gạch gốm đỏ. Người Kinh, Khmer, Hoa sống cùng nhau.
+G: Khi nước mặn vào vườn|Cuối mùa khô, sông ít nước ngọt nên nước biển theo sông vào sâu, cây ăn quả dễ chết. Nhà vườn trữ nước ngọt trong mương, hồ, lu trước khi mặn tới.
+T: Năm 990 (tương truyền)|Chùa Âng ra đời|Mốc này do người đời kể lại. Mốc chắc hơn là lần xây lại năm 1842.
+T: 1732|Lập dinh Long Hồ|Chúa Nguyễn đặt đơn vị hành chính ở vùng Vĩnh Long ngày nay.
+T: 1867|Phan Thanh Giản và thành Vĩnh Long|Pháp ép chiếm thành, rồi lấy luôn ba tỉnh miền Tây Nam Kì.
+T: 1888|Nguyễn Đình Chiểu qua đời ở Ba Tri|Cả cánh đồng Ba Tri trắng khăn tang tiễn ông.
+T: 17/1/1960|Đồng khởi Bến Tre|Nhân dân nổi dậy. “Đội quân tóc dài” của phụ nữ đấu tranh trực diện với địch.
+T: 2000|Khánh thành cầu Mỹ Thuận|Cầu dây văng đầu tiên của Việt Nam, bắc qua sông Tiền.
+T: 01/7/2025|Hợp nhất Vĩnh Long, Bến Tre và Trà Vinh|Tỉnh mới mang tên Vĩnh Long.
+P: Nguyễn Đình Chiểu (1822 – 1888)|Nhà thơ mù, thầy giáo, thầy thuốc, tác giả “Lục Vân Tiên”.
+P: Phan Thanh Giản (1796 – 1867)|Vị quan quê ở Bến Tre, người đỗ tiến sĩ đầu tiên của Nam Kì.
+P: Nguyễn Thị Định (1920 – 1992)|Nữ tướng gắn với phong trào Đồng khởi Bến Tre.
+P: Võ Văn Kiệt (1922 – 2008)|Thủ tướng quê ở Vũng Liêm, Vĩnh Long.
+B: 7S18|Từ thế kỉ X đến đầu thế kỉ XVI, vùng đất Nam Bộ còn thưa người. Người Khmer đã có chùa ở nơi đất cao.|Chùa Âng dựng trên giồng cát cao. Vì sao người xưa chọn chỗ như vậy?|Mùa nước lên thì sao?
+B: 8S17|Bài học nói về cuộc chống Pháp ở Nam Kì. Nguyễn Đình Chiểu dùng thơ văn cổ vũ nghĩa quân.|Ông không cầm gươm. Vậy ông đánh giặc bằng cách nào?|Tìm đọc “Văn tế nghĩa sĩ Cần Giuộc”.
+B: 9S16|Phong trào Đồng khởi năm 1960 nổ ra mạnh nhất ở Bến Tre, nay thuộc Vĩnh Long.|Vì sao hàng nghìn phụ nữ tay không lại khiến địch lúng túng?|Họ đi rất đông, có lí lẽ, có người già, trẻ nhỏ.
+B: 6D11|Bài học nói về nội sinh, ngoại sinh. Cù lao là do phù sa bồi tụ, một quá trình ngoại sinh.|Đầu cù lao thường lở, đuôi cù lao thường bồi. Vì sao?|Nước đập vào đâu mạnh hơn?
+B: 6D22|Đất có chất khoáng, chất hữu cơ, không khí và nước. Đất phù sa cù lao rất tốt.|Em có thể tự làm phân ủ từ những thứ gì ở nhà?|Vỏ rau, lá cây, bã cà phê.
+B: 8D6|Bài học nói về sông ngòi. Sông Tiền chia nhiều nhánh trước khi ra biển.|Cầu Mỹ Thuận thay cho phà. Cuộc sống hai bờ đổi khác ra sao?|Thời gian đi lại, bán trái cây, cấp cứu.
+B: 9D20|Đồng bằng sông Cửu Long có thế mạnh cây ăn quả, thủy sản. Vĩnh Long dẫn đầu về dừa.|Từ một quả dừa làm ra được bao nhiêu món đồ?|Nước, cơm, xơ, gáo, lá.
+B: 9D21|Bài thực hành về biến đổi khí hậu ở Đồng bằng sông Cửu Long, có xâm nhập mặn.|Lập kế hoạch cho một vườn bưởi trong bốn tháng mùa khô.|Đo độ mặn, trữ nước, che gốc.
+W: Cù lao|Đảo nhỏ nằm giữa sông.
+W: Giồng cát|Dải đất cát cao, vốn là bờ biển cũ.
+W: Xâm nhập mặn|Nước biển theo sông, kênh vào sâu trong đất liền.
+W: Cầu dây văng|Cầu có mặt cầu được treo bằng dây cáp nối thẳng lên trụ tháp.
+W: Tương truyền|Nghe kể lại từ đời này sang đời khác.
+S: Cổng thông tin tỉnh Vĩnh Long|https://vinhlong.gov.vn/gioi-thieu/gioi-thieu-tong-quan
+S: Báo Tuổi Trẻ: Vùng dừa lớn nhất|https://tuoitre.vn/tinh-vinh-long-moi-se-co-hon-120-000-ha-dua-vien-dua-dbscl-ra-doi-20250421183747335.htm
+L: 1 2 3
+
+@can_tho
+I: Thành phố ở giữa Đồng bằng sông Cửu Long, có bến Ninh Kiều, chợ nổi Cái Răng và chùa Dơi ở Sóc Trăng cũ.
+Q: An Giang, Đồng Tháp, Vĩnh Long, Cà Mau và Biển Đông
+G: Địa hình và sông nước|Đất thấp, phẳng, nhiều kênh rạch. Sông Hậu chảy dọc thành phố rồi đổ ra biển ở cửa Trần Đề, Định An. Bến Ninh Kiều nằm gần chỗ sông Cần Thơ gặp sông Hậu.
+G: Khí hậu|Nóng ẩm quanh năm. Mùa mưa từ khoảng tháng 5 đến tháng 11, mùa khô từ khoảng tháng 12 đến tháng 4. Ở đây hiếm bão, nhưng hay ngập khi mưa lớn gặp triều cao.
+G: Chợ họp trên sông|Khi đường bộ còn ít, người dân chở hàng bằng ghe. Người bán treo món hàng lên cây sào gọi là cây bẹo để người mua nhìn thấy từ xa. Nay đường bộ thuận tiện hơn nên chợ nổi ít ghe dần.
+G: Con người làm gì ở đây|Vùng này trồng lúa, cây ăn quả, nuôi cá tra và tôm, chế biến nông sản. Viện Lúa Đồng bằng sông Cửu Long tạo ra nhiều giống lúa mới. Đặc sản có bánh pía Sóc Trăng, khóm Cầu Đúc Hậu Giang.
+G: Sống chung với nước|Lũ về ít phù sa hơn trước, bờ sông sạt lở, ven biển bị mặn. Người dân đổi lịch gieo lúa, chọn giống chịu mặn, trồng cây giữ bờ.
+T: 1569 (tương truyền)|Dựng chùa Dơi|Ngôi chùa Khmer có đàn dơi lớn treo mình trên cây trong vườn.
+T: 1739|Mạc Thiên Tứ lập đạo Trấn Giang|Vùng Cần Thơ ngày nay có đơn vị quản lí riêng, là mốc ra đời của Cần Thơ.
+T: 1867|Pháp chiếm ba tỉnh miền Tây Nam Kì|Cần Thơ trở thành đất thuộc địa.
+T: 1870|Xây nhà cổ Bình Thủy|Ngôi nhà pha trộn nét Việt và Pháp.
+T: 30/4/1975|Giải phóng Cần Thơ|Cùng ngày với chiến thắng ở Sài Gòn.
+T: 2010|Khánh thành cầu Cần Thơ|Cây cầu bắc qua sông Hậu, nối hai bờ.
+T: 2016|Chợ nổi Cái Răng thành di sản|Di sản văn hóa phi vật thể quốc gia.
+T: 01/7/2025|Hợp nhất Cần Thơ, Sóc Trăng và Hậu Giang|Thành phố mới mang tên Cần Thơ.
+P: Mạc Thiên Tứ (? – 1780)|Người mở mang vùng Hà Tiên, lập đạo Trấn Giang ở Cần Thơ.
+P: Phan Văn Trị (1830 – 1910)|Nhà thơ yêu nước, sống và dạy học ở Phong Điền.
+P: Châu Văn Liêm (1902 – 1930)|Nhà cách mạng quê ở Ô Môn, dự hội nghị thành lập Đảng đầu năm 1930.
+P: Lưu Hữu Phước (1921 – 1989)|Nhạc sĩ quê ở Ô Môn, tác giả “Lên đàng”, “Tiến về Sài Gòn”.
+B: 7S18|Từ thế kỉ X đến đầu thế kỉ XVI, Nam Bộ nhiều đầm lầy, rừng rậm nên thưa người.|Muốn ở được vùng ngập nước, người xưa làm nhà kiểu gì?|Nhà sàn, chọn nơi đất cao.
+B: 8S6|Từ thế kỉ XVII, người Việt, Khmer, Hoa cùng khai phá vùng đất phía Nam.|Kể một món ăn hoặc lễ hội cho thấy ba cộng đồng học hỏi lẫn nhau.|Bún nước lèo, bánh pía, đua ghe Ngo.
+B: 8S17|Pháp đánh Gia Định năm 1859, ép kí Hiệp ước Nhâm Tuất năm 1862, chiếm ba tỉnh miền Tây năm 1867.|Mất ba tỉnh miền Đông thì ba tỉnh miền Tây gặp nguy hiểm gì?|Nhìn bản đồ xem đường ra Huế còn không.
+B: 9S17|Mùa Xuân 1975, các tỉnh Đồng bằng sông Cửu Long lần lượt được giải phóng, Cần Thơ giải phóng ngày 30/4.|Vì sao giải phóng xong Sài Gòn thì các nơi khác thắng rất nhanh?|Cơ quan chỉ huy của đối phương ở đâu?
+B: 6D20|Bài học dạy về nguồn sông, phụ lưu, chi lưu, cửa sông. Cửa Trần Đề là một cửa của sông Hậu.|Sông Hậu có một nhánh nhỏ là sông Cần Thơ. Tìm chỗ hai sông gặp nhau trên bản đồ.|Gần bến Ninh Kiều.
+B: 8D6|Bài học nói về hệ thống sông Mê Công ở nước ta với hai nhánh là sông Tiền và sông Hậu.|Vì sao chợ nổi hay họp ở ngã ba, ngã bảy sông?|Ghe từ nhiều phía cùng tới được.
+B: 9D20|Đồng bằng sông Cửu Long là vùng lúa, trái cây, thủy sản lớn nhất nước. Cần Thơ là trung tâm của vùng.|Đường bộ tiện hơn thì chợ nổi vắng đi. Có nên giữ chợ nổi không? Giữ thế nào?|Hỏi người bán, người mua và khách du lịch.
+B: 9D21|Bài thực hành về tác động của biến đổi khí hậu tới Đồng bằng sông Cửu Long.|Nếu nước mặn vào sớm một tháng, nông dân nên đổi lịch gieo lúa ra sao?|Lúa sợ mặn nhất lúc nào?
+W: Cây bẹo|Cây sào treo hàng mẫu ở chợ nổi.
+W: Di sản phi vật thể|Tập quán, nghề, lễ hội được truyền qua nhiều đời.
+W: Đua ghe Ngo|Lễ hội đua thuyền dài của người Khmer.
+W: Khóm|Cách gọi quả dứa ở Nam Bộ.
+W: Cửa sông|Nơi sông đổ ra biển.
+S: Báo Nông nghiệp và Môi trường: Cần Thơ|https://nongnghiepmoitruong.vn/ts-tran-khac-tam-can-tho-la-sieu-do-thi-nong-nghiep-cua-dbscl-d765183.html
+L: 1 2 3
+
+@an_giang
+I: Vùng đất đầu nguồn sông Cửu Long, có núi Sam, núi Cấm, di chỉ Óc Eo và đảo Phú Quốc.
+Q: Đồng Tháp, Cần Thơ, Cà Mau, Cam-pu-chia và vùng biển phía tây
+G: Địa hình và sông nước|Phần lớn là đồng bằng phù sa thấp và phẳng. Vùng Bảy Núi có những ngọn núi sót, cao nhất là núi Cấm khoảng 700 m. Sông Tiền, sông Hậu chảy qua. Phía tây là biển thuộc vịnh Thái Lan, có nhiều đảo.
+G: Đảo Phú Quốc|Phú Quốc là đảo lớn nhất nước ta, nay là đặc khu của tỉnh. Trên đảo có rừng, suối, bãi tắm, vườn tiêu và nhà thùng ủ nước mắm.
+G: Mùa nước nổi|Khoảng tháng 9 đến tháng 11, nước sông Mê Công dâng lên tràn đồng, mang theo phù sa và cá linh. Mùa khô từ tháng 12 đến tháng 4. Mùa khô sông vẫn có nước, một phần nhờ băng tuyết tan ở cao nguyên Tây Tạng.
+G: Con người làm gì ở đây|An Giang là vựa lúa, vựa cá tra. Kiên Giang cũ mạnh về đánh cá, nuôi tôm, du lịch đảo. Vùng có người Kinh, Khmer, Chăm, Hoa cùng sống, có lễ hội Bà Chúa Xứ núi Sam, đua bò Bảy Núi.
+G: Giữ rừng tràm, giữ mạch nước|Rừng tràm Trà Sư giữ nước, là nơi chim về làm tổ. Những năm gần đây lũ về ít, cá ít, bờ sông sạt lở. Bớt khai thác cát và cho nước lũ vào đồng là cách giúp đất khỏe lại.
+T: Thế kỉ I – VII|Vương quốc Phù Nam và Óc Eo|Người ta tìm thấy ở Óc Eo đồ trang sức, con dấu và cả đồng tiền La Mã, cho thấy đã có buôn bán với những nước rất xa.
+T: 1708|Mạc Cửu dâng đất Hà Tiên|Vùng Hà Tiên thuộc quyền quản lí của chúa Nguyễn.
+T: 1819 – 1824|Đào kênh Vĩnh Tế|Nhà Nguyễn cho đào để thoát lũ, đi lại và giữ biên giới. Nhiều dân phu đã bỏ mình.
+T: 1868|Nguyễn Trung Trực đánh đồn Rạch Giá|Nghĩa quân chiếm được đồn. Sau đó ông bị giặc bắt và xử tử ở Rạch Giá.
+T: 1977 – 1978|Chiến tranh biên giới Tây Nam|Quân Pôn Pốt tràn sang giết hại dân thường, nặng nề nhất ở Ba Chúc.
+T: 2024|UNESCO ghi danh Lễ hội Vía Bà Chúa Xứ núi Sam|Lễ hội do nhiều dân tộc cùng gìn giữ.
+T: 01/7/2025|Hợp nhất An Giang và Kiên Giang|Tỉnh mới mang tên An Giang, nên nay An Giang có biển và đảo Phú Quốc.
+P: Thoại Ngọc Hầu (1761 – 1829)|Vị quan chỉ huy đào kênh Thoại Hà và kênh Vĩnh Tế.
+P: Mạc Cửu (1655 – 1735)|Người khai mở vùng Hà Tiên.
+P: Nguyễn Trung Trực (1838 – 1868)|Anh hùng chống Pháp, được thờ ở Rạch Giá.
+P: Tôn Đức Thắng (1888 – 1980)|Chủ tịch nước, quê ở cù lao Ông Hổ, Long Xuyên.
+B: 6S20|Bài học kể về Vương quốc Phù Nam. Di chỉ Óc Eo ở An Giang là dấu tích nổi tiếng nhất.|Đồng tiền La Mã đến Óc Eo bằng con đường nào?|Từng chặng thuyền buôn trên biển.
+B: 7S18|Từ thế kỉ VII, vùng đất Nam Bộ thuộc Chân Lạp nhưng rất thưa dân.|Một vùng từng đông vui như Óc Eo, vì sao lại vắng đi?|Nước biển dâng, đường buôn bán đổi hướng.
+B: 8S16|Bài học nói về nước ta thời Nguyễn nửa đầu thế kỉ XIX. Kênh Vĩnh Tế là công trình lớn thời ấy.|Đào kênh bằng tay trong rừng rậm có những nguy hiểm gì?|Bệnh tật, thú dữ, thiếu ăn.
+B: 8S17|Nguyễn Trung Trực và nhiều nghĩa quân tiếp tục chống Pháp sau khi triều đình nhường đất.|Triều đình đã kí hiệp ước mà dân vẫn đánh giặc. Em nghĩ gì về họ?|Giữ quê hương là việc của ai?
+B: 9S20|Bài học nói về nước ta từ năm 1976. Biên giới Tây Nam bị quân Pôn Pốt tấn công, ta phải chiến đấu tự vệ.|Vì sao vừa hòa bình, nước ta lại phải cầm súng?|Người dân biên giới lúc ấy gặp chuyện gì?
+B: 8D2|Bài học nói về địa hình Việt Nam. Đồng bằng sông Cửu Long thấp, phẳng, chỉ có ít núi sót như Bảy Núi.|Đứng trên núi Cấm nhìn xuống, em sẽ thấy gì khác với đứng trên núi ở miền Bắc?|Xung quanh là ruộng phẳng.
+B: 7D5|Bài học nói về thiên nhiên châu Á với các sông lớn bắt nguồn từ vùng núi cao, có sông Mê Công.|Nước sông chảy qua sáu nước rồi mới tới An Giang. Các nước nên cư xử với nhau thế nào?|Đập thủy điện ở trên ảnh hưởng gì tới dưới?
+B: 9D20|Đồng bằng sông Cửu Long mạnh về lúa, cá, du lịch. An Giang có cả ruộng đồng, núi và đảo.|Lũ là thiên tai hay là món quà?|Lũ vừa và lũ quá lớn khác nhau ra sao?
+W: Di chỉ|Nơi còn lại dấu vết sống của người xưa dưới lòng đất.
+W: Mùa nước nổi|Mùa nước sông dâng chậm, tràn ngập đồng.
+W: Núi sót|Ngọn núi đứng lẻ giữa đồng bằng.
+W: Nhà thùng|Nơi ủ cá và muối trong thùng gỗ lớn để làm nước mắm.
+W: Phù sa|Đất mịn do nước sông mang theo.
+S: Thư Viện Pháp Luật: An Giang sau sáp nhập|https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-an-giang-co-giap-bien-khong-138086390.html
+S: Tổng cục Du lịch: An Giang|https://vietnam.travel/vi/place-to-go/mekong-delta/an-giang/
+L: 1 2 3
+
+@ca_mau
+I: Nơi tận cùng phía nam của đất liền Việt Nam, có rừng đước, rừng tràm, điện gió trên biển và quê hương bản Dạ cổ hoài lang.
+Q: An Giang, Cần Thơ và Biển Đông
+G: Địa hình và sông nước|Đất rất thấp, phẳng, kênh rạch chằng chịt. Tỉnh có biển ở cả phía đông và phía tây, phía tây là vịnh Thái Lan. Điểm cực Nam trên đất liền của nước ta ở khoảng 8°34′ Bắc.
+G: Hai loại rừng|Ven biển có rừng đước mọc trên bãi bùn ngập mặn, rễ chống như nơm cá. Bên trong là rừng tràm U Minh mọc trên đất phèn ngập nước ngọt, có than bùn và nhiều ong mật.
+G: Khí hậu|Nóng quanh năm. Mùa mưa từ tháng 5 đến tháng 11, mùa khô từ tháng 12 đến tháng 4. Cuối mùa khô, rừng tràm U Minh rất dễ cháy.
+G: Con người làm gì ở đây|Cà Mau là vùng nuôi tôm lớn nhất nước, nổi tiếng với cua, tôm khô, mật ong. Có nơi nuôi tôm ngay dưới tán rừng đước. Bạc Liêu cũ có ruộng muối và điện gió. Người Kinh, Khmer, Hoa cùng sinh sống.
+G: Đất bồi, đất lở|Mũi Cà Mau có chỗ được phù sa bồi thêm, có chỗ bị sóng ăn mất đất. Đất lở mạnh vì mất rừng, sông mang ít phù sa và nước biển dâng. Trồng lại rừng và làm kè chắn sóng giúp giữ đất.
+T: Cuối thế kỉ XVII – XVIII|Lưu dân đến khai phá|Người Việt, Khmer, Hoa mở đất giữa rừng rậm, đầm lầy.
+T: 1887|Khởi công chùa Xiêm Cán|Ngôi chùa lớn của đồng bào Khmer ở Bạc Liêu cũ.
+T: 1919|Bản Dạ cổ hoài lang|Nhạc sĩ Cao Văn Lầu sáng tác ở Bạc Liêu, góp phần sinh ra bài ca vọng cổ.
+T: 13/12/1940|Khởi nghĩa Hòn Khoai|Thầy giáo Phan Ngọc Hiển lãnh đạo, cùng thời kì với khởi nghĩa Nam Kì.
+T: 1954 – 1955|Tập kết ra Bắc|Cán bộ, chiến sĩ, học sinh miền Nam lên tàu ở cửa sông Ông Đốc.
+T: 1962|Tàu không số cập bến Vàm Lũng|Con tàu đầu tiên chở vũ khí từ miền Bắc vào theo đường biển.
+T: 2009|UNESCO công nhận Khu dự trữ sinh quyển Mũi Cà Mau|Nơi giữ rừng ngập mặn và bãi bồi.
+T: 01/7/2025|Hợp nhất Cà Mau và Bạc Liêu|Tỉnh mới mang tên Cà Mau.
+P: Cao Văn Lầu (1890 – 1976)|Nhạc sĩ, tác giả bản Dạ cổ hoài lang.
+P: Phan Ngọc Hiển (1910 – 1941)|Thầy giáo lãnh đạo khởi nghĩa Hòn Khoai.
+P: Trần Văn Thời (1902 – 1942)|Nhà cách mạng của Cà Mau, hi sinh ở Côn Đảo.
+B: 8S6|Bài học nói về việc khai phá vùng đất phía Nam. Cà Mau là nơi được mở mang sau cùng trên đất liền.|Câu ca “muỗi kêu như sáo thổi” kể điều gì về đời sống người đi mở đất?|Rừng, nước, thú dữ, bệnh tật.
+B: 9S8|Bài học nói về giai đoạn 1939 – 1945, có khởi nghĩa Nam Kì năm 1940. Hòn Khoai nổ ra sau đó ít ngày.|Một thầy giáo dẫn đầu cuộc khởi nghĩa trên đảo. Học trò có thể học gì ở thầy?|Lời dạy đi cùng việc làm.
+B: 9S16|Sau Hiệp định Giơ-ne-vơ, nước ta tạm chia hai miền. Nhiều người miền Nam tập kết ra Bắc.|Người ở lại và người ra đi hẹn nhau hai năm. Vì sao phải chờ tới năm 1975?|Cuộc bầu cử thống nhất có diễn ra không?
+B: 9S17|Thời chống Mỹ có đường Hồ Chí Minh trên biển. Bến Vàm Lũng ở Cà Mau từng đón tàu không số.|Con tàu to như vậy giấu ở đâu để máy bay không thấy?|Tán rừng đước hai bên rạch.
+B: 6D11|Bài học nói về nội sinh, ngoại sinh. Bồi và lở ở Mũi Cà Mau là quá trình ngoại sinh.|Muốn biết bờ biển lùi bao nhiêu mét mỗi năm, em đo bằng cách nào?|Cọc mốc, ảnh vệ tinh các năm.
+B: 8D10|Bài học nói về sinh vật nước ta. Cà Mau có rừng đước ngập mặn và rừng tràm trên đất phèn.|Có nên phá hết rừng đước để đào ao tôm không?|Con tôm, con cua con sống ở đâu?
+B: 9D20|Đồng bằng sông Cửu Long đứng đầu về thủy sản. Cà Mau nuôi tôm nhiều nhất nước.|Nuôi tôm dưới tán rừng lợi gì so với ao trống?|Bóng mát, lá rụng, chắn sóng.
+B: 9D21|Bài thực hành về biến đổi khí hậu. Cà Mau thấp, ba bề là biển nên chịu ảnh hưởng sớm.|62 tuabin điện gió, mỗi cái 1,6 MW, cho tổng công suất bao nhiêu? Điện gió giúp gì cho khí hậu?|Làm phép nhân, rồi so với đốt than.
+W: Rừng ngập mặn|Rừng mọc ở bãi bùn ven biển, ngập khi triều lên.
+W: Than bùn|Lớp xác cây lâu năm chưa mục hết, rất dễ cháy khi khô.
+W: Tập kết|Đưa quân và người về một nơi theo thỏa thuận.
+W: Vọng cổ|Bài ca chính của cải lương Nam Bộ.
+W: Tuabin gió|Máy có cánh quạt lớn, gió quay cánh để tạo ra điện.
+S: Báo Đại biểu Nhân dân: Toàn cảnh tỉnh Cà Mau mới|https://daibieunhandan.vn/toan-canh-tinh-ca-mau-moi-khi-sap-nhap-10372830.html
+S: Tổng cục Du lịch: Cà Mau|https://vietnam.travel/vi/place-to-go/mekong-delta/ca-mau/
+L: 1 2 3

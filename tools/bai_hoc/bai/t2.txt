@@ -1,0 +1,221 @@
+@da_nang
+I: Thành phố biển nằm giữa đất nước, có phố cổ Hội An, thánh địa Mỹ Sơn và bán đảo Sơn Trà. Quần đảo Hoàng Sa của Việt Nam là một đặc khu thuộc thành phố.
+Q: Huế, Quảng Ngãi, Lào và Biển Đông
+G: Địa hình và sông nước|Phía tây là núi cao của dãy Trường Sơn, có khối núi Ngọc Linh ở chỗ giáp Quảng Ngãi. Phía đông là đồng bằng hẹp và bãi cát dài. Đèo Hải Vân chắn ở phía bắc. Sông Hàn và sông Thu Bồn đổ ra Biển Đông.
+G: Biển và đảo|Bán đảo Sơn Trà che chắn cho vịnh Đà Nẵng nên tàu neo đậu an toàn. Cù Lao Chàm gồm 8 đảo, là Khu dự trữ sinh quyển thế giới. Quần đảo Hoàng Sa cách đất liền khoảng 170 hải lí, tức chừng 315 km, thuộc chủ quyền của Việt Nam.
+G: Khí hậu|Nóng quanh năm, nhiệt độ trung bình khoảng 26 °C. Mùa khô từ khoảng tháng 1 đến tháng 8, mùa mưa bão từ tháng 9 đến tháng 12. Hội An ở vùng thấp cuối sông Thu Bồn nên hầu như năm nào cũng ngập.
+G: Con người làm gì ở đây|Thành phố mạnh về du lịch, cảng biển, công nghệ cao. Vùng Quảng Nam cũ có khu công nghiệp ô tô Chu Lai, làng gốm Thanh Hà, làng mộc Kim Bồng. Trên núi Ngọc Linh, người Xơ Đăng trồng loại sâm quý.
+G: Cù Lao Chàm nói không với túi ni-lông|Khách ra đảo được nhắc không mang túi ni-lông. Rác nhựa rất lâu mới phân hủy, làm hại rùa, cá và san hô. Ngư dân cũng cùng nhau giữ các vùng cấm đánh bắt để cá sinh sản.
+T: Thế kỉ IV – XIII|Người Chăm-pa xây Mỹ Sơn|Những ngôi đền gạch thờ thần Si-va, chịu ảnh hưởng văn hóa Ấn Độ.
+T: Thế kỉ XVI – XVIII|Thương cảng Hội An|Thuyền buôn Nhật Bản, Trung Quốc, Bồ Đào Nha, Hà Lan đến buôn bán. Người Nhật xây Chùa Cầu, năm 1719 chúa Nguyễn Phúc Chu đặt tên là Lai Viễn Kiều.
+T: 1/9/1858|Pháp nổ súng xâm lược|Liên quân Pháp – Tây Ban Nha đánh vào Sơn Trà, bị quân dân ta cầm chân nhiều tháng.
+T: 1906|Cuộc vận động Duy tân|Phan Châu Trinh cùng bạn bè mở trường học mới, kêu gọi nâng cao dân trí.
+T: Tháng 3/1965|Lính thủy đánh bộ Mỹ đổ bộ lên Đà Nẵng|Mỹ bắt đầu đưa quân trực tiếp tham chiến, mở đầu chiến lược Chiến tranh cục bộ.
+T: 29/3/1975|Giải phóng Đà Nẵng|Chiến dịch Huế – Đà Nẵng thắng lợi.
+T: 1999|Hội An và Mỹ Sơn được UNESCO ghi danh|Hai Di sản Văn hóa Thế giới cùng năm.
+T: 01/7/2025|Hợp nhất Đà Nẵng và Quảng Nam|Thành phố mới mang tên Đà Nẵng.
+P: Hoàng Diệu (1829 – 1882)|Vị quan quê ở Điện Bàn, Quảng Nam cũ, giữ thành Hà Nội tới phút cuối.
+P: Phan Châu Trinh (1872 – 1926)|Nhà yêu nước chủ trương khai dân trí, không tán thành bạo động.
+P: Huỳnh Thúc Kháng (1876 – 1947)|Nhà yêu nước quê ở Tiên Phước, từng làm Quyền Chủ tịch nước năm 1946.
+P: Nguyễn Văn Trỗi (1940 – 1964)|Người thợ điện quê ở Điện Bàn, anh hùng thời kháng chiến chống Mỹ.
+B: 6S19|Bài học kể về Vương quốc Chăm-pa, với chữ viết và tôn giáo chịu ảnh hưởng Ấn Độ. Mỹ Sơn là khu đền tháp tiêu biểu.|Người Chăm xây tháp gạch mà nhiều thế kỉ vẫn đứng vững. Em muốn hỏi các nhà khoa học điều gì?|Nghĩ tới cách nung gạch và chất kết dính.
+B: 8S9|Bài học nói về buôn bán thế kỉ XVI – XVIII. Hội An là thương cảng lớn nhất Đàng Trong.|Vì sao Hội An từng đông đúc nhưng về sau vắng tàu lớn?|Cửa sông bị phù sa lấp, tàu to chuyển sang Đà Nẵng.
+B: 8S17|Tháng 9/1858, Pháp chọn Đà Nẵng làm nơi tấn công đầu tiên. Nguyễn Tri Phương cho đắp lũy, giữ chân giặc.|Vì sao Pháp đánh Đà Nẵng trước mà không đánh thẳng vào Huế?|Cảng sâu, gần kinh đô.
+B: 8S19|Phan Châu Trinh khởi xướng cuộc vận động Duy tân ở Trung Kì: mở trường, bỏ hủ tục, học cái mới.|So sánh cách cứu nước của Phan Châu Trinh và Phan Bội Châu.|Một người lo việc học, một người lo việc gì?
+B: 9S17|Tháng 3/1965, quân Mỹ đổ bộ lên Đà Nẵng. Mười năm sau, thành phố được giải phóng.|Vì sao Mỹ phải tự đưa quân vào miền Nam?|Quân đội Sài Gòn lúc đó mạnh lên hay yếu đi?
+B: 8D11|Bài học giới thiệu vùng biển đảo Việt Nam, trong đó có quần đảo Hoàng Sa.|Hoàng Sa cách Đà Nẵng 170 hải lí. Đổi ra kilômét là bao nhiêu?|1 hải lí bằng 1,852 km.
+B: 6D29|Bài học nói về bảo vệ tự nhiên. Cù Lao Chàm hạn chế túi ni-lông để giữ san hô.|Em có thể thay túi ni-lông bằng thứ gì khi đi chợ, đi chơi biển?|Túi vải, giỏ, hộp dùng nhiều lần.
+B: 9D15|Vùng có thế mạnh cảng biển, du lịch, đánh bắt xa bờ. Đà Nẵng là trung tâm của vùng.|Thành phố vừa có núi, vừa có biển thì quy hoạch xây dựng cần chú ý gì?|Giữ rừng Sơn Trà, bãi biển cho mọi người, chỗ thoát lũ.
+W: Hải lí|Đơn vị đo khoảng cách trên biển, bằng 1,852 km.
+W: Thương cảng|Cảng để tàu buôn ra vào.
+W: Dân trí|Trình độ hiểu biết của người dân.
+W: San hô|Sinh vật biển sống thành rạn, là nơi trú của nhiều loài cá.
+W: Đặc khu|Đơn vị hành chính cấp xã đặt ở đảo, quần đảo.
+S: Wikipedia: Đà Nẵng (khí hậu, địa hình)|https://en.wikipedia.org/wiki/Da_Nang
+S: Thương hiệu & Công luận: Thành phố Đà Nẵng mới|https://thuonghieucongluan.com.vn/thanh-pho-da-nang-moi-se-co-2-xa-dao-va-1-dac-khu-a267131.html
+S: VnEconomy: Đà Nẵng từ vị thế mới|https://vneconomy.vn/da-nang-cat-canh-tu-vi-the-moi.htm
+L: 1 2 3
+
+@quang_ngai
+I: Từ đảo Lý Sơn giữa biển khơi lên tới ngã ba biên giới Việt Nam, Lào, Cam-pu-chia. Đây là quê hương của Hải đội Hoàng Sa.
+Q: Đà Nẵng, Gia Lai, Lào, Cam-pu-chia và Biển Đông
+G: Địa hình và sông nước|Vùng Kon Tum cũ ở phía tây là núi cao và cao nguyên, có đỉnh Ngọc Linh cao gần 2.600 m. Vùng Quảng Ngãi cũ ở phía đông có đồng bằng hẹp bên sông Trà Khúc và bờ biển dài hơn 120 km. Ở xã Bờ Y có cột mốc chung của ba nước.
+G: Đảo núi lửa Lý Sơn|Lý Sơn được tạo nên từ núi lửa đã tắt. Cổng Tò Vò là vòm đá do dung nham nguội lại. Đất badan trộn cát san hô trồng được loại tỏi thơm nổi tiếng.
+G: Khí hậu|Vùng ven biển nóng, mưa nhiều vào khoảng tháng 9 đến tháng 12, hay có bão. Vùng Kon Tum mát hơn, mưa vào mùa hè, mùa khô từ khoảng tháng 11 đến tháng 4. Hai sườn núi trong cùng một tỉnh mà mùa mưa lệch nhau.
+G: Con người làm gì ở đây|Khu kinh tế Dung Quất có nhà máy lọc dầu đầu tiên của nước ta và nhà máy thép. Ngư dân đánh bắt xa bờ ở Hoàng Sa, Trường Sa. Vùng cao trồng cà phê, cao su, sâm Ngọc Linh. Ở đây có người Ba Na, Xơ Đăng, Hrê, Kinh sinh sống.
+G: Nước ngọt trên đảo|Lý Sơn chỉ trông vào nước mưa và nước ngầm. Bơm quá nhiều nước để tưới tỏi làm nước biển thấm vào, giếng bị mặn. Tưới tiết kiệm và trữ nước mưa là cách giữ nước ngọt.
+T: Khoảng 2.500 năm trước|Văn hóa Sa Huỳnh|Người xưa ven biển chôn người chết trong chum gốm, biết làm đồ sắt và đồ trang sức đẹp.
+T: 1471|Lập đạo thừa tuyên Quảng Nam|Vua Lê Thánh Tông đặt đơn vị hành chính ở vùng đất mới, gồm cả Quảng Ngãi.
+T: Từ thế kỉ XVII|Hải đội Hoàng Sa|Chúa Nguyễn cho tuyển dân An Vĩnh ra Hoàng Sa đo đạc, cắm mốc, dựng bia. Lễ Khao lề thế lính đến nay vẫn được giữ.
+T: 11/3/1945|Khởi nghĩa Ba Tơ|Nhân dân nổi dậy, lập nên đội du kích Ba Tơ.
+T: 28/8/1959|Khởi nghĩa Trà Bồng|Đồng bào miền núi nổi dậy chống chính quyền Sài Gòn.
+T: 16/3/1968|Vụ thảm sát Sơn Mỹ|Lính Mỹ giết hại 504 người dân, phần lớn là phụ nữ và trẻ em. Cả thế giới lên án.
+T: 2009|Nhà máy lọc dầu Dung Quất cho sản phẩm đầu tiên|Nước ta bắt đầu tự làm ra xăng dầu.
+T: 01/7/2025|Hợp nhất Quảng Ngãi và Kon Tum|Tỉnh mới mang tên Quảng Ngãi.
+P: Trương Định (1820 – 1864)|Quê ở Quảng Ngãi, vào Nam lập nghiệp rồi trở thành Bình Tây Đại nguyên soái ở Gò Công.
+P: Phạm Hữu Nhật (thế kỉ XIX)|Người Lý Sơn, chỉ huy đội thuyền ra Hoàng Sa cắm mốc năm 1836.
+P: Phạm Văn Đồng (1906 – 2000)|Quê ở Mộ Đức, làm Thủ tướng hơn 30 năm.
+P: Đặng Thùy Trâm (1942 – 1970)|Nữ bác sĩ hi sinh ở vùng núi Quảng Ngãi, để lại cuốn nhật kí nổi tiếng.
+B: 6S19|Trước Chăm-pa, ven biển miền Trung có văn hóa Sa Huỳnh, tên gọi theo một nơi ở Quảng Ngãi.|Người Sa Huỳnh chôn đồ trang sức theo người chết. Điều đó cho biết gì về suy nghĩ của họ?|Họ có tin vào cuộc sống sau khi chết không?
+B: 8S6|Bài học nói về việc khai phá phía Nam và thực thi chủ quyền biển đảo của các chúa Nguyễn, trong đó có đội Hoàng Sa.|Việc cắm mốc, dựng bia ở Hoàng Sa hằng năm chứng minh điều gì?|Nơi nào mình chăm sóc, quản lí lâu dài thì là của ai?
+B: 7S17|Thời vua Lê Thánh Tông, nước ta chia thành các đạo thừa tuyên. Đạo Quảng Nam gồm cả Quảng Ngãi ngày nay.|Vì sao vùng đất mới cần có quan lại, trường học và luật lệ?|Nếu không có thì ai giúp dân khi có tranh chấp?
+B: 9S8|Tháng 3/1945, Nhật lật đổ Pháp. Nhân lúc ấy, nhân dân Ba Tơ nổi dậy, lập đội du kích.|Khởi nghĩa Ba Tơ giống khởi nghĩa Bắc Sơn ở điểm nào?|Cả hai đều chọn đúng lúc kẻ thù thế nào?
+B: 9S17|Năm 1968, vụ thảm sát ở Sơn Mỹ gây chấn động thế giới. Quảng Ngãi còn có trận Vạn Tường năm 1965.|Có những người lính Mỹ đã ngăn đồng đội và cứu dân ở Sơn Mỹ. Em nghĩ gì về họ?|Đúng sai có phụ thuộc vào việc đứng ở bên nào không?
+B: 6D12|Bài học nói về núi lửa. Lý Sơn là đảo núi lửa, Cổng Tò Vò là đá magma do dung nham nguội lại.|Vì sao đất từ đá núi lửa thường trồng cây tốt?|Đất badan nhiều chất khoáng.
+B: 8D12|Bài học nói về môi trường và tài nguyên biển đảo. Đảo nhỏ như Lý Sơn rất dễ thiếu nước ngọt.|Đề xuất hai cách tiết kiệm nước cho người dân trên đảo.|Tưới nhỏ giọt, bể chứa nước mưa.
+B: 9D15|Vùng có cảng nước sâu và khu kinh tế ven biển. Dung Quất đón được tàu chở dầu lớn.|Vì sao nhà máy lọc dầu phải ở cạnh biển sâu?|Dầu thô được chở bằng phương tiện gì?
+W: Dung nham|Đá nóng chảy phun ra từ núi lửa.
+W: Du kích|Lực lượng nhỏ, đánh nhanh, rút nhanh.
+W: Đất badan|Đất đỏ tơi xốp, do đá núi lửa vỡ vụn lâu ngày tạo thành.
+W: Thừa tuyên|Đơn vị hành chính lớn thời Lê sơ, gần giống tỉnh ngày nay.
+W: Nước ngầm|Nước nằm trong đất đá dưới lòng đất.
+S: Wikipedia: Quảng Ngãi (vị trí, kinh tế)|https://en.wikipedia.org/wiki/Quang_Ngai_Province
+S: Dân Việt: Ngã ba Đông Dương|https://danviet.vn/sap-nhap-kon-tum-thanh-cong-tinh-quang-ngai-co-mot-phan-dat-noi-nga-ba-dong-duong-d1331816.html
+S: Znews: Kon Tum – Quảng Ngãi, cao nguyên có biển|https://znews.vn/sap-nhap-kon-tum-quang-ngai-buoc-nhay-ngoan-muc-cao-nguyen-co-bien-post1546736.html
+L: 1 2 3
+
+@gia_lai
+I: Tỉnh rộng thứ hai cả nước, nối cao nguyên Pleiku với biển Quy Nhơn. Đây là quê hương của phong trào Tây Sơn và không gian cồng chiêng.
+Q: Quảng Ngãi, Đắk Lắk, Cam-pu-chia và Biển Đông
+G: Địa hình và sông nước|Phía tây là cao nguyên badan rộng, có nhiều miệng núi lửa đã tắt như Chư Đăng Ya và Biển Hồ. Đèo An Khê nối cao nguyên với vùng ven biển Bình Định cũ. Sông Côn đổ ra đầm Thị Nại, sông Ba chảy xuống Đắk Lắk.
+G: Một tỉnh, hai mùa mưa|Tháng 7, gió Tây Nam gặp cao nguyên gây mưa lớn ở Pleiku. Sang sườn đông, gió trở nên khô nóng nên Quy Nhơn nắng gắt. Tới tháng 10, tháng 11 thì ngược lại: ven biển mưa nhiều, cao nguyên bắt đầu khô.
+G: Biển Hồ trên núi|Biển Hồ, còn gọi là hồ T’Nưng, vốn là miệng núi lửa đã tắt, nay chứa nước ngọt cho người dân Pleiku.
+G: Con người làm gì ở đây|Cao nguyên trồng cà phê, cao su, hồ tiêu, cây ăn quả. Ven biển đánh cá ngừ, nuôi tôm, làm gỗ xuất khẩu và du lịch. Cảng Quy Nhơn đưa nông sản Tây Nguyên ra thế giới. Người Gia Rai, Ba Na giữ nhà rông và tiếng cồng chiêng.
+G: Rừng và mùa khô|Vườn quốc gia Kon Ka Kinh giữ rừng già với nhiều loài quý như voọc chà vá chân xám. Mùa khô Tây Nguyên kéo dài nhiều tháng, thiếu nước tưới và dễ cháy rừng. Còn rừng thì mạch nước ngầm mới còn.
+T: Thế kỉ XI – XV|Thành Đồ Bàn, kinh đô Chăm-pa|Quanh vùng còn nhiều tháp Chăm như Tháp Đôi, tháp Dương Long.
+T: 1771|Khởi nghĩa Tây Sơn|Ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ dựng cờ, lập căn cứ đầu tiên ở An Khê.
+T: 1788 – 1789|Nguyễn Huệ lên ngôi, đại phá quân Thanh|Trước đó, ông đã đánh tan quân Xiêm năm 1785 và lật đổ chúa Trịnh năm 1786.
+T: 1885 – 1887|Phong trào Cần vương ở Bình Định|Mai Xuân Thưởng lãnh đạo nghĩa quân chống Pháp.
+T: 1954|Trận Đăk Pơ|Quân ta đánh lớn trên đường 19, gần An Khê, vào cuối kháng chiến chống Pháp.
+T: Tháng 3/1975|Giải phóng Pleiku|Trong chiến dịch Tây Nguyên, quân đội Sài Gòn phải rút khỏi Pleiku và Kon Tum.
+T: 2005|Không gian văn hóa cồng chiêng được UNESCO vinh danh|Giá trị nằm ở cả người đánh, bản nhạc và lễ hội.
+T: 01/7/2025|Hợp nhất Gia Lai và Bình Định|Tỉnh mới mang tên Gia Lai, trung tâm đặt ở Quy Nhơn.
+P: Quang Trung – Nguyễn Huệ (1753 – 1792)|Vị anh hùng đánh tan quân Xiêm và quân Thanh.
+P: Bùi Thị Xuân (? – 1802)|Nữ tướng Tây Sơn, nổi tiếng giỏi huấn luyện voi chiến.
+P: Mai Xuân Thưởng (1860 – 1887)|Thủ lĩnh phong trào Cần vương ở Bình Định.
+P: Anh hùng Núp (1914 – 1999)|Người Ba Na ở làng Stơr, cùng dân làng đánh Pháp, là nhân vật chính trong “Đất nước đứng lên”.
+B: 7S18|Bài học nói về Vương quốc Chăm-pa thế kỉ X đến đầu thế kỉ XVI. Kinh đô Vi-giay-a (Đồ Bàn) nằm ở Bình Định cũ.|Khi Tháp Đôi được xây, ở Thăng Long là triều đại nào?|Cuối thế kỉ XII – đầu thế kỉ XIII.
+B: 8S8|Phong trào Tây Sơn bắt đầu từ vùng An Khê năm 1771, với khẩu hiệu lấy của người giàu chia cho người nghèo.|Vì sao ba anh em Tây Sơn lập căn cứ đầu tiên trên cao nguyên?|Lúc đầu lực lượng còn ít.
+B: 8S18|Phong trào Cần vương lan rộng khắp Trung Kì, trong đó có Bình Định.|Phong trào nổ ra nhiều nơi nhưng rời rạc. Điều đó có hại gì?|Giặc có thể dồn quân đánh từng nơi.
+B: 9S17|Chiến dịch Tây Nguyên tháng 3/1975 thắng lớn, mở đầu cuộc Tổng tiến công mùa Xuân.|Quân ta giả vờ chuẩn bị đánh Pleiku. Việc nghi binh này để làm gì?|Mục tiêu thật là Buôn Ma Thuột.
+B: 6D12|Bài học nói về núi lửa. Tây Nguyên từng có nhiều núi lửa, để lại đất đỏ badan và hồ miệng núi lửa.|Nhìn từ trên cao, làm sao nhận ra một ngọn núi lửa đã tắt?|Hình tròn, lõm ở giữa.
+B: 8D4|Bài học nói về khí hậu thay đổi giữa hai sườn núi. Pleiku và Quy Nhơn có mùa mưa lệch nhau.|Tháng 7 em nên đi chơi ở Pleiku hay Quy Nhơn? Vì sao?|Xem nơi nào nắng, nơi nào mưa.
+B: 9D1|Bài học nói về các dân tộc Việt Nam. Ở Gia Lai có người Gia Rai, Ba Na với nhà rông, cồng chiêng.|Làng của em có nơi nào giống nhà rông không?|Đình làng, nhà văn hóa, sân chung.
+B: 9D17|Tây Nguyên có thế mạnh cây công nghiệp. Cà phê, cao su của Gia Lai được đưa xuống cảng Quy Nhơn.|Có cảng biển trong tỉnh giúp gì cho người trồng cà phê?|Quãng đường và tiền vận chuyển.
+W: Nhà rông|Ngôi nhà chung cao lớn của làng, để họp và làm lễ hội.
+W: Cồng chiêng|Nhạc cụ bằng đồng, cồng có núm ở giữa, chiêng thì phẳng.
+W: Nghi binh|Làm cho địch tưởng mình đánh nơi khác.
+W: Cây công nghiệp|Cây trồng để làm nguyên liệu hoặc bán, như cà phê, cao su.
+W: Voi chiến|Voi được huấn luyện để ra trận.
+S: Tổng cục Du lịch: Gia Lai|https://vietnam.travel/vi/place-to-go/south-central-coast-central-highlands/gia-lai/
+S: Người Quan Sát: Sáp nhập Bình Định và Gia Lai|https://nguoiquansat.vn/sap-nhap-binh-dinh-va-gia-lai-thanh-sieu-tinh-rung-vang-bien-bac-212747.html
+L: 1 2 3
+
+@dak_lak
+I: Thủ phủ cà phê Buôn Ma Thuột, nay nối liền với biển Phú Yên. Nơi đây có cả voi, thác nước và Gành Đá Đĩa.
+Q: Gia Lai, Khánh Hòa, Lâm Đồng, Cam-pu-chia và Biển Đông
+G: Địa hình và sông nước|Phía tây là cao nguyên badan khá bằng phẳng quanh Buôn Ma Thuột, phía nam có dãy Chư Yang Sin, phía đông là đồng bằng Tuy Hòa và biển. Sông Srêpốk chảy về phía tây sang Cam-pu-chia, tạo nên thác Dray Nur. Sông Ba chảy ra biển ở Tuy Hòa. Bờ biển dài khoảng 189 km.
+G: Khí hậu|Trên cao nguyên, mùa mưa từ tháng 5 đến tháng 10, mùa khô từ tháng 11 đến tháng 4. Ven biển Phú Yên cũ mưa vào mùa thu và đầu đông, có bão, lũ.
+G: Gành Đá Đĩa|Dung nham núi lửa chảy ra gặp lạnh, co lại và nứt đều thành những cột đá nhiều cạnh xếp khít như tổ ong. Cảnh này nằm ngay bờ biển Phú Yên cũ.
+G: Con người làm gì ở đây|Cà phê là cây nổi tiếng nhất, ở Buôn Ma Thuột trồng nhiều cà phê vối. Tỉnh còn trồng sầu riêng, hồ tiêu, cao su, lúa, mía, đánh bắt cá ngừ và nuôi tôm hùm. Người Ê Đê sống trong nhà dài, con mang họ mẹ.
+G: Giữ rừng, giữ voi, giữ nước|Vườn quốc gia Yok Đôn là nơi còn đàn voi rừng. Voi cần rừng rộng để kiếm ăn, rừng hẹp lại thì voi đi vào nương rẫy. Mùa khô thiếu nước, tưới tiết kiệm giúp mạch nước ngầm không cạn.
+T: Thế kỉ XI – XII|Người Chăm xây Tháp Nhạn|Ngôi tháp gạch trên núi Nhạn nhìn xuống sông Ba.
+T: 1611|Lập phủ Phú Yên|Chúa Nguyễn Hoàng mở rộng Đàng Trong về phía nam.
+T: 1885 – 1887|Phong trào Cần vương ở Phú Yên|Lê Thành Phương dựng cờ khởi nghĩa chống Pháp.
+T: Cuối năm 1964|Tàu không số cập bến Vũng Rô|Những con tàu bí mật chở vũ khí từ Bắc vào Nam theo đường Hồ Chí Minh trên biển.
+T: 10/3/1975|Chiến thắng Buôn Ma Thuột|Trận đánh then chốt mở màn chiến dịch Tây Nguyên, mở đầu Tổng tiến công mùa Xuân 1975.
+T: 2018|Bảo tàng Thế giới Cà phê mở cửa|Công trình có dáng lấy cảm hứng từ nhà dài.
+T: 01/7/2025|Hợp nhất Đắk Lắk và Phú Yên|Tỉnh mới mang tên Đắk Lắk.
+P: Lương Văn Chánh (? – 1611)|Người có công đưa dân khai khẩn vùng Phú Yên.
+P: Lê Thành Phương (1825 – 1887)|Lãnh tụ phong trào Cần vương ở Phú Yên.
+P: Y Ngông Niê Kđăm (1922 – 2001)|Bác sĩ, nhà hoạt động cách mạng người Ê Đê, góp nhiều công sức cho giáo dục Tây Nguyên.
+B: 7S18|Bài học nói về Vương quốc Chăm-pa. Tháp Nhạn ở Tuy Hòa là dấu tích của người Chăm.|Vì sao người Chăm hay xây tháp trên đồi cao gần sông, biển?|Nhìn thấy từ xa, gần đường thuyền.
+B: 8S6|Các chúa Nguyễn từng bước khai phá phía Nam. Năm 1611 lập phủ Phú Yên.|Người đi khai hoang thời ấy cần mang theo những gì?|Giống lúa, trâu, dụng cụ và nhiều người cùng đi.
+B: 8S18|Hưởng ứng chiếu Cần vương, Lê Thành Phương ở Phú Yên đứng lên chống Pháp.|Phú Yên xa Huế. Vì sao lời kêu gọi vẫn lan tới đây?|Lòng yêu nước và những người đưa tin.
+B: 9S17|Chiến dịch Tây Nguyên mở màn bằng trận Buôn Ma Thuột ngày 10/3/1975. Tiếp theo là chiến dịch Huế – Đà Nẵng và chiến dịch Hồ Chí Minh.|Vì sao đánh Buôn Ma Thuột lại làm cả Tây Nguyên rung chuyển?|Nơi quan trọng nhưng địch giữ mỏng.
+B: 6D12|Bài học nói về núi lửa và magma. Gành Đá Đĩa là dung nham nguội rồi nứt thành cột.|Làm thí nghiệm: để bùn ướt khô dưới nắng. Vết nứt trông thế nào?|Vật co lại thì nứt thành các mảnh nhiều cạnh.
+B: 7D11|Bài học nói về thiên nhiên châu Phi và cây công nghiệp. Cà phê chè có quê hương ở Ê-ti-ô-pi-a.|Cà phê đi từ châu Phi tới Buôn Ma Thuột bằng con đường nào?|Người Pháp đưa cây này vào nước ta khi nào?
+B: 9D1|Nước ta có 54 dân tộc với phong tục khác nhau. Người Ê Đê theo chế độ mẫu hệ.|Trong gia đình Ê Đê truyền thống, con mang họ ai?|“Mẫu” nghĩa là mẹ.
+B: 9D17|Tây Nguyên là vùng trồng cà phê lớn nhất nước. Từ năm 2025, Đắk Lắk có thêm đường ra biển ngay trong tỉnh.|Giá cà phê lúc lên lúc xuống. Người trồng nên làm gì để đỡ rủi ro?|Trồng xen cây khác, chế biến tại chỗ.
+W: Nhà dài|Ngôi nhà sàn rất dài của người Ê Đê, nhiều thế hệ cùng ở.
+W: Mẫu hệ|Con cái theo họ mẹ, phụ nữ giữ vai trò chính trong nhà.
+W: Then chốt|Quan trọng nhất, quyết định các việc khác.
+W: Khai khẩn|Vỡ đất hoang để trồng trọt.
+W: Cà phê vối|Giống cà phê chịu nóng, hạt đắng đậm, còn gọi là Robusta.
+S: Báo Nhân Dân: Tiềm năng Đắk Lắk|https://nhandan.vn/tiem-nang-the-manh-va-co-hoi-dau-tu-vao-dak-lak-post928706.html
+S: Tổng cục Du lịch: Đắk Lắk|https://vietnam.travel/vi/place-to-go/south-central-coast-central-highlands/dak-lak/
+S: Thư Viện Pháp Luật: trích Nghị quyết 202/2025/QH15|https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-lam-dong-co-giap-bien-khong-138085444.html
+L: 1 2 3
+
+@khanh_hoa
+I: Vùng biển nắng ấm có vịnh Nha Trang, tháp Bà Ponagar và những tháp Chăm cổ. Quần đảo Trường Sa của Việt Nam là một đặc khu thuộc tỉnh.
+Q: Đắk Lắk, Lâm Đồng và Biển Đông
+G: Địa hình và sông nước|Núi chạy sát biển tạo nên nhiều vịnh kín gió như Vân Phong, Nha Trang, Cam Ranh, Vĩnh Hy. Đồng bằng nhỏ hẹp nằm bên sông Cái. Phía tây là vùng núi Khánh Sơn, Khánh Vĩnh, Bác Ái.
+G: Quần đảo Trường Sa|Trường Sa gồm nhiều đảo, đá, bãi san hô ở giữa Biển Đông, thuộc chủ quyền của Việt Nam. Bộ đội và người dân sống trên đảo, có trường học, trạm y tế, ngọn hải đăng. Đảo giúp ngư dân tránh bão và là cơ sở để khẳng định chủ quyền trên biển.
+G: Nơi khô hạn nhất nước|Vùng Ninh Thuận cũ có núi vây ba phía, hướng bờ biển lại song song với hướng gió nên rất ít mưa. Nắng nhiều, gió mạnh, đất khô. Mùa mưa ngắn, chỉ khoảng tháng 9 đến tháng 12.
+G: Con người làm gì ở đây|Du lịch biển là thế mạnh lớn. Người dân đánh cá, nuôi tôm hùm, lấy tổ yến. Vùng khô hạn trồng nho, táo, nha đam, nuôi cừu, làm muối. Nắng gió dùng để làm điện mặt trời, điện gió. Khánh Sơn có sầu riêng ngon.
+G: Tiết kiệm từng giọt nước|Hồ chứa, tưới nhỏ giọt và chọn cây chịu hạn giúp người dân sống được ở vùng khô. Vườn quốc gia Núi Chúa bảo vệ rừng khô hạn và bãi biển nơi rùa lên đẻ trứng.
+T: Thế kỉ VIII – XIII|Người Chăm xây Tháp Bà Ponagar|Khu đền thờ nữ thần Mẹ xứ sở bên cửa sông Cái.
+T: 1653|Chúa Nguyễn lập dinh Thái Khang|Vùng Khánh Hòa thuộc Đàng Trong.
+T: 1886|Phong trào Cần vương|Trịnh Phong lãnh đạo nghĩa quân ở Khánh Hòa chống Pháp.
+T: 1895|Y-éc-xanh lập viện nghiên cứu ở Nha Trang|Nơi này về sau thành Viện Pasteur Nha Trang, làm vắc-xin và huyết thanh.
+T: Tháng 4/1975|Giải phóng Khánh Hòa và Trường Sa|Hải quân ta giải phóng các đảo do quân đội Sài Gòn đóng giữ.
+T: 14/3/1988|Gạc Ma|64 chiến sĩ hải quân hi sinh khi bảo vệ chủ quyền ở Trường Sa. Các anh nắm tay nhau thành “vòng tròn bất tử”.
+T: 01/7/2025|Hợp nhất Khánh Hòa và Ninh Thuận|Tỉnh mới mang tên Khánh Hòa.
+P: A. Y-éc-xanh (1863 – 1943)|Bác sĩ tìm ra vi khuẩn dịch hạch, sống và làm việc nhiều năm ở Nha Trang. Người dân gọi thân mật là “ông Năm”.
+P: Trịnh Phong (? – 1886)|Thủ lĩnh phong trào Cần vương ở Khánh Hòa.
+P: Trần Quý Cáp (1870 – 1908)|Nhà yêu nước của phong trào Duy tân, bị Pháp xử tử ở Diên Khánh.
+P: Pi Năng Tắc (thế kỉ XX)|Anh hùng người Ra Glai ở Bác Ái, dùng bẫy đá đánh giặc.
+B: 6S19|Bài học kể về Vương quốc Chăm-pa. Tháp Bà Ponagar là một khu đền tháp lớn còn lại của người Chăm.|Người Chăm giỏi đi biển và buôn bán. Vị trí tháp Bà nói lên điều đó thế nào?|Đứng ở tháp, em nhìn thấy cửa sông và biển.
+B: 7S18|Tháp Pô Klong Ga-rai xây khoảng cuối thế kỉ XIII – đầu thế kỉ XIV và vẫn được dùng trong lễ Ka-tê hằng năm.|Một di tích còn được dùng để cúng lễ khác gì với di tích chỉ để tham quan?|Ai đang chăm sóc và giữ gìn nơi ấy?
+B: 8S6|Các chúa Nguyễn mở rộng khai phá phía Nam và lập đội Hoàng Sa, Bắc Hải để quản lí vùng biển đảo, gồm cả Trường Sa.|Đi thuyền buồm ra Trường Sa thời ấy có những khó khăn gì?|Nước ngọt, bão, phương hướng.
+B: 9S20|Bài học nói về nước ta từ năm 1976 đến nay, có nhiệm vụ bảo vệ Tổ quốc và chủ quyền biển đảo. Năm 1988, 64 chiến sĩ hi sinh ở Gạc Ma.|Vì sao các chiến sĩ nắm tay nhau quanh lá cờ dù rất nguy hiểm?|Lá cờ trên đảo có ý nghĩa gì?
+B: 8D12|Bài học nói về môi trường, tài nguyên và chủ quyền biển đảo Việt Nam. Trường Sa có vị trí rất quan trọng.|Kể ba lợi ích của Trường Sa đối với nước ta.|Chủ quyền, hải sản, giúp tàu gặp nạn.
+B: 8D4|Bài học nói khí hậu nước ta rất khác nhau giữa các nơi. Ninh Thuận cũ là nơi mưa ít nhất.|Cùng ở ven biển, vì sao Huế mưa rất nhiều mà Phan Rang rất ít?|Xem núi và hướng gió ở hai nơi.
+B: 9D16|Bài thực hành tìm hiểu hạn hán và sa mạc hóa ở vùng Ninh Thuận – Bình Thuận.|Em sẽ khuyên người dân trồng cây gì, nuôi con gì ở nơi khô hạn?|Nho, táo, nha đam, cừu, dê.
+B: 9D22|Phát triển kinh tế biển phải đi cùng giữ môi trường. Khánh Hòa có vịnh đẹp, cảng, đảo và nghề cá.|San hô ở vịnh Nha Trang bị chết nhiều. Khách du lịch có thể giúp gì?|Không giẫm, không bẻ, không xả rác.
+W: Sa mạc hóa|Đất khô cằn dần, cây khó mọc như ở sa mạc.
+W: Chủ quyền|Quyền làm chủ của một nước trên đất, biển, trời của mình.
+W: Tưới nhỏ giọt|Đưa từng giọt nước tới gốc cây để khỏi lãng phí.
+W: Trầm hương|Phần gỗ thơm quý trong thân cây dó.
+W: Lễ Ka-tê|Lễ hội lớn của người Chăm để nhớ ơn thần linh, tổ tiên.
+S: Tổng cục Du lịch: Khánh Hòa|https://vietnam.travel/vi/place-to-go/south-central-coast-central-highlands/khanh-hoa/
+S: Thương hiệu & Công luận: Khánh Hòa sau sáp nhập|https://thuonghieucongluan.com.vn/khanh-hoa-dinh-huong-mo-rong-khong-gian-phat-trien-sau-sap-nhap-tinh-a273775.html
+S: Thư Viện Pháp Luật: trích Nghị quyết 202/2025/QH15|https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-lam-dong-co-giap-bien-khong-138085444.html
+L: 1 2 3
+
+@lam_dong
+I: Tỉnh rộng nhất nước ta, từ Đà Lạt mát lạnh xuống tới biển Phan Thiết đầy nắng. Trong lòng đất có nhiều quặng bô-xít.
+Q: Đắk Lắk, Khánh Hòa, Đồng Nai, TP. Hồ Chí Minh, Cam-pu-chia và Biển Đông
+G: Địa hình và sông nước|Tỉnh có ba bậc: cao nguyên Lang Biang quanh Đà Lạt cao khoảng 1.500 m, cao nguyên Di Linh, M’Nông thấp hơn, rồi tới dải đồng bằng và đồi cát ven biển. Bờ biển dài hơn 190 km. Ngoài khơi có đặc khu Phú Quý. Sông Đồng Nai bắt nguồn từ đây.
+G: Khí hậu theo độ cao|Đà Lạt mát quanh năm vì ở trên cao. Cứ lên 100 m, nhiệt độ giảm khoảng 0,6 °C. Khi Phan Thiết 30 °C thì Đà Lạt chỉ khoảng 21 °C. Cao nguyên mưa từ tháng 5 đến tháng 10, còn ven biển phía nam mưa ít, khô nóng.
+G: Tài nguyên trong lòng đất|Vùng Đắk Nông cũ có trữ lượng bô-xít rất lớn, dùng để luyện nhôm. Khai thác bô-xít phải bóc lớp đất mặt và sinh ra bùn đỏ, nên cần hồ chứa an toàn và trồng lại cây.
+G: Con người làm gì ở đây|Đà Lạt trồng rau, hoa, dâu tây. Vùng Bảo Lộc trồng chè, dâu nuôi tằm. Cao nguyên trồng cà phê, còn Bình Thuận cũ trồng thanh long, đánh cá, làm nước mắm. Du khách có thể vừa nghỉ mát trên núi, vừa tắm biển ở Mũi Né.
+G: Nhà kính và rừng thông|Nhà kính giúp trồng rau, hoa quanh năm, nhưng quá nhiều nhà kính làm nước mưa không ngấm được, dễ gây ngập và sạt lở ở Đà Lạt. Giữ rừng thông và trả lại mặt đất trống là việc cần làm.
+T: Cuối thế kỉ VIII – đầu thế kỉ IX|Người Chăm xây tháp Pô Sah Inư|Cụm ba tháp trên đồi Bà Nài, Phan Thiết.
+T: 1893|Y-éc-xanh tới cao nguyên Lang Biang|Chuyến khảo sát của ông mở đường cho việc xây thành phố Đà Lạt sau này.
+T: 1910|Thầy giáo Nguyễn Tất Thành ở trường Dục Thanh|Người dạy học ở Phan Thiết một thời gian ngắn trước khi vào Sài Gòn, ra đi tìm đường cứu nước.
+T: Từ năm 1912|Khởi nghĩa N’Trang Lơng|Đồng bào M’Nông chống Pháp suốt hơn 20 năm.
+T: 1938|Khánh thành ga Đà Lạt|Nhà ga gắn với tuyến đường sắt răng cưa leo núi.
+T: 2020|Công viên địa chất Đắk Nông được UNESCO công nhận|Nơi đây có hệ thống hang động núi lửa dài.
+T: 01/7/2025|Hợp nhất Lâm Đồng, Đắk Nông và Bình Thuận|Tỉnh mới mang tên Lâm Đồng, rộng nhất cả nước.
+P: N’Trang Lơng (? – 1935)|Thủ lĩnh người M’Nông, lãnh đạo cuộc khởi nghĩa dài hơn 20 năm chống Pháp.
+P: Nguyễn Thông (1827 – 1884)|Nhà yêu nước rời Nam Kì ra Bình Thuận sau khi Pháp chiếm đất. Trường Dục Thanh do con cháu và bạn bè ông lập ra.
+P: A. Y-éc-xanh (1863 – 1943)|Bác sĩ, nhà thám hiểm đã khảo sát cao nguyên Lang Biang.
+B: 6S19|Bài học kể về Vương quốc Chăm-pa. Tháp Pô Sah Inư ở Phan Thiết là nhóm tháp Chăm cổ.|Tháp xây khoảng năm 800. Đến nay tháp đã qua bao nhiêu thế kỉ?|Một thế kỉ là 100 năm.
+B: 8S19|Đầu thế kỉ XX, nhân dân nhiều vùng chống Pháp. Ở Tây Nguyên có khởi nghĩa của N’Trang Lơng.|Vì sao cuộc khởi nghĩa ở cao nguyên M’Nông kéo dài được hơn 20 năm?|Rừng núi, buôn làng và lòng dân.
+B: 9S6|Bài học kể hành trình của Nguyễn Tất Thành. Trước khi rời bến Nhà Rồng năm 1911, Người từng dạy học ở Phan Thiết.|Thầy giáo trẻ Nguyễn Tất Thành có thể đã dặn học trò điều gì?|Nghĩ tới việc sắp ra đi của Người.
+B: 6D13|Bài học phân biệt núi, đồi, cao nguyên, đồng bằng. Đà Lạt nằm trên cao nguyên.|Vì sao tàu lên Đà Lạt ngày trước phải dùng bánh răng cưa?|Đường dốc, bánh trơn thì sao?
+B: 6D16|Lên cao nhiệt độ giảm trung bình 0,6 °C mỗi 100 m.|Phan Thiết 32 °C thì Đà Lạt, cao 1.500 m, khoảng bao nhiêu độ?|Giảm 15 lần, mỗi lần 0,6 °C.
+B: 8D3|Bài học nói về khoáng sản. Bô-xít tập trung ở Tây Nguyên, nhiều nhất là vùng Đắk Nông cũ.|Khai thác bô-xít trên cao nguyên có thể ảnh hưởng gì tới người ở hạ lưu sông Đồng Nai?|Nếu hồ bùn đỏ bị vỡ thì nước chảy về đâu?
+B: 9D16|Bài thực hành về hạn hán, sa mạc hóa ở Ninh Thuận – Bình Thuận. Bình Thuận cũ nay thuộc Lâm Đồng.|Trong cùng một tỉnh, nơi thì mưa nhiều, nơi thì khô hạn. Có thể giúp nhau thế nào?|Hồ chứa và kênh dẫn nước.
+B: 9D17|Tây Nguyên có thế mạnh cây công nghiệp, rau hoa, khoáng sản, du lịch. Lâm Đồng có cả bốn.|Thiết kế chuyến đi hai ngày: một ngày ở núi, một ngày ở biển.|Mang áo ấm hay áo tắm, ăn gì, học được gì?
+W: Bô-xít|Quặng màu đỏ dùng để làm ra nhôm.
+W: Bùn đỏ|Chất thải khi lọc bô-xít, phải chứa trong hồ an toàn.
+W: Đường sắt răng cưa|Đường ray có thêm răng ở giữa để tàu bám khi leo dốc.
+W: Nhà kính|Nhà trồng cây che bằng ni-lông hoặc kính.
+W: Tơ tằm|Sợi do con tằm nhả ra, dùng dệt lụa.
+S: Báo Lâm Đồng: Tiềm năng, thế mạnh|https://baolamdong.vn/lam-dong-tiem-nang-the-manh-va-suc-bat-moi-395500.html
+S: Báo Nhân Dân: Lâm Đồng hội tụ tiềm năng|https://nhandan.vn/lam-dong-hoi-tu-tiem-nang-va-co-hoi-phat-trien-post956868.html
+S: Thư Viện Pháp Luật: trích Nghị quyết 202/2025/QH15|https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-lam-dong-co-giap-bien-khong-138085444.html
+L: 1 2 3

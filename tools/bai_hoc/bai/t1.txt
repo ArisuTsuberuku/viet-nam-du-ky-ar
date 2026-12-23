@@ -1,0 +1,180 @@
+@thanh_hoa
+I: Vùng đất có đủ núi, đồng bằng và biển, quê hương của Bà Triệu, Lê Hoàn và Lê Lợi. Trống đồng Đông Sơn mang tên một ngôi làng ở đây.
+Q: Ninh Bình, Phú Thọ, Sơn La, Nghệ An, Lào và Biển Đông
+G: Địa hình và sông nước|Phía tây là núi giáp Lào, ở giữa là đồng bằng lớn nhất miền Trung do sông Mã, sông Chu bồi đắp, phía đông là bờ biển dài khoảng 100 km. Đi từ biên giới ra biển, em gặp gần như mọi dạng địa hình của nước ta.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa. Mùa hè nóng, có đợt gió Tây khô nóng. Mùa đông lạnh nhưng không kéo dài như miền Bắc. Bão và mưa lớn thường tới vào mùa thu.
+G: Pù Luông và Bến En|Khu bảo tồn Pù Luông có rừng trên núi đá vôi và những thửa ruộng bậc thang của người Thái. Vườn quốc gia Bến En có hồ nước rộng giữa rừng.
+G: Con người làm gì ở đây|Đồng bằng trồng lúa, mía. Ven biển Nga Sơn trồng cói để dệt chiếu, vì cói thích đất hơi mặn. Sầm Sơn là bãi biển đông khách. Nghi Sơn có cảng nước sâu và nhà máy lọc hóa dầu.
+G: Lũ quét ở miền núi|Mưa lớn trên sườn dốc có thể gây lũ quét, sạt lở. Cách phòng tốt nhất là giữ rừng và chuyển nhà ra khỏi chân dốc, bờ suối nguy hiểm.
+T: Hàng trăm nghìn năm trước|Người cổ ở núi Đọ|Những công cụ đá ghè đẽo thô sơ được tìm thấy trên sườn núi.
+T: Khoảng 2.500 năm trước|Văn hóa Đông Sơn|Cư dân bên sông Mã đúc trống đồng, mũi tên, lưỡi cày bằng đồng rất khéo.
+T: 248|Khởi nghĩa Bà Triệu|Bà Triệu lãnh đạo nhân dân chống quân Ngô, căn cứ ở núi Nưa.
+T: 1397|Xây thành nhà Hồ|Hồ Quý Ly cho xây tòa thành bằng những khối đá rất lớn, rồi dời đô về đây.
+T: 1418|Khởi nghĩa Lam Sơn|Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn. Sau 10 năm, quân Minh phải rút về nước.
+T: 1965 – 1972|Chiến đấu bảo vệ cầu Hàm Rồng|Cây cầu qua sông Mã bị ném bom rất nhiều lần. Cầu sập năm 1972 và được khôi phục năm 1973.
+T: 2011|Thành nhà Hồ được UNESCO ghi danh|Đây là Di sản Văn hóa Thế giới.
+P: Bà Triệu (226 – 248)|Tên là Triệu Thị Trinh, nổi tiếng với câu nói muốn “cưỡi cơn gió mạnh, đạp luồng sóng dữ”.
+P: Hồ Quý Ly (1336 – ?)|Người lập nhà Hồ năm 1400, đổi tên nước thành Đại Ngu, đưa ra nhiều cải cách.
+P: Lê Lợi (1385 – 1433)|Hào trưởng ở Lam Sơn, lãnh đạo khởi nghĩa rồi lên ngôi vua, lập nhà Lê sơ.
+P: Tô Vĩnh Diện (1928 – 1954)|Chiến sĩ quê ở vùng Triệu Sơn, lấy thân chèn pháo ở Điện Biên Phủ.
+B: 6S14|Bài học kể về đời sống thời Văn Lang, Âu Lạc. Trống đồng Đông Sơn, tên gọi theo một làng ở Thanh Hóa, là hiện vật tiêu biểu.|Nhìn hình người chèo thuyền, giã gạo, chim bay trên trống đồng, em biết gì về cuộc sống thời ấy?|Người xưa vẽ những gì họ thấy mỗi ngày.
+B: 6S16|Năm 248, Bà Triệu nổi dậy chống quân Ngô ở Thanh Hóa. Khởi nghĩa thất bại nhưng làm rung chuyển chính quyền đô hộ.|Bà Triệu lúc ấy còn rất trẻ. Điều gì khiến nhiều người đi theo bà?|Đọc lại câu nói nổi tiếng của bà.
+B: 7S15|Cuối thời Trần, Hồ Quý Ly nắm quyền, xây thành ở Thanh Hóa rồi lập nhà Hồ năm 1400. Nhà Hồ có nhiều cải cách nhưng thua quân Minh năm 1407.|Thành rất chắc mà nhà Hồ vẫn thua. Vì sao?|Hồ Nguyên Trừng từng nói: “Thần không sợ đánh, chỉ sợ lòng dân không theo”.
+B: 7S16|Khởi nghĩa Lam Sơn bắt đầu ở miền núi Thanh Hóa năm 1418. Những năm đầu rất gian khổ, có lúc phải ăn rau, củ thay cơm.|Lê Lai cải trang làm Lê Lợi để cứu chủ tướng. Em nghĩ gì về việc này?|Nghĩ tới tình cảm giữa những người cùng chiến đấu.
+B: 6D13|Bài học phân biệt các dạng địa hình. Thanh Hóa có cả núi, đồi, đồng bằng và biển.|Vẽ một đường từ biên giới Lào ra Sầm Sơn. Độ cao thay đổi thế nào?|Cao ở phía nào, thấp ở phía nào?
+B: 9S17|Mỹ ném bom miền Bắc để cắt đường chi viện. Cầu Hàm Rồng là mục tiêu quan trọng vì nằm trên đường sắt và Quốc lộ 1.|Vì sao một cây cầu lại quan trọng đến thế trong chiến tranh?|Nghĩ xem hàng vào Nam đi qua đâu.
+B: 9D14|Bắc Trung Bộ có thế mạnh từ tây sang đông: rừng, nông nghiệp, biển. Thanh Hóa có Pù Luông, đồng bằng sông Mã và cảng Nghi Sơn.|Em chọn phát triển du lịch ở Pù Luông hay công nghiệp ở Nghi Sơn? Vì sao?|Mỗi nơi hợp với một việc khác nhau.
+B: 8D8|Bài học nói về tác động của biến đổi khí hậu: mưa lớn bất thường, lũ quét, bão mạnh hơn.|Nhà ở cạnh suối miền núi, em sẽ chuẩn bị gì trước mùa mưa?|Dấu hiệu nước đục, tiếng động lạ, đường chạy lên cao.
+W: Phục dựng|Làm lại công trình đã mất dựa theo dấu vết, tài liệu cũ.
+W: Hào trưởng|Người giàu có, có uy tín ở một vùng thời xưa.
+W: Cói|Cây thân dài mọc ở đất mặn ven biển, dùng để dệt chiếu.
+W: Cải cách|Thay đổi cách làm cũ để tốt hơn.
+W: Lọc hóa dầu|Biến dầu thô thành xăng, dầu, nhựa.
+S: Tổng cục Du lịch: Thanh Hóa|https://vietnam.travel/vi/place-to-go/north-central-coast/thanh-hoa/
+S: VietJack: Lịch sử 7 KNTT, khởi nghĩa Lam Sơn|https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-16-khoi-nghia-lam-son-1418-1427.jsp
+L: 1 2 3
+
+@nghe_an
+I: Quê hương của Chủ tịch Hồ Chí Minh, vùng đất học bên dòng sông Lam. Mùa hè ở đây có gió Tây khô nóng rất đặc biệt.
+Q: Thanh Hóa, Hà Tĩnh, Lào và Biển Đông
+G: Địa hình và sông nước|Phần lớn Nghệ An là đồi núi thuộc dãy Trường Sơn, nằm ở phía tây. Đồng bằng hẹp ở phía đông, rồi tới bờ biển có bãi Cửa Lò. Sông Lam, còn gọi là sông Cả, bắt nguồn từ Lào, chảy ra biển ở Cửa Hội.
+G: Khí hậu và gió Tây khô nóng|Mùa hè, gió từ phía Lào vượt Trường Sơn trở nên khô và nóng, có ngày trên 40 °C. Tương Dương là một trong những nơi nóng nhất nước. Mùa đông lạnh và ẩm. Cuối thu hay có mưa bão, lũ lụt.
+G: Rừng Pù Mát|Vườn quốc gia Pù Mát ở miền tây là nơi sống của nhiều loài hiếm, trong đó có sao la. Vùng miền tây Nghệ An được công nhận là Khu dự trữ sinh quyển thế giới.
+G: Con người làm gì ở đây|Đồng bằng trồng lúa, lạc. Vùng đồi trồng cam, chè, mía và nuôi bò sữa. Ven biển đánh cá, làm muối. Nghệ An có nhiều món ăn quen thuộc như lươn, nhút Thanh Chương, tương Nam Đàn, cam Xã Đoài.
+G: Phòng cháy rừng|Gió khô nóng kéo dài làm lá rừng khô, chỉ một đốm lửa có thể gây cháy lớn. Vào mùa này, người dân không đốt nương và thay nhau canh rừng.
+T: Đầu thế kỉ VIII|Khởi nghĩa Mai Thúc Loan|Ông xưng đế, lập căn cứ ở Nghệ An, liên kết với Chăm-pa và Chân Lạp chống nhà Đường.
+T: 1424|Nghĩa quân Lam Sơn vào Nghệ An|Theo kế của Nguyễn Chích, nghĩa quân chuyển vào đây rồi mở rộng vùng giải phóng tới Thuận Hóa.
+T: 1804 – 1831|Xây thành Vinh|Thành lúc đầu đắp đất, sau xây lại bằng đá ong, có sáu cạnh và ba cổng.
+T: 19/5/1890|Sinh Chủ tịch Hồ Chí Minh|Bác sinh ở quê ngoại làng Hoàng Trù, lớn lên ở quê nội làng Sen, xã Kim Liên.
+T: 1905 – 1909|Phong trào Đông Du|Phan Bội Châu, người con Nam Đàn, đưa thanh niên sang Nhật học để cứu nước.
+T: 1930 – 1931|Xô viết Nghệ – Tĩnh|Công nhân, nông dân đấu tranh mạnh mẽ, lập chính quyền của nhân dân ở nhiều làng xã.
+T: 1968|Truông Bồn|Mười ba chiến sĩ thanh niên xung phong hi sinh khi sửa đường cho xe ra tiền tuyến.
+P: Mai Thúc Loan (? – 722)|Còn gọi là Mai Hắc Đế, lãnh đạo cuộc khởi nghĩa lớn chống nhà Đường.
+P: Phan Bội Châu (1867 – 1940)|Nhà yêu nước quê ở Nam Đàn, lập Hội Duy tân, khởi xướng phong trào Đông Du.
+P: Hồ Chí Minh (1890 – 1969)|Tên lúc nhỏ là Nguyễn Sinh Cung, ra đi tìm đường cứu nước năm 1911.
+P: Nguyễn Thị Minh Khai (1910 – 1941)|Nữ chiến sĩ cách mạng quê ở Vinh.
+B: 6S16|Mai Thúc Loan khởi nghĩa ở vùng Nghệ An đầu thế kỉ VIII, có lúc chiếm được thành Tống Bình, tức Hà Nội ngày nay.|Vì sao Mai Thúc Loan liên kết với cả Chăm-pa và Chân Lạp?|Một mình đánh nhà Đường thì khó ở điểm nào?
+B: 7S16|Năm 1424, nghĩa quân Lam Sơn chuyển hướng vào Nghệ An. Từ đây lực lượng lớn mạnh nhanh.|Kế của Nguyễn Chích hay ở điểm nào?|Nơi nào giặc canh giữ yếu, nơi nào người đông?
+B: 8S19|Đầu thế kỉ XX, Phan Bội Châu lập Hội Duy tân, đưa học sinh sang Nhật trong phong trào Đông Du.|Phan Bội Châu trông vào Nhật giúp đỡ. Cách này có điểm yếu gì?|Năm 1909, Nhật đã làm gì với học sinh Việt Nam?
+B: 9S6|Bài học kể hành trình của Nguyễn Tất Thành, người con của làng Sen, từ năm 1911 tới khi thành lập Đảng.|Vì sao Người chọn sang phương Tây chứ không sang Nhật?|Muốn đánh Pháp, cần hiểu nước Pháp ở đâu?
+B: 9S7|Phong trào 1930 – 1931 lên cao nhất ở Nghệ An, Hà Tĩnh với các xô viết ở làng xã.|Chính quyền xô viết đã làm gì cho người nghèo?|Ruộng đất, thuế và việc học chữ.
+B: 8D4|Bài học nói về khí hậu nước ta. Gió Tây khô nóng thổi mạnh ở Nghệ An vào mùa hè.|Gió từ phía Lào thổi sang vốn có hơi nước. Vì sao tới Nghệ An lại khô?|Hơi nước đã rơi thành mưa ở sườn núi nào?
+B: 8D6|Bài học nói về sông ngòi. Sông Cả (sông Lam) là hệ thống sông lớn nhất đi qua Nghệ An.|Sông miền Trung thường ngắn và dốc. Điều đó ảnh hưởng gì khi mưa to?|Nước đi từ núi ra biển mất ít hay nhiều thời gian?
+B: 9D14|Bắc Trung Bộ hay gặp bão, lũ, hạn và gió khô nóng. Nghệ An gặp cả bốn.|Kể ba việc người dân có thể làm để sống chung với thời tiết khắc nghiệt.|Trồng cây chắn gió, chọn mùa vụ, làm hồ chứa.
+W: Gió Tây khô nóng|Gió vượt núi Trường Sơn, mất hơi nước nên khô và nóng, còn gọi là gió Lào.
+W: Xô viết|Chính quyền do công nhân, nông dân lập ra.
+W: Phó bảng|Học vị trong kì thi thời Nguyễn, ngay dưới tiến sĩ.
+W: Thanh niên xung phong|Người trẻ tình nguyện làm đường, tải đạn, giúp chiến đấu.
+W: Khu dự trữ sinh quyển|Vùng được thế giới công nhận để bảo vệ thiên nhiên đi cùng cuộc sống con người.
+S: Tổng cục Du lịch: Nghệ An|https://vietnam.travel/vi/place-to-go/north-central-coast/nghe-an/
+S: Loigiaihay: Lịch sử và Địa lí 8 KNTT bài 19|https://loigiaihay.com/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx-den-nam-1917-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150303.html
+L: 1 2 3
+
+@ha_tinh
+I: Quê hương của Đại thi hào Nguyễn Du và của mười cô gái Ngã ba Đồng Lộc. Phía nam tỉnh là đèo Ngang nổi tiếng trong thơ.
+Q: Nghệ An, Quảng Trị, Lào và Biển Đông
+G: Địa hình và sông nước|Phía tây là dãy Trường Sơn, phía bắc có dãy Hồng Lĩnh, phía nam có dãy Hoành Sơn chạy ra sát biển ở đèo Ngang. Đồng bằng nhỏ hẹp nằm giữa núi và biển. Sông La do sông Ngàn Sâu và Ngàn Phố hợp thành. Bờ biển dài khoảng 137 km.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa, nhiệt độ trung bình năm khoảng 23,7 °C. Mùa hè có gió Tây khô nóng. Mưa lũ nhiều nhất từ tháng 9 đến tháng 11, vì vậy lúa hè thu cần gặt xong trước khi lũ tới.
+G: Sông ngắn, lũ nhanh|Sông ở đây ngắn và dốc. Khi mưa lớn, nước từ núi dồn xuống rất nhanh, làng ven sông Ngàn Sâu có thể ngập chỉ sau vài giờ. Nhiều nhà làm gác cao, nhà phao để tránh lũ.
+G: Con người làm gì ở đây|Người dân trồng lúa, lạc, bưởi Phúc Trạch, cam, nuôi tôm và đánh cá. Vũng Áng là cảng nước sâu, có khu kinh tế, nhà máy thép và nhiệt điện. Cảng này còn giúp nước Lào, vốn không giáp biển, có đường đưa hàng ra biển.
+G: Bài học về biển sạch|Năm 2016, chất thải từ một nhà máy ở Vũng Áng làm cá chết hàng loạt ở ven biển miền Trung, ngư dân mất việc trong thời gian dài. Sự việc nhắc chúng ta: nhà máy phải xử lí sạch nước thải trước khi thải ra biển.
+T: Trước thế kỉ X|Hoành Sơn, vùng ranh giới|Dãy núi chạy ra sát biển này nhiều lần là ranh giới giữa hai vùng đất.
+T: 1407|Nhà Hồ thất bại|Cha con Hồ Quý Ly bị quân Minh bắt ở vùng ven biển Hà Tĩnh.
+T: 1885 – 1896|Khởi nghĩa Hương Khê|Phan Đình Phùng lãnh đạo cuộc khởi nghĩa tiêu biểu nhất của phong trào Cần vương.
+T: 1930 – 1931|Xô viết Nghệ – Tĩnh|Nhân dân nhiều làng nổi dậy, tự lập chính quyền.
+T: 24/7/1968|Ngã ba Đồng Lộc|Mười nữ thanh niên xung phong hi sinh khi giữ cho con đường vào Nam được thông.
+T: 1991|Tái lập tỉnh Hà Tĩnh|Tỉnh Nghệ Tĩnh tách thành Nghệ An và Hà Tĩnh.
+T: 2013|UNESCO vinh danh Nguyễn Du|Thế giới kỉ niệm 250 năm sinh của tác giả “Truyện Kiều” vào năm 2015.
+P: Nguyễn Du (1765 – 1820)|Đại thi hào quê ở Tiên Điền, Nghi Xuân, tác giả “Truyện Kiều”.
+P: Phan Đình Phùng (1847 – 1895)|Đỗ Đình nguyên Tiến sĩ, làm quan cương trực, lãnh đạo khởi nghĩa Hương Khê.
+P: Cao Thắng (1864 – 1893)|Vị tướng trẻ chế tạo được súng trường theo mẫu súng của Pháp.
+P: Trần Phú (1904 – 1931)|Tổng Bí thư đầu tiên của Đảng, quê ở Đức Thọ.
+B: 6S19|Vương quốc Lâm Ấp, sau gọi là Chăm-pa, có lúc mở rộng lên phía bắc tới Hoành Sơn.|Vì sao núi và sông hay được chọn làm ranh giới?|Dễ nhìn thấy, khó vượt qua.
+B: 7S15|Năm 1406, quân Minh xâm lược. Nhà Hồ rút dần vào nam và thất bại ở vùng Hà Tĩnh năm 1407.|Nhà Trần và nhà Hồ cùng chống giặc phương Bắc. Vì sao một bên thắng, một bên thua?|So sánh cách mỗi triều đại đoàn kết nhân dân.
+B: 8S16|Bài học nói về văn hóa thời Nguyễn nửa đầu thế kỉ XIX. “Truyện Kiều” của Nguyễn Du là tác phẩm chữ Nôm nổi tiếng nhất.|Nguyễn Du viết bằng chữ Nôm chứ không phải chữ Hán. Việc này có ý nghĩa gì?|Người dân bình thường nghe hiểu thứ tiếng nào?
+B: 8S18|Khởi nghĩa Hương Khê kéo dài hơn mười năm, có tổ chức chặt chẽ và tự chế được súng.|Không có nhà máy, Cao Thắng làm thế nào để chế ra súng?|Tháo khẩu súng lấy được của giặc, xem và làm theo.
+B: 9S17|Ngã ba Đồng Lộc nằm trên đường Hồ Chí Minh từ hậu phương ra tiền tuyến, bị ném bom rất nhiều.|Viết một lời nhắn gửi tới mười cô gái Đồng Lộc.|Các cô khi ấy phần lớn mới khoảng 17 đến 24 tuổi.
+B: 6D20|Bài học nói về sông và lũ. Sông ngắn, dốc thì lũ lên nhanh.|Trồng rừng ở đầu nguồn làm lũ chậm lại bằng cách nào?|Lá, rễ và đất rừng giữ nước ra sao?
+B: 8D4|Bài học nói về mùa mưa ở miền Trung lệch về thu – đông, khác hai miền còn lại.|Nông dân Hà Tĩnh nên chọn thời gian trồng lúa thế nào để tránh lũ?|Lũ tới vào tháng 9 đến tháng 11.
+B: 9D14|Vùng có thế mạnh cảng biển và khu kinh tế ven biển. Vũng Áng là một ví dụ.|Mỏ sắt Thạch Khê rất lớn nhưng nằm sát biển. Có nên khai thác không?|Đào sâu thì nước biển và nước ngầm sẽ ra sao?
+W: Chi viện|Gửi người, vũ khí, lương thực tới giúp nơi đang chiến đấu.
+W: Hậu phương|Vùng phía sau, lo sản xuất và tiếp sức cho tiền tuyến.
+W: Cần vương|Giúp vua cứu nước.
+W: Chữ Nôm|Chữ viết ghi tiếng Việt do ông cha ta tạo ra từ chữ Hán.
+W: Hợp lưu|Nơi hai dòng sông gặp nhau.
+S: Cổng thông tin Hà Tĩnh: Giới thiệu chung|https://hatinh.gov.vn/vi/bai-viet/gioi-thieu-chung-ha-tinh
+S: Loigiaihay: Lịch sử và Địa lí 8 KNTT bài 18|https://loigiaihay.com/bai-18-phong-trao-chong-phap-trong-nhung-nam-1885-1896-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150302.html
+L: 1 2 3
+
+@quang_tri
+I: Dải đất hẹp nhất nước ta, nơi có hang Sơn Đoòng và sông Bến Hải. Đây từng là vùng chiến trường ác liệt, nay là đất của hòa bình.
+Q: Hà Tĩnh, Huế, Lào và Biển Đông
+G: Địa hình và sông nước|Phía tây là dãy Trường Sơn, phía đông là biển, ở giữa là đồng bằng hẹp và cồn cát. Vùng Quảng Bình cũ có chỗ từ biên giới Lào ra biển chỉ khoảng 40 – 50 km. Các sông như Gianh, Nhật Lệ, Bến Hải, Thạch Hãn đều ngắn. Ngoài khơi có đảo Cồn Cỏ.
+G: Phong Nha – Kẻ Bàng|Vùng núi đá vôi này có hàng trăm hang động. Sơn Đoòng có chỗ vòm cao khoảng 200 m, thuộc loại hang lớn nhất thế giới. Ở nơi trần hang sập, ánh sáng lọt vào nên có cả một khu rừng nhỏ trong hang.
+G: Khí hậu|Mùa hè có gió Tây khô nóng, dễ hạn hán. Mùa mưa bão tập trung vào khoảng tháng 9 đến tháng 12, hay có lũ. Mùa đông không lạnh bằng miền Bắc.
+G: Con người làm gì ở đây|Người dân trồng lúa, hồ tiêu, cà phê Khe Sanh, trồng rừng và đánh cá. Gió và nắng nhiều nên tỉnh có nhiều dự án điện gió, điện mặt trời. Cửa khẩu Lao Bảo nối miền Trung với Lào và Thái Lan.
+G: Chống cát bay|Ven biển có nhiều cồn cát, gió lớn thổi cát lấn vào ruộng và làng. Người dân trồng phi lao thành hàng để chắn gió, giữ cát. Bom mìn sót lại sau chiến tranh cũng cần được dò và dọn sạch.
+T: 1069|Vua Lý Thánh Tông mở đất phương Nam|Ba châu ở phía nam đèo Ngang, trong đó có Ma Linh và Bố Chính, thuộc về Đại Việt.
+T: 1558|Nguyễn Hoàng vào trấn thủ Thuận Hóa|Ông đóng dinh ở Ái Tử, mở đầu việc xây dựng Đàng Trong.
+T: 1885|Vua Hàm Nghi tới Tân Sở|Tại vùng Cam Lộ, chiếu Cần vương được ban ra, kêu gọi nhân dân cứu nước.
+T: 1954|Sông Bến Hải thành giới tuyến tạm thời|Cầu Hiền Lương chia đôi hai bờ Nam – Bắc suốt hơn 20 năm.
+T: 1966 – 1968|Địa đạo Vịnh Mốc, chiến dịch Khe Sanh|Người dân Vĩnh Linh sống dưới lòng đất để tránh bom. Quân ta bao vây căn cứ Khe Sanh.
+T: 1972|81 ngày đêm Thành cổ Quảng Trị|Rất nhiều chiến sĩ trẻ đã hi sinh để giữ Thành cổ.
+T: 2003|Phong Nha – Kẻ Bàng được UNESCO ghi danh|Đây là Di sản Thiên nhiên Thế giới. Năm 2009, hang Sơn Đoòng được đo đạc, khảo sát.
+T: 01/7/2025|Hợp nhất Quảng Trị và Quảng Bình|Tỉnh mới mang tên Quảng Trị.
+P: Nguyễn Hữu Cảnh (1650 – 1700)|Quê ở Lệ Thủy, Quảng Bình cũ, người vâng lệnh chúa Nguyễn lập phủ Gia Định năm 1698.
+P: Lê Duẩn (1907 – 1986)|Tổng Bí thư của Đảng, quê ở Triệu Phong, Quảng Trị.
+P: Võ Nguyên Giáp (1911 – 2013)|Đại tướng đầu tiên của Quân đội nhân dân Việt Nam, quê ở Lệ Thủy, từng là thầy giáo dạy Sử.
+P: Hồ Khanh (sinh năm 1969)|Người dân địa phương tìm ra cửa hang Sơn Đoòng.
+B: 7S18|Bài học nói về Vương quốc Chăm-pa và quan hệ với Đại Việt. Năm 1069, vùng đất phía nam đèo Ngang thuộc về Đại Việt.|Tìm đèo Ngang trên bản đồ. Vùng đất mới nằm ở phía nào của đèo?|Nay là phần phía bắc của tỉnh Quảng Trị.
+B: 8S5|Sau xung đột Trịnh – Nguyễn, sông Gianh trở thành ranh giới chia đất nước thành Đàng Trong và Đàng Ngoài.|Đất nước bị chia đôi thì người dân hai bờ sông Gianh khổ thế nào?|Nghĩ tới họ hàng, chợ búa và việc đi lính.
+B: 8S18|Tháng 7/1885, vua Hàm Nghi rời Huế ra Tân Sở, Quảng Trị. Chiếu Cần vương được ban ra từ đây.|Vì sao triều đình chọn vùng núi Tân Sở làm nơi rút về?|Tránh đại bác và gần đường lên núi.
+B: 9S16|Theo Hiệp định Giơ-ne-vơ, vĩ tuyến 17 với sông Bến Hải là giới tuyến quân sự tạm thời, chờ tổng tuyển cử.|“Tạm thời” đáng lẽ chỉ hai năm. Vì sao lại kéo dài hơn 20 năm?|Ai không chịu tổ chức tổng tuyển cử?
+B: 9S17|Quảng Trị là nơi diễn ra trận Khe Sanh năm 1968 và 81 ngày đêm Thành cổ năm 1972.|Ngọn đèn trên đài tưởng niệm Thành cổ cao 8,1 m. Con số này nhắc điều gì?|Bỏ dấu phẩy đi, em thấy số nào?
+B: 8D10|Bài học nói về đa dạng sinh vật và bảo tồn. Phong Nha – Kẻ Bàng là vườn quốc gia, đồng thời là Di sản Thế giới.|Vì sao mỗi năm chỉ cho ít khách vào Sơn Đoòng?|Hang hình thành trong hàng triệu năm, hỏng thì có làm lại được không?
+B: 6D23|Bài học nói sự sống cần ánh sáng, nước, nhiệt độ. Trong Sơn Đoòng, chỗ trần sập có rừng, chỗ tối thì không.|Muốn trồng cây trong hang tối, em phải mang theo thứ gì?|Cây dùng gì để tạo ra thức ăn?
+B: 9D14|Hành lang kinh tế Đông – Tây đi qua cửa khẩu Lao Bảo của Quảng Trị, nối Lào, Thái Lan với biển.|Quảng Trị nhiều nắng, nhiều gió. Bất lợi ấy biến thành lợi thế thế nào?|Tua bin gió và tấm pin mặt trời.
+W: Giới tuyến|Đường chia hai vùng do hai bên thỏa thuận.
+W: Hố sụt|Chỗ đất đá sập xuống, tạo thành hố sâu.
+W: Địa đạo|Đường hầm đào dưới lòng đất để ở và chiến đấu.
+W: Cồn cát|Gò cát lớn do gió hoặc sóng tạo thành.
+W: Hành lang kinh tế|Tuyến đường nối nhiều nơi để cùng buôn bán, phát triển.
+S: Tạp chí Công Thương: Tỉnh Quảng Trị mới|https://tapchicongthuong.vn/tinh-quang-tri--moi-tiem-luc-tro-thanh-trung-tam-kinh-te-tong-hop-cua-khu-vuc-bac-trung-bo-142292.htm
+L: 1 2 3
+
+@hue
+I: Kinh đô của triều Nguyễn bên dòng sông Hương. Trong một vùng không rộng, Huế có cả núi, sông, đầm phá và biển.
+Q: Quảng Trị, Đà Nẵng, Lào và Biển Đông
+G: Địa hình và sông nước|Phía tây là núi thuộc dãy Trường Sơn, chiếm hơn một nửa diện tích, rồi tới đồi, dải đồng bằng hẹp và biển. Phía nam có dãy Bạch Mã và đèo Hải Vân. Sông Hương chảy qua giữa thành phố.
+G: Phá Tam Giang – Cầu Hai|Hệ đầm phá dài 68 km, lớn nhất Đông Nam Á. Nước sông gặp nước biển nên thành nước lợ, nuôi được nhiều loại tôm cá. Hàng vạn người dân sống nhờ đầm phá.
+G: Khí hậu|Nhiệt độ trung bình khoảng 25 °C. Huế mưa rất nhiều, có năm trên 3.000 mm, phần lớn vào tháng 9 đến tháng 12. Lí do là gió ẩm từ biển thổi vào gặp dãy Trường Sơn và Bạch Mã chắn lại.
+G: Con người làm gì ở đây|Du lịch và dịch vụ là ngành chính, nhờ có kinh thành, lăng vua, chùa và Nhã nhạc cung đình. Huế nổi tiếng về nón lá, áo dài, ẩm thực và là trung tâm y tế, giáo dục của miền Trung. Cảng Chân Mây ở phía nam đón tàu du lịch lớn.
+G: Sống chung với lũ|Trận lũ lịch sử tháng 11/1999 làm rất nhiều người chết và mất nhà. Ngày nay có hồ chứa ở đầu nguồn, bản tin báo sớm và nhà tránh lũ. Trồng rừng ngập mặn quanh đầm phá giúp giảm sóng, giữ bờ.
+T: 1306|Vùng đất Ô, Lý về với Đại Việt|Vua Chăm-pa dâng hai châu làm lễ cưới công chúa Huyền Trân. Sau đó đổi tên là châu Thuận, châu Hóa.
+T: 1601|Dựng chùa Thiên Mụ|Chúa Nguyễn Hoàng cho lập chùa trên đồi Hà Khê bên sông Hương.
+T: 1802|Huế là kinh đô cả nước|Vua Gia Long lên ngôi, lập triều Nguyễn. Ngọ Môn xây năm 1833 thời vua Minh Mạng.
+T: Tháng 7/1885|Cuộc phản công ở kinh thành|Tôn Thất Thuyết đánh quân Pháp không thành, đưa vua Hàm Nghi ra đi, ban chiếu Cần vương.
+T: 30/8/1945|Vua Bảo Đại thoái vị|Lễ diễn ra ở Ngọ Môn, chấm dứt chế độ quân chủ ở nước ta.
+T: 1968|Tổng tiến công Tết Mậu Thân|Quân giải phóng làm chủ nhiều nơi trong thành phố suốt nhiều ngày.
+T: 1993|Cố đô Huế được UNESCO ghi danh|Đây là di sản thế giới đầu tiên của Việt Nam.
+T: 01/01/2025|Lên thành phố trực thuộc Trung ương|Huế không hợp nhất trong đợt sắp xếp năm 2025.
+P: Huyền Trân công chúa (thế kỉ XIII – XIV)|Con vua Trần Nhân Tông, lấy vua Chăm-pa để hai nước hòa hiếu.
+P: Nguyễn Tri Phương (1800 – 1873)|Danh tướng quê ở Phong Điền, chỉ huy chống Pháp ở Đà Nẵng, Gia Định và Hà Nội.
+P: Tôn Thất Thuyết (1839 – 1913)|Đại thần chủ chiến, người thay vua soạn chiếu Cần vương.
+P: Hàm Nghi (1871 – 1944)|Vị vua trẻ yêu nước, bị Pháp bắt và đày sang An-giê-ri.
+B: 7S18|Bài học nói về quan hệ Đại Việt – Chăm-pa. Năm 1306, hai châu Ô, Lý về Đại Việt qua cuộc hôn nhân của công chúa Huyền Trân.|Có thêm đất nhờ hôn nhân khác gì với có thêm đất nhờ chiến tranh?|Nghĩ tới sinh mạng con người và cảm xúc của công chúa.
+B: 8S16|Bài học nói về triều Nguyễn nửa đầu thế kỉ XIX, đóng đô ở Phú Xuân – Huế. Vua Minh Mạng cải tổ bộ máy, chia cả nước thành tỉnh.|Đi thăm Ngọ Môn, em thấy năm lối đi. Theo em, vì sao vua, quan và lính phải đi khác cửa?|Công trình cũng nói lên trật tự xã hội thời ấy.
+B: 8S17|Pháp nhiều lần ép triều đình Huế kí hiệp ước. Hiệp ước năm 1884 xác lập quyền đô hộ của Pháp.|Triều đình kí hiệp ước, nhưng nhân dân vẫn đánh Pháp. Em nghĩ gì về hai thái độ ấy?|Ai mất gì khi nước mất?
+B: 8S18|Cuộc phản công ở kinh thành Huế tháng 7/1885 mở đầu phong trào Cần vương.|Phản công thất bại, vì sao Tôn Thất Thuyết vẫn đưa vua đi?|Có vua kêu gọi thì nhân dân hưởng ứng ra sao?
+B: 9S8|Cuối tháng 8/1945, vua Bảo Đại thoái vị ở Ngọ Môn, trao ấn kiếm cho chính quyền cách mạng.|Vì sao ngày 30/8/1945 là một ngày đặc biệt trong lịch sử nước ta?|Nước ta có vua từ bao giờ?
+B: 8D6|Bài học nói về sông, hồ, đầm. Phá Tam Giang – Cầu Hai là hệ đầm phá lớn, nước lợ.|Nếu cửa biển bị cát lấp kín, nước trong phá sẽ thay đổi thế nào?|Nước mặn không vào được nữa.
+B: 8D4|Bài học nói mưa nhiều nhất nước ta thường ở nơi núi đón gió ẩm. Huế là một nơi như vậy.|Đứng ở Huế và ở phía bên kia đèo Hải Vân, thời tiết có thể khác nhau. Vì sao?|Dãy Bạch Mã chắn gió như một bức tường.
+B: 9D14|Bắc Trung Bộ có nhiều di sản. Huế là trung tâm du lịch của vùng.|Mưa lũ làm di tích gỗ mau hỏng. Em sẽ đề xuất cách nào để bảo vệ?|Thoát nước, chống mối, số hóa hình ảnh 3D.
+W: Phá|Vùng nước rộng ven biển, có dải cát ngăn với biển.
+W: Nước lợ|Nước hơi mặn, do nước ngọt trộn nước biển.
+W: Thoái vị|Vua từ bỏ ngôi vua.
+W: Nhã nhạc|Nhạc dùng trong các lễ lớn của triều đình.
+W: Kinh thành|Tòa thành bao quanh nơi vua ở và làm việc.
+S: Wikipedia: Huế (vị trí, khí hậu)|https://en.wikipedia.org/wiki/Hu%E1%BA%BF
+S: Báo Nhân Dân: Huế thích ứng biến đổi khí hậu|https://nhandan.vn/chu-dong-thich-ung-bien-doi-khi-hau-post937942.html
+L: 1 2 3

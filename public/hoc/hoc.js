@@ -3,7 +3,7 @@ const page = document.getElementById('page');
 const pick = document.getElementById('pick');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const getJson = async (name) => {
-  const res = await fetch(`../data/${name}.json?v=2`);
+  const res = await fetch(`../data/${name}.json?v=3`);
   if (!res.ok) throw new Error(name);
   return res.json();
 };
@@ -12,7 +12,7 @@ const SUBJECT = { history: 'Lịch sử', geography: 'Địa lí' };
 function lessonCard(t) {
   return `<article class="lesson">
     <p class="where"><span><b>Lớp ${Number(t.grade)}</b> · ${SUBJECT[t.subject]} · Bài ${Number(t.lesson)}</span>
-      <span class="${t.mention === 'direct' ? 'direct' : ''}">${t.mention === 'direct' ? 'Sách nhắc thẳng tới nơi này' : 'Nội dung liên quan'}</span></p>
+      <span class="${t.mention === 'direct' ? 'direct' : ''}">${t.mention === 'direct' ? 'Bài có nhắc tới nơi này' : 'Nội dung liên quan'}</span></p>
     <h3>${esc(t.lessonTitle)}</h3>
     <p>${esc(t.summary)}</p>
     <p class="ask">${esc(t.question)}</p>

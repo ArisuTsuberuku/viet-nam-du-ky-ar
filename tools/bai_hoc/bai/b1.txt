@@ -1,0 +1,112 @@
+@quang_ninh
+I: Vùng đất nằm ở góc đông bắc nước ta, vừa có mỏ than lớn nhất cả nước, vừa có Vịnh Hạ Long nổi tiếng thế giới. Từ 01/9/2026, Quảng Ninh là thành phố trực thuộc Trung ương.
+Q: Trung Quốc, Lạng Sơn, Bắc Ninh, Hải Phòng và Biển Đông
+G: Địa hình và sông nước|Khoảng 80% diện tích Quảng Ninh là đồi núi. Ven biển là dải đồng bằng hẹp và bãi triều. Bờ biển dài hơn 250 km, ngoài khơi có 2.077 hòn đảo lớn nhỏ. Đảo lớn nhất là Cái Bầu, rộng khoảng 190 km².
+G: Vịnh Hạ Long, nơi núi mọc giữa biển|Vịnh có gần 2.000 đảo, phần lớn là đảo đá vôi. Nước mưa và nước biển hòa tan đá vôi trong thời gian rất dài, tạo nên hang động và những khối núi dựng đứng. Kiểu địa hình này gọi là các-xtơ.
+G: Khí hậu|Nơi đây có khí hậu nhiệt đới gió mùa, mùa hè nóng và mưa nhiều, mùa đông lạnh. Gần biển nên thời tiết dịu hơn vùng nằm sâu trong đất liền. Mùa hè và đầu mùa thu có thể có bão.
+G: Con người làm gì ở đây|Than đá là tài nguyên quan trọng nhất, chiếm hơn 90% trữ lượng than cả nước, trải từ Đông Triều đến Cẩm Phả. Than dùng cho nhà máy nhiệt điện và nhiều ngành khác. Quảng Ninh còn có cảng biển, cửa khẩu Móng Cái, nghề đánh bắt, nuôi hải sản và du lịch.
+G: Từ “nâu” sang “xanh”|Khai thác than sinh ra bụi, đất đá thải và nước bẩn, trong khi vịnh biển cần nước sạch để giữ san hô và đón khách. Vì vậy Quảng Ninh giảm dần việc dựa vào than, tăng du lịch, dịch vụ và công nghiệp sạch. Vườn quốc gia Bái Tử Long giúp giữ rừng trên đảo và sinh vật biển.
+T: Hơn 3.000 năm trước|Người xưa sống bên vịnh|Dấu tích văn hóa Soi Nhụ, Cái Bèo và Hạ Long cho thấy con người đã sống dựa vào biển và hang động từ rất sớm.
+T: 1149|Lập thương cảng Vân Đồn|Nhà Lý cho lập trang Vân Đồn làm nơi thuyền buôn nước ngoài đến trao đổi hàng hóa. Nhiều đảo che chắn nên thuyền neo đậu an toàn.
+T: Đầu năm 1288|Trận Vân Đồn – Cửa Lục|Trần Khánh Dư đánh tan đoàn thuyền chở lương của quân Nguyên. Thiếu lương thực, giặc phải rút lui rồi thua to trên sông Bạch Đằng.
+T: Cuối thế kỉ XIII|Vua Trần Nhân Tông tu ở Yên Tử|Sau hai lần lãnh đạo chống quân Nguyên, vua nhường ngôi, lên Yên Tử tu hành và lập Thiền phái Trúc Lâm.
+T: 12/11/1936|Tổng bãi công của thợ mỏ|Hơn 3 vạn thợ mỏ nghỉ việc, đòi tăng lương và không bị đánh đập. Ngày 12/11 nay là ngày Truyền thống công nhân Vùng mỏ.
+T: 30/10/1963|Thành lập Quảng Ninh|Khu Hồng Quảng và tỉnh Hải Ninh hợp nhất, lấy tên Quảng Ninh.
+T: 1994|Vịnh Hạ Long được UNESCO ghi danh|Năm 2023, di sản được mở rộng thành Vịnh Hạ Long – Quần đảo Cát Bà.
+T: 01/9/2026|Lên thành phố trực thuộc Trung ương|Quảng Ninh trở thành thành phố thứ tám trực thuộc Trung ương của nước ta.
+P: Trần Nhân Tông (1258 – 1308)|Vị vua nhà Trần hai lần lãnh đạo thắng quân Nguyên, sau tu hành ở Yên Tử. Nhân dân gọi ông là Phật hoàng.
+P: Trần Khánh Dư (thế kỉ XIII – XIV)|Tướng nhà Trần trấn giữ Vân Đồn, người đánh tan đoàn thuyền lương của quân Nguyên.
+P: Vũ Văn Hiếu (1907 – 1943)|Bí thư Đặc khu ủy Hồng Gai, người tổ chức cuộc tổng bãi công của thợ mỏ năm 1936.
+B: 7S11|Nhà Lý khuyến khích buôn bán trong nước và với nước ngoài. Trang Vân Đồn ở vùng đảo phía đông bắc trở thành nơi đón thuyền buôn nhiều nước.|Vì sao nhà Lý cho thuyền buôn nước ngoài dừng ở Vân Đồn mà không vào thẳng Thăng Long?|Nghĩ tới việc neo đậu an toàn và việc giữ bí mật cho kinh đô.
+B: 7S14|Trong lần kháng chiến thứ ba, quân Trần để đoàn thuyền chiến của giặc đi qua rồi đánh đoàn thuyền lương đi sau ở vùng Vân Đồn – Cửa Lục. Giặc hết lương nên phải rút.|Đánh đoàn thuyền lương thay vì đánh thuyền chiến có lợi gì?|Một đội quân đông mà không có gạo thì cầm cự được bao lâu?
+B: 8D2|Bài học giới thiệu các khu vực địa hình của nước ta. Vùng Đông Bắc có nhiều dãy núi hình cánh cung, và địa hình đá vôi tạo cảnh đẹp như Vịnh Hạ Long.|Núi đá vôi ở Hạ Long giống và khác gì núi đá vôi ở Tràng An, Ninh Bình?|Một nơi bị biển ngập, một nơi nằm giữa đồng ruộng và sông ngòi.
+B: 8D3|Bài học kể tên các khoáng sản chính của nước ta và nơi phân bố. Than đá tập trung chủ yếu ở bể than Quảng Ninh.|Than là khoáng sản không tái tạo. Em hãy nêu một cách dùng tiết kiệm than.|Phần lớn than ở nước ta dùng để làm ra điện.
+B: 8D11|Vùng biển nước ta có hàng nghìn đảo. Quảng Ninh là nơi có nhiều đảo nhất, trong đó có các đảo xa như Cô Tô.|Đảo xa bờ giúp ích gì cho đất nước, ngoài du lịch và đánh cá?|Nghĩ tới việc bảo vệ vùng biển và cứu người gặp nạn trên biển.
+B: 9S7|Trong những năm 1936 – 1939, công nhân nhiều nơi đứng lên đòi quyền sống. Cuộc tổng bãi công của thợ mỏ than Quảng Ninh tháng 11/1936 là một cuộc đấu tranh lớn.|Thợ mỏ đòi tăng lương và không bị đánh đập. Vì sao hơn 3 vạn người cùng nghỉ việc lại làm chủ mỏ lo sợ?|Nếu không ai đào than thì mỏ còn tiền không?
+B: 9D7|Bài học nói về các ngành công nghiệp. Khai thác than và nhiệt điện là thế mạnh của Quảng Ninh vì nhà máy nằm ngay gần mỏ.|Vì sao nhiều nhà máy nhiệt điện than được đặt gần mỏ than hoặc cảng biển?|Than rất nặng, chở đi xa thì tốn tiền.
+B: 9D22|Bài học nói về cách phát triển kinh tế biển đi đôi với giữ môi trường. Quảng Ninh có cả bốn ngành: cảng biển, du lịch biển, hải sản và khoáng sản.|Nếu là hướng dẫn viên ở Vịnh Hạ Long, em sẽ nhắc khách ba điều gì để giữ vịnh sạch?|Rác nhựa, san hô, thạch nhũ trong hang.
+W: Các-xtơ|Kiểu địa hình đá vôi bị nước hòa tan, tạo hang động và núi có hình thù lạ.
+W: Bãi công|Công nhân cùng nhau nghỉ việc để đòi quyền lợi.
+W: Thương cảng|Cảng biển dùng để buôn bán.
+W: Nhiệt điện than|Cách làm ra điện bằng cách đốt than đun nước thành hơi để quay tuabin.
+W: Thiền phái|Một nhánh của đạo Phật, chú trọng việc ngồi thiền.
+S: Báo Nhân Dân: Điều kiện tự nhiên Quảng Ninh|https://special.nhandan.vn/dieu-kien-tu-nhien-tai-nguyen-thien-nhien-tinh-Quang-Ninh/index.html
+S: Báo Nhân Dân: Văn hóa, lịch sử Quảng Ninh|https://special.nhandan.vn/dieu-kien-xa-hoi-tinh-Quang-Ninh/index.html
+S: VOV: Quảng Ninh thành thành phố trực thuộc Trung ương|https://vov.vn/chinh-tri/quang-ninh-chinh-thuc-tro-thanh-thanh-pho-thu-8-cua-viet-nam-post1329133.vov
+S: VietJack: Lịch sử 7 KNTT bài 14|https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp
+L: 1 2 3
+
+@hai_phong
+I: Thành phố cảng lớn nhất miền Bắc, nằm ở cửa ngõ từ Biển Đông vào đất liền. Dòng sông Bạch Đằng ở đây ba lần chứng kiến quân xâm lược thất bại.
+Q: Quảng Ninh, Bắc Ninh, Hưng Yên và Biển Đông
+G: Địa hình và sông nước|Phần lớn Hải Phòng là đồng bằng thấp do phù sa hệ thống sông Thái Bình bồi đắp. Đồi núi nằm ở phía bắc, nhất là vùng Chí Linh. Bờ biển dài hơn 125 km, có nhiều cửa sông như Bạch Đằng, Cấm, Lạch Tray và Văn Úc.
+G: Quần đảo Cát Bà|Cát Bà có hàng trăm đảo đá vôi, nhiều hang động do nước hòa tan đá. Vườn quốc gia Cát Bà là nơi sống của voọc Cát Bà, loài khỉ quý hiếm chỉ có ở đây. Năm 2023, Vịnh Hạ Long – Quần đảo Cát Bà được ghi danh Di sản Thế giới. Ngoài khơi xa còn có đảo Bạch Long Vĩ.
+G: Khí hậu|Hải Phòng có khí hậu nhiệt đới gió mùa. Mùa hè nóng, ẩm, mưa nhiều và có thể có bão. Mùa đông lạnh, nhiệt độ trung bình khoảng 20 °C.
+G: Con người làm gì ở đây|Hải Phòng có cụm cảng biển lớn nhất miền Bắc. Cảng nước sâu Lạch Huyện đón được tàu rất lớn. Quanh cảng là nhiều khu công nghiệp. Vùng Hải Dương cũ trồng vải thiều Thanh Hà, na Chí Linh, nếp cái hoa vàng Kinh Môn. Người dân ven biển nuôi tôm, ngao và đánh cá.
+G: Phù sa và những con tàu|Sông mang nhiều phù sa làm luồng tàu cạn dần, phải nạo vét thường xuyên. Đó là một lí do cảng mới được xây ở cửa biển. Rác nhựa và nước thải từ tàu, bè nuôi cá cũng đe dọa vùng biển Cát Bà, nên thành phố đã sắp xếp lại các bè nuôi.
+T: Những năm 40 – 43|Lê Chân theo Hai Bà Trưng|Nữ tướng Lê Chân lập làng An Biên, vùng đất đầu tiên của Hải Phòng, rồi tham gia khởi nghĩa Hai Bà Trưng.
+T: 938|Ngô Quyền thắng quân Nam Hán|Ngô Quyền cho đóng cọc gỗ xuống lòng sông Bạch Đằng, nhử thuyền giặc vào lúc triều lên rồi đánh lúc triều rút.
+T: 981|Lê Hoàn chống quân Tống|Quân ta chặn quân Tống ở vùng Bạch Đằng, giữ vững nền độc lập còn non trẻ.
+T: 1288|Trần Hưng Đạo thắng quân Nguyên|Trận Bạch Đằng lần thứ ba kết thúc ba lần kháng chiến chống quân Mông – Nguyên.
+T: Tháng 5/1955|Hải Phòng được giải phóng|Quân Pháp rút khỏi miền Bắc qua cảng Hải Phòng sau 300 ngày tập kết theo Hiệp định Giơ-ne-vơ.
+T: 1972|Mỹ ném bom và thả thủy lôi|Mỹ phong tỏa cảng Hải Phòng để chặn hàng viện trợ. Quân dân thành phố rà phá thủy lôi, giữ cho cảng hoạt động trở lại.
+T: 01/7/2025|Hợp nhất Hải Phòng và Hải Dương|Thành phố mới mang tên Hải Phòng. Cùng tháng đó, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được ghi danh Di sản Thế giới.
+P: Lê Chân (thế kỉ I)|Nữ tướng của Hai Bà Trưng, người lập làng An Biên. Bà được thờ ở đền Nghè.
+P: Trần Hưng Đạo (khoảng 1228 – 1300)|Tổng chỉ huy quân dân nhà Trần chống quân Nguyên. Phủ đệ của ông ở Vạn Kiếp, nay có đền Kiếp Bạc.
+P: Nguyễn Trãi (1380 – 1442)|Nhà văn, nhà quân sự của khởi nghĩa Lam Sơn, quê gốc ở Chí Linh, từng sống ở Côn Sơn.
+P: Nguyễn Bỉnh Khiêm (1491 – 1585)|Nhà thơ, thầy giáo nổi tiếng, còn gọi là Trạng Trình, quê ở làng Trung Am.
+B: 6S16|Khởi nghĩa Hai Bà Trưng năm 40 được nhiều nơi hưởng ứng. Nữ tướng Lê Chân ở vùng ven biển là một trong những người góp sức.|Vì sao nhiều phụ nữ đứng lên cùng Hai Bà Trưng chống quân Hán?|Nghĩ tới cuộc sống của người dân dưới ách đô hộ.
+B: 6S18|Đầu thế kỉ X, Ngô Quyền chọn sông Bạch Đằng làm nơi quyết chiến với quân Nam Hán. Chiến thắng năm 938 chấm dứt hơn nghìn năm Bắc thuộc.|Ngô Quyền đã dùng thủy triều làm “vũ khí” như thế nào?|Vẽ mực nước lúc triều lên, lúc triều xuống và vị trí đầu cọc.
+B: 7S14|Bài học kể ba lần nhà Trần chống quân Mông – Nguyên. Vạn Kiếp ở Chí Linh là nơi Trần Hưng Đạo đóng quân, còn sông Bạch Đằng là nơi kết thúc cuộc chiến.|Trận năm 1288 có gì giống trận năm 938?|So sánh nơi đánh, cách dùng cọc và cách nhử giặc.
+B: 7S17|Nguyễn Trãi là một trong những danh nhân thời Lê sơ. Ông giúp Lê Lợi bằng cả kế sách và ngòi bút, rồi có lúc về sống ở Côn Sơn.|Theo em, một bài văn hay có thể giúp gì trong chiến tranh?|Nghĩ tới việc khích lệ quân dân và thuyết phục quân giặc.
+B: 6D21|Bài học giải thích độ muối, sóng, thủy triều và dòng biển. Thủy triều ở Hải Phòng mỗi ngày thường lên một lần, xuống một lần.|Tàu lớn vào cảng Hải Phòng thường chờ lúc nào trong ngày? Vì sao?|Nghĩ tới độ sâu của luồng tàu.
+B: 8D11|Bài học giới thiệu vùng biển đảo nước ta. Hải Phòng có hai đặc khu ngoài biển là Cát Hải và Bạch Long Vĩ.|Bạch Long Vĩ nằm giữa vịnh Bắc Bộ. Vị trí ấy có ích gì cho tàu cá?|Khi có bão hoặc hết dầu, tàu cá cần gì?
+B: 9S15|Sau chiến thắng Điện Biên Phủ, Hiệp định Giơ-ne-vơ được kí. Quân Pháp rút dần khỏi miền Bắc, nơi rút cuối cùng là vùng Hải Phòng.|Hà Nội được giải phóng tháng 10/1954. Vì sao Hải Phòng phải đợi tới tháng 5/1955?|Quân Pháp cần gì để chở người và vũ khí về nước?
+B: 9D12|Hải Phòng là cực phát triển của vùng Đồng bằng sông Hồng nhờ cảng biển, công nghiệp và du lịch Cát Bà, Đồ Sơn.|Nếu không có cảng Hải Phòng, nhà máy ở Hà Nội và Bắc Ninh sẽ gặp khó khăn gì?|Nghĩ tới đường đi của nguyên liệu và hàng xuất khẩu.
+W: Thủy triều|Hiện tượng nước biển dâng lên và hạ xuống hằng ngày, chủ yếu do sức hút của Mặt Trăng.
+W: Cảng nước sâu|Cảng có luồng nước đủ sâu cho tàu lớn ra vào.
+W: Nạo vét|Lấy bớt bùn cát dưới lòng sông để tàu đi lại được.
+W: Thủy lôi|Mìn đặt dưới nước, nổ khi có tàu đi qua.
+W: Phủ đệ|Nơi ở và làm việc của người thuộc hoàng tộc hoặc quan lớn thời xưa.
+S: Thư Viện Nhà Đất: Bản đồ Hải Phòng sau sáp nhập (tiếp giáp)|https://thuviennhadat.vn/bat-dong-san/ban-do-quy-hoach-hai-phong-moi-nhat-2025-21005.html
+S: VnEconomy: Diện mạo mới của Hải Phòng|https://vneconomy.vn/dien-mao-moi-cua-sieu-do-thi-hai-phong-sau-sap-nhap-voi-hai-duong.htm
+S: VnEconomy: Nông nghiệp Hải Phòng sau sáp nhập|https://vneconomy.vn/nong-nghiep-hai-phong-cat-canh-sau-sap-nhap.htm
+S: VinWonders: Hải Phòng (khí hậu, bờ biển)|https://vinwonders.com/vi/wonderpedia/news/hai-phong/
+L: 1 2 3
+
+@ninh_binh
+I: Vùng đất có kinh đô Hoa Lư xưa, núi đá vôi Tràng An và những nhà thờ, chùa tháp cổ. Từ rừng Cúc Phương, đất trải dần ra tới biển.
+Q: Hà Nội, Hưng Yên, Phú Thọ, Thanh Hóa và Biển Đông
+G: Địa hình và sông nước|Phía tây là đồi núi, có nhiều núi đá vôi. Phía đông là đồng bằng thấp do sông Hồng, sông Đáy bồi đắp. Vùng ven biển mỗi năm vẫn được phù sa bồi thêm ra biển, nên huyện Kim Sơn xưa lập sát biển, nay nhiều làng đã cách biển khá xa.
+G: Tràng An, vịnh Hạ Long trên cạn|Nước mưa hòa tan đá vôi trong hàng triệu năm, tạo ra những thung lũng ngập nước và hang động thông nhau. Người ta phải đi thuyền chèo tay để thăm. Năm 2014, Tràng An được ghi danh di sản hỗn hợp, vì có giá trị cả về thiên nhiên và văn hóa.
+G: Khí hậu|Nơi đây có khí hậu nhiệt đới gió mùa với mùa đông lạnh. Mùa mưa từ khoảng tháng 5 đến tháng 10, trùng với mùa lũ. Vùng ven biển có thể chịu bão.
+G: Con người làm gì ở đây|Đồng bằng trồng lúa, ven biển nuôi ngao, tôm và làm muối. Vùng Hà Nam, Nam Định cũ có nhiều nhà máy dệt may, điện tử, xi măng và làng nghề như dệt lụa Nha Xá, đúc đồng, đồ gỗ. Du lịch là thế mạnh lớn: năm 2024 đón khoảng 8,7 triệu lượt khách.
+G: Rừng và đất ngập nước|Cúc Phương là vườn quốc gia đầu tiên của nước ta, được bảo vệ từ năm 1962. Vùng Vân Long và Xuân Thủy là đất ngập nước, nơi chim di cư và voọc mông trắng sinh sống. Khách quá đông, rác và tiếng ồn là điều cần lưu ý để giữ các nơi này.
+T: Hàng vạn năm trước|Người xưa sống trong hang Tràng An|Vỏ ốc, xương thú và công cụ đá trong các hang cho thấy con người đã sống ở đây từ rất sớm.
+T: 968|Đinh Bộ Lĩnh đóng đô ở Hoa Lư|Dẹp xong loạn 12 sứ quân, ông lên ngôi, đặt tên nước là Đại Cồ Việt.
+T: 980 – 981|Lê Hoàn lên ngôi, chống quân Tống|Vua Đinh mất, vua nối ngôi mới 6 tuổi. Lê Hoàn được suy tôn làm vua và lãnh đạo kháng chiến thắng lợi.
+T: 1010|Dời đô ra Thăng Long|Lý Công Uẩn chuyển kinh đô từ Hoa Lư ra Thăng Long, nơi đất rộng và bằng phẳng.
+T: Thế kỉ XIII – XIV|Thiên Trường, quê hương nhà Trần|Vùng Thiên Trường ở Nam Định cũ là nơi các vua Trần về ở sau khi nhường ngôi. Tháp Phổ Minh được xây năm 1305.
+T: Cuối năm 1788|Quân Tây Sơn lui về Tam Điệp|Quân Tây Sơn giữ lực lượng ở vùng núi Tam Điệp. Vua Quang Trung từ đây tiến ra đánh tan quân Thanh đầu năm 1789.
+T: 01/7/2025|Hợp nhất Ninh Bình, Hà Nam và Nam Định|Tỉnh mới mang tên Ninh Bình, trải từ rừng Cúc Phương ra tới biển.
+P: Đinh Bộ Lĩnh (924 – 979)|Thuở nhỏ lấy bông lau làm cờ tập trận, lớn lên dẹp loạn 12 sứ quân. Ông lên ngôi năm 968, gọi là Đinh Tiên Hoàng.
+P: Lê Hoàn (941 – 1005)|Vị vua lập nên nhà Tiền Lê, chỉ huy cuộc kháng chiến chống Tống năm 981.
+P: Nguyễn Khuyến (1835 – 1909)|Nhà thơ quê ở Yên Đổ, Hà Nam cũ, đỗ đầu cả ba kì thi nên gọi là Tam nguyên Yên Đổ.
+P: Trần Tế Xương (1870 – 1907)|Còn gọi là Tú Xương, nhà thơ trào phúng quê ở Nam Định cũ.
+B: 6S5|Bài học kể về đời sống của người nguyên thủy. Họ sống theo nhóm, ở trong hang động, mái đá, săn bắt và hái lượm.|Nếu sống cách đây hàng vạn năm, em có chọn hang ở Tràng An làm nhà không? Vì sao?|Nghĩ tới nước uống, thức ăn, thú dữ và mưa nắng.
+B: 7S10|Bài học kể việc Đinh Bộ Lĩnh thống nhất đất nước, đóng đô ở Hoa Lư, rồi Lê Hoàn đánh thắng quân Tống.|Vì sao vua Đinh chọn Hoa Lư làm kinh đô?|Xung quanh Hoa Lư có núi đá và sông. Khi đất nước mới yên, điều gì quan trọng nhất?
+B: 7S11|Vua Lý Thái Tổ viết Chiếu dời đô, chuyển kinh đô từ Hoa Lư ra Đại La, đổi tên là Thăng Long.|Hoa Lư hợp để giữ nước. Vậy vì sao nhà Lý vẫn dời đô?|So sánh diện tích, đường đi lại và việc buôn bán ở hai nơi.
+B: 7S13|Nhà Trần xuất thân từ vùng ven biển, coi trọng quê hương Thiên Trường. Thời Trần cũng để lại nhiều công trình như tháp Phổ Minh.|Tháp Phổ Minh đã hơn 700 năm tuổi. Muốn giữ tháp, chúng ta nên làm gì và không nên làm gì?|Nghĩ tới mưa, cây mọc trên tháp và khách tham quan.
+B: 8S8|Trước thế mạnh của quân Thanh, quân Tây Sơn rút về Tam Điệp – Biện Sơn. Tết Kỉ Dậu 1789, Quang Trung từ đó tiến quân thần tốc ra Thăng Long.|Rút lui có phải lúc nào cũng là thua không?|Xem lại việc gì xảy ra chỉ hơn một tháng sau khi rút.
+B: 8D2|Bài học giới thiệu địa hình nước ta, trong đó có địa hình đá vôi và đồng bằng sông Hồng. Ninh Bình có cả hai loại.|Vì sao vùng Tràng An có nhiều hang mà vùng ven biển thì không?|Hai nơi khác nhau về loại đất đá.
+B: 8D10|Bài học nói về sự đa dạng sinh vật và việc bảo tồn. Vườn quốc gia Cúc Phương là nơi giữ rừng đầu tiên của nước ta.|Lập vườn quốc gia khác gì so với chỉ trồng thêm cây?|Trong rừng già còn có những gì ngoài cây gỗ?
+B: 9D12|Vùng Đồng bằng sông Hồng có thế mạnh về lúa, công nghiệp và du lịch. Ninh Bình góp di sản Tràng An, cố đô Hoa Lư và nhiều lễ hội.|Mỗi ngày chỉ cho một số thuyền vào Tràng An. Cách này được gì và mất gì?|Hỏi người chèo thuyền, hỏi khách và hỏi cả thiên nhiên.
+W: Kinh đô|Nơi vua và triều đình làm việc, nay gọi là thủ đô.
+W: Sứ quân|Người đứng đầu một vùng, có quân riêng, không theo triều đình.
+W: Di sản hỗn hợp|Di sản có giá trị cả về thiên nhiên và văn hóa.
+W: Bồi tụ|Đất cát, phù sa lắng lại làm vùng đất rộng thêm.
+W: Đất ngập nước|Vùng có nước thường xuyên hoặc theo mùa như đầm, bãi triều.
+S: Thư Viện Nhà Đất: Bản đồ Ninh Bình sau sáp nhập (tiếp giáp)|https://thuviennhadat.vn/bat-dong-san/ban-do-dia-gioi-hanh-chinh-tinh-ninh-binh-moi-nhat-sau-sap-nhap-20810.html
+S: Tạp chí Công Thương: Ninh Bình mới|https://tapchicongthuong.vn/ninh-binh-moi--diem-den-hap-dan-thu-hut-cac-nha-dau-tu-142108.htm
+S: Doanh nghiệp Hội nhập: Ninh Bình, tâm và thế của một tỉnh mới|https://doanhnghiephoinhap.vn/ninh-binh-tam-va-the-cua-mot-tinh-moi-106746.html
+L: 1 2 3

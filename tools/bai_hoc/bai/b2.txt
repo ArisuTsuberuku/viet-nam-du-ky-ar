@@ -1,0 +1,147 @@
+@phu_tho
+I: Vùng đất Tổ, nơi có Đền Hùng và nơi sông Đà, sông Lô gặp sông Hồng. Tỉnh nối đồng bằng với miền núi phía Bắc.
+Q: Tuyên Quang, Lào Cai, Sơn La, Thanh Hóa, Ninh Bình, Hà Nội và Thái Nguyên
+G: Địa hình và sông nước|Phú Thọ có đủ ba dạng địa hình: núi, đồi và đồng bằng. Dãy Tam Đảo nằm ở phía đông bắc, giữa là những đồi chè như Long Cốc, ven sông Hồng là cánh đồng bằng phẳng như Vĩnh Tường. Ở vùng Việt Trì, nước sông Đà và sông Lô cùng dồn vào sông Hồng.
+G: Hồ Hòa Bình trên sông Đà|Con đập chắn ngang sông Đà tạo ra hồ Hòa Bình. Hồ trữ nước làm ra điện, giữ bớt nước lũ cho vùng dưới và cấp nước vào mùa khô. Thủy điện Hòa Bình có công suất 1.920 MW, khởi công năm 1979 và hoàn thành năm 1994.
+G: Khí hậu|Tỉnh có khí hậu nhiệt đới gió mùa với mùa đông lạnh. Mưa nhiều nhất từ khoảng tháng 4 đến tháng 9. Càng lên cao càng mát, vì thế thị trấn Tam Đảo là nơi nghỉ mát nổi tiếng.
+G: Con người làm gì ở đây|Đồi thoai thoải và đất dễ thoát nước hợp với cây chè, cây lấy gỗ và bưởi Đoan Hùng. Ven sông trồng lúa, rau. Vùng Vĩnh Phúc cũ có nhiều nhà máy ô tô, xe máy và điện tử. Vùng Hòa Bình cũ có thủy điện và văn hóa của người Mường.
+G: Rừng và nguồn nước|Vườn quốc gia Xuân Sơn rộng khoảng 15.000 ha, có rừng trên núi đá vôi. Vườn quốc gia Tam Đảo nằm một phần trong tỉnh. Rừng đầu nguồn giữ đất, giúp đất cát ít trôi xuống hồ thủy điện.
+T: Hơn 10.000 năm trước|Văn hóa Hòa Bình|Người xưa ở hang động, mái đá, dùng công cụ đá. Dấu vết cây trồng cho thấy họ đã biết trồng trọt sơ khai.
+T: Khoảng 4.000 năm trước|Văn hóa Phùng Nguyên|Cư dân vùng trung du biết làm gốm đẹp và bắt đầu biết tới đồng thau.
+T: Khoảng thế kỉ VII TCN|Nước Văn Lang ra đời|Theo truyền thuyết, các Vua Hùng đóng đô ở Phong Châu, vùng Việt Trì ngày nay.
+T: Đầu năm 1258|Trận Bình Lệ Nguyên|Vua Trần Thái Tông trực tiếp đánh quân Mông Cổ, rồi rút lui để giữ lực lượng. Ít ngày sau quân ta phản công giành lại Thăng Long.
+T: 19/9/1954|Bác Hồ nói chuyện ở Đền Hùng|Bác dặn bộ đội: “Các Vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước”.
+T: 1979 – 1994|Xây Thủy điện Hòa Bình|Công trình lớn trên sông Đà được xây với sự giúp đỡ của Liên Xô.
+T: 2012|Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh|Trước đó, Hát Xoan cũng được ghi danh. Giỗ Tổ là ngày 10 tháng 3 âm lịch.
+T: 01/7/2025|Hợp nhất Phú Thọ, Vĩnh Phúc và Hòa Bình|Tỉnh mới mang tên Phú Thọ.
+P: Các Vua Hùng (truyền thuyết)|Những người được coi là có công dựng nước Văn Lang, được thờ ở Đền Hùng trên núi Nghĩa Lĩnh.
+P: Trần Nguyên Hãn (? – 1429)|Tướng của khởi nghĩa Lam Sơn, quê ở vùng Lập Thạch, Vĩnh Phúc cũ.
+P: Nguyễn Thái Học (1902 – 1930)|Người đứng đầu Việt Nam Quốc dân đảng, quê ở Vĩnh Tường, Vĩnh Phúc cũ, lãnh đạo khởi nghĩa Yên Bái.
+P: Kim Ngọc (1917 – 1979)|Người đưa ra cách khoán ruộng cho từng hộ ở Vĩnh Phúc từ những năm 1960, giúp nông dân làm việc hăng hái hơn.
+B: 6S5|Bài học kể về các chặng đường của xã hội nguyên thủy. Những di chỉ thuộc văn hóa Hòa Bình cho thấy con người vừa săn bắt, hái lượm, vừa bắt đầu trồng cây.|Biết trồng cây giúp cuộc sống người xưa thay đổi thế nào?|So sánh việc phải đi tìm thức ăn mỗi ngày với việc có sẵn cây gần nhà.
+B: 6S14|Bài học kể về nước Văn Lang và Âu Lạc. Vùng Phú Thọ, nơi các con sông lớn gặp nhau, được coi là đất Tổ.|Vì sao người Việt cổ chọn nơi nhiều sông gặp nhau để sinh sống?|Sông cho nước tưới, cá tôm, phù sa và cả đường đi.
+B: 7S14|Trong lần kháng chiến thứ nhất, vua Trần đánh quân Mông Cổ ở Bình Lệ Nguyên, thuộc Vĩnh Phúc cũ. Khi giặc mạnh, vua cho quân rút để giữ lực lượng.|Rút lui khi giặc đang mạnh là nhát gan hay khôn ngoan?|Hãy xem ít ngày sau, quân ta làm được gì ở Đông Bộ Đầu.
+B: 6D13|Bài học phân biệt núi, đồi, cao nguyên và đồng bằng. Tam Đảo là núi, Long Cốc là đồi, Vĩnh Tường là đồng bằng.|Đi từ Tam Đảo xuống bờ sông Hồng, em sẽ thấy cây trồng thay đổi ra sao?|Mỗi độ cao và độ dốc hợp với một loại cây.
+B: 6D16|Bài học giải thích vì sao lên cao thì lạnh hơn: trung bình lên 100 m giảm khoảng 0,6 °C.|Khi Việt Trì nóng 36 °C, nơi cao hơn 900 m khoảng bao nhiêu độ?|Tính xem 900 m có mấy lần 100 m.
+B: 9S5|Đầu năm 1930, Việt Nam Quốc dân đảng do Nguyễn Thái Học đứng đầu nổi dậy ở Yên Bái và một số nơi, trong đó có vùng Phú Thọ.|Khởi nghĩa thất bại nhưng vẫn được nhớ tới. Vì sao?|Nghĩ tới tinh thần của những người tham gia và tác động tới người khác.
+B: 9D7|Bài học nói về công nghiệp nước ta, trong đó có sản xuất điện. Thủy điện Hòa Bình dùng sức nước sông Đà làm quay tuabin.|Mùa khô ít nước, nhà máy thủy điện gặp khó khăn gì? Em có thể làm gì để tiết kiệm điện?|Hồ cạn thì mực nước thấp, sức đẩy nước yếu hơn.
+B: 9D11|Bài học giới thiệu thế mạnh của vùng: cây công nghiệp, thủy điện, khoáng sản và du lịch. Phú Thọ nằm ở cửa ngõ của vùng, sát Hà Nội.|Ở gần Hà Nội giúp gì cho nhà máy và nông dân Phú Thọ?|Nghĩ tới nơi bán hàng và thời gian vận chuyển.
+W: Trung du|Vùng đồi nằm giữa miền núi và đồng bằng.
+W: Di chỉ|Nơi còn dấu vết sinh sống của người xưa dưới lòng đất.
+W: Tín ngưỡng|Niềm tin và cách thờ cúng của một cộng đồng.
+W: Rừng đầu nguồn|Rừng ở nơi bắt đầu của sông suối, giúp giữ đất và nước.
+W: Khoán hộ|Giao ruộng cho từng gia đình tự làm và nộp lại một phần.
+S: Wikipedia: Phú Thọ (địa lí, khí hậu)|https://en.wikipedia.org/wiki/Ph%C3%BA_Th%E1%BB%8D_province
+S: Báo Thế giới và Việt Nam: Phú Thọ mới|https://baoquocte.vn/mo-khong-gian-dong-luc-phat-trien-moi-cho-phu-tho-331368.html
+S: Thư Viện Nhà Đất: Bản đồ Phú Thọ sau sáp nhập|https://thuviennhadat.vn/bat-dong-san/ban-do-tinh-phu-tho-moi-sau-sap-nhap-tu-1-7-2025-21631.html
+S: VietJack: Lịch sử 7 KNTT bài 14|https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp
+L: 1 2 3
+
+@son_la
+I: Tỉnh miền núi có những cao nguyên mát mẻ và nhà máy thủy điện lớn trên sông Đà. Đồi Khau Cả còn giữ câu chuyện về cây đào Tô Hiệu.
+Q: Lào Cai, Lai Châu, Điện Biên, Phú Thọ, Thanh Hóa và Lào
+G: Địa hình và sông nước|Sơn La phần lớn là núi, giữa núi có hai cao nguyên rộng là Mộc Châu và Nà Sản. Cao nguyên Mộc Châu cao khoảng 1.000 m, bề mặt khá bằng phẳng. Hai sông lớn chảy qua tỉnh là sông Đà và sông Mã.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa trên núi: mùa hè ấm và mưa nhiều, mùa đông khô và lạnh. Nơi cao có sương mù, đôi khi có sương muối. Tà Xùa nổi tiếng với biển mây vào mùa đông.
+G: Dòng điện từ sông Đà|Thủy điện Sơn La có công suất 2.400 MW, hoàn thành tháng 12/2012, khi đó lớn nhất Đông Nam Á. Hồ Sơn La nằm phía trên hồ Hòa Bình, giữ bớt nước lũ cho vùng hạ lưu. Nước qua Sơn La làm ra điện rồi lại xuống Hòa Bình làm ra điện lần nữa.
+G: Con người làm gì ở đây|Mộc Châu có đồng cỏ nuôi bò sữa và đồi chè. Nhiều nơi đã đổi nương ngô, sắn trên đất dốc sang trồng cây ăn quả như xoài, nhãn, mận, thanh long. Riêng vùng Mai Sơn có khoảng 11.000 ha cây ăn quả (năm 2024).
+G: Đất dốc và rừng|Trồng ngô, sắn trên sườn dốc nhiều năm làm đất bị mưa cuốn trôi. Cây ăn quả lâu năm có rễ sâu, giữ đất tốt hơn. Tỉnh đặt mục tiêu rừng che phủ gần một nửa diện tích.
+T: Năm 1440|Vua Lê Thái Tông khắc thơ ở Sơn La|Trên đường đi dẹp loạn trở về, vua cho khắc bài thơ lên vách đá, nay gọi là “Quế Lâm ngự chế”.
+T: 10/10/1895|Thành lập tỉnh|Tỉnh lúc đầu tên là Vạn Bú, đến năm 1904 đổi tên thành Sơn La.
+T: 1908|Pháp xây khu giam giữ trên đồi Khau Cả|Nhiều người yêu nước bị đày lên đây. Họ bí mật dạy chữ, học lí luận cho nhau.
+T: Tháng 8/1945|Giành chính quyền ở Sơn La|Nhân dân các dân tộc nổi dậy thắng lợi trong Cách mạng tháng Tám.
+T: Cuối năm 1952|Chiến dịch Tây Bắc|Ta giải phóng phần lớn Sơn La. Quân Pháp co về giữ tập đoàn cứ điểm Nà Sản.
+T: 1959|Bác Hồ thăm Tây Bắc|Bác nói chuyện với đồng bào các dân tộc ở Sơn La và Thuận Châu.
+T: Tháng 12/2012|Khánh thành Thủy điện Sơn La|Hàng vạn người dân đã chuyển nhà để có chỗ làm hồ chứa nước.
+T: 2021|Nghệ thuật Xòe Thái được UNESCO ghi danh|Điệu múa nắm tay thành vòng tròn của người Thái ở Sơn La, Điện Biên, Lai Châu và Lào Cai.
+P: Tô Hiệu (1912 – 1944)|Chiến sĩ cách mạng bị giam ở Sơn La. Cây đào trong khu di tích mang tên ông, thành biểu tượng của tinh thần lạc quan.
+P: Lò Văn Giá (hi sinh năm 1943)|Người thanh niên Thái đã dẫn đường cho bốn chiến sĩ cách mạng trốn thoát khỏi nơi giam giữ ở Sơn La.
+P: Chu Văn Thịnh (thế kỉ XX)|Người thay mặt chính quyền cách mạng ra mắt nhân dân Sơn La tháng 8/1945.
+B: 7S17|Nhà Lê sơ xây dựng đất nước vững mạnh và lo giữ vùng biên giới. Bài thơ khắc trên vách đá ở Sơn La là một dấu tích của thời ấy.|Vì sao một bài thơ khắc trên đá lại có thể nói lên chủ quyền?|Nghĩ xem ai khắc, khắc khi nào và chữ còn lại bao lâu.
+B: 6D13|Bài học giới thiệu các dạng địa hình. Cao nguyên là vùng cao trên 500 m, bề mặt tương đối bằng phẳng, sườn dốc.|Mộc Châu cao gần như một ngọn núi. Vì sao vẫn gọi là cao nguyên?|Hãy nhìn bề mặt chứ không chỉ nhìn độ cao.
+B: 9S7|Những năm 1930 – 1939, phong trào cách mạng lên cao, nhiều chiến sĩ bị bắt và bị đày đi xa, trong đó có Sơn La.|Bị giam cầm mà các chiến sĩ vẫn mở lớp học bí mật. Em học được điều gì từ họ?|Nghĩ tới những lúc em gặp khó khăn khi học.
+B: 9S15|Cuối năm 1952, chiến dịch Tây Bắc giải phóng phần lớn Sơn La. Sau đó Pháp lập cứ điểm mạnh ở Nà Sản, rồi tới Điện Biên Phủ.|Vì sao quân Pháp cố giữ Tây Bắc?|Tìm nước Lào trên bản đồ và xem Tây Bắc nằm ở đâu.
+B: 8D7|Bài học nói về vai trò của tài nguyên nước: tưới cây, sinh hoạt, giao thông và làm ra điện. Sông Đà là con sông có nhiều thủy điện lớn.|Một dòng nước sông Đà có thể làm ra điện mấy lần? Vì sao?|Kể tên các nhà máy nối nhau trên sông Đà.
+B: 9D4|Bài học nói về nông nghiệp và các mô hình có hiệu quả. Sơn La đổi nhiều nương ngô, sắn sang cây ăn quả.|Nếu nhà em có một sườn đồi dốc, em chọn trồng ngô hay trồng nhãn? Vì sao?|Nghĩ tới tiền bán được, thời gian chờ và việc giữ đất.
+B: 9D11|Bài học nêu thế mạnh thủy điện, cây công nghiệp, chăn nuôi bò sữa của vùng. Sơn La có cả ba.|Làm hồ thủy điện Sơn La, hàng vạn người phải chuyển nhà. Họ cần được giúp những gì?|Nghĩ tới nhà ở, đất làm ăn, trường học.
+B: 6D28|Con người dựa vào thiên nhiên để sống, nhưng cách làm có thể giữ hoặc phá thiên nhiên.|Kể một việc làm ở vùng núi giúp giữ đất khỏi bị mưa cuốn trôi.|Rễ cây, bậc thang và lớp cỏ phủ mặt đất.
+W: Cao nguyên|Vùng đất cao, rộng, bề mặt khá bằng phẳng.
+W: Hạ lưu|Phần sông phía dưới, gần cửa sông hoặc nơi đổ vào sông khác.
+W: Tái định cư|Chuyển tới nơi ở mới để có chỗ làm công trình.
+W: Sương muối|Lớp băng mỏng màu trắng trên lá cây vào đêm rất lạnh.
+W: Tập đoàn cứ điểm|Nhiều vị trí đóng quân kiên cố, che chở cho nhau.
+S: Tổng cục Du lịch: Sơn La|https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/son-la/
+S: UBND tỉnh Sơn La: Tài liệu 130 năm thành lập tỉnh|https://storage-vnportal.vnpt.vn/sla-ubnd/6129/CCHC/3.%20de%20cuong%20tuyen%20truyen%20kn%20130%20nam%20tinh%20son%20la.pdf
+S: VnBusiness: Cây ăn quả trên đất dốc Sơn La|https://vnbusiness.vn/nhung-mua-cay-trai-tien-ty-tren-dat-doc-o-son-la.html
+L: 1 2 3
+
+@dien_bien
+I: Tỉnh duy nhất của nước ta giáp cả Lào và Trung Quốc. Lòng chảo Mường Thanh là nơi diễn ra chiến thắng Điện Biên Phủ năm 1954.
+Q: Lai Châu, Sơn La, Lào và Trung Quốc
+G: Địa hình và sông nước|Điện Biên phần lớn là núi cao, sườn dốc. Giữa núi là lòng chảo Mường Thanh rộng và bằng phẳng, sông Nậm Rốm chảy qua. Đây là một trong bốn cánh đồng lớn nổi tiếng của Tây Bắc.
+G: Khí hậu|Khí hậu nhiệt đới gió mùa trên núi. Mùa mưa trùng với mùa hè, đó cũng là mùa lũ của sông suối. Mùa đông khô và lạnh. Sáng mùa đông, khí lạnh đọng dưới đáy lòng chảo nên Mường Thanh hay có sương mù.
+G: Ngã ba biên giới|Ở phía tây của tỉnh có nơi gặp nhau của ba nước Việt Nam, Lào và Trung Quốc, gọi là A Pa Chải. Người dân nơi đây thường kể “một con gà gáy, ba nước cùng nghe”.
+G: Con người làm gì ở đây|Mường Thanh trồng lúa mỗi năm hai vụ, gạo dẻo và thơm. Vùng cao trồng cà phê Mường Ảng, mắc ca, cao su và chè. Điện Biên có nhiều dân tộc cùng sinh sống như Thái, Mông, Khơ Mú, Kinh. Khách tới thăm chiến trường xưa và dự lễ hội Hoa Ban.
+G: Giữ cánh đồng Mường Thanh|Nhà xưởng và quán xá mọc lên ven đường làm ruộng tốt có nguy cơ hẹp lại. Tỉnh đã có nghị quyết riêng để bảo vệ cánh đồng. Đất bằng ở miền núi rất ít, mất rồi thì khó lấy lại.
+T: Giữa thế kỉ XVIII|Hoàng Công Chất dựng căn cứ|Nghĩa quân của ông cùng nhân dân địa phương đuổi giặc, giữ vùng Mường Thanh, dựng thành Bản Phủ.
+T: Cuối năm 1953|Pháp chiếm Điện Biên Phủ|Quân Pháp nhảy dù xuống Mường Thanh, xây tập đoàn cứ điểm mạnh nhất Đông Dương.
+T: 13/3/1954|Mở màn chiến dịch Điện Biên Phủ|Quân ta tiêu diệt cứ điểm Him Lam ngay trong ngày đầu.
+T: 30/3/1954|Đợt tấn công thứ hai|Quân ta đánh các ngọn đồi phía đông, đào giao thông hào siết chặt vòng vây.
+T: 7/5/1954|Chiến thắng Điện Biên Phủ|Lúc 17 giờ 30 phút, tướng Đờ Cát bị bắt. Ngày hôm sau, Hội nghị Giơ-ne-vơ bàn về Đông Dương.
+T: 1963|Hoàn thành công trình thủy nông Nậm Rốm|Hơn 2.000 thanh niên xung phong xây đập, kênh, đưa nước về cánh đồng Mường Thanh.
+T: 2004|Khánh thành tượng đài chiến thắng|Tượng đặt trên đồi D1, đúng dịp 50 năm chiến thắng.
+P: Võ Nguyên Giáp (1911 – 2013)|Đại tướng, chỉ huy chiến dịch. Ông đổi từ “đánh nhanh, giải quyết nhanh” sang “đánh chắc, tiến chắc”.
+P: Phan Đình Giót (1922 – 1954)|Chiến sĩ lấy thân mình lấp lỗ châu mai ở trận Him Lam.
+P: Tô Vĩnh Diện (1928 – 1954)|Chiến sĩ lấy thân mình chèn pháo, không cho pháo lăn xuống vực.
+P: Hoàng Công Chất (thế kỉ XVIII)|Thủ lĩnh khởi nghĩa nông dân, được nhân dân Mường Thanh lập đền thờ.
+B: 9S15|Bài học kể ba đợt tấn công trong 56 ngày đêm ở Điện Biên Phủ. Chiến thắng buộc Pháp kí Hiệp định Giơ-ne-vơ.|Vì sao bộ đội kéo pháo bằng tay vào ban đêm mà không dùng xe?|Nghĩ tới đường núi dốc và việc giữ bí mật.
+B: 8S7|Bài học kể về khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII. Nghĩa quân Hoàng Công Chất hoạt động lâu nhất ở vùng Tây Bắc, Điện Biên.|Vì sao nhân dân nhiều dân tộc cùng theo Hoàng Công Chất?|Ông vừa đuổi giặc cướp vừa làm gì cho dân?
+B: 8D1|Bài học nói về vị trí và biên giới nước ta. Điện Biên giáp cả Lào và Trung Quốc.|Ở vùng biên giới, người dân hai bên thường qua lại chợ. Việc ấy có ích gì?|Buôn bán, thăm họ hàng, giữ hòa bình.
+B: 6D16|Bài học giải thích sự hình thành mây và sương. Ở Mường Thanh, đêm mùa đông khí lạnh chìm xuống đáy lòng chảo, hơi nước ngưng thành sương mù.|Vì sao sương mù thường tan khi mặt trời lên cao?|Không khí ấm chứa được nhiều hơi nước hơn.
+B: 6D20|Bài học nói về sông, hồ và mùa lũ. Sông Nậm Rốm nhận nước chủ yếu từ mưa.|Vì sao mùa lũ của sông ở Điện Biên trùng với mùa mưa?|Đi theo một giọt mưa từ sườn núi xuống sông.
+B: 6S2|Bài học nói về các loại tư liệu lịch sử: hiện vật, chữ viết, truyền miệng và tư liệu gốc. Cầu Mường Thanh xây năm 1953 là hiện vật còn lại từ thời chiến dịch.|Tượng đài năm 2004 và cầu Mường Thanh, cái nào là tư liệu gốc về trận đánh?|Cái nào có mặt ở đó năm 1954?
+B: 7S7|Bài học kể về Vương quốc Lào thời Lan Xang, thường giữ quan hệ hòa hiếu với các nước láng giềng, trong đó có Đại Việt.|Hai nước láng giềng sống hòa thuận thì người dân vùng biên được lợi gì?|Nghĩ tới chợ, đường đi và sự yên ổn.
+B: 9D4|Bài học nói về nông nghiệp và đất trồng. Mường Thanh là vựa lúa của Điện Biên, còn cà phê, mắc ca trồng trên đồi núi.|Ở miền núi, vì sao mất một thửa ruộng bằng phẳng lại đáng lo hơn ở đồng bằng?|Đếm thử xem Điện Biên có bao nhiêu cánh đồng rộng.
+W: Lòng chảo|Vùng đất thấp, bằng phẳng, xung quanh là núi như cái chảo.
+W: Cứ điểm|Vị trí đóng quân kiên cố, có hầm hào và súng.
+W: Giao thông hào|Hào đào sâu để bộ đội đi lại mà không bị bắn trúng.
+W: Thủy nông|Công trình dẫn nước tưới ruộng.
+W: Hòa hiếu|Quan hệ hòa thuận, thân thiện giữa các nước.
+S: Nông nghiệp và Môi trường: Khát vọng Điện Biên|https://nongnghiepmoitruong.vn/khat-vong-dien-bien-d758556.html
+S: Báo Nhân Dân: Nông nghiệp Điện Biên|https://nhandan.vn/post-805859.html
+S: Wikipedia: Điện Biên (vị trí, khí hậu)|https://en.wikipedia.org/wiki/Dien_Bien_Province
+L: 1 2 3
+
+@lai_chau
+I: Tỉnh biên giới có nhiều đỉnh núi thuộc loại cao nhất nước ta, nơi sông Đà chảy vào miền núi hiểm trở. Tấm bia vua Lê Lợi khắc năm 1431 vẫn còn được giữ ở đây.
+Q: Trung Quốc, Lào Cai, Sơn La và Điện Biên
+G: Địa hình và sông nước|Lai Châu là vùng núi cao, nhiều nơi trên 1.000 m, có những đỉnh hơn 3.000 m như Pu Si Lung và Pu Ta Leng. Cao nguyên Sìn Hồ cao hơn 1.500 m. Sông Đà, sông Nậm Na và sông Nậm Mu chảy trong các thung lũng sâu.
+G: Khí hậu theo độ cao|Chân núi có khí hậu nhiệt đới, lên cao chuyển thành cận nhiệt, trên đỉnh thì lạnh như vùng ôn đới. Vì thế Sìn Hồ mát mẻ quanh năm. Mùa đông, đèo Ô Quy Hồ thường có mây mù, có hôm có băng giá.
+G: Sức nước sông Đà|Sông suối chảy qua nơi dốc nên nước rất mạnh, dùng để làm ra điện. Thủy điện Lai Châu nằm trên sông Đà, ở phía trên thủy điện Sơn La. Mặt hồ còn được dùng để nuôi cá.
+G: Con người làm gì ở đây|Đồng bào làm ruộng bậc thang, trồng chè, thảo quả, cao su. Nơi mát lạnh nuôi được cá hồi, cá tầm. Lòng đất có đất hiếm ở Đông Pao và Nậm Xe, một loại khoáng sản dùng làm nam châm mạnh và đồ điện tử.
+G: Sâm Lai Châu và rừng già|Sâm Lai Châu mọc dưới tán rừng ở độ cao khoảng 1.400 – 2.200 m. Cây rất quý nhưng bị đào quá nhiều nên có nguy cơ biến mất. Tỉnh vừa bảo vệ sâm mọc tự nhiên, vừa hướng dẫn dân trồng dưới tán rừng.
+T: 1431|Vua Lê Thái Tổ khắc bia ở vùng Nậm Nhùn|Khoảng 4 năm sau khi thắng quân Minh, vua lên dẹp loạn ở Tây Bắc và cho khắc bài thơ lên vách đá để khẳng định chủ quyền.
+T: Cuối thế kỉ XIX|Pháp chiếm vùng Lai Châu|Đồng bào các dân tộc nhiều lần nổi dậy chống lại.
+T: 1909|Lập tỉnh Lai Châu|Lúc đầu tỉnh gồm cả vùng Điện Biên ngày nay.
+T: 12/12/1953|Bác Hồ gửi thư cho đồng bào Lai Châu|Khi Lai Châu vừa được giải phóng, Bác gửi thư khen ngợi và dặn dò đồng bào đoàn kết. Vài tháng sau, chiến dịch Điện Biên Phủ mở màn.
+T: 01/01/2004|Tách thành Lai Châu và Điện Biên|Hai tỉnh có ranh giới như hiện nay.
+T: Cuối năm 2016|Khánh thành Thủy điện Lai Châu|Đây là nhà máy lớn trên thượng nguồn sông Đà ở nước ta. Cùng năm, bia Lê Lợi được công nhận Bảo vật quốc gia.
+P: Lê Thái Tổ, tức Lê Lợi (1385 – 1433)|Lãnh đạo khởi nghĩa Lam Sơn, lập nên nhà Lê sơ, tác giả bài thơ khắc trên vách đá ở Lai Châu.
+P: Nàng Han (truyền thuyết)|Nữ tướng trong truyện kể của người Thái ở vùng Mường So, cầm quân đuổi giặc. Hằng năm có lễ hội tưởng nhớ bà.
+P: Hồ Chí Minh (1890 – 1969)|Người gửi thư cho đồng bào, cán bộ Lai Châu tháng 12/1953. Tượng đài ở thành phố Lai Châu cũ ghi nhớ việc này.
+B: 7S17|Nhà Lê sơ củng cố đất nước sau chiến thắng quân Minh. Vua Lê Thái Tổ tự mình lên Tây Bắc và để lại bia trên vách đá.|Vì sao vua vừa đánh thắng giặc ngoại xâm đã phải lo ngay tới vùng biên giới?|Biên giới giống như hàng rào của ngôi nhà.
+B: 8D1|Bài học xác định các điểm cực và biên giới nước ta. Lai Châu có đường biên giới với Trung Quốc.|Cột mốc biên giới dùng để làm gì?|Nếu không có mốc, hai bên có thể hiểu nhầm điều gì?
+B: 8D4|Bài học nói về khí hậu nước ta thay đổi theo mùa, theo nơi và theo độ cao. Lai Châu có đủ ba đai: nhiệt đới, cận nhiệt và ôn đới trên núi.|Đi từ chân núi lên đỉnh Pu Ta Leng, cây cối sẽ thay đổi ra sao?|Càng lên cao càng lạnh.
+B: 6D16|Lên cao 100 m, nhiệt độ giảm trung bình khoảng 0,6 °C. Vì vậy đỉnh đèo Ô Quy Hồ luôn mát hơn chân đèo.|Chân đèo 24 °C, nơi cao hơn 1.000 m khoảng bao nhiêu độ?|1.000 m gồm mười lần 100 m.
+B: 6D28|Con người biến đổi thiên nhiên để sống. Ruộng bậc thang là cách làm ruộng thông minh trên sườn dốc.|Nếu san phẳng sườn dốc bằng cách chặt hết cây, điều gì xảy ra khi mưa to?|Nghĩ tới đất, đá và nước chảy.
+B: 6D27|Bài học nói dân cư sống tập trung ở nơi bằng phẳng, thưa ở nơi núi cao. Lai Châu là một trong những tỉnh thưa dân nhất nước ta.|Vì sao vùng núi cao như Lai Châu ít người ở?|Nghĩ tới đường đi, đất làm ruộng và thời tiết.
+B: 8D3|Bài học giới thiệu khoáng sản nước ta, trong đó có đất hiếm ở vùng Tây Bắc.|Muốn khai thác đất hiếm mà không làm bẩn suối thì cần chuẩn bị gì?|Nước thải từ mỏ chảy đi đâu nếu không được xử lí?
+B: 9D11|Thế mạnh của vùng là thủy điện, khoáng sản, cây ưa lạnh và du lịch. Thủy điện Lai Châu nằm ở bậc trên cùng của sông Đà trên đất Việt Nam.|Kể tên các nhà máy thủy điện trên sông Đà từ thượng nguồn xuống.|Bắt đầu từ Lai Châu, kết thúc ở Hòa Bình.
+W: Đai cao|Các tầng khí hậu và cây cối thay đổi theo độ cao.
+W: Đất hiếm|Nhóm kim loại dùng làm nam châm, màn hình, pin.
+W: Thượng nguồn|Phần đầu của con sông, ở vùng cao.
+W: Bảo vật quốc gia|Hiện vật đặc biệt quý, được Nhà nước bảo vệ.
+W: Ruộng bậc thang|Ruộng làm thành từng bậc trên sườn núi để giữ nước, giữ đất.
+S: Tạp chí Công Thương: Tiềm năng và lợi thế của Lai Châu|https://tapchicongthuong.vn/tinh-lai-chau-15-nam-phat-trien--tiem-nang-va-loi-the-68022.htm
+S: Tạp chí Công Thương: Sâm Lai Châu|https://tapchicongthuong.vn/magazine/sam-lai-chau--cay-vang-duoi-tan-rung-tay-bac-100769.htm
+S: Wikipedia: Lai Châu|https://en.wikipedia.org/wiki/Lai_Chau_Province
+L: 1 2 3
