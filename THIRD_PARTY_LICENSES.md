@@ -9,6 +9,7 @@ Tệp này tổng hợp các thư viện, font chữ, dữ liệu và tài nguy�
 | Thành phần | Phiên bản | Vị trí trong repo | Tác giả | Giấy phép |
 |---|---|---|---|---|
 | **Three.js** | `0.187.0` | `public/vendor/three/` | Three.js Authors | **MIT License** |
+| **meshoptimizer (bộ giải nén)** | `three/examples 0.187.0` | `public/vendor/three/addons/libs/meshopt_decoder.module.js` | Arseny Kapoulkine | **MIT License** |
 | **Be Vietnam Pro** | `1.0` | `art/fonts/BeVietnamPro-*.ttf` · `art/fonts/OFL.txt` | Gabriel Lam, Tony Le, Vietanh Nguyen (BetterGUI) | **SIL Open Font License 1.1** |
 | **Express** | `^4.19.2` | `package.json` | TJ Holowaychuk & Express Contributors | **MIT License** |
 | **CORS** | `^2.8.5` | `package.json` | Troy Goode & Contributors | **MIT License** |
