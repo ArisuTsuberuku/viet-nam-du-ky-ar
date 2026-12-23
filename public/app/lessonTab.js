@@ -11,7 +11,7 @@ const esc = (s) =>
 /** Chỉ tải khi mở tab Học lần đầu, để không làm chậm lúc vào game. */
 export function loadProvinceLessons() {
   if (!lessonsPromise) {
-    lessonsPromise = fetch('./data/province_lessons.json?v=1')
+    lessonsPromise = fetch('./data/province_lessons.json?v=2')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => (lessonsData = d))
       .catch(() => {
@@ -33,6 +33,7 @@ export function provinceLessonHtml(provinceId, landmarksHtml = '') {
   if (!l) return null;
   const direct = l.textbook.filter((t) => t.mention === 'direct').length;
   return `
+    <p class="lesson-status">${esc(lessonsData.reviewStatus)}.</p>
     <p class="lesson-intro">${esc(l.intro)}</p>
     <a class="lesson-open" href="./hoc/index.html?tinh=${encodeURIComponent(provinceId)}" target="_blank" rel="noopener">
       <strong>Mở trang tài liệu</strong>
@@ -46,6 +47,5 @@ export function provinceLessonHtml(provinceId, landmarksHtml = '') {
       .map((t) => `<li><span>${esc(t.time)}</span><strong>${esc(t.title)}</strong><p>${esc(t.text)}</p></li>`)
       .join('')}</ol>
     <h4 class="lesson-h">Ba công trình trên ô đất</h4>
-    ${landmarksHtml}
-    <p class="lesson-status">${esc(lessonsData.reviewStatus)}.</p>`;
+    ${landmarksHtml}`;
 }

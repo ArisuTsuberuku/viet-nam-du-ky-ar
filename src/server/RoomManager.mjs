@@ -3,12 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GAME_PHASES, GraphGameEngine } from '../engine/GraphGameEngine.mjs';
+import { createGameEngine } from '../engine/QuizMode.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_GRAPH_PATH = path.resolve(__dirname, '../../data/board_graph.json');
 const DEFAULT_CARDS_PATH = path.resolve(__dirname, '../../data/journey_cards.json');
 const DEFAULT_LORE_PATH = path.resolve(__dirname, '../../data/landmarks_lore.json');
+
+const DEFAULT_QUIZ_PATH = path.resolve(__dirname, '../../data/quiz_bank.json');
 
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -59,7 +62,8 @@ export class RoomManager {
       return { ok: false, error: 'Kết nối này đang ở trong một phòng khác.' };
     }
     const roomCode = this._generateRoomCode();
-    const engine = new GraphGameEngine(
+    const engine = createGameEngine(
+      GraphGameEngine,
       this.boardGraphData,
       this.cardsData,
       {
@@ -67,6 +71,10 @@ export class RoomManager {
         confirmPaymentBeforeDeduct: true,
         auctionBankruptProperties: true,
         ...engineOptions
+      },
+      () => {
+        this.quizBank ||= JSON.parse(fs.readFileSync(DEFAULT_QUIZ_PATH, 'utf8'));
+        return this.quizBank;
       }
     );
     const playerId = 'p1';
@@ -270,6 +278,9 @@ export class RoomManager {
       if (bidderId) engine.passBid(bidderId);
       return { ok: true, roomCode: room.roomCode, statePatch: engine.getStatePatch() };
     }
+    if (engine.phase === GAME_PHASES.QUIZ) {
+      engine.skipRemainingQuizAnswers();
+    }
     if (engine.phase === GAME_PHASES.DEBT_RESOLVE) {
       engine.autoResolveDebt(active.id);
     }
@@ -281,6 +292,9 @@ export class RoomManager {
     }
     if (engine.phase === GAME_PHASES.CARD_PICK) {
       engine.pickPendingCard(active.id, 0);
+    }
+    if (engine.phase === GAME_PHASES.QUIZ) {
+      engine.skipRemainingQuizAnswers();
     }
     if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
       engine.confirmPendingPayment(active.id);

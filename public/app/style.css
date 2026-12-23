@@ -2550,8 +2550,9 @@ button.deed-stage-pill.is-viewing {
 }
 
 .lesson-status {
-  margin: 0;
-  font-size: 12px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
 }
 

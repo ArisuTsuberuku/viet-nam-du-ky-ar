@@ -3,7 +3,7 @@ const page = document.getElementById('page');
 const pick = document.getElementById('pick');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const getJson = async (name) => {
-  const res = await fetch(`../data/${name}.json?v=1`);
+  const res = await fetch(`../data/${name}.json?v=2`);
   if (!res.ok) throw new Error(name);
   return res.json();
 };

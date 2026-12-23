@@ -30,12 +30,14 @@ const RUNTIME_DATA_FILES = [
   'learning_objectives.json',
   'province_lessons.json',
   'characters.json',
-  'province_lifted_layout.json'
+  'province_lifted_layout.json',
+  'quiz_bank.json'
 ];
 
 const RUNTIME_ENGINE_FILES = [
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
+  'QuizMode.mjs',
   'LocalClientCore.mjs'
 ];
 

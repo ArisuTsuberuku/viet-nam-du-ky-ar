@@ -61,6 +61,7 @@
 | `RV-048` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Soát lịch sử, địa lí 102 địa danh: sửa ý sai ở 32 địa danh và 2 điểm cực, thêm nguồn, tab Học ghi đúng tỉnh hợp nhất | `DA_SUA` |
 | `RV-049` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Người chơi chưa thấy lời giới thiệu và dữ kiện của địa danh trong tab Học | `DA_SUA` |
 | `RV-050` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Tên cụm ô lệch vùng địa lí chính thức (Ninh Bình trong "Bắc Trung Bộ"); vài ảnh thẻ và khối cần kiểm | `MO` |
+| `RV-051` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Chế độ Học mà chơi: câu hỏi chờ giáo viên duyệt; giá trên hình thẻ đất khác giá của chế độ này | `MO` |
 | `RV-052` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Bản 4.8.0 (Claude làm theo yêu cầu của Thầy): sa bàn địa hình thật, một mặt trời, nhân vật có khớp, tàu xe, tủ kính chỉ hiện khi đã mua. Neon không quay lại quân cờ `tokens.glb` và cách nhảy cóc cũ | `DA_SUA` |
 | `RV-053` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Trắng màn hình khi mua ô hoặc tách tỉnh (Thầy báo 24/12): `pow()` của số âm trong shader cột sáng sinh NaN, quầng sáng nhân lên. Shader mới phải kẹp cơ số của `pow()` về không âm; `tests/shader_an_toan.test.mjs` tự kiểm | `DA_SUA` |
 | `RV-054` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Bản 4.9.0: mặt 56 ô là ảnh vẽ sẵn trong `public/assets/board/`. Neon KHÔNG vẽ lại bằng canvas trong `scene3d.js`; đổi tên, giá, cụm thì chạy lại `scripts/board_faces` (xem README ở đó) | `DA_SUA` |
@@ -1048,4 +1049,22 @@
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
   - **Da-xu-ly:** Ý 2: Claude đã thay toàn bộ ảnh thẻ bằng hình dựng từ khối 3D của dự án (23/12/2026), không còn hai ảnh sai nơi. Ý 1 chờ Thầy chọn tên cụm.
+  - **Bang-chung-kiem-lai:**
+
+### [RV-051] [REVIEW] [P1-Quan-Trong] Chế độ Học mà chơi: duyệt câu hỏi và giá trên hình thẻ đất
+- **Ngay:** 2026-12-23
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude - Review
+- **File-lien-quan:** `data/quiz_bank.json`, `tools/quiz_bank/`, `src/engine/QuizMode.mjs`, `public/app/quiz.js`
+- **Mo-ta-va-bang-chung:**
+  1. 599 câu hỏi là bản nháp (571 câu lúc đầu); phần lớn chưa đối chiếu từng câu với nguồn hay sách giáo khoa. Ngày 23/12 thầy Linh nhận xét bộ câu hỏi: lệch lớp 9 (45,4%), chưa ghi bộ sách, 5 câu sai môn hoặc gượng (`cao_bang_02`, `quang_ninh_02`, `phu_tho_09`, `ca_mau_02`, `card_kv_12`).
+  2. Hình thẻ đất in sẵn "Giá đất" và giá xây của ván thường. Chế độ học không bán đất và giá xây gấp 3 lần, nên số trên hình không khớp. Nút bấm và dòng chữ dưới hình đã ghi giá đúng.
+- **De-xuat-sua:**
+  1. Giáo viên Sử – Địa duyệt bảng Excel, sửa ở `tools/quiz_bank/*.txt` rồi chạy `npm run build:quiz`.
+  2. Dựng thêm bộ hình thẻ không in giá, hoặc che dòng giá khi ở chế độ học.
+- **Tieu-chi-dat:**
+  Mọi câu có kết quả duyệt; người chơi không thấy hai mức giá khác nhau cho cùng một công trình.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:** 24/12/2026, Claude: sửa 5 câu thầy nêu và các câu cùng lỗi, cân lại lớp (lớp 9 còn 32,9%, lớp 6 và 7 đạt 42,1%), gán số bài theo sách Kết nối tri thức. Còn chờ giáo viên Sử – Địa duyệt từng câu và hình thẻ đất in giá ván thường.
   - **Bang-chung-kiem-lai:**
