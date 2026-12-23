@@ -22,8 +22,8 @@ h1 { margin: 4px 0 12px; font-size: clamp(30px, 9vw, 44px); line-height: 1.12; f
 .status { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); padding: 8px 14px; border-radius: 10px; background: rgb(38 12 11 / .88); font-size: 14px; font-weight: 600; text-align: center; }
 .status:empty { display: none; }
 .tools { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
-.spin-result { position: fixed; left: 50%; top: 32%; transform: translate(-50%, -50%); min-width: 150px; padding: 12px 22px 16px; border-radius: 16px; background: var(--lacquer-2); box-shadow: inset 0 0 0 2px var(--gold-deep); text-align: center; font-weight: 600; pointer-events: none; }
-.spin-result b { display: block; font-size: 64px; line-height: 1.05; font-weight: 800; color: var(--gold); }
+.spin-result { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 150px; padding: 12px 22px 16px; border-radius: 16px; background: var(--lacquer-2); box-shadow: inset 0 0 0 2px var(--gold-deep); text-align: center; font-weight: 600; pointer-events: none; }
+.spin-result b { display: block; font-size: 52px; line-height: 1.05; font-weight: 800; color: var(--gold); }
 .panel { position: fixed; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); max-height: 46vh; overflow: auto; padding: 16px 18px; border-radius: 14px; background: var(--paper); color: var(--ink); }
 .panel h2 { margin: 0 44px 8px 0; font-size: 24px; line-height: 1.2; font-weight: 800; }
 .panel h3 { margin: 10px 0 4px; font-size: 17px; font-weight: 700; }

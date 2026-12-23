@@ -41,7 +41,7 @@ Kết luận: dùng mốc ô vuông. Ở 30 và 60 cm mốc ô vuông đúng t�
 
 ## 4. Trang quét `/ar`
 
-- Mở camera, nhận bàn, dựng công trình lên các ô gần tâm nhìn (tối đa 14 ô một lúc cho nhẹ máy), chạm ô để đọc thông tin và xem ba bậc, quay trống đồng ảo.
+- Mở camera, nhận bàn, dựng công trình lên các ô gần tâm nhìn (tối đa 14 ô một lúc cho nhẹ máy), chạm ô để đọc thông tin và xem ba bậc, quay trống đồng ảo cùng bộ tính bi lăn với game chính (`public/ar/drum.js`), bi dừng đúng ô có số được báo.
 - Mất dấu bàn quá 1 giây thì chuyển sang bàn 3D xem bằng tay. Không có camera vẫn xem được bàn 3D.
 - Mở trong Zalo, Facebook thì nhắc mở bằng trình duyệt và có nút chép địa chỉ. Bản in cũ hơn trang web thì có thông báo.
 - Hình camera chỉ xử lí trên máy, không gửi, không lưu; test số 8 chặn việc thêm mã gửi hình.

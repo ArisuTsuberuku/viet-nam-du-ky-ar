@@ -231,7 +231,7 @@ $('spin').onclick = async () => {
   const pickOne = crypto.getRandomValues(new Uint32Array(1))[0] % segments.length;
   $('spin').disabled = true;
   $('spin-result').hidden = true;
-  await view.spinDrum(pickOne, segments.length);
+  await view.spinDrum(pickOne, doubleSlots.includes(pickOne));
   const strong = document.createElement('b');
   strong.textContent = segments[pickOne];
   $('spin-result').replaceChildren(strong, doubleSlots.includes(pickOne) ? 'bước, được quay thêm' : 'bước');

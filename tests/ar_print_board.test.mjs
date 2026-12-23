@@ -108,7 +108,7 @@ describe('Bàn in và trang quét /ar', () => {
   });
 
   it('8. Trang /ar xử lí hình camera ngay trên máy, không gửi đi đâu', () => {
-    const src = ['main.js', 'boardScene.js', 'markerWorker.js', 'boardPose.js', 'index.html'].map((f) => fs.readFileSync(path.join(ROOT, 'public/ar', f), 'utf8')).join('\n');
+    const src = ['main.js', 'boardScene.js', 'markerWorker.js', 'boardPose.js', 'drum.js', 'index.html'].map((f) => fs.readFileSync(path.join(ROOT, 'public/ar', f), 'utf8')).join('\n');
     assert.equal(/sendBeacon|XMLHttpRequest|WebSocket|method:\s*['"]POST|MediaRecorder|toDataURL|toBlob/.test(src), false);
     assert.equal(/src=["']https?:|from\s+["']https?:|importScripts\(["']https?:/.test(src), false);
   });

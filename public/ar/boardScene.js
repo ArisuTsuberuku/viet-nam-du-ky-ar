@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { loadDrum } from './drum.js';
 
 const BASE = new URL('../', import.meta.url);
 const SIDE_YAW = { 2: 0, 3: -Math.PI / 2, 0: Math.PI, 1: Math.PI / 2 };
@@ -72,28 +73,19 @@ export class BoardScene {
 
   async _loadDrum() {
     const c = this.spec.court.spinner;
-    const g = new THREE.Group();
-    g.position.set(c.x, 0, c.z);
-    this.root.add(g);
     try {
       await this.loaderReady;
-      const { scene } = await this.loader.loadAsync(new URL('models/bronze_drum_wheel.glb', BASE).href);
-      const box = new THREE.Box3().setFromObject(scene);
-      const s = (c.r * 2) / (box.max.x - box.min.x);
-      scene.scale.setScalar(s);
-      scene.position.y = -box.min.y * s;
-      g.add(scene);
-      this.drumRotor = scene.getObjectByName('DRUM_ROTOR');
-    } catch (e) { console.warn('Chưa tải được trống', e); }
+      const { group, rig } = await loadDrum({ loader: this.loader, renderer: this.renderer, base: BASE, dice: this.board.meta.dice, radius: c.r, shadowTex: this.shadowTex });
+      group.position.set(c.x, 0, c.z);
+      this.root.add(group);
+      this.drum = rig;
+    } catch (e) { console.warn('Chưa tải được bàn quay', e); }
   }
 
-  /** Quay trống tới múi đã chọn; hứa hẹn xong khi trống dừng. */
-  spinDrum(index, count) {
-    if (!this.drumRotor) return Promise.resolve();
-    const from = this.drumRotor.rotation.y;
-    const to = from + Math.PI * 6 + (index / count) * Math.PI * 2;
-    const start = performance.now();
-    return new Promise((done) => { this.spin = { from, to, start, ms: 2600, done }; });
+  /** Quay để bi dừng ở ô đã chọn; hứa hẹn xong khi bi nằm yên. */
+  spinDrum(index, bonus) {
+    if (!this.drum) return Promise.resolve();
+    return new Promise((done) => { this.drum.spinTo(index, index, bonus, done); });
   }
 
   yawOf(node) { return node.layout.isCorner ? CORNER_YAW[node.type] : SIDE_YAW[node.layout.side]; }
@@ -262,11 +254,8 @@ export class BoardScene {
       s.scale += (target - s.scale) * 0.16;
       s.holder.scale.setScalar(s.scale);
     }
-    if (this.spin) {
-      const k = Math.min(1, (now - this.spin.start) / this.spin.ms);
-      this.drumRotor.rotation.y = this.spin.from + (this.spin.to - this.spin.from) * (1 - (1 - k) ** 3);
-      if (k === 1) { this.spin.done(); this.spin = null; }
-    }
+    this.drum?.update(Math.min(0.1, (now - (this.lastFrame ?? now)) / 1000));
+    this.lastFrame = now;
     if (this.mode === '3d') this.controls.update();
     this.renderer.render(this.scene, this.camera);
   }
