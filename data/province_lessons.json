@@ -1,0 +1,5006 @@
+{
+ "version": "2.0.0",
+ "updated": "2026-12-24",
+ "textbookSeries": "Kết nối tri thức với cuộc sống",
+ "textbookNote": "Tên bài lấy theo mục lục bộ Kết nối tri thức với cuộc sống đăng trên mạng. Phần tóm tắt do nhóm làm trò chơi tự viết, không chép từ sách. Số bài cần đối chiếu lại với sách in năm học 2026 – 2027.",
+ "reviewStatus": "Nội dung chưa được giáo viên Lịch sử – Địa lí đối chiếu. Hãy so lại với sách giáo khoa khi học",
+ "provinces": {
+  "phu_tho": {
+   "intro": "Vùng đất Tổ, nơi có Đền Hùng và nơi sông Đà, sông Lô gặp sông Hồng. Tỉnh nối đồng bằng với miền núi phía Bắc.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Phú Thọ, Vĩnh Phúc và Hòa Bình (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Việt Trì"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 9.361 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 4,02 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "148 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Tuyên Quang, Lào Cai, Sơn La, Thanh Hóa, Ninh Bình, Hà Nội và Thái Nguyên"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phú Thọ có đủ ba dạng địa hình: núi, đồi và đồng bằng. Dãy Tam Đảo nằm ở phía đông bắc, giữa là những đồi chè như Long Cốc, ven sông Hồng là cánh đồng bằng phẳng như Vĩnh Tường. Ở vùng Việt Trì, nước sông Đà và sông Lô cùng dồn vào sông Hồng."
+    },
+    {
+     "title": "Hồ Hòa Bình trên sông Đà",
+     "text": "Con đập chắn ngang sông Đà tạo ra hồ Hòa Bình. Hồ trữ nước làm ra điện, giữ bớt nước lũ cho vùng dưới và cấp nước vào mùa khô. Thủy điện Hòa Bình có công suất 1.920 MW, khởi công năm 1979 và hoàn thành năm 1994."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Tỉnh có khí hậu nhiệt đới gió mùa với mùa đông lạnh. Mưa nhiều nhất từ khoảng tháng 4 đến tháng 9. Càng lên cao càng mát, vì thế thị trấn Tam Đảo là nơi nghỉ mát nổi tiếng."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồi thoai thoải và đất dễ thoát nước hợp với cây chè, cây lấy gỗ và bưởi Đoan Hùng. Ven sông trồng lúa, rau. Vùng Vĩnh Phúc cũ có nhiều nhà máy ô tô, xe máy và điện tử. Vùng Hòa Bình cũ có thủy điện và văn hóa của người Mường."
+    },
+    {
+     "title": "Rừng và nguồn nước",
+     "text": "Vườn quốc gia Xuân Sơn rộng khoảng 15.000 ha, có rừng trên núi đá vôi. Vườn quốc gia Tam Đảo nằm một phần trong tỉnh. Rừng đầu nguồn giữ đất, giúp đất cát ít trôi xuống hồ thủy điện."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hơn 10.000 năm trước",
+     "title": "Văn hóa Hòa Bình",
+     "text": "Người xưa ở hang động, mái đá, dùng công cụ đá. Dấu vết cây trồng cho thấy họ đã biết trồng trọt sơ khai."
+    },
+    {
+     "time": "Khoảng 4.000 năm trước",
+     "title": "Văn hóa Phùng Nguyên",
+     "text": "Cư dân vùng trung du biết làm gốm đẹp và bắt đầu biết tới đồng thau."
+    },
+    {
+     "time": "Khoảng thế kỉ VII TCN",
+     "title": "Nước Văn Lang ra đời",
+     "text": "Theo truyền thuyết, các Vua Hùng đóng đô ở Phong Châu, vùng Việt Trì ngày nay."
+    },
+    {
+     "time": "Đầu năm 1258",
+     "title": "Trận Bình Lệ Nguyên",
+     "text": "Vua Trần Thái Tông trực tiếp đánh quân Mông Cổ, rồi rút lui để giữ lực lượng. Ít ngày sau quân ta phản công giành lại Thăng Long."
+    },
+    {
+     "time": "19/9/1954",
+     "title": "Bác Hồ nói chuyện ở Đền Hùng",
+     "text": "Bác dặn bộ đội: “Các Vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước”."
+    },
+    {
+     "time": "1979 – 1994",
+     "title": "Xây Thủy điện Hòa Bình",
+     "text": "Công trình lớn trên sông Đà được xây với sự giúp đỡ của Liên Xô."
+    },
+    {
+     "time": "2012",
+     "title": "Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh",
+     "text": "Trước đó, Hát Xoan cũng được ghi danh. Giỗ Tổ là ngày 10 tháng 3 âm lịch."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Phú Thọ, Vĩnh Phúc và Hòa Bình",
+     "text": "Tỉnh mới mang tên Phú Thọ."
+    }
+   ],
+   "people": [
+    {
+     "name": "Các Vua Hùng (truyền thuyết)",
+     "text": "Những người được coi là có công dựng nước Văn Lang, được thờ ở Đền Hùng trên núi Nghĩa Lĩnh."
+    },
+    {
+     "name": "Trần Nguyên Hãn (? – 1429)",
+     "text": "Tướng của khởi nghĩa Lam Sơn, quê ở vùng Lập Thạch, Vĩnh Phúc cũ."
+    },
+    {
+     "name": "Nguyễn Thái Học (1902 – 1930)",
+     "text": "Người đứng đầu Việt Nam Quốc dân đảng, quê ở Vĩnh Tường, Vĩnh Phúc cũ, lãnh đạo khởi nghĩa Yên Bái."
+    },
+    {
+     "name": "Kim Ngọc (1917 – 1979)",
+     "text": "Người đưa ra cách khoán ruộng cho từng hộ ở Vĩnh Phúc từ những năm 1960, giúp nông dân làm việc hăng hái hơn."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Xã hội nguyên thủy",
+     "mention": "related",
+     "summary": "Bài học kể về các chặng đường của xã hội nguyên thủy. Những di chỉ thuộc văn hóa Hòa Bình cho thấy con người vừa săn bắt, hái lượm, vừa bắt đầu trồng cây.",
+     "question": "Biết trồng cây giúp cuộc sống người xưa thay đổi thế nào?",
+     "hint": "So sánh việc phải đi tìm thức ăn mỗi ngày với việc có sẵn cây gần nhà."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Nhà nước Văn Lang, Âu Lạc",
+     "mention": "related",
+     "summary": "Bài học kể về nước Văn Lang và Âu Lạc. Vùng Phú Thọ, nơi các con sông lớn gặp nhau, được coi là đất Tổ.",
+     "question": "Vì sao người Việt cổ chọn nơi nhiều sông gặp nhau để sinh sống?",
+     "hint": "Sông cho nước tưới, cá tôm, phù sa và cả đường đi."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+     "mention": "direct",
+     "summary": "Trong lần kháng chiến thứ nhất, vua Trần đánh quân Mông Cổ ở Bình Lệ Nguyên, thuộc Vĩnh Phúc cũ. Khi giặc mạnh, vua cho quân rút để giữ lực lượng.",
+     "question": "Rút lui khi giặc đang mạnh là nhát gan hay khôn ngoan?",
+     "hint": "Hãy xem ít ngày sau, quân ta làm được gì ở Đông Bộ Đầu."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 13,
+     "lessonTitle": "Các dạng địa hình chính. Khoáng sản",
+     "mention": "related",
+     "summary": "Bài học phân biệt núi, đồi, cao nguyên và đồng bằng. Tam Đảo là núi, Long Cốc là đồi, Vĩnh Tường là đồng bằng.",
+     "question": "Đi từ Tam Đảo xuống bờ sông Hồng, em sẽ thấy cây trồng thay đổi ra sao?",
+     "hint": "Mỗi độ cao và độ dốc hợp với một loại cây."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 16,
+     "lessonTitle": "Nhiệt độ không khí. Mây và mưa",
+     "mention": "related",
+     "summary": "Bài học giải thích vì sao lên cao thì lạnh hơn: trung bình lên 100 m giảm khoảng 0,6 °C.",
+     "question": "Khi Việt Trì nóng 36 °C, nơi cao hơn 900 m khoảng bao nhiêu độ?",
+     "hint": "Tính xem 900 m có mấy lần 100 m."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Phong trào dân tộc dân chủ trong những năm 1918 – 1930",
+     "mention": "related",
+     "summary": "Đầu năm 1930, Việt Nam Quốc dân đảng do Nguyễn Thái Học đứng đầu nổi dậy ở Yên Bái và một số nơi, trong đó có vùng Phú Thọ.",
+     "question": "Khởi nghĩa thất bại nhưng vẫn được nhớ tới. Vì sao?",
+     "hint": "Nghĩ tới tinh thần của những người tham gia và tác động tới người khác."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 7,
+     "lessonTitle": "Công nghiệp",
+     "mention": "related",
+     "summary": "Bài học nói về công nghiệp nước ta, trong đó có sản xuất điện. Thủy điện Hòa Bình dùng sức nước sông Đà làm quay tuabin.",
+     "question": "Mùa khô ít nước, nhà máy thủy điện gặp khó khăn gì? Em có thể làm gì để tiết kiệm điện?",
+     "hint": "Hồ cạn thì mực nước thấp, sức đẩy nước yếu hơn."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Bài học giới thiệu thế mạnh của vùng: cây công nghiệp, thủy điện, khoáng sản và du lịch. Phú Thọ nằm ở cửa ngõ của vùng, sát Hà Nội.",
+     "question": "Ở gần Hà Nội giúp gì cho nhà máy và nông dân Phú Thọ?",
+     "hint": "Nghĩ tới nơi bán hàng và thời gian vận chuyển."
+    }
+   ],
+   "words": [
+    {
+     "word": "Trung du",
+     "meaning": "Vùng đồi nằm giữa miền núi và đồng bằng."
+    },
+    {
+     "word": "Di chỉ",
+     "meaning": "Nơi còn dấu vết sinh sống của người xưa dưới lòng đất."
+    },
+    {
+     "word": "Tín ngưỡng",
+     "meaning": "Niềm tin và cách thờ cúng của một cộng đồng."
+    },
+    {
+     "word": "Rừng đầu nguồn",
+     "meaning": "Rừng ở nơi bắt đầu của sông suối, giúp giữ đất và nước."
+    },
+    {
+     "word": "Khoán hộ",
+     "meaning": "Giao ruộng cho từng gia đình tự làm và nộp lại một phần."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Phú Thọ (địa lí, khí hậu)",
+     "url": "https://en.wikipedia.org/wiki/Ph%C3%BA_Th%E1%BB%8D_province"
+    },
+    {
+     "title": "Báo Thế giới và Việt Nam: Phú Thọ mới",
+     "url": "https://baoquocte.vn/mo-khong-gian-dong-luc-phat-trien-moi-cho-phu-tho-331368.html"
+    },
+    {
+     "title": "Thư Viện Nhà Đất: Bản đồ Phú Thọ sau sáp nhập",
+     "url": "https://thuviennhadat.vn/bat-dong-san/ban-do-tinh-phu-tho-moi-sau-sap-nhap-tu-1-7-2025-21631.html"
+    },
+    {
+     "title": "VietJack: Lịch sử 7 KNTT bài 14",
+     "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp"
+    },
+    {
+     "title": "Địa danh Tháp Bình Sơn (baovanhoa.vn)",
+     "url": "https://baovanhoa.vn/van-hoa/phat-huy-gia-tri-di-tich-quoc-gia-dac-biet-thap-binh-son-gan-voi-phat-trien-du-lich-98547.html"
+    },
+    {
+     "title": "Địa danh Đập Thủy Điện Hòa Bình & Tượng Đài Bác Hồ (en.baohoabinh.com.vn)",
+     "url": "https://en.baohoabinh.com.vn/17/661/Uncle-Ho-m111nument-architectural-landmark-111n-Hoa-Binh-hydro112ower-plant.htm"
+    },
+    {
+     "title": "Địa danh Đền Hùng (Cổng Đền & Đền Thượng) (vnexpress.net)",
+     "url": "https://vnexpress.net/cam-nang-du-lich-den-hung-4595429.html"
+    }
+   ]
+  },
+  "son_la": {
+   "intro": "Tỉnh miền núi có những cao nguyên mát mẻ và nhà máy thủy điện lớn trên sông Đà. Đồi Khau Cả còn giữ câu chuyện về cây đào Tô Hiệu.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Sơn La"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 14.110 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,4 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "75 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Lào Cai, Lai Châu, Điện Biên, Phú Thọ, Thanh Hóa và Lào"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Sơn La phần lớn là núi, giữa núi có hai cao nguyên rộng là Mộc Châu và Nà Sản. Cao nguyên Mộc Châu cao khoảng 1.000 m, bề mặt khá bằng phẳng. Hai sông lớn chảy qua tỉnh là sông Đà và sông Mã."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa trên núi: mùa hè ấm và mưa nhiều, mùa đông khô và lạnh. Nơi cao có sương mù, đôi khi có sương muối. Tà Xùa nổi tiếng với biển mây vào mùa đông."
+    },
+    {
+     "title": "Dòng điện từ sông Đà",
+     "text": "Thủy điện Sơn La có công suất 2.400 MW, hoàn thành tháng 12/2012, khi đó lớn nhất Đông Nam Á. Hồ Sơn La nằm phía trên hồ Hòa Bình, giữ bớt nước lũ cho vùng hạ lưu. Nước qua Sơn La làm ra điện rồi lại xuống Hòa Bình làm ra điện lần nữa."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Mộc Châu có đồng cỏ nuôi bò sữa và đồi chè. Nhiều nơi đã đổi nương ngô, sắn trên đất dốc sang trồng cây ăn quả như xoài, nhãn, mận, thanh long. Riêng vùng Mai Sơn có khoảng 11.000 ha cây ăn quả (năm 2024)."
+    },
+    {
+     "title": "Đất dốc và rừng",
+     "text": "Trồng ngô, sắn trên sườn dốc nhiều năm làm đất bị mưa cuốn trôi. Cây ăn quả lâu năm có rễ sâu, giữ đất tốt hơn. Tỉnh đặt mục tiêu rừng che phủ gần một nửa diện tích."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Năm 1440",
+     "title": "Vua Lê Thái Tông khắc thơ ở Sơn La",
+     "text": "Trên đường đi dẹp loạn trở về, vua cho khắc bài thơ lên vách đá, nay gọi là “Quế Lâm ngự chế”."
+    },
+    {
+     "time": "10/10/1895",
+     "title": "Thành lập tỉnh",
+     "text": "Tỉnh lúc đầu tên là Vạn Bú, đến năm 1904 đổi tên thành Sơn La."
+    },
+    {
+     "time": "1908",
+     "title": "Pháp xây khu giam giữ trên đồi Khau Cả",
+     "text": "Nhiều người yêu nước bị đày lên đây. Họ bí mật dạy chữ, học lí luận cho nhau."
+    },
+    {
+     "time": "Tháng 8/1945",
+     "title": "Giành chính quyền ở Sơn La",
+     "text": "Nhân dân các dân tộc nổi dậy thắng lợi trong Cách mạng tháng Tám."
+    },
+    {
+     "time": "Cuối năm 1952",
+     "title": "Chiến dịch Tây Bắc",
+     "text": "Ta giải phóng phần lớn Sơn La. Quân Pháp co về giữ tập đoàn cứ điểm Nà Sản."
+    },
+    {
+     "time": "1959",
+     "title": "Bác Hồ thăm Tây Bắc",
+     "text": "Bác nói chuyện với đồng bào các dân tộc ở Sơn La và Thuận Châu."
+    },
+    {
+     "time": "Tháng 12/2012",
+     "title": "Khánh thành Thủy điện Sơn La",
+     "text": "Hàng vạn người dân đã chuyển nhà để có chỗ làm hồ chứa nước."
+    },
+    {
+     "time": "2021",
+     "title": "Nghệ thuật Xòe Thái được UNESCO ghi danh",
+     "text": "Điệu múa nắm tay thành vòng tròn của người Thái ở Sơn La, Điện Biên, Lai Châu và Lào Cai."
+    }
+   ],
+   "people": [
+    {
+     "name": "Tô Hiệu (1912 – 1944)",
+     "text": "Chiến sĩ cách mạng bị giam ở Sơn La. Cây đào trong khu di tích mang tên ông, thành biểu tượng của tinh thần lạc quan."
+    },
+    {
+     "name": "Lò Văn Giá (hi sinh năm 1943)",
+     "text": "Người thanh niên Thái đã dẫn đường cho bốn chiến sĩ cách mạng trốn thoát khỏi nơi giam giữ ở Sơn La."
+    },
+    {
+     "name": "Chu Văn Thịnh (thế kỉ XX)",
+     "text": "Người thay mặt chính quyền cách mạng ra mắt nhân dân Sơn La tháng 8/1945."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Đại Việt thời Lê sơ (1428 – 1527)",
+     "mention": "related",
+     "summary": "Nhà Lê sơ xây dựng đất nước vững mạnh và lo giữ vùng biên giới. Bài thơ khắc trên vách đá ở Sơn La là một dấu tích của thời ấy.",
+     "question": "Vì sao một bài thơ khắc trên đá lại có thể nói lên chủ quyền?",
+     "hint": "Nghĩ xem ai khắc, khắc khi nào và chữ còn lại bao lâu."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 13,
+     "lessonTitle": "Các dạng địa hình chính. Khoáng sản",
+     "mention": "related",
+     "summary": "Bài học giới thiệu các dạng địa hình. Cao nguyên là vùng cao trên 500 m, bề mặt tương đối bằng phẳng, sườn dốc.",
+     "question": "Mộc Châu cao gần như một ngọn núi. Vì sao vẫn gọi là cao nguyên?",
+     "hint": "Hãy nhìn bề mặt chứ không chỉ nhìn độ cao."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 7,
+     "lessonTitle": "Phong trào cách mạng Việt Nam thời kì 1930 – 1939",
+     "mention": "related",
+     "summary": "Những năm 1930 – 1939, phong trào cách mạng lên cao, nhiều chiến sĩ bị bắt và bị đày đi xa, trong đó có Sơn La.",
+     "question": "Bị giam cầm mà các chiến sĩ vẫn mở lớp học bí mật. Em học được điều gì từ họ?",
+     "hint": "Nghĩ tới những lúc em gặp khó khăn khi học."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+     "mention": "related",
+     "summary": "Cuối năm 1952, chiến dịch Tây Bắc giải phóng phần lớn Sơn La. Sau đó Pháp lập cứ điểm mạnh ở Nà Sản, rồi tới Điện Biên Phủ.",
+     "question": "Vì sao quân Pháp cố giữ Tây Bắc?",
+     "hint": "Tìm nước Lào trên bản đồ và xem Tây Bắc nằm ở đâu."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 7,
+     "lessonTitle": "Vai trò của tài nguyên khí hậu và tài nguyên nước",
+     "mention": "related",
+     "summary": "Bài học nói về vai trò của tài nguyên nước: tưới cây, sinh hoạt, giao thông và làm ra điện. Sông Đà là con sông có nhiều thủy điện lớn.",
+     "question": "Một dòng nước sông Đà có thể làm ra điện mấy lần? Vì sao?",
+     "hint": "Kể tên các nhà máy nối nhau trên sông Đà."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Nông nghiệp",
+     "mention": "related",
+     "summary": "Bài học nói về nông nghiệp và các mô hình có hiệu quả. Sơn La đổi nhiều nương ngô, sắn sang cây ăn quả.",
+     "question": "Nếu nhà em có một sườn đồi dốc, em chọn trồng ngô hay trồng nhãn? Vì sao?",
+     "hint": "Nghĩ tới tiền bán được, thời gian chờ và việc giữ đất."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Bài học nêu thế mạnh thủy điện, cây công nghiệp, chăn nuôi bò sữa của vùng. Sơn La có cả ba.",
+     "question": "Làm hồ thủy điện Sơn La, hàng vạn người phải chuyển nhà. Họ cần được giúp những gì?",
+     "hint": "Nghĩ tới nhà ở, đất làm ăn, trường học."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 28,
+     "lessonTitle": "Mối quan hệ giữa con người và thiên nhiên",
+     "mention": "related",
+     "summary": "Con người dựa vào thiên nhiên để sống, nhưng cách làm có thể giữ hoặc phá thiên nhiên.",
+     "question": "Kể một việc làm ở vùng núi giúp giữ đất khỏi bị mưa cuốn trôi.",
+     "hint": "Rễ cây, bậc thang và lớp cỏ phủ mặt đất."
+    }
+   ],
+   "words": [
+    {
+     "word": "Cao nguyên",
+     "meaning": "Vùng đất cao, rộng, bề mặt khá bằng phẳng."
+    },
+    {
+     "word": "Hạ lưu",
+     "meaning": "Phần sông phía dưới, gần cửa sông hoặc nơi đổ vào sông khác."
+    },
+    {
+     "word": "Tái định cư",
+     "meaning": "Chuyển tới nơi ở mới để có chỗ làm công trình."
+    },
+    {
+     "word": "Sương muối",
+     "meaning": "Lớp băng mỏng màu trắng trên lá cây vào đêm rất lạnh."
+    },
+    {
+     "word": "Tập đoàn cứ điểm",
+     "meaning": "Nhiều vị trí đóng quân kiên cố, che chở cho nhau."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tổng cục Du lịch: Sơn La",
+     "url": "https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/son-la/"
+    },
+    {
+     "title": "UBND tỉnh Sơn La: Tài liệu 130 năm thành lập tỉnh",
+     "url": "https://storage-vnportal.vnpt.vn/sla-ubnd/6129/CCHC/3.%20de%20cuong%20tuyen%20truyen%20kn%20130%20nam%20tinh%20son%20la.pdf"
+    },
+    {
+     "title": "VnBusiness: Cây ăn quả trên đất dốc Sơn La",
+     "url": "https://vnbusiness.vn/nhung-mua-cay-trai-tien-ty-tren-dat-doc-o-son-la.html"
+    },
+    {
+     "title": "Địa danh Cầu Pá Uôn (en.wikipedia.org)",
+     "url": "https://en.wikipedia.org/wiki/Pa_Uon_Bridge"
+    },
+    {
+     "title": "Địa danh Di Tích Sơn La & Cây Đào Tô Hiệu (nhandan.vn)",
+     "url": "https://nhandan.vn/di-tich-nha-tu-son-la-post767250.html"
+    },
+    {
+     "title": "Địa danh Nhà Máy Thủy Điện Sơn La (vietnamnet.vn)",
+     "url": "https://vietnamnet.vn/nhung-ky-luc-o-thuy-dien-son-la-102008.html"
+    }
+   ]
+  },
+  "dien_bien": {
+   "intro": "Tỉnh duy nhất của nước ta giáp cả Lào và Trung Quốc. Lòng chảo Mường Thanh là nơi diễn ra chiến thắng Điện Biên Phủ năm 1954.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Điện Biên Phủ"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 9.540 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 673.000 người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "45 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Lai Châu, Sơn La, Lào và Trung Quốc"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Điện Biên phần lớn là núi cao, sườn dốc. Giữa núi là lòng chảo Mường Thanh rộng và bằng phẳng, sông Nậm Rốm chảy qua. Đây là một trong bốn cánh đồng lớn nổi tiếng của Tây Bắc."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa trên núi. Mùa mưa trùng với mùa hè, đó cũng là mùa lũ của sông suối. Mùa đông khô và lạnh. Sáng mùa đông, khí lạnh đọng dưới đáy lòng chảo nên Mường Thanh hay có sương mù."
+    },
+    {
+     "title": "Ngã ba biên giới",
+     "text": "Ở phía tây của tỉnh có nơi gặp nhau của ba nước Việt Nam, Lào và Trung Quốc, gọi là A Pa Chải. Người dân nơi đây thường kể “một con gà gáy, ba nước cùng nghe”."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Mường Thanh trồng lúa mỗi năm hai vụ, gạo dẻo và thơm. Vùng cao trồng cà phê Mường Ảng, mắc ca, cao su và chè. Điện Biên có nhiều dân tộc cùng sinh sống như Thái, Mông, Khơ Mú, Kinh. Khách tới thăm chiến trường xưa và dự lễ hội Hoa Ban."
+    },
+    {
+     "title": "Giữ cánh đồng Mường Thanh",
+     "text": "Nhà xưởng và quán xá mọc lên ven đường làm ruộng tốt có nguy cơ hẹp lại. Tỉnh đã có nghị quyết riêng để bảo vệ cánh đồng. Đất bằng ở miền núi rất ít, mất rồi thì khó lấy lại."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Giữa thế kỉ XVIII",
+     "title": "Hoàng Công Chất dựng căn cứ",
+     "text": "Nghĩa quân của ông cùng nhân dân địa phương đuổi giặc, giữ vùng Mường Thanh, dựng thành Bản Phủ."
+    },
+    {
+     "time": "Cuối năm 1953",
+     "title": "Pháp chiếm Điện Biên Phủ",
+     "text": "Quân Pháp nhảy dù xuống Mường Thanh, xây tập đoàn cứ điểm mạnh nhất Đông Dương."
+    },
+    {
+     "time": "13/3/1954",
+     "title": "Mở màn chiến dịch Điện Biên Phủ",
+     "text": "Quân ta tiêu diệt cứ điểm Him Lam ngay trong ngày đầu."
+    },
+    {
+     "time": "30/3/1954",
+     "title": "Đợt tấn công thứ hai",
+     "text": "Quân ta đánh các ngọn đồi phía đông, đào giao thông hào siết chặt vòng vây."
+    },
+    {
+     "time": "7/5/1954",
+     "title": "Chiến thắng Điện Biên Phủ",
+     "text": "Lúc 17 giờ 30 phút, tướng Đờ Cát bị bắt. Ngày hôm sau, Hội nghị Giơ-ne-vơ bàn về Đông Dương."
+    },
+    {
+     "time": "1963",
+     "title": "Hoàn thành công trình thủy nông Nậm Rốm",
+     "text": "Hơn 2.000 thanh niên xung phong xây đập, kênh, đưa nước về cánh đồng Mường Thanh."
+    },
+    {
+     "time": "2004",
+     "title": "Khánh thành tượng đài chiến thắng",
+     "text": "Tượng đặt trên đồi D1, đúng dịp 50 năm chiến thắng."
+    }
+   ],
+   "people": [
+    {
+     "name": "Võ Nguyên Giáp (1911 – 2013)",
+     "text": "Đại tướng, chỉ huy chiến dịch. Ông đổi từ “đánh nhanh, giải quyết nhanh” sang “đánh chắc, tiến chắc”."
+    },
+    {
+     "name": "Phan Đình Giót (1922 – 1954)",
+     "text": "Chiến sĩ lấy thân mình lấp lỗ châu mai ở trận Him Lam."
+    },
+    {
+     "name": "Tô Vĩnh Diện (1928 – 1954)",
+     "text": "Chiến sĩ lấy thân mình chèn pháo, không cho pháo lăn xuống vực."
+    },
+    {
+     "name": "Hoàng Công Chất (thế kỉ XVIII)",
+     "text": "Thủ lĩnh khởi nghĩa nông dân, được nhân dân Mường Thanh lập đền thờ."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+     "mention": "related",
+     "summary": "Bài học kể ba đợt tấn công trong 56 ngày đêm ở Điện Biên Phủ. Chiến thắng buộc Pháp kí Hiệp định Giơ-ne-vơ.",
+     "question": "Vì sao bộ đội kéo pháo bằng tay vào ban đêm mà không dùng xe?",
+     "hint": "Nghĩ tới đường núi dốc và việc giữ bí mật."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 7,
+     "lessonTitle": "Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII",
+     "mention": "related",
+     "summary": "Bài học kể về khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII. Nghĩa quân Hoàng Công Chất hoạt động lâu nhất ở vùng Tây Bắc, Điện Biên.",
+     "question": "Vì sao nhân dân nhiều dân tộc cùng theo Hoàng Công Chất?",
+     "hint": "Ông vừa đuổi giặc cướp vừa làm gì cho dân?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 1,
+     "lessonTitle": "Vị trí địa lí và phạm vi lãnh thổ Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về vị trí và biên giới nước ta. Điện Biên giáp cả Lào và Trung Quốc.",
+     "question": "Ở vùng biên giới, người dân hai bên thường qua lại chợ. Việc ấy có ích gì?",
+     "hint": "Buôn bán, thăm họ hàng, giữ hòa bình."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 16,
+     "lessonTitle": "Nhiệt độ không khí. Mây và mưa",
+     "mention": "related",
+     "summary": "Bài học giải thích sự hình thành mây và sương. Ở Mường Thanh, đêm mùa đông khí lạnh chìm xuống đáy lòng chảo, hơi nước ngưng thành sương mù.",
+     "question": "Vì sao sương mù thường tan khi mặt trời lên cao?",
+     "hint": "Không khí ấm chứa được nhiều hơi nước hơn."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 20,
+     "lessonTitle": "Sông và hồ. Nước ngầm và băng hà",
+     "mention": "related",
+     "summary": "Bài học nói về sông, hồ và mùa lũ. Sông Nậm Rốm nhận nước chủ yếu từ mưa.",
+     "question": "Vì sao mùa lũ của sông ở Điện Biên trùng với mùa mưa?",
+     "hint": "Đi theo một giọt mưa từ sườn núi xuống sông."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 2,
+     "lessonTitle": "Các nhà sử học dựa vào đâu để biết và phục dựng lại lịch sử",
+     "mention": "related",
+     "summary": "Bài học nói về các loại tư liệu lịch sử: hiện vật, chữ viết, truyền miệng và tư liệu gốc. Cầu Mường Thanh xây năm 1953 là hiện vật còn lại từ thời chiến dịch.",
+     "question": "Tượng đài năm 2004 và cầu Mường Thanh, cái nào là tư liệu gốc về trận đánh?",
+     "hint": "Cái nào có mặt ở đó năm 1954?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 7,
+     "lessonTitle": "Vương quốc Lào",
+     "mention": "related",
+     "summary": "Bài học kể về Vương quốc Lào thời Lan Xang, thường giữ quan hệ hòa hiếu với các nước láng giềng, trong đó có Đại Việt.",
+     "question": "Hai nước láng giềng sống hòa thuận thì người dân vùng biên được lợi gì?",
+     "hint": "Nghĩ tới chợ, đường đi và sự yên ổn."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Nông nghiệp",
+     "mention": "related",
+     "summary": "Bài học nói về nông nghiệp và đất trồng. Mường Thanh là vựa lúa của Điện Biên, còn cà phê, mắc ca trồng trên đồi núi.",
+     "question": "Ở miền núi, vì sao mất một thửa ruộng bằng phẳng lại đáng lo hơn ở đồng bằng?",
+     "hint": "Đếm thử xem Điện Biên có bao nhiêu cánh đồng rộng."
+    }
+   ],
+   "words": [
+    {
+     "word": "Lòng chảo",
+     "meaning": "Vùng đất thấp, bằng phẳng, xung quanh là núi như cái chảo."
+    },
+    {
+     "word": "Cứ điểm",
+     "meaning": "Vị trí đóng quân kiên cố, có hầm hào và súng."
+    },
+    {
+     "word": "Giao thông hào",
+     "meaning": "Hào đào sâu để bộ đội đi lại mà không bị bắn trúng."
+    },
+    {
+     "word": "Thủy nông",
+     "meaning": "Công trình dẫn nước tưới ruộng."
+    },
+    {
+     "word": "Hòa hiếu",
+     "meaning": "Quan hệ hòa thuận, thân thiện giữa các nước."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nông nghiệp và Môi trường: Khát vọng Điện Biên",
+     "url": "https://nongnghiepmoitruong.vn/khat-vong-dien-bien-d758556.html"
+    },
+    {
+     "title": "Báo Nhân Dân: Nông nghiệp Điện Biên",
+     "url": "https://nhandan.vn/post-805859.html"
+    },
+    {
+     "title": "Wikipedia: Điện Biên (vị trí, khí hậu)",
+     "url": "https://en.wikipedia.org/wiki/Dien_Bien_Province"
+    },
+    {
+     "title": "Địa danh Cầu Mường Thanh (special.nhandan.vn)",
+     "url": "https://special.nhandan.vn/Muong-Thanh-cay-cau-lich-su/index.html"
+    },
+    {
+     "title": "Địa danh Hầm Chỉ Huy Đờ Cát (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/can-canh-di-tich-ham-de-castries-dau-an-ghi-lai-chien-thang-lich-su-hao-hung-post942530.vnp"
+    },
+    {
+     "title": "Địa danh Tượng Đài Chiến Thắng Điện Biên Phủ (Đồi D1) (nhandan.vn)",
+     "url": "https://nhandan.vn/post-800818.html"
+    }
+   ]
+  },
+  "lai_chau": {
+   "intro": "Tỉnh biên giới có nhiều đỉnh núi thuộc loại cao nhất nước ta, nơi sông Đà chảy vào miền núi hiểm trở. Tấm bia vua Lê Lợi khắc năm 1431 vẫn còn được giữ ở đây.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Lai Châu"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 9.069 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 513.000 người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "38 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Lào Cai, Sơn La và Điện Biên"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Lai Châu là vùng núi cao, nhiều nơi trên 1.000 m, có những đỉnh hơn 3.000 m như Pu Si Lung và Pu Ta Leng. Cao nguyên Sìn Hồ cao hơn 1.500 m. Sông Đà, sông Nậm Na và sông Nậm Mu chảy trong các thung lũng sâu."
+    },
+    {
+     "title": "Khí hậu theo độ cao",
+     "text": "Chân núi có khí hậu nhiệt đới, lên cao chuyển thành cận nhiệt, trên đỉnh thì lạnh như vùng ôn đới. Vì thế Sìn Hồ mát mẻ quanh năm. Mùa đông, đèo Ô Quy Hồ thường có mây mù, có hôm có băng giá."
+    },
+    {
+     "title": "Sức nước sông Đà",
+     "text": "Sông suối chảy qua nơi dốc nên nước rất mạnh, dùng để làm ra điện. Thủy điện Lai Châu nằm trên sông Đà, ở phía trên thủy điện Sơn La. Mặt hồ còn được dùng để nuôi cá."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồng bào làm ruộng bậc thang, trồng chè, thảo quả, cao su. Nơi mát lạnh nuôi được cá hồi, cá tầm. Lòng đất có đất hiếm ở Đông Pao và Nậm Xe, một loại khoáng sản dùng làm nam châm mạnh và đồ điện tử."
+    },
+    {
+     "title": "Sâm Lai Châu và rừng già",
+     "text": "Sâm Lai Châu mọc dưới tán rừng ở độ cao khoảng 1.400 – 2.200 m. Cây rất quý nhưng bị đào quá nhiều nên có nguy cơ biến mất. Tỉnh vừa bảo vệ sâm mọc tự nhiên, vừa hướng dẫn dân trồng dưới tán rừng."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "1431",
+     "title": "Vua Lê Thái Tổ khắc bia ở vùng Nậm Nhùn",
+     "text": "Khoảng 4 năm sau khi thắng quân Minh, vua lên dẹp loạn ở Tây Bắc và cho khắc bài thơ lên vách đá để khẳng định chủ quyền."
+    },
+    {
+     "time": "Cuối thế kỉ XIX",
+     "title": "Pháp chiếm vùng Lai Châu",
+     "text": "Đồng bào các dân tộc nhiều lần nổi dậy chống lại."
+    },
+    {
+     "time": "1909",
+     "title": "Lập tỉnh Lai Châu",
+     "text": "Lúc đầu tỉnh gồm cả vùng Điện Biên ngày nay."
+    },
+    {
+     "time": "12/12/1953",
+     "title": "Bác Hồ gửi thư cho đồng bào Lai Châu",
+     "text": "Khi Lai Châu vừa được giải phóng, Bác gửi thư khen ngợi và dặn dò đồng bào đoàn kết. Vài tháng sau, chiến dịch Điện Biên Phủ mở màn."
+    },
+    {
+     "time": "01/01/2004",
+     "title": "Tách thành Lai Châu và Điện Biên",
+     "text": "Hai tỉnh có ranh giới như hiện nay."
+    },
+    {
+     "time": "Cuối năm 2016",
+     "title": "Khánh thành Thủy điện Lai Châu",
+     "text": "Đây là nhà máy lớn trên thượng nguồn sông Đà ở nước ta. Cùng năm, bia Lê Lợi được công nhận Bảo vật quốc gia."
+    }
+   ],
+   "people": [
+    {
+     "name": "Lê Thái Tổ, tức Lê Lợi (1385 – 1433)",
+     "text": "Lãnh đạo khởi nghĩa Lam Sơn, lập nên nhà Lê sơ, tác giả bài thơ khắc trên vách đá ở Lai Châu."
+    },
+    {
+     "name": "Nàng Han (truyền thuyết)",
+     "text": "Nữ tướng trong truyện kể của người Thái ở vùng Mường So, cầm quân đuổi giặc. Hằng năm có lễ hội tưởng nhớ bà."
+    },
+    {
+     "name": "Hồ Chí Minh (1890 – 1969)",
+     "text": "Người gửi thư cho đồng bào, cán bộ Lai Châu tháng 12/1953. Tượng đài ở thành phố Lai Châu cũ ghi nhớ việc này."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Đại Việt thời Lê sơ (1428 – 1527)",
+     "mention": "related",
+     "summary": "Nhà Lê sơ củng cố đất nước sau chiến thắng quân Minh. Vua Lê Thái Tổ tự mình lên Tây Bắc và để lại bia trên vách đá.",
+     "question": "Vì sao vua vừa đánh thắng giặc ngoại xâm đã phải lo ngay tới vùng biên giới?",
+     "hint": "Biên giới giống như hàng rào của ngôi nhà."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 1,
+     "lessonTitle": "Vị trí địa lí và phạm vi lãnh thổ Việt Nam",
+     "mention": "related",
+     "summary": "Bài học xác định các điểm cực và biên giới nước ta. Lai Châu có đường biên giới với Trung Quốc.",
+     "question": "Cột mốc biên giới dùng để làm gì?",
+     "hint": "Nếu không có mốc, hai bên có thể hiểu nhầm điều gì?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Khí hậu Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về khí hậu nước ta thay đổi theo mùa, theo nơi và theo độ cao. Lai Châu có đủ ba đai: nhiệt đới, cận nhiệt và ôn đới trên núi.",
+     "question": "Đi từ chân núi lên đỉnh Pu Ta Leng, cây cối sẽ thay đổi ra sao?",
+     "hint": "Càng lên cao càng lạnh."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 16,
+     "lessonTitle": "Nhiệt độ không khí. Mây và mưa",
+     "mention": "related",
+     "summary": "Lên cao 100 m, nhiệt độ giảm trung bình khoảng 0,6 °C. Vì vậy đỉnh đèo Ô Quy Hồ luôn mát hơn chân đèo.",
+     "question": "Chân đèo 24 °C, nơi cao hơn 1.000 m khoảng bao nhiêu độ?",
+     "hint": "1.000 m gồm mười lần 100 m."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 28,
+     "lessonTitle": "Mối quan hệ giữa con người và thiên nhiên",
+     "mention": "related",
+     "summary": "Con người biến đổi thiên nhiên để sống. Ruộng bậc thang là cách làm ruộng thông minh trên sườn dốc.",
+     "question": "Nếu san phẳng sườn dốc bằng cách chặt hết cây, điều gì xảy ra khi mưa to?",
+     "hint": "Nghĩ tới đất, đá và nước chảy."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 27,
+     "lessonTitle": "Dân số và sự phân bố dân cư trên thế giới",
+     "mention": "related",
+     "summary": "Bài học nói dân cư sống tập trung ở nơi bằng phẳng, thưa ở nơi núi cao. Lai Châu là một trong những tỉnh thưa dân nhất nước ta.",
+     "question": "Vì sao vùng núi cao như Lai Châu ít người ở?",
+     "hint": "Nghĩ tới đường đi, đất làm ruộng và thời tiết."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 3,
+     "lessonTitle": "Khoáng sản Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu khoáng sản nước ta, trong đó có đất hiếm ở vùng Tây Bắc.",
+     "question": "Muốn khai thác đất hiếm mà không làm bẩn suối thì cần chuẩn bị gì?",
+     "hint": "Nước thải từ mỏ chảy đi đâu nếu không được xử lí?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Thế mạnh của vùng là thủy điện, khoáng sản, cây ưa lạnh và du lịch. Thủy điện Lai Châu nằm ở bậc trên cùng của sông Đà trên đất Việt Nam.",
+     "question": "Kể tên các nhà máy thủy điện trên sông Đà từ thượng nguồn xuống.",
+     "hint": "Bắt đầu từ Lai Châu, kết thúc ở Hòa Bình."
+    }
+   ],
+   "words": [
+    {
+     "word": "Đai cao",
+     "meaning": "Các tầng khí hậu và cây cối thay đổi theo độ cao."
+    },
+    {
+     "word": "Đất hiếm",
+     "meaning": "Nhóm kim loại dùng làm nam châm, màn hình, pin."
+    },
+    {
+     "word": "Thượng nguồn",
+     "meaning": "Phần đầu của con sông, ở vùng cao."
+    },
+    {
+     "word": "Bảo vật quốc gia",
+     "meaning": "Hiện vật đặc biệt quý, được Nhà nước bảo vệ."
+    },
+    {
+     "word": "Ruộng bậc thang",
+     "meaning": "Ruộng làm thành từng bậc trên sườn núi để giữ nước, giữ đất."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tạp chí Công Thương: Tiềm năng và lợi thế của Lai Châu",
+     "url": "https://tapchicongthuong.vn/tinh-lai-chau-15-nam-phat-trien--tiem-nang-va-loi-the-68022.htm"
+    },
+    {
+     "title": "Tạp chí Công Thương: Sâm Lai Châu",
+     "url": "https://tapchicongthuong.vn/magazine/sam-lai-chau--cay-vang-duoi-tan-rung-tay-bac-100769.htm"
+    },
+    {
+     "title": "Wikipedia: Lai Châu",
+     "url": "https://en.wikipedia.org/wiki/Lai_Chau_Province"
+    },
+    {
+     "title": "Địa danh Đền Vua Lê Thái Tổ (Nậm Nhùn) (vietnamnews.vn)",
+     "url": "https://vietnamnews.vn/life-style/423963/two-stelae-named-national-treasures.html"
+    },
+    {
+     "title": "Địa danh Cầu Kính Rồng Mây (Đèo Ô Quy Hồ) (nguoiquansat.vn)",
+     "url": "https://nguoiquansat.vn/cau-kinh-cao-nhat-viet-nam-sap-tam-dung-hoat-dong-316550.html"
+    },
+    {
+     "title": "Địa danh Tượng Đài Bác Hồ Với Đồng Bào Lai Châu (tuoitre.vn)",
+     "url": "https://tuoitre.vn/lai-chau-dat-nhieu-thanh-tuu-sau-70-nam-hoc-tap-va-lam-theo-thu-bac-ho-20231212195507458.htm"
+    }
+   ]
+  },
+  "lao_cai": {
+   "intro": "Nơi có Phan-xi-păng, đỉnh núi cao nhất Việt Nam và Đông Dương. Sông Hồng chảy vào nước ta ở đây rồi đi tiếp xuống đồng bằng.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Lào Cai và Yên Bái (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Yên Bái"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 13.257 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,78 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "99 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Tuyên Quang, Phú Thọ, Sơn La và Lai Châu"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Dãy Hoàng Liên Sơn nằm ở phía tây, có đỉnh Phan-xi-păng. Sách trước ghi đỉnh này cao 3.143 m, lần đo năm 2019 ghi 3.147,3 m. Sông Hồng và sông Chảy bắt nguồn từ Trung Quốc, chảy qua tỉnh theo hướng tây bắc – đông nam."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Vùng thấp có khí hậu nhiệt đới, vùng cao mát lạnh. Sa Pa có nhiệt độ trung bình năm chỉ khoảng 15,5 °C và mưa rất nhiều. Mùa đông, trên núi cao có băng giá, thỉnh thoảng có tuyết."
+    },
+    {
+     "title": "Hồ Thác Bà",
+     "text": "Đây là hồ nước do con người tạo ra khi xây Thủy điện Thác Bà trên sông Chảy, một trong những nhà máy thủy điện lớn đầu tiên của nước ta. Trong hồ có hơn một nghìn hòn đảo, vốn là các ngọn đồi trước khi nước dâng."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Lào Cai có mỏ a-pa-tít lớn nhất nước ta, dùng để làm phân lân. Vùng Yên Bái cũ trồng rất nhiều quế. Người Mông, Dao, Tày làm ruộng bậc thang ở Mù Cang Chải và Sa Pa. Cửa khẩu Lào Cai và cáp treo Phan-xi-păng giúp buôn bán, du lịch phát triển."
+    },
+    {
+     "title": "Lũ quét và rừng Hoàng Liên",
+     "text": "Núi dốc, mưa lớn dồn nước xuống suối rất nhanh, dễ gây lũ quét và sạt lở đất. Rừng giúp nước ngấm chậm và giữ đất. Vườn quốc gia Hoàng Liên bảo vệ rừng trên dãy núi cao nhất nước."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Thế kỉ XVIII",
+     "title": "Vùng Bảo Hà thời Lê",
+     "text": "Quan quân và nhân dân giữ yên vùng biên ải. Đền Bảo Hà thờ vị quan có công, dân gian gọi là ông Hoàng Bảy."
+    },
+    {
+     "time": "1885 – 1890",
+     "title": "Phong trào chống Pháp ở vùng Tây Bắc",
+     "text": "Nguyễn Quang Bích dựa vào rừng núi để chống Pháp, hưởng ứng phong trào Cần vương."
+    },
+    {
+     "time": "Đầu thế kỉ XX",
+     "title": "Đường sắt Hải Phòng – Lào Cai – Vân Nam",
+     "text": "Pháp xây đường sắt để chở khoáng sản, hàng hóa và quân lính nhanh hơn."
+    },
+    {
+     "time": "Tháng 2/1930",
+     "title": "Khởi nghĩa Yên Bái",
+     "text": "Việt Nam Quốc dân đảng do Nguyễn Thái Học đứng đầu nổi dậy. Khởi nghĩa thất bại nhưng cổ vũ lòng yêu nước."
+    },
+    {
+     "time": "1952",
+     "title": "Giải phóng Nghĩa Lộ",
+     "text": "Quân ta thắng trận mở đầu chiến dịch Tây Bắc ở vùng Yên Bái cũ."
+    },
+    {
+     "time": "2/2/2016",
+     "title": "Khánh thành cáp treo Phan-xi-păng",
+     "text": "Cáp treo dài hơn 6 km đưa khách lên gần đỉnh núi."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Lào Cai và Yên Bái",
+     "text": "Tỉnh mới mang tên Lào Cai, trung tâm đặt ở Yên Bái."
+    }
+   ],
+   "people": [
+    {
+     "name": "Nguyễn Thái Học (1902 – 1930)",
+     "text": "Lãnh tụ Việt Nam Quốc dân đảng, nổi tiếng với câu “Không thành công cũng thành nhân”. Ông hi sinh ở Yên Bái."
+    },
+    {
+     "name": "Nguyễn Quang Bích (1832 – 1890)",
+     "text": "Vị quan bỏ chức, lên vùng núi Tây Bắc lãnh đạo nghĩa quân chống Pháp."
+    },
+    {
+     "name": "Ông Hoàng Bảy (thế kỉ XVIII)",
+     "text": "Vị quan được dân gian kể là có công giữ yên vùng Bảo Hà, được thờ ở đền Bảo Hà."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Phong trào dân tộc dân chủ trong những năm 1918 – 1930",
+     "mention": "related",
+     "summary": "Việt Nam Quốc dân đảng nổi dậy ở Yên Bái đầu năm 1930. Dù thất bại, cuộc khởi nghĩa cho thấy tinh thần không sợ hi sinh.",
+     "question": "Khởi nghĩa chuẩn bị vội nên nhanh chóng thất bại. Bài học rút ra là gì?",
+     "hint": "Muốn làm việc lớn thì cần chuẩn bị những gì?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 19,
+     "lessonTitle": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
+     "mention": "related",
+     "summary": "Đầu thế kỉ XX, Pháp mở đường sắt, khai mỏ để khai thác thuộc địa. Tuyến đường sắt qua Lào Cai nối cảng Hải Phòng với Vân Nam, Trung Quốc.",
+     "question": "Đường sắt do Pháp xây có làm cuộc sống người dân tốt lên không?",
+     "hint": "Xem đường sắt chở gì, chở cho ai và ai phải đi làm đường."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 2,
+     "lessonTitle": "Địa hình Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu các khu vực địa hình. Vùng Tây Bắc có dãy Hoàng Liên Sơn cao và đồ sộ nhất nước ta.",
+     "question": "Vì sao cùng một ngọn núi mà lần đo sau lại ra số khác lần trước?",
+     "hint": "Máy đo ngày nay khác máy đo ngày xưa."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Quá trình nội sinh và ngoại sinh. Hiện tượng tạo núi",
+     "mention": "related",
+     "summary": "Núi được nâng lên do lực trong lòng đất, rồi bị mưa gió bào mòn. Dãy Hoàng Liên Sơn là kết quả của cả hai quá trình.",
+     "question": "Nếu núi không được nâng lên nữa, sau rất nhiều triệu năm nó sẽ ra sao?",
+     "hint": "Mưa và gió làm gì với đá mỗi ngày?"
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 16,
+     "lessonTitle": "Nhiệt độ không khí. Mây và mưa",
+     "mention": "related",
+     "summary": "Càng lên cao càng lạnh. Ga trên của cáp treo cao hơn ga dưới 1.410 m nên lạnh hơn nhiều.",
+     "question": "Đi Phan-xi-păng vào mùa hè, em sẽ mang gì trong ba lô?",
+     "hint": "Ở ga trên lạnh hơn ga dưới khoảng 8 °C."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 3,
+     "lessonTitle": "Khoáng sản Việt Nam",
+     "mention": "related",
+     "summary": "Bài học kể các mỏ khoáng sản lớn. A-pa-tít tập trung ở Lào Cai.",
+     "question": "Vì sao a-pa-tít quan trọng với người trồng lúa?",
+     "hint": "A-pa-tít dùng làm phân lân, giúp rễ cây khỏe."
+    },
+    {
+     "grade": 7,
+     "subject": "geography",
+     "lesson": 5,
+     "lessonTitle": "Vị trí địa lí, đặc điểm tự nhiên châu Á",
+     "mention": "related",
+     "summary": "Châu Á có dãy Hi-ma-lay-a cao nhất thế giới, đỉnh phủ băng tuyết quanh năm. Phan-xi-păng thấp hơn nhiều nên chỉ thỉnh thoảng có tuyết.",
+     "question": "Đỉnh Ê-vơ-rét cao khoảng 8.849 m. Nó cao gấp mấy lần Phan-xi-păng?",
+     "hint": "Lấy 8.849 chia cho 3.147."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Vùng có thế mạnh về khoáng sản, cây ưa lạnh, cửa khẩu và du lịch. Lào Cai có đủ những thế mạnh này.",
+     "question": "Du khách lên Sa Pa ngày càng đông. Điều gì tốt, điều gì cần lo?",
+     "hint": "Nghĩ tới việc làm, rác, nước sạch và nhà xây trên sườn dốc."
+    }
+   ],
+   "words": [
+    {
+     "word": "A-pa-tít",
+     "meaning": "Loại quặng dùng để làm phân lân."
+    },
+    {
+     "word": "Lũ quét",
+     "meaning": "Lũ lên rất nhanh, chảy xiết, cuốn theo đất đá."
+    },
+    {
+     "word": "Sạt lở",
+     "meaning": "Đất đá trên sườn dốc trượt xuống."
+    },
+    {
+     "word": "Thuộc địa",
+     "meaning": "Vùng đất bị nước khác chiếm và cai trị."
+    },
+    {
+     "word": "Cửa khẩu",
+     "meaning": "Nơi qua lại biên giới có kiểm tra người và hàng."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Sở Ngoại vụ Lào Cai: Giới thiệu tỉnh",
+     "url": "https://doingoailaocai.vn/en/bai-viet/24852"
+    },
+    {
+     "title": "Nông nghiệp và Môi trường: Tỉnh Lào Cai mới",
+     "url": "https://nongnghiepmoitruong.vn/tinh-lao-cai-moi--chan-troi-phat-trien-rong-mo-d760791.html"
+    },
+    {
+     "title": "Tổng cục Du lịch: Lào Cai",
+     "url": "https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/lao-cai/"
+    },
+    {
+     "title": "Địa danh Nhà Thờ Đá Sa Pa (baolaocai.vn)",
+     "url": "https://baolaocai.vn/nha-tho-da-co-diem-du-lich-hap-dan-cua-sa-pa-post350972.html"
+    },
+    {
+     "title": "Địa danh Ga Cáp Treo Fansipan (vnexpress.net)",
+     "url": "https://vnexpress.net/fansipan-khanh-thanh-tuyen-cap-treo-3-day-dai-nhat-the-gioi-3351824.html"
+    },
+    {
+     "title": "Địa danh Chóp Đỉnh Fansipan 3.143m & Đại Tượng Phật (baolaocai.vn)",
+     "url": "https://baolaocai.vn/do-cao-chinh-xac-cua-dinh-fansipan-la-31473-met-post665611.html"
+    }
+   ]
+  },
+  "tuyen_quang": {
+   "intro": "Từ cao nguyên đá Đồng Văn nơi cực Bắc đến cây đa, mái đình Tân Trào, Tuyên Quang là vùng đất của núi đá và của những ngày chuẩn bị cho Cách mạng tháng Tám.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Tuyên Quang và Hà Giang (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Tuyên Quang"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 13.796 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,87 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "124 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Cao Bằng, Thái Nguyên, Phú Thọ và Lào Cai"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía bắc là núi cao và cao nguyên đá, phía nam thấp dần thành đồi và thung lũng. Sông Lô và sông Gâm là hai sông chính. Sông Nho Quế chảy qua hẻm Tu Sản, một hẻm vực rất sâu dưới chân đèo Mã Pí Lèng."
+    },
+    {
+     "title": "Cao nguyên đá Đồng Văn",
+     "text": "Nơi đây phần lớn là đá vôi, bị nước hòa tan thành khe, hang và đỉnh nhọn. Mưa không ít nhưng nước ngấm nhanh qua khe đá, nên mùa khô dân vẫn thiếu nước. UNESCO công nhận đây là Công viên địa chất toàn cầu."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Vùng thấp có khí hậu nhiệt đới gió mùa, mùa hè nóng và mưa nhiều. Vùng cao mát, mùa đông rất lạnh, có khi có băng giá. Mùa thu là lúc hoa tam giác mạch nở trên cao nguyên đá."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Trên núi đá, người dân gùi đất đổ vào hốc đá để trồng ngô. Vùng Hoàng Su Phì làm ruộng bậc thang và có chè Shan tuyết cổ thụ. Vùng thấp trồng cam, mía, rừng lấy gỗ. Thủy điện Na Hang trên sông Gâm vừa làm ra điện, vừa giảm lũ."
+    },
+    {
+     "title": "Rừng che phủ hơn 60% diện tích",
+     "text": "Tuyên Quang thuộc nhóm tỉnh có nhiều rừng nhất nước ta. Khu bảo tồn Na Hang là nơi sống của voọc mũi hếch, loài khỉ rất hiếm chỉ có ở Việt Nam."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "1107",
+     "title": "Dựng chùa Bảo Ninh Sùng Phúc",
+     "text": "Ngôi chùa thời Lý ở vùng núi Chiêm Hóa cho thấy đạo Phật lan tới miền núi."
+    },
+    {
+     "time": "Thế kỉ XVI",
+     "title": "Xây thành nhà Mạc",
+     "text": "Thành hình vuông, mỗi cạnh dài 275 m, xây bằng gạch bên bờ sông Lô."
+    },
+    {
+     "time": "Đầu thế kỉ XX",
+     "title": "Dinh thự họ Vương ở Đồng Văn",
+     "text": "Ngôi nhà lớn của thủ lĩnh người Mông ở Sà Phìn, xây trong khoảng 8 năm."
+    },
+    {
+     "time": "Tháng 5/1945",
+     "title": "Bác Hồ về Tân Trào",
+     "text": "Bác ở lán Nà Nưa, chỉ đạo chuẩn bị Tổng khởi nghĩa."
+    },
+    {
+     "time": "16 – 17/8/1945",
+     "title": "Quốc dân Đại hội Tân Trào",
+     "text": "Các đại biểu họp ở đình Tân Trào, tán thành Tổng khởi nghĩa và quy định Quốc kì, Quốc ca."
+    },
+    {
+     "time": "Cuối năm 1947",
+     "title": "Chiến thắng sông Lô",
+     "text": "Quân ta phục kích, bắn chìm tàu chiến Pháp trong chiến dịch Việt Bắc thu – đông."
+    },
+    {
+     "time": "2010",
+     "title": "Công viên địa chất Đồng Văn",
+     "text": "Cao nguyên đá Đồng Văn là Công viên địa chất toàn cầu UNESCO đầu tiên của nước ta."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Tuyên Quang và Hà Giang",
+     "text": "Tỉnh mới mang tên Tuyên Quang."
+    }
+   ],
+   "people": [
+    {
+     "name": "Hồ Chí Minh (1890 – 1969)",
+     "text": "Người ở và làm việc tại lán Nà Nưa, Tân Trào, trước Cách mạng tháng Tám."
+    },
+    {
+     "name": "Trần Nhật Duật (1255 – 1330)",
+     "text": "Tướng nhà Trần, từng giữ vùng Tuyên Quang chống quân Nguyên năm 1285, giỏi tiếng nói của nhiều dân tộc."
+    },
+    {
+     "name": "Vương Chính Đức (1865 – 1947)",
+     "text": "Thủ lĩnh người Mông ở Đồng Văn, chủ của dinh thự ở Sà Phìn, từng tham gia chống Pháp."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Cách mạng tháng Tám năm 1945",
+     "mention": "related",
+     "summary": "Trước Tổng khởi nghĩa, Quốc dân Đại hội họp ở đình Tân Trào. Chỉ 17 ngày sau khi đại hội khai mạc, Bác Hồ đọc Tuyên ngôn Độc lập ở Hà Nội.",
+     "question": "Vì sao một cuộc họp quan trọng như vậy lại diễn ra ở một ngôi đình miền núi?",
+     "hint": "Lúc đó ở Hà Nội còn những ai?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 – 1950",
+     "mention": "related",
+     "summary": "Thu – đông 1947, Pháp tấn công lên Việt Bắc bằng đường bộ, đường thủy và nhảy dù. Quân ta chặn đánh, thắng lớn trên sông Lô.",
+     "question": "Tàu chiến Pháp to và nhiều súng. Vì sao vẫn bị bắn chìm trên sông Lô?",
+     "hint": "Nghĩ tới bờ sông, khúc cua và sự bất ngờ."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Thời Lý, đạo Phật phát triển, chùa được dựng ở nhiều nơi, cả vùng núi như Chiêm Hóa.",
+     "question": "Xây một ngôi chùa ở miền núi cách đây 900 năm khó ở điểm nào?",
+     "hint": "Đường đi, gạch ngói và thợ giỏi lấy từ đâu?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 2,
+     "lessonTitle": "Địa hình Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu vùng núi Đông Bắc với các cánh cung và địa hình đá vôi. Đồng Văn là cao nguyên đá vôi.",
+     "question": "Vì sao đỉnh núi đá vôi thường nhọn và nhiều hang?",
+     "hint": "Nước mưa làm gì với đá vôi trong thời gian rất dài?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 9,
+     "lessonTitle": "Thổ nhưỡng Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về các nhóm đất và việc chống thoái hóa đất. Ở Đồng Văn, đất chỉ còn đọng trong hốc đá.",
+     "question": "Trồng ngô trong hốc đá có lợi và có khó khăn gì?",
+     "hint": "Mỗi hốc chỉ trồng được mấy cây, và đất từ đâu mà có?"
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 20,
+     "lessonTitle": "Sông và hồ. Nước ngầm và băng hà",
+     "mention": "related",
+     "summary": "Bài học nói về nước ngầm: nước mưa ngấm xuống đất đá và chảy bên dưới.",
+     "question": "Mưa nhiều mà mùa khô vẫn thiếu nước. Người dân cao nguyên đá có thể trữ nước bằng cách nào?",
+     "hint": "Tìm hiểu về “hồ treo” ở Hà Giang cũ."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 10,
+     "lessonTitle": "Sinh vật Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói sinh vật nước ta đa dạng nhưng đang giảm. Voọc mũi hếch ở Na Hang là loài rất hiếm.",
+     "question": "Nếu rừng bị chia nhỏ, đàn voọc sẽ gặp khó khăn gì?",
+     "hint": "Voọc sống trên cây và cần nhiều loại lá, quả."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Vùng có thế mạnh du lịch dựa vào cảnh đẹp và văn hóa các dân tộc, như hoa tam giác mạch và chợ phiên.",
+     "question": "Em sẽ giới thiệu nơi nào ở Tuyên Quang cho bạn nước ngoài? Vì sao?",
+     "hint": "Chọn một nơi và nói ba điều đặc biệt."
+    }
+   ],
+   "words": [
+    {
+     "word": "Hẻm vực",
+     "meaning": "Khe sâu, vách dựng đứng, do nước sông cắt vào núi."
+    },
+    {
+     "word": "Lán",
+     "meaning": "Căn nhà nhỏ, dựng tạm bằng tre, gỗ, lá."
+    },
+    {
+     "word": "Tổng khởi nghĩa",
+     "meaning": "Nhân dân cả nước cùng nổi dậy giành chính quyền."
+    },
+    {
+     "word": "Phục kích",
+     "meaning": "Nấp sẵn rồi đánh bất ngờ khi địch đi qua."
+    },
+    {
+     "word": "Công viên địa chất",
+     "meaning": "Vùng có cảnh quan đất đá đặc biệt, được giữ gìn để học tập và du lịch."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tổng cục Du lịch: Tuyên Quang",
+     "url": "https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/tuyen-quang/"
+    },
+    {
+     "title": "Báo Nhân Dân: Tuyên Quang khai thác tiềm năng, thế mạnh",
+     "url": "https://nhandan.vn/khai-thac-hieu-qua-tiem-nang-the-manh-va-khong-gian-moi-post937924.html"
+    },
+    {
+     "title": "Bộ Xây dựng: Tuyên Quang mở không gian phát triển",
+     "url": "https://moc.gov.vn/vn/tin-tuc/1259/92697/tuyen-quang-mo-khong-gian-phat-trien.aspx"
+    },
+    {
+     "title": "Địa danh Thành Nhà Mạc Tuyên Quang (baophapluat.vn)",
+     "url": "https://baophapluat.vn/phen-dau-thep-co-ben-dong-song-lo-chi-con-trong-hoai-niem-post207935.html"
+    },
+    {
+     "title": "Địa danh Dinh Thự Vua Mèo (Họ Vương) (vov.vn)",
+     "url": "https://vov.vn/nha-dep/dinh-thu-ho-vuong-huyen-thoai-vung-cao-nguyen-da-dong-van-804118.vov"
+    },
+    {
+     "title": "Địa danh Đình Tân Trào & Lán Nà Nưa (nhandan.vn)",
+     "url": "https://nhandan.vn/ve-noi-dien-ra-quoc-dan-dai-hoi-tan-trao-post762305.html"
+    }
+   ]
+  },
+  "cao_bang": {
+   "intro": "Nơi Bác Hồ đặt chân về nước sau 30 năm đi xa, và nơi thác Bản Giốc đổ xuống ngay trên đường biên giới.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Cao Bằng"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 6.700 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 573.000 người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "56 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Tuyên Quang, Thái Nguyên và Lạng Sơn"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Rừng núi chiếm hơn 90% diện tích. Hai đỉnh cao nhất là Phja Dạ và Phja Oắc, đều gần 2.000 m. Các sông chính là sông Bằng, sông Gâm, sông Hiến, sông Bắc Vọng và sông Quây Sơn. Đường biên giới với Trung Quốc dài hơn 333 km."
+    },
+    {
+     "title": "Thác Bản Giốc",
+     "text": "Thác nằm trên sông Quây Sơn, cao khoảng 30 m, chảy qua ba tầng đá. Đây là thác lớn thứ tư trong các thác nằm trên biên giới quốc gia. Mùa mưa thác rộng và đục, mùa khô nước trong xanh."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa trên núi. Mùa hè mưa nhiều, mùa đông lạnh và khô vì gió mùa Đông Bắc tới sớm. Trên đỉnh Phja Oắc có hôm có băng giá."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Người Tày, Nùng, Mông, Dao sống trong các thung lũng. Đặc sản có hạt dẻ Trùng Khánh, quýt Trà Lĩnh, thạch đen, gạo nếp Pì Pất. Cao Bằng có quặng sắt, mangan, thiếc và các cửa khẩu buôn bán với Trung Quốc."
+    },
+    {
+     "title": "Non nước Cao Bằng",
+     "text": "Nước mưa hòa tan đá vôi qua hàng triệu năm, tạo nên hang động, hồ và núi nhọn. Năm 2018, UNESCO công nhận đây là Công viên địa chất toàn cầu. Dòng sông biên giới là của chung, nên giữ sạch nước cần cả hai nước."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "1075",
+     "title": "Cùng Lý Thường Kiệt đánh Tống",
+     "text": "Tông Đản và các tù trưởng vùng Cao Bằng, Lạng Sơn đem quân đi theo đường bộ."
+    },
+    {
+     "time": "Cuối thế kỉ XVI – XVII",
+     "title": "Nhà Mạc lên Cao Bằng",
+     "text": "Sau khi mất Thăng Long, họ Mạc lui về đây và giữ vùng này thêm nhiều chục năm."
+    },
+    {
+     "time": "28/1/1941",
+     "title": "Bác Hồ về nước",
+     "text": "Bác qua cột mốc 108, ở hang Cốc Bó, Pác Bó. Bác rời Sài Gòn từ ngày 5/6/1911."
+    },
+    {
+     "time": "Tháng 5/1941",
+     "title": "Thành lập Mặt trận Việt Minh",
+     "text": "Hội nghị do Bác chủ trì ở Pác Bó quyết định đoàn kết mọi người để giành độc lập."
+    },
+    {
+     "time": "22/12/1944",
+     "title": "Đội Việt Nam Tuyên truyền Giải phóng quân ra đời",
+     "text": "Đội có 34 chiến sĩ, là tiền thân của Quân đội nhân dân Việt Nam."
+    },
+    {
+     "time": "Thu – đông 1950",
+     "title": "Chiến dịch Biên giới",
+     "text": "Quân ta thắng trận Đông Khê, giải phóng vùng biên giới, mở đường liên lạc với các nước bạn."
+    },
+    {
+     "time": "2018",
+     "title": "Non nước Cao Bằng được UNESCO công nhận",
+     "text": "Đây là Công viên địa chất toàn cầu thứ hai của nước ta."
+    }
+   ],
+   "people": [
+    {
+     "name": "Hồ Chí Minh (1890 – 1969)",
+     "text": "Người sống trong hang Cốc Bó, đặt tên suối Lê-nin, núi Các Mác, và chỉ đạo cách mạng từ Pác Bó."
+    },
+    {
+     "name": "Kim Đồng (1929 – 1943)",
+     "text": "Tên thật là Nông Văn Dền (có sách ghi là Dèn), người Nùng, đội trưởng đầu tiên của Đội Nhi đồng cứu quốc, hi sinh khi làm liên lạc."
+    },
+    {
+     "name": "Hoàng Đình Giong (1904 – 1947)",
+     "text": "Nhà cách mạng ở Cao Bằng, sau đó vào Nam chỉ huy kháng chiến."
+    },
+    {
+     "name": "Bế Văn Đàn (1931 – 1953)",
+     "text": "Chiến sĩ quê Cao Bằng, lấy vai mình làm giá súng cho đồng đội."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Cách mạng tháng Tám năm 1945",
+     "mention": "related",
+     "summary": "Đầu năm 1941, Bác Hồ về Pác Bó, chủ trì hội nghị lập Mặt trận Việt Minh. Cao Bằng cũng là nơi ra đời đội quân giải phóng đầu tiên.",
+     "question": "Vì sao Bác chọn Cao Bằng để về nước và làm căn cứ?",
+     "hint": "Tìm Cao Bằng trên bản đồ và nghĩ tới núi rừng, lòng dân."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 – 1950",
+     "mention": "related",
+     "summary": "Thu – đông 1950, ta mở chiến dịch Biên giới, trận mở đầu là Đông Khê. Thắng lợi mở đường nối với bên ngoài.",
+     "question": "Biên giới được khai thông giúp gì cho kháng chiến?",
+     "hint": "Trước đó ta phải đánh trong vòng vây, không có ai chi viện."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 12,
+     "lessonTitle": "Cuộc kháng chiến chống quân xâm lược Tống (1075 – 1077)",
+     "mention": "related",
+     "summary": "Năm 1075, Lý Thường Kiệt chủ động đánh trước. Quân các dân tộc miền núi theo Tông Đản tiến theo đường bộ.",
+     "question": "Các dân tộc cùng đánh giặc có lợi gì so với chỉ quân triều đình?",
+     "hint": "Ai quen đường núi hơn?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 6,
+     "lessonTitle": "Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+     "mention": "related",
+     "summary": "Bài học kể hành trình tìm đường cứu nước của Nguyễn Ái Quốc từ năm 1911. Hành trình ấy khép lại khi Bác trở về Pác Bó.",
+     "question": "Tính thử: Bác xa đất nước gần bao nhiêu năm?",
+     "hint": "Lấy năm 1941 trừ năm 1911, rồi xem ngày tháng."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 20,
+     "lessonTitle": "Sông và hồ. Nước ngầm và băng hà",
+     "mention": "related",
+     "summary": "Bài học nói về sông, hồ. Thác là nơi dòng sông rơi từ chỗ cao xuống thấp.",
+     "question": "Vì sao thác Bản Giốc mùa hè đục và rộng, mùa đông trong và hẹp?",
+     "hint": "Nước thác từ đâu tới, và mùa nào mưa nhiều?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 2,
+     "lessonTitle": "Địa hình Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về địa hình đá vôi ở vùng núi phía Bắc. Cao Bằng có động Ngườm Ngao và nhiều hồ, hang.",
+     "question": "Nhũ đá trong hang mọc rất chậm. Em nên làm gì khi vào thăm hang?",
+     "hint": "Tay người có mồ hôi và dầu, chạm vào nhũ đá sẽ ra sao?"
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 3,
+     "lessonTitle": "Tỉ lệ bản đồ",
+     "mention": "related",
+     "summary": "Tỉ lệ bản đồ cho biết khoảng cách trên giấy ứng với bao nhiêu ngoài thực tế.",
+     "question": "Trên bản đồ 1 : 200.000, hai nơi cách nhau 10 cm. Ngoài thực tế là bao nhiêu km?",
+     "hint": "1 cm trên giấy là 2 km ngoài đời."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 29,
+     "lessonTitle": "Bảo vệ tự nhiên và khai thác thông minh tài nguyên",
+     "mention": "related",
+     "summary": "Khai thác thông minh là dùng tài nguyên mà vẫn giữ cho mai sau. Thác Bản Giốc nằm trên đường biên giới nên cần hai nước cùng giữ.",
+     "question": "Nếu một bên xả rác xuống sông Quây Sơn thì chuyện gì xảy ra?",
+     "hint": "Nước sông không dừng lại ở cột mốc."
+    }
+   ],
+   "words": [
+    {
+     "word": "Cột mốc",
+     "meaning": "Trụ đánh dấu đường biên giới giữa hai nước."
+    },
+    {
+     "word": "Tù trưởng",
+     "meaning": "Người đứng đầu một vùng dân tộc ở miền núi thời xưa."
+    },
+    {
+     "word": "Tiền thân",
+     "meaning": "Tổ chức có trước, sau phát triển thành tổ chức hiện nay."
+    },
+    {
+     "word": "Nhũ đá",
+     "meaning": "Khối đá rủ từ trần hang, do nước nhỏ giọt tạo thành rất lâu."
+    },
+    {
+     "word": "Khai thông",
+     "meaning": "Mở lại con đường đang bị chặn."
+    }
+   ],
+   "sources": [
+    {
+     "title": "UBND tỉnh Cao Bằng: Tài liệu 525 năm thành lập tỉnh",
+     "url": "https://storage-vnportal.vnpt.vn/cbg-ubnd/5785/VanBan/2024/T6/105-huong-dan-525-nam-thanh-lap-cao-bang.pdf"
+    },
+    {
+     "title": "Tổng cục Du lịch: Cao Bằng",
+     "url": "https://vietnam.travel/vi/place-to-go/northern-midlands-mountains/cao-bang/"
+    },
+    {
+     "title": "VnExpress: Cẩm nang Cao Bằng",
+     "url": "https://vnexpress.net/cam-nang-du-lich-cao-bang-4445913.html"
+    },
+    {
+     "title": "Địa danh Chùa Phật Tích Trúc Lâm Bản Giốc (vnexpress.net)",
+     "url": "https://vnexpress.net/ngoi-chua-ben-thac-ban-gioc-3118057.html"
+    },
+    {
+     "title": "Địa danh Thác Bản Giốc 3 Tầng (en.wikipedia.org)",
+     "url": "https://en.wikipedia.org/wiki/Ban_Gioc%E2%80%93Detian_Falls"
+    },
+    {
+     "title": "Địa danh Khu Di Tích Pác Bó (Hang Cốc Bó) (nhandan.vn)",
+     "url": "https://nhandan.vn/85-nam-ngay-bac-ho-tro-ve-to-quoc-mo-ra-thoi-ky-moi-cua-cach-mang-viet-nam-post939544.html"
+    }
+   ]
+  },
+  "thai_nguyen": {
+   "intro": "Xứ chè Tân Cương, nơi có khu gang thép đầu tiên và An toàn khu Định Hóa. Từ năm 2025, hồ Ba Bể cũng nằm trong tỉnh.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Thái Nguyên và Bắc Kạn (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Thái Nguyên"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 8.375 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,8 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "92 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Cao Bằng, Lạng Sơn, Bắc Ninh, Hà Nội, Phú Thọ và Tuyên Quang"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía bắc là núi cao, có các cánh cung Ngân Sơn và sông Gâm. Phía nam thấp dần thành đồi rồi đồng bằng hẹp. Dãy Tam Đảo chắn ở phía tây nam. Sông Cầu chảy dọc tỉnh từ bắc xuống nam."
+    },
+    {
+     "title": "Hồ Ba Bể",
+     "text": "Hồ nước ngọt tự nhiên nằm giữa núi, rộng khoảng 450 ha. Hồ thuộc Vườn quốc gia Ba Bể, được công nhận là khu đất ngập nước quan trọng của thế giới (khu Ramsar) năm 2011. Đất đá trôi xuống đang làm lòng hồ cạn dần, nên giữ rừng quanh hồ rất quan trọng."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa, nhiệt độ trung bình khoảng 20 – 23 °C. Mùa mưa từ tháng 5 đến tháng 10. Mùa đông lạnh, vùng núi phía bắc lạnh hơn phía nam."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Chè là cây nổi tiếng nhất, cả tỉnh có khoảng 24.000 ha. Đất đồi dễ thoát nước, mưa nhiều rất hợp với chè. Tỉnh có than, quặng sắt nên có khu gang thép từ rất sớm. Ngày nay nhà máy điện tử ở Phổ Yên cho giá trị lớn nhất."
+    },
+    {
+     "title": "Khi mỏ và nhà máy ở gần nhau",
+     "text": "Quặng và than rất nặng, đặt nhà máy gần mỏ thì đỡ tốn tiền chở. Nhưng khói bụi và nước thải cần được xử lí, để sông Cầu còn sạch cho người dân ở phía dưới dùng."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hàng vạn năm trước",
+     "title": "Người xưa ở mái đá Thần Sa",
+     "text": "Công cụ đá ghè đẽo cho thấy họ sống nhờ săn bắt và hái lượm."
+    },
+    {
+     "time": "Thế kỉ XII",
+     "title": "Dương Tự Minh giữ vùng núi phía bắc",
+     "text": "Thủ lĩnh phủ Phú Lương được nhà Lý gả công chúa. Đền Đuổm thờ ông."
+    },
+    {
+     "time": "1917",
+     "title": "Khởi nghĩa Thái Nguyên",
+     "text": "Đội Cấn và Lương Ngọc Quyến lãnh đạo binh lính nổi dậy, làm chủ tỉnh lị trong ít ngày."
+    },
+    {
+     "time": "20/5/1947",
+     "title": "Bác Hồ về ATK Định Hóa",
+     "text": "Vùng rừng núi này trở thành nơi làm việc của Trung ương trong kháng chiến chống Pháp."
+    },
+    {
+     "time": "6/12/1953",
+     "title": "Quyết định mở chiến dịch Điện Biên Phủ",
+     "text": "Cuộc họp diễn ra ở Tỉn Keo, Định Hóa."
+    },
+    {
+     "time": "1959",
+     "title": "Khởi công khu gang thép Thái Nguyên",
+     "text": "Đây là khu liên hợp gang thép đầu tiên của nước ta."
+    },
+    {
+     "time": "1960",
+     "title": "Lập Bảo tàng Văn hóa các dân tộc Việt Nam",
+     "text": "Bảo tàng giới thiệu văn hóa của 54 dân tộc."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Thái Nguyên và Bắc Kạn",
+     "text": "Tỉnh mới mang tên Thái Nguyên."
+    }
+   ],
+   "people": [
+    {
+     "name": "Dương Tự Minh (thế kỉ XII)",
+     "text": "Thủ lĩnh vùng núi, phò mã nhà Lý, có công giữ yên phía bắc."
+    },
+    {
+     "name": "Lưu Nhân Chú (? – 1433)",
+     "text": "Tướng khởi nghĩa Lam Sơn quê ở Đại Từ, góp công lớn trong trận Chi Lăng – Xương Giang."
+    },
+    {
+     "name": "Đội Cấn (1881 – 1918)",
+     "text": "Tên thật là Trịnh Văn Cấn, lính trong quân đội Pháp, đứng lên khởi nghĩa năm 1917."
+    },
+    {
+     "name": "Lương Ngọc Quyến (1885 – 1917)",
+     "text": "Người yêu nước từng sang Nhật học quân sự, cùng Đội Cấn lãnh đạo khởi nghĩa Thái Nguyên."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 19,
+     "lessonTitle": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
+     "mention": "related",
+     "summary": "Trong Chiến tranh thế giới thứ nhất, nhiều cuộc đấu tranh chống Pháp nổ ra, trong đó có khởi nghĩa Thái Nguyên năm 1917.",
+     "question": "Vì sao binh lính trong quân đội Pháp lại quay súng chống Pháp?",
+     "hint": "Họ là người nước nào, và họ thấy những gì mỗi ngày?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 – 1950",
+     "mention": "related",
+     "summary": "Khi kháng chiến toàn quốc bùng nổ, Trung ương chuyển lên Việt Bắc. Định Hóa trở thành An toàn khu.",
+     "question": "Muốn chọn một nơi làm An toàn khu, em sẽ đặt ra những điều kiện nào?",
+     "hint": "Nghĩ tới địa hình, đường rút và lòng dân."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+     "mention": "related",
+     "summary": "Ngày 6/12/1953, tại Tỉn Keo, Trung ương quyết định mở chiến dịch Điện Biên Phủ. Hơn ba tháng sau chiến dịch mới mở màn.",
+     "question": "Trong hơn ba tháng ấy, quân dân ta phải chuẩn bị những gì?",
+     "hint": "Đường, pháo, đạn, gạo và thuốc men."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Nhà Lý gả công chúa cho tù trưởng miền núi để gắn kết các vùng. Dương Tự Minh ở Thái Nguyên là một ví dụ.",
+     "question": "Cách làm này khác gì so với dùng quân đội để giữ biên giới?",
+     "hint": "So sánh lòng tin và nỗi sợ."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Xã hội nguyên thủy",
+     "mention": "related",
+     "summary": "Dấu tích ở Thần Sa thuộc thời đồ đá cũ, khi con người sống nhờ săn bắt và hái lượm.",
+     "question": "Nhìn một hòn đá, làm sao biết nó do con người ghè đẽo?",
+     "hint": "Để ý các vết vỡ, cạnh sắc và nơi tìm thấy."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 7,
+     "lessonTitle": "Công nghiệp",
+     "mention": "related",
+     "summary": "Công nghiệp cần nguyên liệu, năng lượng và đường giao thông. Khu gang thép Thái Nguyên đặt gần mỏ sắt và mỏ than.",
+     "question": "Nhà máy điện tử thì không cần ở gần mỏ. Vậy vì sao vẫn chọn Thái Nguyên?",
+     "hint": "Linh kiện nhẹ, nhưng cần nhiều người làm và đường tốt."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 9,
+     "lessonTitle": "Thổ nhưỡng Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về xói mòn đất. Đất từ sườn đồi trôi xuống làm hồ Ba Bể cạn dần.",
+     "question": "Trồng rừng quanh hồ giúp hồ sâu lâu hơn bằng cách nào?",
+     "hint": "Rễ cây làm gì với đất khi mưa to?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Vùng Trung du và miền núi Bắc Bộ",
+     "mention": "related",
+     "summary": "Chè là cây công nghiệp quan trọng của vùng. Thái Nguyên có vùng chè Tân Cương nổi tiếng.",
+     "question": "Bán chè đóng gói đẹp có lợi gì hơn bán chè tươi?",
+     "hint": "Nghĩ tới giá bán, thời gian giữ và việc làm."
+    }
+   ],
+   "words": [
+    {
+     "word": "An toàn khu (ATK)",
+     "meaning": "Vùng căn cứ bí mật, an toàn cho cơ quan lãnh đạo kháng chiến."
+    },
+    {
+     "word": "Cánh cung",
+     "meaning": "Dãy núi uốn cong như cái cung."
+    },
+    {
+     "word": "Luyện kim",
+     "meaning": "Nung quặng để lấy ra kim loại như gang, thép."
+    },
+    {
+     "word": "Xói mòn",
+     "meaning": "Đất bị nước mưa hoặc gió cuốn đi."
+    },
+    {
+     "word": "Khu Ramsar",
+     "meaning": "Vùng đất ngập nước được thế giới công nhận là quan trọng."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cổng thông tin Thái Nguyên: Điều kiện tự nhiên",
+     "url": "https://english.thainguyen.gov.vn/thai-nguyen-tourist/general-overview-of-the-natural-conditions-of-thai-nguyen-province-258738"
+    },
+    {
+     "title": "Cổng thông tin Thái Nguyên: Diện tích, dân số sau hợp nhất",
+     "url": "https://en.thainguyen.gov.vn/places/information-about-the-area-and-population-of-thai-nguyen-province-after-the-merger-184986"
+    },
+    {
+     "title": "VnBusiness: Cây chè Thái Nguyên",
+     "url": "https://vnbusiness.vn/cay-che-van-la-bieu-tuong-cua-thinh-vuong-sau-khi-thai-nguyen-sap-nhap.html"
+    },
+    {
+     "title": "Địa danh Bảo Tàng Văn Hóa Các Dân Tộc Việt Nam (baovanhoa.vn)",
+     "url": "https://baovanhoa.vn/van-hoa/ky-niem-65-nam-ngay-thanh-lap-bao-tang-van-hoa-cac-dan-toc-viet-nam-189907.html"
+    },
+    {
+     "title": "Địa danh Khu Di Tích ATK Định Hóa (nhandan.vn)",
+     "url": "https://nhandan.vn/ky-niem-75-nam-ngay-bac-ho-ve-atk-dinh-hoa-post698066.html"
+    },
+    {
+     "title": "Địa danh Đảo Bà Góa & Hồ Ba Bể (nhandan.vn)",
+     "url": "https://nhandan.vn/ho-ba-be-thien-duong-xanh-tren-nui-post960391.html"
+    }
+   ]
+  },
+  "lang_son": {
+   "intro": "Cửa ngõ phía bắc của Tổ quốc, điểm đầu của Quốc lộ 1. Ải Chi Lăng từng nhiều lần chặn bước quân xâm lược.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Lạng Sơn"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 8.310 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 881.000 người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "65 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Cao Bằng, Thái Nguyên, Bắc Ninh và Quảng Ninh"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Lạng Sơn phần lớn là núi thấp và đồi, có vùng núi đá vôi Bắc Sơn. Núi Mẫu Sơn cao nhất tỉnh, đỉnh cao 1.541 m. Sông Kỳ Cùng chảy ngược lên phía tây bắc rồi sang Trung Quốc, khác với phần lớn sông miền Bắc đổ ra biển."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Lạng Sơn đón gió mùa Đông Bắc sớm nên mùa đông lạnh và kéo dài. Trên đỉnh Mẫu Sơn có lúc nhiệt độ xuống dưới 0 °C, có băng giá. Mưa nhiều nhất vào khoảng tháng 6 đến tháng 8."
+    },
+    {
+     "title": "Đường lên biên giới",
+     "text": "Quốc lộ 1 bắt đầu từ cửa khẩu Hữu Nghị rồi chạy dọc đất nước. Cột mốc phía Việt Nam ở đây mang số 1116. Đường sắt Hà Nội – Đồng Đăng cũng đi qua tỉnh."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Người Nùng, Tày, Kinh, Dao cùng sinh sống. Rừng hồi cho quả làm gia vị và tinh dầu. Vùng Chi Lăng trồng na trên núi đá. Buôn bán qua cửa khẩu đông đúc, nhất là trái cây. Chợ Kỳ Lừa có từ mấy trăm năm nay."
+    },
+    {
+     "title": "Khi xe hàng ùn tắc",
+     "text": "Có lúc xe chở trái cây phải chờ nhiều ngày ở cửa khẩu, quả hỏng rất nhanh. Kho lạnh, chế biến sâu và thông tin sớm cho nông dân là những cách giảm thiệt hại."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hàng trăm nghìn năm trước",
+     "title": "Dấu tích người cổ",
+     "text": "Ở hang Thẩm Khuyên, Thẩm Hai, các nhà khoa học tìm thấy răng của người tối cổ."
+    },
+    {
+     "time": "Khoảng 10.000 năm trước",
+     "title": "Văn hóa Bắc Sơn",
+     "text": "Người Bắc Sơn biết mài lưỡi rìu đá cho sắc, nhờ đó chặt cây, làm nương tốt hơn."
+    },
+    {
+     "time": "1077",
+     "title": "Phòng tuyến chống Tống",
+     "text": "Thổ binh các dân tộc vùng biên chặn đánh quân Tống trên đường tiến vào nước ta."
+    },
+    {
+     "time": "Tháng 10/1427",
+     "title": "Chiến thắng Chi Lăng",
+     "text": "Nghĩa quân Lam Sơn phục kích, giết tướng Liễu Thăng, đánh tan đạo viện binh của quân Minh."
+    },
+    {
+     "time": "Thế kỉ XVI",
+     "title": "Xây thành nhà Mạc",
+     "text": "Thành đá dựa vào núi, nay còn khoảng 300 m tường."
+    },
+    {
+     "time": "Tháng 9/1940",
+     "title": "Khởi nghĩa Bắc Sơn",
+     "text": "Nhân dân nổi dậy đánh quân Pháp đang rút chạy. Đội du kích Bắc Sơn ra đời."
+    },
+    {
+     "time": "Tháng 10/1950",
+     "title": "Giải phóng Lạng Sơn",
+     "text": "Sau thất bại ở chiến dịch Biên giới, quân Pháp phải rút khỏi thị xã Lạng Sơn."
+    }
+   ],
+   "people": [
+    {
+     "name": "Thân Công Tài (thế kỉ XVII)",
+     "text": "Vị quan có công mở chợ Kỳ Lừa, giúp việc buôn bán ở vùng biên phát triển."
+    },
+    {
+     "name": "Hoàng Đình Kinh (? – 1888)",
+     "text": "Còn gọi là Cai Kinh, thủ lĩnh chống Pháp ở vùng Hữu Lũng. Dãy núi Cai Kinh mang tên ông."
+    },
+    {
+     "name": "Hoàng Văn Thụ (1909 – 1944)",
+     "text": "Nhà cách mạng người Tày, quê ở Văn Lãng, Lạng Sơn."
+    },
+    {
+     "name": "Lương Văn Tri (1910 – 1941)",
+     "text": "Người chỉ huy đội du kích Bắc Sơn, quê ở Văn Quan, Lạng Sơn."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 4,
+     "lessonTitle": "Nguồn gốc loài người",
+     "mention": "related",
+     "summary": "Bài học kể về quá trình từ vượn thành người. Ở Lạng Sơn, các nhà khoa học tìm thấy răng người tối cổ trong hang Thẩm Khuyên và Thẩm Hai.",
+     "question": "Chỉ từ vài chiếc răng, các nhà khoa học đoán được điều gì?",
+     "hint": "Răng cho biết tuổi, thức ăn và loài."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Xã hội nguyên thủy",
+     "mention": "related",
+     "summary": "Bài học kể về các giai đoạn đồ đá. Rìu của văn hóa Bắc Sơn được mài ở lưỡi, thuộc thời đồ đá mới.",
+     "question": "Rìu mài hơn rìu ghè đẽo ở điểm nào?",
+     "hint": "Thử nghĩ tới việc chặt một cái cây."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 12,
+     "lessonTitle": "Cuộc kháng chiến chống quân xâm lược Tống (1075 – 1077)",
+     "mention": "related",
+     "summary": "Trong kháng chiến chống Tống, các tù trưởng vùng biên giới cùng góp quân. Vùng Lạng Sơn nằm ngay trên đường tiến của giặc.",
+     "question": "Vì sao nhà Lý cần sự giúp sức của các tù trưởng vùng Lạng Sơn?",
+     "hint": "Ai thuộc đường rừng núi ở đó nhất?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Khởi nghĩa Lam Sơn (1418 – 1427)",
+     "mention": "related",
+     "summary": "Cuối năm 1427, viện binh nhà Minh do Liễu Thăng chỉ huy tiến vào nước ta. Nghĩa quân Lam Sơn nhử giặc vào ải Chi Lăng rồi phục kích.",
+     "question": "Vì sao ải Chi Lăng rất hợp để đặt phục binh?",
+     "hint": "Đường hẹp, hai bên là núi, quân giặc phải đi thế nào?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Cách mạng tháng Tám năm 1945",
+     "mention": "related",
+     "summary": "Tháng 9/1940, Nhật đánh vào Lạng Sơn, quân Pháp bỏ chạy. Nhân dân Bắc Sơn nhân lúc ấy nổi dậy.",
+     "question": "Vì sao người dân chọn đúng lúc đó để khởi nghĩa?",
+     "hint": "Kẻ thù khi thua chạy thì mạnh hay yếu?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Khí hậu Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về gió mùa. Gió mùa Đông Bắc thổi vào miền Bắc nước ta, Lạng Sơn đón gió sớm nhất.",
+     "question": "Mùa đông, vì sao Lạng Sơn thường lạnh hơn Hà Nội?",
+     "hint": "Nhìn hướng gió và độ cao của hai nơi."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 6,
+     "lessonTitle": "Thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói phần lớn sông nước ta chảy theo hướng tây bắc – đông nam. Sông Kỳ Cùng chảy ngược hướng ấy, sang Trung Quốc.",
+     "question": "Nước luôn chảy từ cao xuống thấp. Vậy địa hình quanh sông Kỳ Cùng phải thế nào?",
+     "hint": "Phía bắc của sông thấp hơn hay cao hơn?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 9,
+     "lessonTitle": "Dịch vụ",
+     "mention": "related",
+     "summary": "Bài học nói về giao thông và thương mại. Quốc lộ 1 và cửa khẩu Hữu Nghị là đường xuất khẩu quan trọng.",
+     "question": "Em sẽ làm gì để vải thiều không hỏng khi xe phải chờ ở cửa khẩu?",
+     "hint": "Nghĩ tới kho lạnh, sấy khô, đóng hộp."
+    }
+   ],
+   "words": [
+    {
+     "word": "Ải",
+     "meaning": "Lối đi hẹp, hiểm trở giữa núi, dễ canh giữ."
+    },
+    {
+     "word": "Viện binh",
+     "meaning": "Quân được gửi đến để giúp đội quân đang đánh."
+    },
+    {
+     "word": "Phục binh",
+     "meaning": "Quân nấp sẵn để đánh bất ngờ."
+    },
+    {
+     "word": "Tinh dầu",
+     "meaning": "Chất thơm lấy từ cây, quả, dùng làm thuốc, nước hoa."
+    },
+    {
+     "word": "Chế biến sâu",
+     "meaning": "Biến nông sản tươi thành sản phẩm để được lâu, bán giá cao hơn."
+    }
+   ],
+   "sources": [
+    {
+     "title": "VnExpress: Cẩm nang Lạng Sơn",
+     "url": "https://vnexpress.net/cam-nang-du-lich-lang-son-4660039.html"
+    },
+    {
+     "title": "Sở Nội vụ Lạng Sơn: Công viên địa chất Lạng Sơn",
+     "url": "https://sonv.langson.gov.vn/upload/105373/20240618/Thong_tin_ve_Cong_vien_dia_chat_b0a4f.pdf"
+    },
+    {
+     "title": "Đại biểu Nhân dân: Du lịch Lạng Sơn",
+     "url": "https://daibieunhandan.vn/lang-son-chuyen-hoa-loi-the-tai-nguyen-thanh-san-pham-du-lich-dac-sac-10426413.html"
+    },
+    {
+     "title": "Địa danh Đền & Cầu Kỳ Cùng (vnexpress.net)",
+     "url": "https://vnexpress.net/song-ky-cung-chay-nguoc-thuoc-tinh-nao-3619808-p2.html"
+    },
+    {
+     "title": "Địa danh Thành Nhà Mạc & Nàng Tô Thị (vnexpress.net)",
+     "url": "https://vnexpress.net/dau-tich-thanh-nha-mac-tai-lang-son-3293194.html"
+    },
+    {
+     "title": "Địa danh Cửa Khẩu Quốc Tế Hữu Nghị (Cổng Quốc Môn) (mia.vn)",
+     "url": "https://mia.vn/cam-nang-du-lich/cua-khau-huu-nghi-lang-son-21441"
+    }
+   ]
+  },
+  "bac_ninh": {
+   "intro": "Quê hương của nhà Lý, của dân ca Quan họ và tranh Đông Hồ. Từ 20/9/2026, Bắc Ninh là thành phố trực thuộc Trung ương.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Bắc Ninh và Bắc Giang (từ 01/7/2025), lên thành phố trực thuộc Trung ương từ 20/9/2026"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Bắc Giang"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 4.719 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 3,62 triệu người (số liệu năm 2025)"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "99 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Hà Nội, Hải Phòng, Quảng Ninh, Hưng Yên, Lạng Sơn và Thái Nguyên"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía nam là đồng bằng phì nhiêu, phía bắc là đồi và núi thấp như Yên Tử, Yên Thế. Sông Cầu (tên xưa là Như Nguyệt), sông Thương và sông Lục Nam gặp nhau rồi đổ vào sông Thái Bình. Sông Đuống nối sông Hồng với sông Thái Bình."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa, có mùa đông lạnh. Cái rét của mùa đông giúp vải thiều Lục Ngạn ra hoa. Năm nào mùa đông quá ấm, vải ra hoa ít và mất mùa."
+    },
+    {
+     "title": "Vải thiều Lục Ngạn",
+     "text": "Vùng đồi phía bắc trồng vải thiều nổi tiếng, chín vào khoảng tháng 6 – 7. Vải được bán trong nước và xuất khẩu tới nhiều nước. Vì quả nhanh hỏng nên phải thu hoạch, làm lạnh và chở đi thật nhanh."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Bắc Ninh là một trong những nơi có nhiều nhà máy điện tử nhất nước ta, với gần 40 khu công nghiệp. Ở đây gần Hà Nội, sân bay và cảng biển nên chở linh kiện, xuất hàng rất nhanh. Vùng này cũng có hàng trăm làng nghề như tranh Đông Hồ, gỗ Đồng Kỵ, đúc đồng."
+    },
+    {
+     "title": "Làng nghề và dòng sông",
+     "text": "Một số làng nghề tái chế giấy, kim loại làm bẩn không khí và nước sông. Cách giải quyết là gom xưởng vào cụm có xử lí nước thải, để vừa giữ việc làm vừa giữ môi trường."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Thế kỉ I – III",
+     "title": "Luy Lâu, trung tâm thời Bắc thuộc",
+     "text": "Chính quyền đô hộ đặt trụ sở ở đây vì đất tốt, đông dân, dễ đi lại. Chùa Dâu là một trong những nơi đạo Phật đến nước ta sớm nhất."
+    },
+    {
+     "time": "1009",
+     "title": "Lý Công Uẩn lên ngôi",
+     "text": "Người con của làng Cổ Pháp lập nên nhà Lý, năm sau dời đô ra Thăng Long."
+    },
+    {
+     "time": "1077",
+     "title": "Chiến thắng Như Nguyệt",
+     "text": "Quân Lý Thường Kiệt dựa vào sông Như Nguyệt chặn quân Tống. Bài thơ “Nam quốc sơn hà” gắn với trận này."
+    },
+    {
+     "time": "1427",
+     "title": "Chiến thắng Xương Giang",
+     "text": "Nghĩa quân Lam Sơn tiêu diệt đạo viện binh nhà Minh còn lại, buộc quân Minh rút về nước."
+    },
+    {
+     "time": "1884 – 1913",
+     "title": "Khởi nghĩa Yên Thế",
+     "text": "Nông dân Yên Thế chống Pháp suốt 29 năm, mạnh nhất khi Hoàng Hoa Thám lãnh đạo."
+    },
+    {
+     "time": "2009",
+     "title": "Dân ca Quan họ được UNESCO ghi danh",
+     "text": "Liền anh, liền chị hát đối đáp trong hội làng."
+    },
+    {
+     "time": "2025",
+     "title": "Hợp nhất và có Di sản Thế giới",
+     "text": "Bắc Ninh và Bắc Giang hợp nhất từ 01/7/2025. Chùa Vĩnh Nghiêm thuộc quần thể Di sản Thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc."
+    },
+    {
+     "time": "20/9/2026",
+     "title": "Lên thành phố trực thuộc Trung ương",
+     "text": "Bắc Ninh là thành phố thứ chín trực thuộc Trung ương."
+    }
+   ],
+   "people": [
+    {
+     "name": "Lý Công Uẩn (974 – 1028)",
+     "text": "Vị vua đầu tiên của nhà Lý, người dời đô ra Thăng Long. Ông được thờ ở Đền Đô."
+    },
+    {
+     "name": "Lê Văn Thịnh (thế kỉ XI)",
+     "text": "Người đỗ đầu khoa thi đầu tiên của nước ta năm 1075."
+    },
+    {
+     "name": "Hoàng Hoa Thám (? – 1913)",
+     "text": "Còn gọi là Đề Thám, thủ lĩnh nổi tiếng nhất của khởi nghĩa Yên Thế."
+    },
+    {
+     "name": "Nguyễn Văn Cừ (1912 – 1941)",
+     "text": "Nhà cách mạng quê ở Từ Sơn, làm Tổng Bí thư của Đảng khi mới 26 tuổi."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Chính sách cai trị của phong kiến phương Bắc",
+     "mention": "related",
+     "summary": "Bài học nói về cách cai trị của các triều đại phương Bắc. Luy Lâu ở Bắc Ninh từng là nơi đặt trụ sở của chính quyền đô hộ.",
+     "question": "Đứng ở vị trí kẻ cai trị, vì sao họ chọn Luy Lâu?",
+     "hint": "Nơi đông dân và nhiều lúa thì thu được nhiều thuế."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Nhà Lý do Lý Công Uẩn lập nên, xây dựng đất nước vững mạnh. Đền Đô ở quê nhà thờ tám vị vua triều Lý.",
+     "question": "Vì sao người dân vẫn lập đền thờ các vua Lý sau gần một nghìn năm?",
+     "hint": "Kể những việc nhà Lý đã làm cho đất nước."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 12,
+     "lessonTitle": "Cuộc kháng chiến chống quân xâm lược Tống (1075 – 1077)",
+     "mention": "related",
+     "summary": "Lý Thường Kiệt xây phòng tuyến bên bờ nam sông Như Nguyệt. Quân Tống không vượt được sông, phải giảng hòa rồi rút.",
+     "question": "Đang thắng, vì sao Lý Thường Kiệt lại chủ động đề nghị giảng hòa?",
+     "hint": "Nghĩ tới tính mạng quân dân và quan hệ hai nước về sau."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+     "mention": "direct",
+     "summary": "Trước lần kháng chiến thứ hai, vua Trần họp các vương hầu ở bến Bình Than để bàn kế đánh giặc.",
+     "question": "Bàn bạc cùng nhau trước khi đánh giặc có lợi gì?",
+     "hint": "So sánh với việc chỉ một người quyết định."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Phong trào chống Pháp trong những năm 1885 – 1896",
+     "mention": "related",
+     "summary": "Khởi nghĩa Yên Thế kéo dài nhất trong các cuộc đấu tranh cuối thế kỉ XIX. Nông dân dựa vào rừng núi, làng xóm để đánh du kích.",
+     "question": "Nhờ đâu mà nghĩa quân Yên Thế cầm cự được 29 năm?",
+     "hint": "Địa hình, người chỉ huy và người dân."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 9,
+     "lessonTitle": "Kinh tế, văn hóa, tôn giáo trong các thế kỉ XVI – XVIII",
+     "mention": "related",
+     "summary": "Bài học nói về kinh tế, văn hóa thế kỉ XVI – XVIII, trong đó có các làng nghề và tranh dân gian như tranh Đông Hồ.",
+     "question": "Tranh Đông Hồ dùng màu từ lá, hoa, than, vỏ sò. Em thử đoán màu nào làm từ thứ gì?",
+     "hint": "Đen, trắng, xanh, đỏ, vàng."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 8,
+     "lessonTitle": "Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về biến đổi khí hậu. Mùa đông ấm lên làm cây cần rét như vải thiều khó ra hoa.",
+     "question": "Nếu mùa đông ngày càng ấm, người trồng vải có thể làm gì?",
+     "hint": "Giống cây khác, cách chăm khác hoặc loại quả khác."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 12,
+     "lessonTitle": "Vùng Đồng bằng sông Hồng",
+     "mention": "related",
+     "summary": "Bài học nói về công nghiệp vùng Đồng bằng sông Hồng. Bắc Ninh nổi bật với nhà máy điện tử.",
+     "question": "Có thêm nhiều nhà máy thì được gì và mất gì?",
+     "hint": "Việc làm, thu nhập, ruộng lúa, nước và rác."
+    }
+   ],
+   "words": [
+    {
+     "word": "Mộc bản",
+     "meaning": "Tấm gỗ khắc chữ ngược, bôi mực rồi in ra giấy."
+    },
+    {
+     "word": "Phòng tuyến",
+     "meaning": "Dải công trình và quân đội dựng lên để chặn giặc."
+    },
+    {
+     "word": "Phụ lưu",
+     "meaning": "Sông nhỏ đổ nước vào sông chính."
+    },
+    {
+     "word": "Linh kiện",
+     "meaning": "Bộ phận nhỏ dùng để lắp thành máy."
+    },
+    {
+     "word": "Giảng hòa",
+     "meaning": "Hai bên thỏa thuận ngừng đánh nhau."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Đại Đoàn Kết: Bắc Ninh thành thành phố trực thuộc Trung ương",
+     "url": "https://daidoanket.vn/tu-20-9-2026-bac-ninh-chinh-thuc-la-thanh-pho-truc-thuoc-trung-uong.html"
+    },
+    {
+     "title": "Báo Thế giới và Việt Nam: 9 thành phố trực thuộc Trung ương",
+     "url": "https://baoquocte.vn/tu-hom-nay-20-9-viet-nam-co-9-thanh-pho-truc-thuoc-trung-uong-446221.html"
+    },
+    {
+     "title": "Người Quan Sát: Thành phố Bắc Ninh",
+     "url": "https://nguoiquansat.vn/thanh-pho-tre-nhat-viet-nam-co-gi-dac-biet-gan-4-trieu-dan-kinh-te-20-ty-usd-va-gan-40-khu-cong-nghiep-317298.html"
+    },
+    {
+     "title": "VietJack: Lịch sử 7 KNTT bài 14",
+     "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp"
+    },
+    {
+     "title": "Địa danh Chùa Vĩnh Nghiêm (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/moc-ban-chua-vinh-nghiem-luu-giu-lan-toa-tinh-hoa-tu-tuong-phat-giao-truc-lam-post1153943.vnp"
+    },
+    {
+     "title": "Địa danh Tháp Hòa Phong (Chùa Dâu) (kienthuc.net.vn)",
+     "url": "https://kienthuc.net.vn/kho-tri-thuc/ba-toa-bao-thap-co-xua-cuc-noi-tieng-cua-manh-dat-bac-ninh-1743372.html"
+    },
+    {
+     "title": "Địa danh Đền Đô & Thủy Đình Quan Họ (mia.vn)",
+     "url": "https://mia.vn/cam-nang-du-lich/kham-pha-den-do-bac-ninh-15038"
+    }
+   ]
+  },
+  "ha_noi": {
+   "intro": "Thủ đô của nước ta, mảnh đất hơn một nghìn năm tuổi bên sông Hồng. Từ thành Cổ Loa đến Thăng Long, nơi đây chứng kiến nhiều sự kiện lớn của dân tộc.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Hoàn Kiếm"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 3.360 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 8,8 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "126 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Thái Nguyên, Bắc Ninh, Hưng Yên, Ninh Bình và Phú Thọ"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phần lớn Hà Nội là đồng bằng do phù sa sông Hồng bồi đắp. Phía tây có núi Ba Vì cao gần 1.300 m, phía bắc có dãy Sóc Sơn. Sông Hồng chảy qua thành phố, nước thường có màu đỏ vì chở nhiều phù sa."
+    },
+    {
+     "title": "Thành phố của hồ",
+     "text": "Hồ Tây, hồ Hoàn Kiếm và nhiều hồ khác vốn là dấu vết dòng cũ của sông Hồng. Hồ giúp thành phố mát hơn và chứa bớt nước khi mưa to. Khi hồ bị lấp, phố dễ ngập hơn."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Hà Nội có bốn mùa. Nhiệt độ trung bình năm khoảng 23,6 °C, tháng lạnh nhất khoảng 16 °C, tháng nóng nhất khoảng 29 °C. Mưa khoảng 1.600 mm mỗi năm, tập trung từ tháng 5 đến tháng 10."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Hà Nội là trung tâm chính trị, văn hóa, giáo dục của cả nước, có nhiều trường đại học, bệnh viện, viện nghiên cứu. Dịch vụ và công nghiệp là hai ngành chính. Thành phố cũng có rất nhiều làng nghề như gốm Bát Tràng, lụa Vạn Phúc, mây tre Phú Vinh."
+    },
+    {
+     "title": "Bụi mịn và nước thải",
+     "text": "Mùa đông lặng gió, lớp không khí lạnh nằm sát đất giữ bụi lại nên không khí hay bị ô nhiễm. Nhiều sông nhỏ như Tô Lịch cũng bẩn vì nước thải. Đi xe buýt, tàu điện, không đốt rác và xử lí nước thải là những cách làm sạch thành phố."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Thế kỉ III TCN",
+     "title": "Thành Cổ Loa",
+     "text": "An Dương Vương đóng đô ở Cổ Loa, xây tòa thành hình xoáy ốc."
+    },
+    {
+     "time": "Năm 40",
+     "title": "Khởi nghĩa Hai Bà Trưng",
+     "text": "Hai Bà phất cờ ở vùng Mê Linh – Hát Môn, đánh đuổi quân đô hộ."
+    },
+    {
+     "time": "1010",
+     "title": "Dời đô ra Thăng Long",
+     "text": "Vua Lý Thái Tổ chuyển kinh đô từ Hoa Lư về đây. Năm 1049 dựng chùa Một Cột, năm 1076 lập Quốc Tử Giám."
+    },
+    {
+     "time": "Đầu năm 1789",
+     "title": "Chiến thắng Ngọc Hồi – Đống Đa",
+     "text": "Vua Quang Trung đánh tan 29 vạn quân Thanh trong những ngày Tết Kỉ Dậu."
+    },
+    {
+     "time": "02/9/1945",
+     "title": "Tuyên ngôn Độc lập",
+     "text": "Bác Hồ đọc Tuyên ngôn ở Quảng trường Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+    },
+    {
+     "time": "Cuối năm 1946",
+     "title": "Toàn quốc kháng chiến",
+     "text": "Quân dân Hà Nội giam chân quân Pháp gần 60 ngày đêm để cơ quan và người dân rút lui an toàn."
+    },
+    {
+     "time": "10/10/1954",
+     "title": "Giải phóng Thủ đô",
+     "text": "Bộ đội trở về tiếp quản Hà Nội."
+    },
+    {
+     "time": "Tháng 12/1972",
+     "title": "Điện Biên Phủ trên không",
+     "text": "Quân dân Hà Nội bắn rơi nhiều máy bay B-52 trong 12 ngày đêm."
+    }
+   ],
+   "people": [
+    {
+     "name": "Hai Bà Trưng (? – 43)",
+     "text": "Trưng Trắc và Trưng Nhị, quê ở Mê Linh, lãnh đạo cuộc khởi nghĩa lớn đầu tiên chống ách đô hộ."
+    },
+    {
+     "name": "Ngô Quyền (898 – 944)",
+     "text": "Quê ở Đường Lâm, người chiến thắng trên sông Bạch Đằng năm 938, đóng đô ở Cổ Loa."
+    },
+    {
+     "name": "Lý Thường Kiệt (1019 – 1105)",
+     "text": "Người con của Thăng Long, chỉ huy cuộc kháng chiến chống Tống."
+    },
+    {
+     "name": "Chu Văn An (1292 – 1370)",
+     "text": "Thầy giáo nổi tiếng quê ở Thanh Trì, dạy học ở Quốc Tử Giám, từng dâng sớ xin chém bảy nịnh thần."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Nhà nước Văn Lang, Âu Lạc",
+     "mention": "related",
+     "summary": "Sau nước Văn Lang là nước Âu Lạc của An Dương Vương, đóng đô ở Cổ Loa, nay thuộc Hà Nội.",
+     "question": "Thành Cổ Loa có nhiều vòng và hào nước. Điều đó giúp gì khi có giặc?",
+     "hint": "Mỗi vòng thành là thêm một lần giặc phải vượt qua."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Năm 1010, vua Lý Thái Tổ dời đô ra Đại La, đổi tên là Thăng Long. Thời Lý cũng lập Văn Miếu, Quốc Tử Giám.",
+     "question": "Nếu em là vua, em chọn đặt kinh đô ở núi Hoa Lư hay ở đồng bằng Thăng Long?",
+     "hint": "Khi yên bình và khi có giặc, nhu cầu khác nhau thế nào?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+     "mention": "direct",
+     "summary": "Ba lần quân Mông – Nguyên vào Thăng Long đều gặp “vườn không nhà trống”. Quân ta phản công ở Đông Bộ Đầu, giành lại kinh thành.",
+     "question": "Vì sao để lại kinh thành trống không lại là kế hay?",
+     "hint": "Đội quân đông cần gì mỗi ngày?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Phong trào Tây Sơn",
+     "mention": "related",
+     "summary": "Tết Kỉ Dậu 1789, quân Tây Sơn đánh đồn Ngọc Hồi, Đống Đa, giải phóng Thăng Long.",
+     "question": "Vì sao vua Quang Trung chọn đánh vào dịp Tết?",
+     "hint": "Quân Thanh lúc đó đang làm gì?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Cách mạng tháng Tám năm 1945",
+     "mention": "related",
+     "summary": "Bài học kể về Cách mạng tháng Tám. Ngày 19/8/1945, Hà Nội giành chính quyền. Ngày 2/9, Bác Hồ đọc Tuyên ngôn Độc lập ở Ba Đình.",
+     "question": "Tuyên ngôn Độc lập nói với ai: với người Việt Nam hay với cả thế giới?",
+     "hint": "Tìm những câu nhắc tới các nước khác."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+     "mention": "related",
+     "summary": "Tháng 12/1972, Mỹ dùng máy bay B-52 ném bom Hà Nội, Hải Phòng. Quân dân ta đánh trả, buộc Mỹ kí Hiệp định Pa-ri.",
+     "question": "Vì sao trận này được gọi là “Điện Biên Phủ trên không”?",
+     "hint": "So sánh tầm quan trọng của hai trận với hai cuộc đàm phán."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 12,
+     "lessonTitle": "Vùng Đồng bằng sông Hồng",
+     "mention": "related",
+     "summary": "Hà Nội là trung tâm của vùng Đồng bằng sông Hồng, có mật độ dân số khoảng 2.500 người/km².",
+     "question": "Thành phố đông dân có lợi và có khó khăn gì?",
+     "hint": "Việc làm, trường học, nhà ở, kẹt xe."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 15,
+     "lessonTitle": "Lớp vỏ khí. Khí áp và gió",
+     "mention": "related",
+     "summary": "Bài học nói về lớp vỏ khí và các khối khí. Mùa đông, khí lạnh nằm sát đất làm bụi khó bay lên.",
+     "question": "Hôm nào trời lặng gió và nhiều bụi, em nên làm gì để bảo vệ sức khỏe?",
+     "hint": "Khẩu trang, giờ tập thể dục, cách đi lại."
+    }
+   ],
+   "words": [
+    {
+     "word": "Phù sa",
+     "meaning": "Đất mịn, màu mỡ do sông mang theo và để lại."
+    },
+    {
+     "word": "Bụi mịn",
+     "meaning": "Hạt bụi rất nhỏ, mắt thường không thấy, có thể vào sâu trong phổi."
+    },
+    {
+     "word": "Mật độ dân số",
+     "meaning": "Số người trung bình sống trên một kilômét vuông."
+    },
+    {
+     "word": "Vườn không nhà trống",
+     "meaning": "Cất giấu lương thực, người dân rời đi để giặc không có gì dùng."
+    },
+    {
+     "word": "Tiếp quản",
+     "meaning": "Nhận lại và quản lí một nơi từ bên kia."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Hà Nội (khí hậu, dân số, môi trường)",
+     "url": "https://en.wikipedia.org/wiki/Hanoi"
+    },
+    {
+     "title": "Báo Pháp luật Việt Nam: Hà Nội có 126 xã, phường",
+     "url": "https://baophapluat.vn/ha-noi-chinh-thuc-co-126-xaphuong-post551953.html"
+    },
+    {
+     "title": "VietJack: Lịch sử 7 KNTT bài 14",
+     "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp"
+    },
+    {
+     "title": "Địa danh Chùa Một Cột (nhandan.vn)",
+     "url": "https://nhandan.vn/toa-sen-mot-cot-post498677.html"
+    },
+    {
+     "title": "Địa danh Khuê Văn Các (Văn Miếu – Quốc Tử Giám) (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/khue-van-cac-hon-cot-van-hien-cua-thu-do-nghin-nam-tuoi-post1145743.vnp"
+    },
+    {
+     "title": "Địa danh Tháp Rùa & Cầu Thê Húc (Hồ Hoàn Kiếm) (mia.vn)",
+     "url": "https://mia.vn/cam-nang-du-lich/ve-tham-thap-rua-bieu-tuong-du-lich-tam-linh-giua-long-ha-noi-2911"
+    }
+   ]
+  },
+  "hung_yen": {
+   "intro": "Vùng đồng bằng phù sa sông Hồng, có nhãn lồng, Phố Hiến xưa và chùa Keo bằng gỗ. Từ năm 2025, Hưng Yên có thêm bờ biển.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Hưng Yên và Thái Bình (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Hưng Yên"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 2.515 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 3,57 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "104 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Bắc Ninh, Hà Nội, Hải Phòng, Ninh Bình và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Hưng Yên là tỉnh hoàn toàn đồng bằng, không có núi. Sông Hồng, sông Luộc, sông Trà Lý bồi đắp phù sa cho ruộng đồng. Vùng Thái Bình cũ có khoảng 52 km bờ biển với nhiều cửa sông."
+    },
+    {
+     "title": "Đất lấn ra biển",
+     "text": "Mỗi năm, phù sa lắng ở cửa sông làm đất dài thêm ra biển. Huyện Tiền Hải xưa được lập từ những bãi bồi như thế. Rừng ngập mặn ven biển giữ phù sa và chắn sóng cho đê."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa, có mùa đông lạnh. Nhiệt độ trung bình năm khoảng 23 °C. Mưa khoảng 1.450 – 1.650 mm, chừng 70% rơi vào tháng 5 đến tháng 10. Nước sông dâng cao vào mùa mưa nên phải có đê."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Vùng Thái Bình cũ nổi tiếng về trồng lúa. Vùng Hưng Yên cũ trồng nhãn lồng, cam, quất, cây cảnh. Tỉnh có nhiều khu công nghiệp nằm gần Hà Nội. Ven biển nuôi ngao, tôm và có Khu kinh tế Thái Bình."
+    },
+    {
+     "title": "Sống chung với nước",
+     "text": "Đất thấp nên khi mưa lớn, nước khó tự chảy ra sông. Người dân đắp đê, đào kênh, dùng trạm bơm. Khi nước biển dâng, vùng ven biển còn lo nước mặn vào ruộng."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Thế kỉ VI",
+     "title": "Triệu Quang Phục ở đầm Dạ Trạch",
+     "text": "Ban ngày nghĩa quân ẩn kín, ban đêm chèo thuyền ra đánh quân Lương."
+    },
+    {
+     "time": "Thế kỉ XIII",
+     "title": "Đất Long Hưng, nơi khởi nghiệp của nhà Trần",
+     "text": "Nhiều vua Trần được an táng tại vùng này, nay thuộc Hưng Hà cũ."
+    },
+    {
+     "time": "1630 – 1632",
+     "title": "Dựng chùa Keo",
+     "text": "Gác chuông ba tầng bằng gỗ, ghép bằng mộng, không dùng đinh kim loại."
+    },
+    {
+     "time": "Thế kỉ XVII",
+     "title": "Phố Hiến sầm uất",
+     "text": "Thuyền buôn Trung Quốc, Nhật Bản, Hà Lan, Anh ghé đến. Dân gian có câu “Thứ nhất Kinh Kì, thứ nhì Phố Hiến”."
+    },
+    {
+     "time": "1828",
+     "title": "Nguyễn Công Trứ lập huyện Tiền Hải",
+     "text": "Ông tổ chức cho dân nghèo quai đê lấn biển, có ruộng cày."
+    },
+    {
+     "time": "1883 – 1892",
+     "title": "Khởi nghĩa Bãi Sậy",
+     "text": "Nghĩa quân dựa vào vùng lau sậy ngập nước để đánh du kích chống Pháp."
+    },
+    {
+     "time": "1980",
+     "title": "Phạm Tuân bay vào vũ trụ",
+     "text": "Người con của Thái Bình cũ là người Việt Nam đầu tiên bay vào vũ trụ."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Hưng Yên và Thái Bình",
+     "text": "Tỉnh mới mang tên Hưng Yên, lần đầu có biển."
+    }
+   ],
+   "people": [
+    {
+     "name": "Triệu Quang Phục (? – 571)",
+     "text": "Còn gọi là Dạ Trạch Vương, đánh đuổi quân Lương, giữ nước Vạn Xuân."
+    },
+    {
+     "name": "Phạm Ngũ Lão (1255 – 1320)",
+     "text": "Danh tướng nhà Trần quê ở Ân Thi, nổi tiếng với chuyện ngồi đan sọt nghĩ việc nước."
+    },
+    {
+     "name": "Lê Quý Đôn (1726 – 1784)",
+     "text": "Nhà bác học quê ở Hưng Hà, Thái Bình cũ, viết nhiều sách về lịch sử, địa lí, đời sống."
+    },
+    {
+     "name": "Nguyễn Thiện Thuật (1844 – 1926)",
+     "text": "Người lãnh đạo khởi nghĩa Bãi Sậy."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+     "mention": "related",
+     "summary": "Sau khi Lý Bí mất, Triệu Quang Phục rút về đầm Dạ Trạch tiếp tục đánh quân Lương, cuối cùng giành thắng lợi.",
+     "question": "Ít quân hơn, vì sao Triệu Quang Phục vẫn thắng?",
+     "hint": "Ai quen đầm lầy, ai không quen?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 13,
+     "lessonTitle": "Đại Việt thời Trần (1226 – 1400)",
+     "mention": "related",
+     "summary": "Nhà Trần xây dựng đất nước vững mạnh, coi trọng quê hương mình. Nhiều lăng mộ vua Trần nằm ở đất Long Hưng.",
+     "question": "Vì sao vua Trần muốn được an táng ở quê thay vì ở kinh thành?",
+     "hint": "Nơi nào nhà Trần bắt đầu sự nghiệp?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 9,
+     "lessonTitle": "Kinh tế, văn hóa, tôn giáo trong các thế kỉ XVI – XVIII",
+     "mention": "related",
+     "summary": "Thế kỉ XVI – XVIII, buôn bán phát triển, nhiều đô thị ra đời. Phố Hiến là đô thị lớn thứ hai ở Đàng Ngoài.",
+     "question": "Vì sao Phố Hiến từng rất đông mà về sau vắng dần?",
+     "hint": "Dòng sông đổi thì đường thuyền cũng đổi."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
+     "mention": "related",
+     "summary": "Bài học nói về thời Nguyễn nửa đầu thế kỉ XIX, trong đó có việc khai hoang ven biển của Nguyễn Công Trứ ở Tiền Hải.",
+     "question": "Muốn biến bãi bồi mặn thành ruộng lúa thì phải làm gì trước?",
+     "hint": "Chặn nước biển, đưa nước ngọt vào."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Phong trào chống Pháp trong những năm 1885 – 1896",
+     "mention": "related",
+     "summary": "Khởi nghĩa Bãi Sậy là một cuộc khởi nghĩa thuộc phong trào Cần vương, do Nguyễn Thiện Thuật lãnh đạo.",
+     "question": "Đồng bằng không có núi để trốn. Nghĩa quân đã dựa vào đâu?",
+     "hint": "Tên cuộc khởi nghĩa chính là gợi ý."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Quá trình nội sinh và ngoại sinh. Hiện tượng tạo núi",
+     "mention": "related",
+     "summary": "Bài học nói về nội sinh và ngoại sinh. Sông bồi phù sa làm đất ven biển lấn ra là quá trình ngoại sinh.",
+     "question": "Nếu các hồ thủy điện giữ lại nhiều phù sa, bờ biển Thái Bình cũ sẽ ra sao?",
+     "hint": "Không còn đủ đất bồi thì sóng biển làm gì?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 9,
+     "lessonTitle": "Thổ nhưỡng Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về đất phù sa, loại đất tốt nhất cho cây lúa. Hưng Yên gần như toàn đất phù sa.",
+     "question": "Vì sao vùng này trồng được cả lúa lẫn nhãn ngon?",
+     "hint": "Phù sa sông Hồng có gì tốt cho cây?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 12,
+     "lessonTitle": "Vùng Đồng bằng sông Hồng",
+     "mention": "related",
+     "summary": "Đồng bằng sông Hồng đông dân, đất chật. Hưng Yên hợp nhất với Thái Bình nên có thêm biển.",
+     "question": "Có thêm 52 km bờ biển, Hưng Yên nên phát triển nghề gì?",
+     "hint": "Hải sản, cảng, điện gió, du lịch, rừng ngập mặn."
+    }
+   ],
+   "words": [
+    {
+     "word": "Mộng gỗ",
+     "meaning": "Chỗ đục khớp hai thanh gỗ vào nhau mà không cần đinh."
+    },
+    {
+     "word": "Quai đê lấn biển",
+     "meaning": "Đắp đê bao bãi bồi để có thêm đất ở và ruộng."
+    },
+    {
+     "word": "Đại khoa",
+     "meaning": "Bậc đỗ cao nhất trong các kì thi thời xưa."
+    },
+    {
+     "word": "Rừng ngập mặn",
+     "meaning": "Rừng mọc ở bãi biển, chịu được nước mặn, giúp chắn sóng."
+    },
+    {
+     "word": "Đàng Ngoài",
+     "meaning": "Vùng từ sông Gianh trở ra bắc thời Trịnh – Nguyễn."
+    }
+   ],
+   "sources": [
+    {
+     "title": "VietNamNet: Tiềm năng khi Thái Bình và Hưng Yên hợp nhất",
+     "url": "https://vietnamnet.vn/tiem-nang-loi-the-khi-2-tinh-thai-binh-va-hung-yen-hop-nhat-2393348.html"
+    },
+    {
+     "title": "Thư Viện Pháp Luật: Hưng Yên giáp biển sau sáp nhập",
+     "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/sau-sap-nhap-tinh-hung-yen-co-giap-bien-khong-138085095.html"
+    },
+    {
+     "title": "Wikipedia: Hưng Yên (khí hậu, sông ngòi)",
+     "url": "https://en.wikipedia.org/wiki/H%C6%B0ng_Y%C3%AAn_province"
+    },
+    {
+     "title": "Địa danh Văn Miếu Xích Đằng (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/van-mieu-xich-dang-dau-an-khoa-bang-tren-dat-hung-yen-post1141055.vnp"
+    },
+    {
+     "title": "Địa danh Đền Đa Hòa (Chử Đồng Tử) (tuoitre.vn)",
+     "url": "https://tuoitre.vn/den-chu-dong-tu---linh-thieng-mot-tinh-yeu-107896.htm"
+    },
+    {
+     "title": "Địa danh Gác Chuông Chùa Keo (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/gac-chuong-chua-keo-kien-truc-go-dac-sac-gan-400-nam-tuoi-tai-hung-yen-post1145533.vnp"
+    }
+   ]
+  },
+  "hai_phong": {
+   "intro": "Thành phố cảng lớn nhất miền Bắc, nằm ở cửa ngõ từ Biển Đông vào đất liền. Dòng sông Bạch Đằng ở đây ba lần chứng kiến quân xâm lược thất bại.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Hải Phòng và Hải Dương (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Thủy Nguyên"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 3.195 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 4,66 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "114 xã, phường và đặc khu"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Quảng Ninh, Bắc Ninh, Hưng Yên và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phần lớn Hải Phòng là đồng bằng thấp do phù sa hệ thống sông Thái Bình bồi đắp. Đồi núi nằm ở phía bắc, nhất là vùng Chí Linh. Bờ biển dài hơn 125 km, có nhiều cửa sông như Bạch Đằng, Cấm, Lạch Tray và Văn Úc."
+    },
+    {
+     "title": "Quần đảo Cát Bà",
+     "text": "Cát Bà có hàng trăm đảo đá vôi, nhiều hang động do nước hòa tan đá. Vườn quốc gia Cát Bà là nơi sống của voọc Cát Bà, loài khỉ quý hiếm chỉ có ở đây. Năm 2023, Vịnh Hạ Long – Quần đảo Cát Bà được ghi danh Di sản Thế giới. Ngoài khơi xa còn có đảo Bạch Long Vĩ."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Hải Phòng có khí hậu nhiệt đới gió mùa. Mùa hè nóng, ẩm, mưa nhiều và có thể có bão. Mùa đông lạnh, nhiệt độ trung bình khoảng 20 °C."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Hải Phòng có cụm cảng biển lớn nhất miền Bắc. Cảng nước sâu Lạch Huyện đón được tàu rất lớn. Quanh cảng là nhiều khu công nghiệp. Vùng Hải Dương cũ trồng vải thiều Thanh Hà, na Chí Linh, nếp cái hoa vàng Kinh Môn. Người dân ven biển nuôi tôm, ngao và đánh cá."
+    },
+    {
+     "title": "Phù sa và những con tàu",
+     "text": "Sông mang nhiều phù sa làm luồng tàu cạn dần, phải nạo vét thường xuyên. Đó là một lí do cảng mới được xây ở cửa biển. Rác nhựa và nước thải từ tàu, bè nuôi cá cũng đe dọa vùng biển Cát Bà, nên thành phố đã sắp xếp lại các bè nuôi."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Những năm 40 – 43",
+     "title": "Lê Chân theo Hai Bà Trưng",
+     "text": "Nữ tướng Lê Chân lập làng An Biên, vùng đất đầu tiên của Hải Phòng, rồi tham gia khởi nghĩa Hai Bà Trưng."
+    },
+    {
+     "time": "938",
+     "title": "Ngô Quyền thắng quân Nam Hán",
+     "text": "Ngô Quyền cho đóng cọc gỗ xuống lòng sông Bạch Đằng, nhử thuyền giặc vào lúc triều lên rồi đánh lúc triều rút."
+    },
+    {
+     "time": "981",
+     "title": "Lê Hoàn chống quân Tống",
+     "text": "Quân ta chặn quân Tống ở vùng Bạch Đằng, giữ vững nền độc lập còn non trẻ."
+    },
+    {
+     "time": "1288",
+     "title": "Trần Hưng Đạo thắng quân Nguyên",
+     "text": "Trận Bạch Đằng lần thứ ba kết thúc ba lần kháng chiến chống quân Mông – Nguyên."
+    },
+    {
+     "time": "Tháng 5/1955",
+     "title": "Hải Phòng được giải phóng",
+     "text": "Quân Pháp rút khỏi miền Bắc qua cảng Hải Phòng sau 300 ngày tập kết theo Hiệp định Giơ-ne-vơ."
+    },
+    {
+     "time": "1972",
+     "title": "Mỹ ném bom và thả thủy lôi",
+     "text": "Mỹ phong tỏa cảng Hải Phòng để chặn hàng viện trợ. Quân dân thành phố rà phá thủy lôi, giữ cho cảng hoạt động trở lại."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Hải Phòng và Hải Dương",
+     "text": "Thành phố mới mang tên Hải Phòng. Cùng tháng đó, quần thể Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc được ghi danh Di sản Thế giới."
+    }
+   ],
+   "people": [
+    {
+     "name": "Lê Chân (thế kỉ I)",
+     "text": "Nữ tướng của Hai Bà Trưng, người lập làng An Biên. Bà được thờ ở đền Nghè."
+    },
+    {
+     "name": "Trần Hưng Đạo (khoảng 1228 – 1300)",
+     "text": "Tổng chỉ huy quân dân nhà Trần chống quân Nguyên. Phủ đệ của ông ở Vạn Kiếp, nay có đền Kiếp Bạc."
+    },
+    {
+     "name": "Nguyễn Trãi (1380 – 1442)",
+     "text": "Nhà văn, nhà quân sự của khởi nghĩa Lam Sơn, quê gốc ở Chí Linh, từng sống ở Côn Sơn."
+    },
+    {
+     "name": "Nguyễn Bỉnh Khiêm (1491 – 1585)",
+     "text": "Nhà thơ, thầy giáo nổi tiếng, còn gọi là Trạng Trình, quê ở làng Trung Am."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+     "mention": "related",
+     "summary": "Khởi nghĩa Hai Bà Trưng năm 40 được nhiều nơi hưởng ứng. Nữ tướng Lê Chân ở vùng ven biển là một trong những người góp sức.",
+     "question": "Vì sao nhiều phụ nữ đứng lên cùng Hai Bà Trưng chống quân Hán?",
+     "hint": "Nghĩ tới cuộc sống của người dân dưới ách đô hộ."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Bước ngoặt lịch sử đầu thế kỉ X",
+     "mention": "related",
+     "summary": "Đầu thế kỉ X, Ngô Quyền chọn sông Bạch Đằng làm nơi quyết chiến với quân Nam Hán. Chiến thắng năm 938 chấm dứt hơn nghìn năm Bắc thuộc.",
+     "question": "Ngô Quyền đã dùng thủy triều làm “vũ khí” như thế nào?",
+     "hint": "Vẽ mực nước lúc triều lên, lúc triều xuống và vị trí đầu cọc."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+     "mention": "direct",
+     "summary": "Bài học kể ba lần nhà Trần chống quân Mông – Nguyên. Vạn Kiếp ở Chí Linh là nơi Trần Hưng Đạo đóng quân, còn sông Bạch Đằng là nơi kết thúc cuộc chiến.",
+     "question": "Trận năm 1288 có gì giống trận năm 938?",
+     "hint": "So sánh nơi đánh, cách dùng cọc và cách nhử giặc."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Đại Việt thời Lê sơ (1428 – 1527)",
+     "mention": "related",
+     "summary": "Nguyễn Trãi là một trong những danh nhân thời Lê sơ. Ông giúp Lê Lợi bằng cả kế sách và ngòi bút, rồi có lúc về sống ở Côn Sơn.",
+     "question": "Theo em, một bài văn hay có thể giúp gì trong chiến tranh?",
+     "hint": "Nghĩ tới việc khích lệ quân dân và thuyết phục quân giặc."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 21,
+     "lessonTitle": "Biển và đại dương",
+     "mention": "related",
+     "summary": "Bài học giải thích độ muối, sóng, thủy triều và dòng biển. Thủy triều ở Hải Phòng mỗi ngày thường lên một lần, xuống một lần.",
+     "question": "Tàu lớn vào cảng Hải Phòng thường chờ lúc nào trong ngày? Vì sao?",
+     "hint": "Nghĩ tới độ sâu của luồng tàu."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Phạm vi Biển Đông. Vùng biển đảo và đặc điểm tự nhiên vùng biển đảo Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu vùng biển đảo nước ta. Hải Phòng có hai đặc khu ngoài biển là Cát Hải và Bạch Long Vĩ.",
+     "question": "Bạch Long Vĩ nằm giữa vịnh Bắc Bộ. Vị trí ấy có ích gì cho tàu cá?",
+     "hint": "Khi có bão hoặc hết dầu, tàu cá cần gì?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+     "mention": "related",
+     "summary": "Sau chiến thắng Điện Biên Phủ, Hiệp định Giơ-ne-vơ được kí. Quân Pháp rút dần khỏi miền Bắc, nơi rút cuối cùng là vùng Hải Phòng.",
+     "question": "Hà Nội được giải phóng tháng 10/1954. Vì sao Hải Phòng phải đợi tới tháng 5/1955?",
+     "hint": "Quân Pháp cần gì để chở người và vũ khí về nước?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 12,
+     "lessonTitle": "Vùng Đồng bằng sông Hồng",
+     "mention": "related",
+     "summary": "Hải Phòng là cực phát triển của vùng Đồng bằng sông Hồng nhờ cảng biển, công nghiệp và du lịch Cát Bà, Đồ Sơn.",
+     "question": "Nếu không có cảng Hải Phòng, nhà máy ở Hà Nội và Bắc Ninh sẽ gặp khó khăn gì?",
+     "hint": "Nghĩ tới đường đi của nguyên liệu và hàng xuất khẩu."
+    }
+   ],
+   "words": [
+    {
+     "word": "Thủy triều",
+     "meaning": "Hiện tượng nước biển dâng lên và hạ xuống hằng ngày, chủ yếu do sức hút của Mặt Trăng."
+    },
+    {
+     "word": "Cảng nước sâu",
+     "meaning": "Cảng có luồng nước đủ sâu cho tàu lớn ra vào."
+    },
+    {
+     "word": "Nạo vét",
+     "meaning": "Lấy bớt bùn cát dưới lòng sông để tàu đi lại được."
+    },
+    {
+     "word": "Thủy lôi",
+     "meaning": "Mìn đặt dưới nước, nổ khi có tàu đi qua."
+    },
+    {
+     "word": "Phủ đệ",
+     "meaning": "Nơi ở và làm việc của người thuộc hoàng tộc hoặc quan lớn thời xưa."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Thư Viện Nhà Đất: Bản đồ Hải Phòng sau sáp nhập (tiếp giáp)",
+     "url": "https://thuviennhadat.vn/bat-dong-san/ban-do-quy-hoach-hai-phong-moi-nhat-2025-21005.html"
+    },
+    {
+     "title": "VnEconomy: Diện mạo mới của Hải Phòng",
+     "url": "https://vneconomy.vn/dien-mao-moi-cua-sieu-do-thi-hai-phong-sau-sap-nhap-voi-hai-duong.htm"
+    },
+    {
+     "title": "VnEconomy: Nông nghiệp Hải Phòng sau sáp nhập",
+     "url": "https://vneconomy.vn/nong-nghiep-hai-phong-cat-canh-sau-sap-nhap.htm"
+    },
+    {
+     "title": "VinWonders: Hải Phòng (khí hậu, bờ biển)",
+     "url": "https://vinwonders.com/vi/wonderpedia/news/hai-phong/"
+    },
+    {
+     "title": "Địa danh Nhà Hát Lớn Hải Phòng (vnexpress.net)",
+     "url": "https://vnexpress.net/nha-hat-tay-o-hai-phong-3326556.html"
+    },
+    {
+     "title": "Địa danh Đền Kiếp Bạc (vnexpress.net)",
+     "url": "https://vnexpress.net/5-di-tich-hai-phong-thuoc-quan-the-di-san-the-gioi-moi-4913494.html"
+    },
+    {
+     "title": "Địa danh Bãi Cọc & Tượng Đài Bạch Đằng Giang (daidoanket.vn)",
+     "url": "https://daidoanket.vn/tranh-luan-xung-quanh-di-tich-bach-dang-giang-bai-1-bach-dang-la-bach-dang-nao-10123824.html"
+    }
+   ]
+  },
+  "quang_ninh": {
+   "intro": "Vùng đất nằm ở góc đông bắc nước ta, vừa có mỏ than lớn nhất cả nước, vừa có Vịnh Hạ Long nổi tiếng thế giới. Từ 01/9/2026, Quảng Ninh là thành phố trực thuộc Trung ương.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Không hợp nhất, lên thành phố trực thuộc Trung ương từ 01/9/2026"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Hạ Long"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 6.208 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,5 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "54 xã, phường và đặc khu"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Trung Quốc, Lạng Sơn, Bắc Ninh, Hải Phòng và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Khoảng 80% diện tích Quảng Ninh là đồi núi. Ven biển là dải đồng bằng hẹp và bãi triều. Bờ biển dài hơn 250 km, ngoài khơi có 2.077 hòn đảo lớn nhỏ. Đảo lớn nhất là Cái Bầu, rộng khoảng 190 km²."
+    },
+    {
+     "title": "Vịnh Hạ Long, nơi núi mọc giữa biển",
+     "text": "Vịnh có gần 2.000 đảo, phần lớn là đảo đá vôi. Nước mưa và nước biển hòa tan đá vôi trong thời gian rất dài, tạo nên hang động và những khối núi dựng đứng. Kiểu địa hình này gọi là các-xtơ."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Nơi đây có khí hậu nhiệt đới gió mùa, mùa hè nóng và mưa nhiều, mùa đông lạnh. Gần biển nên thời tiết dịu hơn vùng nằm sâu trong đất liền. Mùa hè và đầu mùa thu có thể có bão."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Than đá là tài nguyên quan trọng nhất, chiếm hơn 90% trữ lượng than cả nước, trải từ Đông Triều đến Cẩm Phả. Than dùng cho nhà máy nhiệt điện và nhiều ngành khác. Quảng Ninh còn có cảng biển, cửa khẩu Móng Cái, nghề đánh bắt, nuôi hải sản và du lịch."
+    },
+    {
+     "title": "Từ “nâu” sang “xanh”",
+     "text": "Khai thác than sinh ra bụi, đất đá thải và nước bẩn, trong khi vịnh biển cần nước sạch để giữ san hô và đón khách. Vì vậy Quảng Ninh giảm dần việc dựa vào than, tăng du lịch, dịch vụ và công nghiệp sạch. Vườn quốc gia Bái Tử Long giúp giữ rừng trên đảo và sinh vật biển."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hơn 3.000 năm trước",
+     "title": "Người xưa sống bên vịnh",
+     "text": "Dấu tích văn hóa Soi Nhụ, Cái Bèo và Hạ Long cho thấy con người đã sống dựa vào biển và hang động từ rất sớm."
+    },
+    {
+     "time": "1149",
+     "title": "Lập thương cảng Vân Đồn",
+     "text": "Nhà Lý cho lập trang Vân Đồn làm nơi thuyền buôn nước ngoài đến trao đổi hàng hóa. Nhiều đảo che chắn nên thuyền neo đậu an toàn."
+    },
+    {
+     "time": "Đầu năm 1288",
+     "title": "Trận Vân Đồn – Cửa Lục",
+     "text": "Trần Khánh Dư đánh tan đoàn thuyền chở lương của quân Nguyên. Thiếu lương thực, giặc phải rút lui rồi thua to trên sông Bạch Đằng."
+    },
+    {
+     "time": "Cuối thế kỉ XIII",
+     "title": "Vua Trần Nhân Tông tu ở Yên Tử",
+     "text": "Sau hai lần lãnh đạo chống quân Nguyên, vua nhường ngôi, lên Yên Tử tu hành và lập Thiền phái Trúc Lâm."
+    },
+    {
+     "time": "12/11/1936",
+     "title": "Tổng bãi công của thợ mỏ",
+     "text": "Hơn 3 vạn thợ mỏ nghỉ việc, đòi tăng lương và không bị đánh đập. Ngày 12/11 nay là ngày Truyền thống công nhân Vùng mỏ."
+    },
+    {
+     "time": "30/10/1963",
+     "title": "Thành lập Quảng Ninh",
+     "text": "Khu Hồng Quảng và tỉnh Hải Ninh hợp nhất, lấy tên Quảng Ninh."
+    },
+    {
+     "time": "1994",
+     "title": "Vịnh Hạ Long được UNESCO ghi danh",
+     "text": "Năm 2023, di sản được mở rộng thành Vịnh Hạ Long – Quần đảo Cát Bà."
+    },
+    {
+     "time": "01/9/2026",
+     "title": "Lên thành phố trực thuộc Trung ương",
+     "text": "Quảng Ninh trở thành thành phố thứ tám trực thuộc Trung ương của nước ta."
+    }
+   ],
+   "people": [
+    {
+     "name": "Trần Nhân Tông (1258 – 1308)",
+     "text": "Vị vua nhà Trần hai lần lãnh đạo thắng quân Nguyên, sau tu hành ở Yên Tử. Nhân dân gọi ông là Phật hoàng."
+    },
+    {
+     "name": "Trần Khánh Dư (thế kỉ XIII – XIV)",
+     "text": "Tướng nhà Trần trấn giữ Vân Đồn, người đánh tan đoàn thuyền lương của quân Nguyên."
+    },
+    {
+     "name": "Vũ Văn Hiếu (1907 – 1943)",
+     "text": "Bí thư Đặc khu ủy Hồng Gai, người tổ chức cuộc tổng bãi công của thợ mỏ năm 1936."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Nhà Lý khuyến khích buôn bán trong nước và với nước ngoài. Trang Vân Đồn ở vùng đảo phía đông bắc trở thành nơi đón thuyền buôn nhiều nước.",
+     "question": "Vì sao nhà Lý cho thuyền buôn nước ngoài dừng ở Vân Đồn mà không vào thẳng Thăng Long?",
+     "hint": "Nghĩ tới việc neo đậu an toàn và việc giữ bí mật cho kinh đô."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+     "mention": "direct",
+     "summary": "Trong lần kháng chiến thứ ba, quân Trần để đoàn thuyền chiến của giặc đi qua rồi đánh đoàn thuyền lương đi sau ở vùng Vân Đồn – Cửa Lục. Giặc hết lương nên phải rút.",
+     "question": "Đánh đoàn thuyền lương thay vì đánh thuyền chiến có lợi gì?",
+     "hint": "Một đội quân đông mà không có gạo thì cầm cự được bao lâu?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 2,
+     "lessonTitle": "Địa hình Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu các khu vực địa hình của nước ta. Vùng Đông Bắc có nhiều dãy núi hình cánh cung, và địa hình đá vôi tạo cảnh đẹp như Vịnh Hạ Long.",
+     "question": "Núi đá vôi ở Hạ Long giống và khác gì núi đá vôi ở Tràng An, Ninh Bình?",
+     "hint": "Một nơi bị biển ngập, một nơi nằm giữa đồng ruộng và sông ngòi."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 3,
+     "lessonTitle": "Khoáng sản Việt Nam",
+     "mention": "related",
+     "summary": "Bài học kể tên các khoáng sản chính của nước ta và nơi phân bố. Than đá tập trung chủ yếu ở bể than Quảng Ninh.",
+     "question": "Than là khoáng sản không tái tạo. Em hãy nêu một cách dùng tiết kiệm than.",
+     "hint": "Phần lớn than ở nước ta dùng để làm ra điện."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 11,
+     "lessonTitle": "Phạm vi Biển Đông. Vùng biển đảo và đặc điểm tự nhiên vùng biển đảo Việt Nam",
+     "mention": "related",
+     "summary": "Vùng biển nước ta có hàng nghìn đảo. Quảng Ninh là nơi có nhiều đảo nhất, trong đó có các đảo xa như Cô Tô.",
+     "question": "Đảo xa bờ giúp ích gì cho đất nước, ngoài du lịch và đánh cá?",
+     "hint": "Nghĩ tới việc bảo vệ vùng biển và cứu người gặp nạn trên biển."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 7,
+     "lessonTitle": "Phong trào cách mạng Việt Nam thời kì 1930 – 1939",
+     "mention": "related",
+     "summary": "Trong những năm 1936 – 1939, công nhân nhiều nơi đứng lên đòi quyền sống. Cuộc tổng bãi công của thợ mỏ than Quảng Ninh tháng 11/1936 là một cuộc đấu tranh lớn.",
+     "question": "Thợ mỏ đòi tăng lương và không bị đánh đập. Vì sao hơn 3 vạn người cùng nghỉ việc lại làm chủ mỏ lo sợ?",
+     "hint": "Nếu không ai đào than thì mỏ còn tiền không?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 7,
+     "lessonTitle": "Công nghiệp",
+     "mention": "related",
+     "summary": "Bài học nói về các ngành công nghiệp. Khai thác than và nhiệt điện là thế mạnh của Quảng Ninh vì nhà máy nằm ngay gần mỏ.",
+     "question": "Vì sao nhiều nhà máy nhiệt điện than được đặt gần mỏ than hoặc cảng biển?",
+     "hint": "Than rất nặng, chở đi xa thì tốn tiền."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 22,
+     "lessonTitle": "Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển đảo",
+     "mention": "related",
+     "summary": "Bài học nói về cách phát triển kinh tế biển đi đôi với giữ môi trường. Quảng Ninh có cả bốn ngành: cảng biển, du lịch biển, hải sản và khoáng sản.",
+     "question": "Nếu là hướng dẫn viên ở Vịnh Hạ Long, em sẽ nhắc khách ba điều gì để giữ vịnh sạch?",
+     "hint": "Rác nhựa, san hô, thạch nhũ trong hang."
+    }
+   ],
+   "words": [
+    {
+     "word": "Các-xtơ",
+     "meaning": "Kiểu địa hình đá vôi bị nước hòa tan, tạo hang động và núi có hình thù lạ."
+    },
+    {
+     "word": "Bãi công",
+     "meaning": "Công nhân cùng nhau nghỉ việc để đòi quyền lợi."
+    },
+    {
+     "word": "Thương cảng",
+     "meaning": "Cảng biển dùng để buôn bán."
+    },
+    {
+     "word": "Nhiệt điện than",
+     "meaning": "Cách làm ra điện bằng cách đốt than đun nước thành hơi để quay tuabin."
+    },
+    {
+     "word": "Thiền phái",
+     "meaning": "Một nhánh của đạo Phật, chú trọng việc ngồi thiền."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Báo Nhân Dân: Điều kiện tự nhiên Quảng Ninh",
+     "url": "https://special.nhandan.vn/dieu-kien-tu-nhien-tai-nguyen-thien-nhien-tinh-Quang-Ninh/index.html"
+    },
+    {
+     "title": "Báo Nhân Dân: Văn hóa, lịch sử Quảng Ninh",
+     "url": "https://special.nhandan.vn/dieu-kien-xa-hoi-tinh-Quang-Ninh/index.html"
+    },
+    {
+     "title": "VOV: Quảng Ninh thành thành phố trực thuộc Trung ương",
+     "url": "https://vov.vn/chinh-tri/quang-ninh-chinh-thuc-tro-thanh-thanh-pho-thu-8-cua-viet-nam-post1329133.vov"
+    },
+    {
+     "title": "VietJack: Lịch sử 7 KNTT bài 14",
+     "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp"
+    },
+    {
+     "title": "Địa danh Bảo Tàng Quảng Ninh (Khối Than Đá) (vietnamnews.vn)",
+     "url": "https://vietnamnews.vn/sunday/features/1095452/provincial-pride-showcased-at-quang-ninh-museum.html"
+    },
+    {
+     "title": "Địa danh Chùa Đồng Yên Tử (tuoitre.vn)",
+     "url": "https://tuoitre.vn/chua-dong-moi-tren-dinh-thieng-yen-tu-184753.htm"
+    },
+    {
+     "title": "Địa danh Hòn Trống Mái & Du Thuyền Vịnh Hạ Long (baodautu.vn)",
+     "url": "https://baodautu.vn/vinh-ha-long--quan-dao-cat-ba-chinh-thuc-la-di-san-thien-nhien-the-gioi-d198775.html"
+    }
+   ]
+  },
+  "ninh_binh": {
+   "intro": "Vùng đất có kinh đô Hoa Lư xưa, núi đá vôi Tràng An và những nhà thờ, chùa tháp cổ. Từ rừng Cúc Phương, đất trải dần ra tới biển.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Ninh Bình, Hà Nam và Nam Định (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Hoa Lư"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 3.943 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 4,41 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "129 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Hà Nội, Hưng Yên, Phú Thọ, Thanh Hóa và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía tây là đồi núi, có nhiều núi đá vôi. Phía đông là đồng bằng thấp do sông Hồng, sông Đáy bồi đắp. Vùng ven biển mỗi năm vẫn được phù sa bồi thêm ra biển, nên huyện Kim Sơn xưa lập sát biển, nay nhiều làng đã cách biển khá xa."
+    },
+    {
+     "title": "Tràng An, vịnh Hạ Long trên cạn",
+     "text": "Nước mưa hòa tan đá vôi trong hàng triệu năm, tạo ra những thung lũng ngập nước và hang động thông nhau. Người ta phải đi thuyền chèo tay để thăm. Năm 2014, Tràng An được ghi danh di sản hỗn hợp, vì có giá trị cả về thiên nhiên và văn hóa."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Nơi đây có khí hậu nhiệt đới gió mùa với mùa đông lạnh. Mùa mưa từ khoảng tháng 5 đến tháng 10, trùng với mùa lũ. Vùng ven biển có thể chịu bão."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồng bằng trồng lúa, ven biển nuôi ngao, tôm và làm muối. Vùng Hà Nam, Nam Định cũ có nhiều nhà máy dệt may, điện tử, xi măng và làng nghề như dệt lụa Nha Xá, đúc đồng, đồ gỗ. Du lịch là thế mạnh lớn: năm 2024 đón khoảng 8,7 triệu lượt khách."
+    },
+    {
+     "title": "Rừng và đất ngập nước",
+     "text": "Cúc Phương là vườn quốc gia đầu tiên của nước ta, được bảo vệ từ năm 1962. Vùng Vân Long và Xuân Thủy là đất ngập nước, nơi chim di cư và voọc mông trắng sinh sống. Khách quá đông, rác và tiếng ồn là điều cần lưu ý để giữ các nơi này."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hàng vạn năm trước",
+     "title": "Người xưa sống trong hang Tràng An",
+     "text": "Vỏ ốc, xương thú và công cụ đá trong các hang cho thấy con người đã sống ở đây từ rất sớm."
+    },
+    {
+     "time": "968",
+     "title": "Đinh Bộ Lĩnh đóng đô ở Hoa Lư",
+     "text": "Dẹp xong loạn 12 sứ quân, ông lên ngôi, đặt tên nước là Đại Cồ Việt."
+    },
+    {
+     "time": "980 – 981",
+     "title": "Lê Hoàn lên ngôi, chống quân Tống",
+     "text": "Vua Đinh mất, vua nối ngôi mới 6 tuổi. Lê Hoàn được suy tôn làm vua và lãnh đạo kháng chiến thắng lợi."
+    },
+    {
+     "time": "1010",
+     "title": "Dời đô ra Thăng Long",
+     "text": "Lý Công Uẩn chuyển kinh đô từ Hoa Lư ra Thăng Long, nơi đất rộng và bằng phẳng."
+    },
+    {
+     "time": "Thế kỉ XIII – XIV",
+     "title": "Thiên Trường, quê hương nhà Trần",
+     "text": "Vùng Thiên Trường ở Nam Định cũ là nơi các vua Trần về ở sau khi nhường ngôi. Tháp Phổ Minh được xây năm 1305."
+    },
+    {
+     "time": "Cuối năm 1788",
+     "title": "Quân Tây Sơn lui về Tam Điệp",
+     "text": "Quân Tây Sơn giữ lực lượng ở vùng núi Tam Điệp. Vua Quang Trung từ đây tiến ra đánh tan quân Thanh đầu năm 1789."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Ninh Bình, Hà Nam và Nam Định",
+     "text": "Tỉnh mới mang tên Ninh Bình, trải từ rừng Cúc Phương ra tới biển."
+    }
+   ],
+   "people": [
+    {
+     "name": "Đinh Bộ Lĩnh (924 – 979)",
+     "text": "Thuở nhỏ lấy bông lau làm cờ tập trận, lớn lên dẹp loạn 12 sứ quân. Ông lên ngôi năm 968, gọi là Đinh Tiên Hoàng."
+    },
+    {
+     "name": "Lê Hoàn (941 – 1005)",
+     "text": "Vị vua lập nên nhà Tiền Lê, chỉ huy cuộc kháng chiến chống Tống năm 981."
+    },
+    {
+     "name": "Nguyễn Khuyến (1835 – 1909)",
+     "text": "Nhà thơ quê ở Yên Đổ, Hà Nam cũ, đỗ đầu cả ba kì thi nên gọi là Tam nguyên Yên Đổ."
+    },
+    {
+     "name": "Trần Tế Xương (1870 – 1907)",
+     "text": "Còn gọi là Tú Xương, nhà thơ trào phúng quê ở Nam Định cũ."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Xã hội nguyên thủy",
+     "mention": "related",
+     "summary": "Bài học kể về đời sống của người nguyên thủy. Họ sống theo nhóm, ở trong hang động, mái đá, săn bắt và hái lượm.",
+     "question": "Nếu sống cách đây hàng vạn năm, em có chọn hang ở Tràng An làm nhà không? Vì sao?",
+     "hint": "Nghĩ tới nước uống, thức ăn, thú dữ và mưa nắng."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 10,
+     "lessonTitle": "Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)",
+     "mention": "related",
+     "summary": "Bài học kể việc Đinh Bộ Lĩnh thống nhất đất nước, đóng đô ở Hoa Lư, rồi Lê Hoàn đánh thắng quân Tống.",
+     "question": "Vì sao vua Đinh chọn Hoa Lư làm kinh đô?",
+     "hint": "Xung quanh Hoa Lư có núi đá và sông. Khi đất nước mới yên, điều gì quan trọng nhất?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 11,
+     "lessonTitle": "Nhà Lý xây dựng và phát triển đất nước (1009 – 1225)",
+     "mention": "related",
+     "summary": "Vua Lý Thái Tổ viết Chiếu dời đô, chuyển kinh đô từ Hoa Lư ra Đại La, đổi tên là Thăng Long.",
+     "question": "Hoa Lư hợp để giữ nước. Vậy vì sao nhà Lý vẫn dời đô?",
+     "hint": "So sánh diện tích, đường đi lại và việc buôn bán ở hai nơi."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 13,
+     "lessonTitle": "Đại Việt thời Trần (1226 – 1400)",
+     "mention": "related",
+     "summary": "Nhà Trần xuất thân từ vùng ven biển, coi trọng quê hương Thiên Trường. Thời Trần cũng để lại nhiều công trình như tháp Phổ Minh.",
+     "question": "Tháp Phổ Minh đã hơn 700 năm tuổi. Muốn giữ tháp, chúng ta nên làm gì và không nên làm gì?",
+     "hint": "Nghĩ tới mưa, cây mọc trên tháp và khách tham quan."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Phong trào Tây Sơn",
+     "mention": "related",
+     "summary": "Trước thế mạnh của quân Thanh, quân Tây Sơn rút về Tam Điệp – Biện Sơn. Tết Kỉ Dậu 1789, Quang Trung từ đó tiến quân thần tốc ra Thăng Long.",
+     "question": "Rút lui có phải lúc nào cũng là thua không?",
+     "hint": "Xem lại việc gì xảy ra chỉ hơn một tháng sau khi rút."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 2,
+     "lessonTitle": "Địa hình Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu địa hình nước ta, trong đó có địa hình đá vôi và đồng bằng sông Hồng. Ninh Bình có cả hai loại.",
+     "question": "Vì sao vùng Tràng An có nhiều hang mà vùng ven biển thì không?",
+     "hint": "Hai nơi khác nhau về loại đất đá."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 10,
+     "lessonTitle": "Sinh vật Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về sự đa dạng sinh vật và việc bảo tồn. Vườn quốc gia Cúc Phương là nơi giữ rừng đầu tiên của nước ta.",
+     "question": "Lập vườn quốc gia khác gì so với chỉ trồng thêm cây?",
+     "hint": "Trong rừng già còn có những gì ngoài cây gỗ?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 12,
+     "lessonTitle": "Vùng Đồng bằng sông Hồng",
+     "mention": "related",
+     "summary": "Vùng Đồng bằng sông Hồng có thế mạnh về lúa, công nghiệp và du lịch. Ninh Bình góp di sản Tràng An, cố đô Hoa Lư và nhiều lễ hội.",
+     "question": "Mỗi ngày chỉ cho một số thuyền vào Tràng An. Cách này được gì và mất gì?",
+     "hint": "Hỏi người chèo thuyền, hỏi khách và hỏi cả thiên nhiên."
+    }
+   ],
+   "words": [
+    {
+     "word": "Kinh đô",
+     "meaning": "Nơi vua và triều đình làm việc, nay gọi là thủ đô."
+    },
+    {
+     "word": "Sứ quân",
+     "meaning": "Người đứng đầu một vùng, có quân riêng, không theo triều đình."
+    },
+    {
+     "word": "Di sản hỗn hợp",
+     "meaning": "Di sản có giá trị cả về thiên nhiên và văn hóa."
+    },
+    {
+     "word": "Bồi tụ",
+     "meaning": "Đất cát, phù sa lắng lại làm vùng đất rộng thêm."
+    },
+    {
+     "word": "Đất ngập nước",
+     "meaning": "Vùng có nước thường xuyên hoặc theo mùa như đầm, bãi triều."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Thư Viện Nhà Đất: Bản đồ Ninh Bình sau sáp nhập (tiếp giáp)",
+     "url": "https://thuviennhadat.vn/bat-dong-san/ban-do-dia-gioi-hanh-chinh-tinh-ninh-binh-moi-nhat-sau-sap-nhap-20810.html"
+    },
+    {
+     "title": "Tạp chí Công Thương: Ninh Bình mới",
+     "url": "https://tapchicongthuong.vn/ninh-binh-moi--diem-den-hap-dan-thu-hut-cac-nha-dau-tu-142108.htm"
+    },
+    {
+     "title": "Doanh nghiệp Hội nhập: Ninh Bình, tâm và thế của một tỉnh mới",
+     "url": "https://doanhnghiephoinhap.vn/ninh-binh-tam-va-the-cua-mot-tinh-moi-106746.html"
+    },
+    {
+     "title": "Địa danh Tháp Phổ Minh (tienphong.vn)",
+     "url": "https://tienphong.vn/ngoi-chua-thap-co-gan-800-nam-tuoi-luu-giu-bao-vat-quoc-gia-post1624943.tpo"
+    },
+    {
+     "title": "Địa danh Bảo Tháp 13 Tầng Chùa Bái Đính (mia.vn)",
+     "url": "https://mia.vn/cam-nang-du-lich/chua-bai-dinh-chon-tu-tap-an-yen-giua-non-cao-trung-diep-3047"
+    },
+    {
+     "title": "Địa danh Hành Cung Vũ Lâm & Núi Đá Tràng An (nhandan.vn)",
+     "url": "https://nhandan.vn/post-806814.html"
+    }
+   ]
+  },
+  "thanh_hoa": {
+   "intro": "Vùng đất có đủ núi, đồng bằng và biển, quê hương của Bà Triệu, Lê Hoàn và Lê Lợi. Trống đồng Đông Sơn mang tên một ngôi làng ở đây.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Thanh Hóa"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 11.115 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 4,32 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "166 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Ninh Bình, Phú Thọ, Sơn La, Nghệ An, Lào và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía tây là núi giáp Lào, ở giữa là đồng bằng lớn nhất miền Trung do sông Mã, sông Chu bồi đắp, phía đông là bờ biển dài khoảng 100 km. Đi từ biên giới ra biển, em gặp gần như mọi dạng địa hình của nước ta."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa. Mùa hè nóng, có đợt gió Tây khô nóng. Mùa đông lạnh nhưng không kéo dài như miền Bắc. Bão và mưa lớn thường tới vào mùa thu."
+    },
+    {
+     "title": "Pù Luông và Bến En",
+     "text": "Khu bảo tồn Pù Luông có rừng trên núi đá vôi và những thửa ruộng bậc thang của người Thái. Vườn quốc gia Bến En có hồ nước rộng giữa rừng."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồng bằng trồng lúa, mía. Ven biển Nga Sơn trồng cói để dệt chiếu, vì cói thích đất hơi mặn. Sầm Sơn là bãi biển đông khách. Nghi Sơn có cảng nước sâu và nhà máy lọc hóa dầu."
+    },
+    {
+     "title": "Lũ quét ở miền núi",
+     "text": "Mưa lớn trên sườn dốc có thể gây lũ quét, sạt lở. Cách phòng tốt nhất là giữ rừng và chuyển nhà ra khỏi chân dốc, bờ suối nguy hiểm."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Hàng trăm nghìn năm trước",
+     "title": "Người cổ ở núi Đọ",
+     "text": "Những công cụ đá ghè đẽo thô sơ được tìm thấy trên sườn núi."
+    },
+    {
+     "time": "Khoảng 2.500 năm trước",
+     "title": "Văn hóa Đông Sơn",
+     "text": "Cư dân bên sông Mã đúc trống đồng, mũi tên, lưỡi cày bằng đồng rất khéo."
+    },
+    {
+     "time": "248",
+     "title": "Khởi nghĩa Bà Triệu",
+     "text": "Bà Triệu lãnh đạo nhân dân chống quân Ngô, căn cứ ở núi Nưa."
+    },
+    {
+     "time": "1397",
+     "title": "Xây thành nhà Hồ",
+     "text": "Hồ Quý Ly cho xây tòa thành bằng những khối đá rất lớn, rồi dời đô về đây."
+    },
+    {
+     "time": "1418",
+     "title": "Khởi nghĩa Lam Sơn",
+     "text": "Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn. Sau 10 năm, quân Minh phải rút về nước."
+    },
+    {
+     "time": "1965 – 1972",
+     "title": "Chiến đấu bảo vệ cầu Hàm Rồng",
+     "text": "Cây cầu qua sông Mã bị ném bom rất nhiều lần. Cầu sập năm 1972 và được khôi phục năm 1973."
+    },
+    {
+     "time": "2011",
+     "title": "Thành nhà Hồ được UNESCO ghi danh",
+     "text": "Đây là Di sản Văn hóa Thế giới."
+    }
+   ],
+   "people": [
+    {
+     "name": "Bà Triệu (226 – 248)",
+     "text": "Tên là Triệu Thị Trinh, nổi tiếng với câu nói muốn “cưỡi cơn gió mạnh, đạp luồng sóng dữ”."
+    },
+    {
+     "name": "Hồ Quý Ly (1336 – ?)",
+     "text": "Người lập nhà Hồ năm 1400, đổi tên nước thành Đại Ngu, đưa ra nhiều cải cách."
+    },
+    {
+     "name": "Lê Lợi (1385 – 1433)",
+     "text": "Hào trưởng ở Lam Sơn, lãnh đạo khởi nghĩa rồi lên ngôi vua, lập nhà Lê sơ."
+    },
+    {
+     "name": "Tô Vĩnh Diện (1928 – 1954)",
+     "text": "Chiến sĩ quê ở vùng Triệu Sơn, lấy thân chèn pháo ở Điện Biên Phủ."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 14,
+     "lessonTitle": "Nhà nước Văn Lang, Âu Lạc",
+     "mention": "related",
+     "summary": "Bài học kể về đời sống thời Văn Lang, Âu Lạc. Trống đồng Đông Sơn, tên gọi theo một làng ở Thanh Hóa, là hiện vật tiêu biểu.",
+     "question": "Nhìn hình người chèo thuyền, giã gạo, chim bay trên trống đồng, em biết gì về cuộc sống thời ấy?",
+     "hint": "Người xưa vẽ những gì họ thấy mỗi ngày."
+    },
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+     "mention": "related",
+     "summary": "Năm 248, Bà Triệu nổi dậy chống quân Ngô ở Thanh Hóa. Khởi nghĩa thất bại nhưng làm rung chuyển chính quyền đô hộ.",
+     "question": "Bà Triệu lúc ấy còn rất trẻ. Điều gì khiến nhiều người đi theo bà?",
+     "hint": "Đọc lại câu nói nổi tiếng của bà."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Nước Đại Ngu thời Hồ (1400 – 1407)",
+     "mention": "related",
+     "summary": "Cuối thời Trần, Hồ Quý Ly nắm quyền, xây thành ở Thanh Hóa rồi lập nhà Hồ năm 1400. Nhà Hồ có nhiều cải cách nhưng thua quân Minh năm 1407.",
+     "question": "Thành rất chắc mà nhà Hồ vẫn thua. Vì sao?",
+     "hint": "Hồ Nguyên Trừng từng nói: “Thần không sợ đánh, chỉ sợ lòng dân không theo”."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Khởi nghĩa Lam Sơn (1418 – 1427)",
+     "mention": "related",
+     "summary": "Khởi nghĩa Lam Sơn bắt đầu ở miền núi Thanh Hóa năm 1418. Những năm đầu rất gian khổ, có lúc phải ăn rau, củ thay cơm.",
+     "question": "Lê Lai cải trang làm Lê Lợi để cứu chủ tướng. Em nghĩ gì về việc này?",
+     "hint": "Nghĩ tới tình cảm giữa những người cùng chiến đấu."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 13,
+     "lessonTitle": "Các dạng địa hình chính. Khoáng sản",
+     "mention": "related",
+     "summary": "Bài học phân biệt các dạng địa hình. Thanh Hóa có cả núi, đồi, đồng bằng và biển.",
+     "question": "Vẽ một đường từ biên giới Lào ra Sầm Sơn. Độ cao thay đổi thế nào?",
+     "hint": "Cao ở phía nào, thấp ở phía nào?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+     "mention": "related",
+     "summary": "Mỹ ném bom miền Bắc để cắt đường chi viện. Cầu Hàm Rồng là mục tiêu quan trọng vì nằm trên đường sắt và Quốc lộ 1.",
+     "question": "Vì sao một cây cầu lại quan trọng đến thế trong chiến tranh?",
+     "hint": "Nghĩ xem hàng vào Nam đi qua đâu."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 14,
+     "lessonTitle": "Vùng Bắc Trung Bộ",
+     "mention": "related",
+     "summary": "Bắc Trung Bộ có thế mạnh từ tây sang đông: rừng, nông nghiệp, biển. Thanh Hóa có Pù Luông, đồng bằng sông Mã và cảng Nghi Sơn.",
+     "question": "Em chọn phát triển du lịch ở Pù Luông hay công nghiệp ở Nghi Sơn? Vì sao?",
+     "hint": "Mỗi nơi hợp với một việc khác nhau."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 8,
+     "lessonTitle": "Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về tác động của biến đổi khí hậu: mưa lớn bất thường, lũ quét, bão mạnh hơn.",
+     "question": "Nhà ở cạnh suối miền núi, em sẽ chuẩn bị gì trước mùa mưa?",
+     "hint": "Dấu hiệu nước đục, tiếng động lạ, đường chạy lên cao."
+    }
+   ],
+   "words": [
+    {
+     "word": "Phục dựng",
+     "meaning": "Làm lại công trình đã mất dựa theo dấu vết, tài liệu cũ."
+    },
+    {
+     "word": "Hào trưởng",
+     "meaning": "Người giàu có, có uy tín ở một vùng thời xưa."
+    },
+    {
+     "word": "Cói",
+     "meaning": "Cây thân dài mọc ở đất mặn ven biển, dùng để dệt chiếu."
+    },
+    {
+     "word": "Cải cách",
+     "meaning": "Thay đổi cách làm cũ để tốt hơn."
+    },
+    {
+     "word": "Lọc hóa dầu",
+     "meaning": "Biến dầu thô thành xăng, dầu, nhựa."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tổng cục Du lịch: Thanh Hóa",
+     "url": "https://vietnam.travel/vi/place-to-go/north-central-coast/thanh-hoa/"
+    },
+    {
+     "title": "VietJack: Lịch sử 7 KNTT, khởi nghĩa Lam Sơn",
+     "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-16-khoi-nghia-lam-son-1418-1427.jsp"
+    },
+    {
+     "title": "Địa danh Cầu Hàm Rồng (viettimes.vn)",
+     "url": "https://viettimes.vn/cau-ham-rong-bi-danh-sap-nhu-the-nao-post155778.html"
+    },
+    {
+     "title": "Địa danh Chính Điện Cố Đô Lam Kinh (vietnamplus.vn)",
+     "url": "https://www.vietnamplus.vn/kham-pha-lam-kinh-dau-an-co-do-suc-song-di-san-xu-thanh-post1144874.vnp"
+    },
+    {
+     "title": "Địa danh Cổng Nam Thành Nhà Hồ (vnexpress.net)",
+     "url": "https://vnexpress.net/thanh-nha-ho-cong-trinh-doc-nhat-vo-nhi-tai-viet-nam-2198740.html"
+    }
+   ]
+  },
+  "nghe_an": {
+   "intro": "Quê hương của Chủ tịch Hồ Chí Minh, vùng đất học bên dòng sông Lam. Mùa hè ở đây có gió Tây khô nóng rất đặc biệt.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Vinh"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 16.486 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 3,83 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "130 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Thanh Hóa, Hà Tĩnh, Lào và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phần lớn Nghệ An là đồi núi thuộc dãy Trường Sơn, nằm ở phía tây. Đồng bằng hẹp ở phía đông, rồi tới bờ biển có bãi Cửa Lò. Sông Lam, còn gọi là sông Cả, bắt nguồn từ Lào, chảy ra biển ở Cửa Hội."
+    },
+    {
+     "title": "Khí hậu và gió Tây khô nóng",
+     "text": "Mùa hè, gió từ phía Lào vượt Trường Sơn trở nên khô và nóng, có ngày trên 40 °C. Tương Dương là một trong những nơi nóng nhất nước. Mùa đông lạnh và ẩm. Cuối thu hay có mưa bão, lũ lụt."
+    },
+    {
+     "title": "Rừng Pù Mát",
+     "text": "Vườn quốc gia Pù Mát ở miền tây là nơi sống của nhiều loài hiếm, trong đó có sao la. Vùng miền tây Nghệ An được công nhận là Khu dự trữ sinh quyển thế giới."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồng bằng trồng lúa, lạc. Vùng đồi trồng cam, chè, mía và nuôi bò sữa. Ven biển đánh cá, làm muối. Nghệ An có nhiều món ăn quen thuộc như lươn, nhút Thanh Chương, tương Nam Đàn, cam Xã Đoài."
+    },
+    {
+     "title": "Phòng cháy rừng",
+     "text": "Gió khô nóng kéo dài làm lá rừng khô, chỉ một đốm lửa có thể gây cháy lớn. Vào mùa này, người dân không đốt nương và thay nhau canh rừng."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Đầu thế kỉ VIII",
+     "title": "Khởi nghĩa Mai Thúc Loan",
+     "text": "Ông xưng đế, lập căn cứ ở Nghệ An, liên kết với Chăm-pa và Chân Lạp chống nhà Đường."
+    },
+    {
+     "time": "1424",
+     "title": "Nghĩa quân Lam Sơn vào Nghệ An",
+     "text": "Theo kế của Nguyễn Chích, nghĩa quân chuyển vào đây rồi mở rộng vùng giải phóng tới Thuận Hóa."
+    },
+    {
+     "time": "1804 – 1831",
+     "title": "Xây thành Vinh",
+     "text": "Thành lúc đầu đắp đất, sau xây lại bằng đá ong, có sáu cạnh và ba cổng."
+    },
+    {
+     "time": "19/5/1890",
+     "title": "Sinh Chủ tịch Hồ Chí Minh",
+     "text": "Bác sinh ở quê ngoại làng Hoàng Trù, lớn lên ở quê nội làng Sen, xã Kim Liên."
+    },
+    {
+     "time": "1905 – 1909",
+     "title": "Phong trào Đông Du",
+     "text": "Phan Bội Châu, người con Nam Đàn, đưa thanh niên sang Nhật học để cứu nước."
+    },
+    {
+     "time": "1930 – 1931",
+     "title": "Xô viết Nghệ – Tĩnh",
+     "text": "Công nhân, nông dân đấu tranh mạnh mẽ, lập chính quyền của nhân dân ở nhiều làng xã."
+    },
+    {
+     "time": "1968",
+     "title": "Truông Bồn",
+     "text": "Mười ba chiến sĩ thanh niên xung phong hi sinh khi sửa đường cho xe ra tiền tuyến."
+    }
+   ],
+   "people": [
+    {
+     "name": "Mai Thúc Loan (? – 722)",
+     "text": "Còn gọi là Mai Hắc Đế, lãnh đạo cuộc khởi nghĩa lớn chống nhà Đường."
+    },
+    {
+     "name": "Phan Bội Châu (1867 – 1940)",
+     "text": "Nhà yêu nước quê ở Nam Đàn, lập Hội Duy tân, khởi xướng phong trào Đông Du."
+    },
+    {
+     "name": "Hồ Chí Minh (1890 – 1969)",
+     "text": "Tên lúc nhỏ là Nguyễn Sinh Cung, ra đi tìm đường cứu nước năm 1911."
+    },
+    {
+     "name": "Nguyễn Thị Minh Khai (1910 – 1941)",
+     "text": "Nữ chiến sĩ cách mạng quê ở Vinh."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+     "mention": "related",
+     "summary": "Mai Thúc Loan khởi nghĩa ở vùng Nghệ An đầu thế kỉ VIII, có lúc chiếm được thành Tống Bình, tức Hà Nội ngày nay.",
+     "question": "Vì sao Mai Thúc Loan liên kết với cả Chăm-pa và Chân Lạp?",
+     "hint": "Một mình đánh nhà Đường thì khó ở điểm nào?"
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Khởi nghĩa Lam Sơn (1418 – 1427)",
+     "mention": "related",
+     "summary": "Năm 1424, nghĩa quân Lam Sơn chuyển hướng vào Nghệ An. Từ đây lực lượng lớn mạnh nhanh.",
+     "question": "Kế của Nguyễn Chích hay ở điểm nào?",
+     "hint": "Nơi nào giặc canh giữ yếu, nơi nào người đông?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 19,
+     "lessonTitle": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
+     "mention": "related",
+     "summary": "Đầu thế kỉ XX, Phan Bội Châu lập Hội Duy tân, đưa học sinh sang Nhật trong phong trào Đông Du.",
+     "question": "Phan Bội Châu trông vào Nhật giúp đỡ. Cách này có điểm yếu gì?",
+     "hint": "Năm 1909, Nhật đã làm gì với học sinh Việt Nam?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 6,
+     "lessonTitle": "Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+     "mention": "related",
+     "summary": "Bài học kể hành trình của Nguyễn Tất Thành, người con của làng Sen, từ năm 1911 tới khi thành lập Đảng.",
+     "question": "Vì sao Người chọn sang phương Tây chứ không sang Nhật?",
+     "hint": "Muốn đánh Pháp, cần hiểu nước Pháp ở đâu?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 7,
+     "lessonTitle": "Phong trào cách mạng Việt Nam thời kì 1930 – 1939",
+     "mention": "related",
+     "summary": "Phong trào 1930 – 1931 lên cao nhất ở Nghệ An, Hà Tĩnh với các xô viết ở làng xã.",
+     "question": "Chính quyền xô viết đã làm gì cho người nghèo?",
+     "hint": "Ruộng đất, thuế và việc học chữ."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Khí hậu Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về khí hậu nước ta. Gió Tây khô nóng thổi mạnh ở Nghệ An vào mùa hè.",
+     "question": "Gió từ phía Lào thổi sang vốn có hơi nước. Vì sao tới Nghệ An lại khô?",
+     "hint": "Hơi nước đã rơi thành mưa ở sườn núi nào?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 6,
+     "lessonTitle": "Thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về sông ngòi. Sông Cả (sông Lam) là hệ thống sông lớn nhất đi qua Nghệ An.",
+     "question": "Sông miền Trung thường ngắn và dốc. Điều đó ảnh hưởng gì khi mưa to?",
+     "hint": "Nước đi từ núi ra biển mất ít hay nhiều thời gian?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 14,
+     "lessonTitle": "Vùng Bắc Trung Bộ",
+     "mention": "related",
+     "summary": "Bắc Trung Bộ hay gặp bão, lũ, hạn và gió khô nóng. Nghệ An gặp cả bốn.",
+     "question": "Kể ba việc người dân có thể làm để sống chung với thời tiết khắc nghiệt.",
+     "hint": "Trồng cây chắn gió, chọn mùa vụ, làm hồ chứa."
+    }
+   ],
+   "words": [
+    {
+     "word": "Gió Tây khô nóng",
+     "meaning": "Gió vượt núi Trường Sơn, mất hơi nước nên khô và nóng, còn gọi là gió Lào."
+    },
+    {
+     "word": "Xô viết",
+     "meaning": "Chính quyền do công nhân, nông dân lập ra."
+    },
+    {
+     "word": "Phó bảng",
+     "meaning": "Học vị trong kì thi thời Nguyễn, ngay dưới tiến sĩ."
+    },
+    {
+     "word": "Thanh niên xung phong",
+     "meaning": "Người trẻ tình nguyện làm đường, tải đạn, giúp chiến đấu."
+    },
+    {
+     "word": "Khu dự trữ sinh quyển",
+     "meaning": "Vùng được thế giới công nhận để bảo vệ thiên nhiên đi cùng cuộc sống con người."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tổng cục Du lịch: Nghệ An",
+     "url": "https://vietnam.travel/vi/place-to-go/north-central-coast/nghe-an/"
+    },
+    {
+     "title": "Loigiaihay: Lịch sử và Địa lí 8 KNTT bài 19",
+     "url": "https://loigiaihay.com/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx-den-nam-1917-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150303.html"
+    },
+    {
+     "title": "Địa danh Cổng Tiền Môn Thành Cổ Vinh (tienphong.vn)",
+     "url": "https://tienphong.vn/thanh-co-222-nam-tuoi-truoc-ngay-trung-tu-post1902354.tpo"
+    },
+    {
+     "title": "Địa danh Nhà Tranh Làng Sen (Khu Di Tích Kim Liên) (vnexpress.net)",
+     "url": "https://vnexpress.net/ngoi-nha-la-5-gian-don-hang-trieu-khach-ghe-tham-o-nghe-an-3838472.html"
+    }
+   ]
+  },
+  "ha_tinh": {
+   "intro": "Quê hương của Đại thi hào Nguyễn Du và của mười cô gái Ngã ba Đồng Lộc. Phía nam tỉnh là đèo Ngang nổi tiếng trong thơ.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Giữ nguyên, không hợp nhất"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Hà Tĩnh"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 5.994 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,62 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "69 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Nghệ An, Quảng Trị, Lào và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía tây là dãy Trường Sơn, phía bắc có dãy Hồng Lĩnh, phía nam có dãy Hoành Sơn chạy ra sát biển ở đèo Ngang. Đồng bằng nhỏ hẹp nằm giữa núi và biển. Sông La do sông Ngàn Sâu và Ngàn Phố hợp thành. Bờ biển dài khoảng 137 km."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Khí hậu nhiệt đới gió mùa, nhiệt độ trung bình năm khoảng 23,7 °C. Mùa hè có gió Tây khô nóng. Mưa lũ nhiều nhất từ tháng 9 đến tháng 11, vì vậy lúa hè thu cần gặt xong trước khi lũ tới."
+    },
+    {
+     "title": "Sông ngắn, lũ nhanh",
+     "text": "Sông ở đây ngắn và dốc. Khi mưa lớn, nước từ núi dồn xuống rất nhanh, làng ven sông Ngàn Sâu có thể ngập chỉ sau vài giờ. Nhiều nhà làm gác cao, nhà phao để tránh lũ."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Người dân trồng lúa, lạc, bưởi Phúc Trạch, cam, nuôi tôm và đánh cá. Vũng Áng là cảng nước sâu, có khu kinh tế, nhà máy thép và nhiệt điện. Cảng này còn giúp nước Lào, vốn không giáp biển, có đường đưa hàng ra biển."
+    },
+    {
+     "title": "Bài học về biển sạch",
+     "text": "Năm 2016, chất thải từ một nhà máy ở Vũng Áng làm cá chết hàng loạt ở ven biển miền Trung, ngư dân mất việc trong thời gian dài. Sự việc nhắc chúng ta: nhà máy phải xử lí sạch nước thải trước khi thải ra biển."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Trước thế kỉ X",
+     "title": "Hoành Sơn, vùng ranh giới",
+     "text": "Dãy núi chạy ra sát biển này nhiều lần là ranh giới giữa hai vùng đất."
+    },
+    {
+     "time": "1407",
+     "title": "Nhà Hồ thất bại",
+     "text": "Cha con Hồ Quý Ly bị quân Minh bắt ở vùng ven biển Hà Tĩnh."
+    },
+    {
+     "time": "1885 – 1896",
+     "title": "Khởi nghĩa Hương Khê",
+     "text": "Phan Đình Phùng lãnh đạo cuộc khởi nghĩa tiêu biểu nhất của phong trào Cần vương."
+    },
+    {
+     "time": "1930 – 1931",
+     "title": "Xô viết Nghệ – Tĩnh",
+     "text": "Nhân dân nhiều làng nổi dậy, tự lập chính quyền."
+    },
+    {
+     "time": "24/7/1968",
+     "title": "Ngã ba Đồng Lộc",
+     "text": "Mười nữ thanh niên xung phong hi sinh khi giữ cho con đường vào Nam được thông."
+    },
+    {
+     "time": "1991",
+     "title": "Tái lập tỉnh Hà Tĩnh",
+     "text": "Tỉnh Nghệ Tĩnh tách thành Nghệ An và Hà Tĩnh."
+    },
+    {
+     "time": "2013",
+     "title": "UNESCO vinh danh Nguyễn Du",
+     "text": "Thế giới kỉ niệm 250 năm sinh của tác giả “Truyện Kiều” vào năm 2015."
+    }
+   ],
+   "people": [
+    {
+     "name": "Nguyễn Du (1765 – 1820)",
+     "text": "Đại thi hào quê ở Tiên Điền, Nghi Xuân, tác giả “Truyện Kiều”."
+    },
+    {
+     "name": "Phan Đình Phùng (1847 – 1895)",
+     "text": "Đỗ Đình nguyên Tiến sĩ, làm quan cương trực, lãnh đạo khởi nghĩa Hương Khê."
+    },
+    {
+     "name": "Cao Thắng (1864 – 1893)",
+     "text": "Vị tướng trẻ chế tạo được súng trường theo mẫu súng của Pháp."
+    },
+    {
+     "name": "Trần Phú (1904 – 1931)",
+     "text": "Tổng Bí thư đầu tiên của Đảng, quê ở Đức Thọ."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 19,
+     "lessonTitle": "Vương quốc Chăm-pa",
+     "mention": "related",
+     "summary": "Vương quốc Lâm Ấp, sau gọi là Chăm-pa, có lúc mở rộng lên phía bắc tới Hoành Sơn.",
+     "question": "Vì sao núi và sông hay được chọn làm ranh giới?",
+     "hint": "Dễ nhìn thấy, khó vượt qua."
+    },
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 15,
+     "lessonTitle": "Nước Đại Ngu thời Hồ (1400 – 1407)",
+     "mention": "related",
+     "summary": "Năm 1406, quân Minh xâm lược. Nhà Hồ rút dần vào nam và thất bại ở vùng Hà Tĩnh năm 1407.",
+     "question": "Nhà Trần và nhà Hồ cùng chống giặc phương Bắc. Vì sao một bên thắng, một bên thua?",
+     "hint": "So sánh cách mỗi triều đại đoàn kết nhân dân."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
+     "mention": "related",
+     "summary": "Bài học nói về văn hóa thời Nguyễn nửa đầu thế kỉ XIX. “Truyện Kiều” của Nguyễn Du là tác phẩm chữ Nôm nổi tiếng nhất.",
+     "question": "Nguyễn Du viết bằng chữ Nôm chứ không phải chữ Hán. Việc này có ý nghĩa gì?",
+     "hint": "Người dân bình thường nghe hiểu thứ tiếng nào?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Phong trào chống Pháp trong những năm 1885 – 1896",
+     "mention": "related",
+     "summary": "Khởi nghĩa Hương Khê kéo dài hơn mười năm, có tổ chức chặt chẽ và tự chế được súng.",
+     "question": "Không có nhà máy, Cao Thắng làm thế nào để chế ra súng?",
+     "hint": "Tháo khẩu súng lấy được của giặc, xem và làm theo."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+     "mention": "related",
+     "summary": "Ngã ba Đồng Lộc nằm trên đường Hồ Chí Minh từ hậu phương ra tiền tuyến, bị ném bom rất nhiều.",
+     "question": "Viết một lời nhắn gửi tới mười cô gái Đồng Lộc.",
+     "hint": "Các cô khi ấy phần lớn mới khoảng 17 đến 24 tuổi."
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 20,
+     "lessonTitle": "Sông và hồ. Nước ngầm và băng hà",
+     "mention": "related",
+     "summary": "Bài học nói về sông và lũ. Sông ngắn, dốc thì lũ lên nhanh.",
+     "question": "Trồng rừng ở đầu nguồn làm lũ chậm lại bằng cách nào?",
+     "hint": "Lá, rễ và đất rừng giữ nước ra sao?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Khí hậu Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về mùa mưa ở miền Trung lệch về thu – đông, khác hai miền còn lại.",
+     "question": "Nông dân Hà Tĩnh nên chọn thời gian trồng lúa thế nào để tránh lũ?",
+     "hint": "Lũ tới vào tháng 9 đến tháng 11."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 14,
+     "lessonTitle": "Vùng Bắc Trung Bộ",
+     "mention": "related",
+     "summary": "Vùng có thế mạnh cảng biển và khu kinh tế ven biển. Vũng Áng là một ví dụ.",
+     "question": "Mỏ sắt Thạch Khê rất lớn nhưng nằm sát biển. Có nên khai thác không?",
+     "hint": "Đào sâu thì nước biển và nước ngầm sẽ ra sao?"
+    }
+   ],
+   "words": [
+    {
+     "word": "Chi viện",
+     "meaning": "Gửi người, vũ khí, lương thực tới giúp nơi đang chiến đấu."
+    },
+    {
+     "word": "Hậu phương",
+     "meaning": "Vùng phía sau, lo sản xuất và tiếp sức cho tiền tuyến."
+    },
+    {
+     "word": "Cần vương",
+     "meaning": "Giúp vua cứu nước."
+    },
+    {
+     "word": "Chữ Nôm",
+     "meaning": "Chữ viết ghi tiếng Việt do ông cha ta tạo ra từ chữ Hán."
+    },
+    {
+     "word": "Hợp lưu",
+     "meaning": "Nơi hai dòng sông gặp nhau."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cổng thông tin Hà Tĩnh: Giới thiệu chung",
+     "url": "https://hatinh.gov.vn/vi/bai-viet/gioi-thieu-chung-ha-tinh"
+    },
+    {
+     "title": "Loigiaihay: Lịch sử và Địa lí 8 KNTT bài 18",
+     "url": "https://loigiaihay.com/bai-18-phong-trao-chong-phap-trong-nhung-nam-1885-1896-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150302.html"
+    },
+    {
+     "title": "Địa danh Khu Lưu Niệm Đại Thi Hào Nguyễn Du (hatinh.gov.vn)",
+     "url": "https://hatinh.gov.vn/vi/page/du-lich/diem-den/khu-di-tich-quoc-gia-dac-biet-dai-thi-hao-nguyen-du"
+    },
+    {
+     "title": "Địa danh Cổng Vòm Chùa Hương Tích (hatinh.gov.vn)",
+     "url": "https://hatinh.gov.vn/vi/page/du-lich/diem-den/chua-huong-tich-mien-an-yen-giua-dai-ngan-hong-linh"
+    },
+    {
+     "title": "Địa danh Tháp Chuông & Đài Tưởng Niệm Ngã Ba Đồng Lộc (hatinh.gov.vn)",
+     "url": "https://hatinh.gov.vn/vi/page/du-lich/diem-den/nga-ba-dong-loc"
+    }
+   ]
+  },
+  "quang_tri": {
+   "intro": "Dải đất hẹp nhất nước ta, nơi có hang Sơn Đoòng và sông Bến Hải. Đây từng là vùng chiến trường ác liệt, nay là đất của hòa bình.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Quảng Trị và Quảng Bình (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Đồng Hới"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 12.700 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,87 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "78 xã, phường và đặc khu"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Hà Tĩnh, Huế, Lào và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía tây là dãy Trường Sơn, phía đông là biển, ở giữa là đồng bằng hẹp và cồn cát. Vùng Quảng Bình cũ có chỗ từ biên giới Lào ra biển chỉ khoảng 40 – 50 km. Các sông như Gianh, Nhật Lệ, Bến Hải, Thạch Hãn đều ngắn. Ngoài khơi có đảo Cồn Cỏ."
+    },
+    {
+     "title": "Phong Nha – Kẻ Bàng",
+     "text": "Vùng núi đá vôi này có hàng trăm hang động. Sơn Đoòng có chỗ vòm cao khoảng 200 m, thuộc loại hang lớn nhất thế giới. Ở nơi trần hang sập, ánh sáng lọt vào nên có cả một khu rừng nhỏ trong hang."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Mùa hè có gió Tây khô nóng, dễ hạn hán. Mùa mưa bão tập trung vào khoảng tháng 9 đến tháng 12, hay có lũ. Mùa đông không lạnh bằng miền Bắc."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Người dân trồng lúa, hồ tiêu, cà phê Khe Sanh, trồng rừng và đánh cá. Gió và nắng nhiều nên tỉnh có nhiều dự án điện gió, điện mặt trời. Cửa khẩu Lao Bảo nối miền Trung với Lào và Thái Lan."
+    },
+    {
+     "title": "Chống cát bay",
+     "text": "Ven biển có nhiều cồn cát, gió lớn thổi cát lấn vào ruộng và làng. Người dân trồng phi lao thành hàng để chắn gió, giữ cát. Bom mìn sót lại sau chiến tranh cũng cần được dò và dọn sạch."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "1069",
+     "title": "Vua Lý Thánh Tông mở đất phương Nam",
+     "text": "Ba châu ở phía nam đèo Ngang, trong đó có Ma Linh và Bố Chính, thuộc về Đại Việt."
+    },
+    {
+     "time": "1558",
+     "title": "Nguyễn Hoàng vào trấn thủ Thuận Hóa",
+     "text": "Ông đóng dinh ở Ái Tử, mở đầu việc xây dựng Đàng Trong."
+    },
+    {
+     "time": "1885",
+     "title": "Vua Hàm Nghi tới Tân Sở",
+     "text": "Tại vùng Cam Lộ, chiếu Cần vương được ban ra, kêu gọi nhân dân cứu nước."
+    },
+    {
+     "time": "1954",
+     "title": "Sông Bến Hải thành giới tuyến tạm thời",
+     "text": "Cầu Hiền Lương chia đôi hai bờ Nam – Bắc suốt hơn 20 năm."
+    },
+    {
+     "time": "1966 – 1968",
+     "title": "Địa đạo Vịnh Mốc, chiến dịch Khe Sanh",
+     "text": "Người dân Vĩnh Linh sống dưới lòng đất để tránh bom. Quân ta bao vây căn cứ Khe Sanh."
+    },
+    {
+     "time": "1972",
+     "title": "81 ngày đêm Thành cổ Quảng Trị",
+     "text": "Rất nhiều chiến sĩ trẻ đã hi sinh để giữ Thành cổ."
+    },
+    {
+     "time": "2003",
+     "title": "Phong Nha – Kẻ Bàng được UNESCO ghi danh",
+     "text": "Đây là Di sản Thiên nhiên Thế giới. Năm 2009, hang Sơn Đoòng được đo đạc, khảo sát."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Quảng Trị và Quảng Bình",
+     "text": "Tỉnh mới mang tên Quảng Trị."
+    }
+   ],
+   "people": [
+    {
+     "name": "Nguyễn Hữu Cảnh (1650 – 1700)",
+     "text": "Quê ở Lệ Thủy, Quảng Bình cũ, người vâng lệnh chúa Nguyễn lập phủ Gia Định năm 1698."
+    },
+    {
+     "name": "Lê Duẩn (1907 – 1986)",
+     "text": "Tổng Bí thư của Đảng, quê ở Triệu Phong, Quảng Trị."
+    },
+    {
+     "name": "Võ Nguyên Giáp (1911 – 2013)",
+     "text": "Đại tướng đầu tiên của Quân đội nhân dân Việt Nam, quê ở Lệ Thủy, từng là thầy giáo dạy Sử."
+    },
+    {
+     "name": "Hồ Khanh (sinh năm 1969)",
+     "text": "Người dân địa phương tìm ra cửa hang Sơn Đoòng."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Vương quốc Chăm-pa và vùng đất Nam Bộ (thế kỉ X – đầu thế kỉ XVI)",
+     "mention": "related",
+     "summary": "Bài học nói về Vương quốc Chăm-pa và quan hệ với Đại Việt. Năm 1069, vùng đất phía nam đèo Ngang thuộc về Đại Việt.",
+     "question": "Tìm đèo Ngang trên bản đồ. Vùng đất mới nằm ở phía nào của đèo?",
+     "hint": "Nay là phần phía bắc của tỉnh Quảng Trị."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 5,
+     "lessonTitle": "Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn",
+     "mention": "related",
+     "summary": "Sau xung đột Trịnh – Nguyễn, sông Gianh trở thành ranh giới chia đất nước thành Đàng Trong và Đàng Ngoài.",
+     "question": "Đất nước bị chia đôi thì người dân hai bờ sông Gianh khổ thế nào?",
+     "hint": "Nghĩ tới họ hàng, chợ búa và việc đi lính."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Phong trào chống Pháp trong những năm 1885 – 1896",
+     "mention": "related",
+     "summary": "Tháng 7/1885, vua Hàm Nghi rời Huế ra Tân Sở, Quảng Trị. Chiếu Cần vương được ban ra từ đây.",
+     "question": "Vì sao triều đình chọn vùng núi Tân Sở làm nơi rút về?",
+     "hint": "Tránh đại bác và gần đường lên núi."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965",
+     "mention": "related",
+     "summary": "Theo Hiệp định Giơ-ne-vơ, vĩ tuyến 17 với sông Bến Hải là giới tuyến quân sự tạm thời, chờ tổng tuyển cử.",
+     "question": "“Tạm thời” đáng lẽ chỉ hai năm. Vì sao lại kéo dài hơn 20 năm?",
+     "hint": "Ai không chịu tổ chức tổng tuyển cử?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+     "mention": "related",
+     "summary": "Quảng Trị là nơi diễn ra trận Khe Sanh năm 1968 và 81 ngày đêm Thành cổ năm 1972.",
+     "question": "Ngọn đèn trên đài tưởng niệm Thành cổ cao 8,1 m. Con số này nhắc điều gì?",
+     "hint": "Bỏ dấu phẩy đi, em thấy số nào?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 10,
+     "lessonTitle": "Sinh vật Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về đa dạng sinh vật và bảo tồn. Phong Nha – Kẻ Bàng là vườn quốc gia, đồng thời là Di sản Thế giới.",
+     "question": "Vì sao mỗi năm chỉ cho ít khách vào Sơn Đoòng?",
+     "hint": "Hang hình thành trong hàng triệu năm, hỏng thì có làm lại được không?"
+    },
+    {
+     "grade": 6,
+     "subject": "geography",
+     "lesson": 23,
+     "lessonTitle": "Sự sống trên Trái Đất",
+     "mention": "related",
+     "summary": "Bài học nói sự sống cần ánh sáng, nước, nhiệt độ. Trong Sơn Đoòng, chỗ trần sập có rừng, chỗ tối thì không.",
+     "question": "Muốn trồng cây trong hang tối, em phải mang theo thứ gì?",
+     "hint": "Cây dùng gì để tạo ra thức ăn?"
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 14,
+     "lessonTitle": "Vùng Bắc Trung Bộ",
+     "mention": "related",
+     "summary": "Hành lang kinh tế Đông – Tây đi qua cửa khẩu Lao Bảo của Quảng Trị, nối Lào, Thái Lan với biển.",
+     "question": "Quảng Trị nhiều nắng, nhiều gió. Bất lợi ấy biến thành lợi thế thế nào?",
+     "hint": "Tua bin gió và tấm pin mặt trời."
+    }
+   ],
+   "words": [
+    {
+     "word": "Giới tuyến",
+     "meaning": "Đường chia hai vùng do hai bên thỏa thuận."
+    },
+    {
+     "word": "Hố sụt",
+     "meaning": "Chỗ đất đá sập xuống, tạo thành hố sâu."
+    },
+    {
+     "word": "Địa đạo",
+     "meaning": "Đường hầm đào dưới lòng đất để ở và chiến đấu."
+    },
+    {
+     "word": "Cồn cát",
+     "meaning": "Gò cát lớn do gió hoặc sóng tạo thành."
+    },
+    {
+     "word": "Hành lang kinh tế",
+     "meaning": "Tuyến đường nối nhiều nơi để cùng buôn bán, phát triển."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tạp chí Công Thương: Tỉnh Quảng Trị mới",
+     "url": "https://tapchicongthuong.vn/tinh-quang-tri--moi-tiem-luc-tro-thanh-trung-tam-kinh-te-tong-hop-cua-khu-vuc-bac-trung-bo-142292.htm"
+    },
+    {
+     "title": "Địa danh Thành cổ Quảng Trị (vnexpress.net)",
+     "url": "https://vnexpress.net/thanh-co-quang-tri-xua-va-nay-4938680.html"
+    },
+    {
+     "title": "Địa danh Nghĩa trang Liệt sĩ Trường Sơn (special.nhandan.vn)",
+     "url": "https://special.nhandan.vn/nghiatrang_truongson/index.html"
+    },
+    {
+     "title": "Địa danh Hang Sơn Đoòng (en.wikipedia.org)",
+     "url": "https://en.wikipedia.org/wiki/Hang_S%C6%A1n_%C4%90o%C3%B2ng"
+    }
+   ]
+  },
+  "hue": {
+   "intro": "Kinh đô của triều Nguyễn bên dòng sông Hương. Trong một vùng không rộng, Huế có cả núi, sông, đầm phá và biển.",
+   "quickFacts": [
+    {
+     "label": "Sắp xếp năm 2025",
+     "value": "Không hợp nhất, là thành phố trực thuộc Trung ương từ 01/01/2025"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Huế"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 4.947 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 1,43 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "40 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Quảng Trị, Đà Nẵng, Lào và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Phía tây là núi thuộc dãy Trường Sơn, chiếm hơn một nửa diện tích, rồi tới đồi, dải đồng bằng hẹp và biển. Phía nam có dãy Bạch Mã và đèo Hải Vân. Sông Hương chảy qua giữa thành phố."
+    },
+    {
+     "title": "Phá Tam Giang – Cầu Hai",
+     "text": "Hệ đầm phá dài 68 km, lớn nhất Đông Nam Á. Nước sông gặp nước biển nên thành nước lợ, nuôi được nhiều loại tôm cá. Hàng vạn người dân sống nhờ đầm phá."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Nhiệt độ trung bình khoảng 25 °C. Huế mưa rất nhiều, có năm trên 3.000 mm, phần lớn vào tháng 9 đến tháng 12. Lí do là gió ẩm từ biển thổi vào gặp dãy Trường Sơn và Bạch Mã chắn lại."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Du lịch và dịch vụ là ngành chính, nhờ có kinh thành, lăng vua, chùa và Nhã nhạc cung đình. Huế nổi tiếng về nón lá, áo dài, ẩm thực và là trung tâm y tế, giáo dục của miền Trung. Cảng Chân Mây ở phía nam đón tàu du lịch lớn."
+    },
+    {
+     "title": "Sống chung với lũ",
+     "text": "Trận lũ lịch sử tháng 11/1999 làm rất nhiều người chết và mất nhà. Ngày nay có hồ chứa ở đầu nguồn, bản tin báo sớm và nhà tránh lũ. Trồng rừng ngập mặn quanh đầm phá giúp giảm sóng, giữ bờ."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "1306",
+     "title": "Vùng đất Ô, Lý về với Đại Việt",
+     "text": "Vua Chăm-pa dâng hai châu làm lễ cưới công chúa Huyền Trân. Sau đó đổi tên là châu Thuận, châu Hóa."
+    },
+    {
+     "time": "1601",
+     "title": "Dựng chùa Thiên Mụ",
+     "text": "Chúa Nguyễn Hoàng cho lập chùa trên đồi Hà Khê bên sông Hương."
+    },
+    {
+     "time": "1802",
+     "title": "Huế là kinh đô cả nước",
+     "text": "Vua Gia Long lên ngôi, lập triều Nguyễn. Ngọ Môn xây năm 1833 thời vua Minh Mạng."
+    },
+    {
+     "time": "Tháng 7/1885",
+     "title": "Cuộc phản công ở kinh thành",
+     "text": "Tôn Thất Thuyết đánh quân Pháp không thành, đưa vua Hàm Nghi ra đi, ban chiếu Cần vương."
+    },
+    {
+     "time": "30/8/1945",
+     "title": "Vua Bảo Đại thoái vị",
+     "text": "Lễ diễn ra ở Ngọ Môn, chấm dứt chế độ quân chủ ở nước ta."
+    },
+    {
+     "time": "1968",
+     "title": "Tổng tiến công Tết Mậu Thân",
+     "text": "Quân giải phóng làm chủ nhiều nơi trong thành phố suốt nhiều ngày."
+    },
+    {
+     "time": "1993",
+     "title": "Cố đô Huế được UNESCO ghi danh",
+     "text": "Đây là di sản thế giới đầu tiên của Việt Nam."
+    },
+    {
+     "time": "01/01/2025",
+     "title": "Lên thành phố trực thuộc Trung ương",
+     "text": "Huế không hợp nhất trong đợt sắp xếp năm 2025."
+    }
+   ],
+   "people": [
+    {
+     "name": "Huyền Trân công chúa (thế kỉ XIII – XIV)",
+     "text": "Con vua Trần Nhân Tông, lấy vua Chăm-pa để hai nước hòa hiếu."
+    },
+    {
+     "name": "Nguyễn Tri Phương (1800 – 1873)",
+     "text": "Danh tướng quê ở Phong Điền, chỉ huy chống Pháp ở Đà Nẵng, Gia Định và Hà Nội."
+    },
+    {
+     "name": "Tôn Thất Thuyết (1839 – 1913)",
+     "text": "Đại thần chủ chiến, người thay vua soạn chiếu Cần vương."
+    },
+    {
+     "name": "Hàm Nghi (1871 – 1944)",
+     "text": "Vị vua trẻ yêu nước, bị Pháp bắt và đày sang An-giê-ri."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 7,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Vương quốc Chăm-pa và vùng đất Nam Bộ (thế kỉ X – đầu thế kỉ XVI)",
+     "mention": "related",
+     "summary": "Bài học nói về quan hệ Đại Việt – Chăm-pa. Năm 1306, hai châu Ô, Lý về Đại Việt qua cuộc hôn nhân của công chúa Huyền Trân.",
+     "question": "Có thêm đất nhờ hôn nhân khác gì với có thêm đất nhờ chiến tranh?",
+     "hint": "Nghĩ tới sinh mạng con người và cảm xúc của công chúa."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
+     "mention": "related",
+     "summary": "Bài học nói về triều Nguyễn nửa đầu thế kỉ XIX, đóng đô ở Phú Xuân – Huế. Vua Minh Mạng cải tổ bộ máy, chia cả nước thành tỉnh.",
+     "question": "Đi thăm Ngọ Môn, em thấy năm lối đi. Theo em, vì sao vua, quan và lính phải đi khác cửa?",
+     "hint": "Công trình cũng nói lên trật tự xã hội thời ấy."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884",
+     "mention": "related",
+     "summary": "Pháp nhiều lần ép triều đình Huế kí hiệp ước. Hiệp ước năm 1884 xác lập quyền đô hộ của Pháp.",
+     "question": "Triều đình kí hiệp ước, nhưng nhân dân vẫn đánh Pháp. Em nghĩ gì về hai thái độ ấy?",
+     "hint": "Ai mất gì khi nước mất?"
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 18,
+     "lessonTitle": "Phong trào chống Pháp trong những năm 1885 – 1896",
+     "mention": "related",
+     "summary": "Cuộc phản công ở kinh thành Huế tháng 7/1885 mở đầu phong trào Cần vương.",
+     "question": "Phản công thất bại, vì sao Tôn Thất Thuyết vẫn đưa vua đi?",
+     "hint": "Có vua kêu gọi thì nhân dân hưởng ứng ra sao?"
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Cách mạng tháng Tám năm 1945",
+     "mention": "related",
+     "summary": "Cuối tháng 8/1945, vua Bảo Đại thoái vị ở Ngọ Môn, trao ấn kiếm cho chính quyền cách mạng.",
+     "question": "Vì sao ngày 30/8/1945 là một ngày đặc biệt trong lịch sử nước ta?",
+     "hint": "Nước ta có vua từ bao giờ?"
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 6,
+     "lessonTitle": "Thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về sông, hồ, đầm. Phá Tam Giang – Cầu Hai là hệ đầm phá lớn, nước lợ.",
+     "question": "Nếu cửa biển bị cát lấp kín, nước trong phá sẽ thay đổi thế nào?",
+     "hint": "Nước mặn không vào được nữa."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 4,
+     "lessonTitle": "Khí hậu Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói mưa nhiều nhất nước ta thường ở nơi núi đón gió ẩm. Huế là một nơi như vậy.",
+     "question": "Đứng ở Huế và ở phía bên kia đèo Hải Vân, thời tiết có thể khác nhau. Vì sao?",
+     "hint": "Dãy Bạch Mã chắn gió như một bức tường."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 14,
+     "lessonTitle": "Vùng Bắc Trung Bộ",
+     "mention": "related",
+     "summary": "Bắc Trung Bộ có nhiều di sản. Huế là trung tâm du lịch của vùng.",
+     "question": "Mưa lũ làm di tích gỗ mau hỏng. Em sẽ đề xuất cách nào để bảo vệ?",
+     "hint": "Thoát nước, chống mối, số hóa hình ảnh 3D."
+    }
+   ],
+   "words": [
+    {
+     "word": "Phá",
+     "meaning": "Vùng nước rộng ven biển, có dải cát ngăn với biển."
+    },
+    {
+     "word": "Nước lợ",
+     "meaning": "Nước hơi mặn, do nước ngọt trộn nước biển."
+    },
+    {
+     "word": "Thoái vị",
+     "meaning": "Vua từ bỏ ngôi vua."
+    },
+    {
+     "word": "Nhã nhạc",
+     "meaning": "Nhạc dùng trong các lễ lớn của triều đình."
+    },
+    {
+     "word": "Kinh thành",
+     "meaning": "Tòa thành bao quanh nơi vua ở và làm việc."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia: Huế (vị trí, khí hậu)",
+     "url": "https://en.wikipedia.org/wiki/Hu%E1%BA%BF"
+    },
+    {
+     "title": "Báo Nhân Dân: Huế thích ứng biến đổi khí hậu",
+     "url": "https://nhandan.vn/chu-dong-thich-ung-bien-doi-khi-hau-post937942.html"
+    },
+    {
+     "title": "Địa danh Cầu Trường Tiền (historicvietnam.com)",
+     "url": "https://www.historicvietnam.com/debunking-the-eiffel-myth/"
+    },
+    {
+     "title": "Địa danh Tháp Phước Duyên (Chùa Thiên Mụ) (vnexpress.net)",
+     "url": "https://vnexpress.net/chua-hon-400-nam-tuoi-o-hue-luu-giu-hai-bao-vat-quoc-gia-5151342.html"
+    },
+    {
+     "title": "Địa danh Ngọ Môn & Lầu Ngũ Phụng (Đại Nội Huế) (wikiwand.com)",
+     "url": "https://wikiwand.com/vi/Ng%E1%BB%8D_M%C3%B4n_(Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF)"
+    }
+   ]
+  },
+  "dong_thap": {
+   "intro": "Vùng đất sông Tiền chảy qua, nối từ biên giới Cam-pu-chia ra tới Biển Đông. Nơi đây có đồng sen, vườn trái cây và nhiều trận đánh nổi tiếng trong lịch sử.",
+   "quickFacts": [
+    {
+     "label": "Hợp nhất từ",
+     "value": "Đồng Tháp và Tiền Giang (từ 01/7/2025)"
+    },
+    {
+     "label": "Trung tâm hành chính",
+     "value": "Phường Mỹ Tho"
+    },
+    {
+     "label": "Diện tích",
+     "value": "Khoảng 5.939 km²"
+    },
+    {
+     "label": "Dân số",
+     "value": "Khoảng 4,37 triệu người"
+    },
+    {
+     "label": "Đơn vị cấp xã",
+     "value": "102 xã, phường"
+    },
+    {
+     "label": "Tiếp giáp",
+     "value": "Cam-pu-chia, Tây Ninh, TP. Hồ Chí Minh, Vĩnh Long, Cần Thơ, An Giang và Biển Đông"
+    }
+   ],
+   "geography": [
+    {
+     "title": "Địa hình và sông nước",
+     "text": "Đồng Tháp nằm trong Đồng bằng sông Cửu Long. Đất ở đây thấp và bằng phẳng, nhiều nơi chỉ cao hơn mực nước biển 1 – 2 m. Sông Tiền chảy qua tỉnh rồi đổ ra Biển Đông, mang theo phù sa và nước ngọt cho ruộng vườn. Phía đông, vùng Gò Công có 32 km bờ biển."
+    },
+    {
+     "title": "Đồng Tháp Mười và mùa nước nổi",
+     "text": "Phía bắc tỉnh là một phần của Đồng Tháp Mười, vùng trũng rộng gần 700.000 ha, trải sang cả Tây Ninh. Đất phèn chiếm phần lớn nhất, nên trước đây rất khó trồng lúa. Người dân đào kênh dẫn nước ngọt sông Tiền về để rửa phèn, nhờ vậy vùng này nay là vựa lúa lớn. Từ khoảng tháng 7 đến tháng 11, nước sông Mê Công dâng cao làm ngập đồng, người dân gọi là mùa nước nổi."
+    },
+    {
+     "title": "Khí hậu",
+     "text": "Tỉnh có khí hậu nhiệt đới gió mùa, nóng quanh năm và chia hai mùa. Mùa mưa từ tháng 5 đến tháng 11, khi gió mùa mùa hạ mang hơi ẩm từ biển vào. Mùa này chiếm 80 – 90% lượng mưa cả năm. Mùa khô từ tháng 12 đến tháng 4."
+    },
+    {
+     "title": "Con người làm gì ở đây",
+     "text": "Đồng Tháp có gần 135.000 ha cây ăn trái, thuộc nhóm đứng đầu cả nước. Nổi tiếng nhất là xoài Cao Lãnh, xoài cát Hòa Lộc, sầu riêng Ngũ Hiệp, thanh long Chợ Gạo và quýt hồng Lai Vung. Người dân còn trồng lúa, nuôi cá tra và nuôi thủy sản ven biển. Ở làng hoa Sa Đéc, hoa được trồng trên giàn cao, bên dưới là nước, nên người trồng phải lội nước hoặc đi xuồng để chăm hoa."
+    },
+    {
+     "title": "Tràm Chim, nhà của sếu đầu đỏ",
+     "text": "Vườn quốc gia Tràm Chim rộng khoảng 7.500 ha, là khu đất ngập nước quan trọng của thế giới (khu Ramsar) từ năm 2012. Sếu đầu đỏ thường về đây ăn củ cỏ năng. Khi đồng cỏ bị thu hẹp vì hạn hán, cháy rừng và mực nước thay đổi, sếu về ít dần, có năm không về. Tỉnh đang giữ mực nước hợp với cỏ năng và nuôi thả lại đàn sếu."
+    }
+   ],
+   "timeline": [
+    {
+     "time": "Thế kỉ I – VII",
+     "title": "Cư dân văn hóa Óc Eo ở Gò Tháp",
+     "text": "Trên các gò đất cao giữa vùng ngập nước, người xưa dựng nhà ở và đền thờ. Gò Tháp gắn với Vương quốc Phù Nam, là Di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "time": "Tháng 1/1785",
+     "title": "Chiến thắng Rạch Gầm – Xoài Mút",
+     "text": "Nguyễn Huệ nhử khoảng 5 vạn quân Xiêm vào khúc sông Tiền dài chừng 7 km rồi cho quân mai phục đánh từ hai đầu và hai bờ. Quân Xiêm bị đánh tan chỉ trong một ngày."
+    },
+    {
+     "time": "1862 – 1864",
+     "title": "Trương Định chống Pháp ở Gò Công",
+     "text": "Triều đình lệnh bãi binh, nhưng Trương Định ở lại cùng nhân dân đánh Pháp. Ông hi sinh ngày 20/8/1864 tại Gò Công."
+    },
+    {
+     "time": "1864 – 1866",
+     "title": "Căn cứ Đồng Tháp Mười",
+     "text": "Võ Duy Dương (Thiên hộ Dương) và Đốc binh Kiều dựa vào đầm lầy, lau sậy để chống Pháp. Đại bản doanh đặt ở Gò Tháp, bị quân Pháp chiếm tháng 4/1866."
+    },
+    {
+     "time": "23/11/1940",
+     "title": "Khởi nghĩa Nam Kì ở Mỹ Tho",
+     "text": "Đình Long Hưng là trụ sở của nghĩa quân tỉnh Mỹ Tho. Đây là một trong những nơi đầu tiên treo cờ đỏ sao vàng."
+    },
+    {
+     "time": "2/1/1963",
+     "title": "Chiến thắng Ấp Bắc",
+     "text": "Quân giải phóng ít hơn nhiều vẫn đánh bại quân đội Sài Gòn có trực thăng và xe bọc thép của Mỹ yểm trợ."
+    },
+    {
+     "time": "01/7/2025",
+     "title": "Hợp nhất Đồng Tháp và Tiền Giang",
+     "text": "Tỉnh mới mang tên Đồng Tháp, trải từ biên giới Cam-pu-chia ra Biển Đông."
+    }
+   ],
+   "people": [
+    {
+     "name": "Trương Định (1820 – 1864)",
+     "text": "Thủ lĩnh nghĩa quân Gò Công, được nhân dân suy tôn là Bình Tây Đại nguyên soái."
+    },
+    {
+     "name": "Võ Duy Dương (1827 – 1866)",
+     "text": "Còn gọi là Thiên hộ Dương, lãnh đạo nghĩa quân ở Đồng Tháp Mười."
+    },
+    {
+     "name": "Nguyễn Hữu Huân (1830 – 1875)",
+     "text": "Còn gọi là Thủ khoa Huân, quê ở vùng Chợ Gạo ngày nay, nhiều lần nổi dậy chống Pháp."
+    },
+    {
+     "name": "Nguyễn Sinh Sắc (1862 – 1929)",
+     "text": "Thân sinh Chủ tịch Hồ Chí Minh, sống những năm cuối đời và an nghỉ ở Cao Lãnh."
+    }
+   ],
+   "textbook": [
+    {
+     "grade": 6,
+     "subject": "history",
+     "lesson": 20,
+     "lessonTitle": "Vương quốc Phù Nam",
+     "mention": "related",
+     "summary": "Bài học kể về vương quốc cổ ở vùng Nam Bộ ngày nay, phát triển nhờ trồng lúa và buôn bán đường biển. Gò Tháp là một nơi còn giữ dấu tích của cư dân thời ấy.",
+     "question": "Xung quanh Gò Tháp là vùng ngập nước. Vì sao người xưa chọn các gò đất cao để ở và dựng đền?",
+     "hint": "Hãy nghĩ tới việc xảy ra với nhà cửa vào mùa nước nổi hằng năm."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 8,
+     "lessonTitle": "Phong trào Tây Sơn",
+     "mention": "direct",
+     "summary": "Quân Xiêm lấy cớ giúp Nguyễn Ánh để tràn vào Gia Định. Nguyễn Huệ chọn khúc sông Tiền từ Rạch Gầm đến Xoài Mút làm nơi quyết chiến và thắng lớn. Bốn năm sau, ông lại đánh tan quân Thanh.",
+     "question": "Khúc sông Rạch Gầm – Xoài Mút có gì thuận lợi cho việc mai phục?",
+     "hint": "Sông rộng nhưng có rạch nhỏ ở hai đầu và cù lao ở giữa. Hãy thử vẽ lại sơ đồ trận đánh."
+    },
+    {
+     "grade": 8,
+     "subject": "history",
+     "lesson": 17,
+     "lessonTitle": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884",
+     "mention": "direct",
+     "summary": "Pháp chiếm dần các tỉnh Nam Kì, trong đó có Định Tường, tức vùng Mỹ Tho ngày nay. Trong khi triều đình nhượng bộ, nhân dân vẫn tự đứng lên chống giặc. Tiêu biểu là nghĩa quân Trương Định ở Gò Công.",
+     "question": "Trương Định đã chọn nghe lệnh vua hay ở lại với nhân dân? Em nghĩ gì về lựa chọn đó?",
+     "hint": "So sánh thái độ của triều đình với thái độ của nhân dân Nam Kì sau năm 1862."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 6,
+     "lessonTitle": "Thủy văn Việt Nam",
+     "mention": "related",
+     "summary": "Bài học nói về các hệ thống sông lớn, trong đó có sông Mê Công. Phần chảy trên đất nước ta gồm sông Tiền, sông Hậu và nhiều kênh rạch. Mùa lũ kéo dài khoảng 5 tháng, nước lên và xuống từ từ.",
+     "question": "Mùa nước nổi vừa có hại vừa có lợi. Hãy kể ít nhất một điều cho mỗi bên.",
+     "hint": "Nghĩ tới đường đi, nhà cửa, rồi tới phù sa, cá tôm, nước ngầm và việc rửa phèn."
+    },
+    {
+     "grade": 8,
+     "subject": "geography",
+     "lesson": 9,
+     "lessonTitle": "Thổ nhưỡng Việt Nam",
+     "mention": "related",
+     "summary": "Bài học giới thiệu các nhóm đất chính và cách sử dụng. Ở đồng bằng, đất phù sa ven sông rất tốt cho lúa và cây ăn trái, còn đất phèn ở vùng trũng phải cải tạo mới trồng trọt được.",
+     "question": "Vì sao vườn cây ăn trái thường nằm ven sông Tiền, còn Đồng Tháp Mười phải đào nhiều kênh mới trồng được lúa?",
+     "hint": "So sánh loại đất ở hai nơi."
+    },
+    {
+     "grade": 9,
+     "subject": "history",
+     "lesson": 16,
+     "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965",
+     "mention": "direct",
+     "summary": "Mỹ dùng trực thăng và xe bọc thép để đưa quân đội Sài Gòn đi càn quét. Trận Ấp Bắc cho thấy lực lượng ít hơn vẫn có thể thắng lối đánh ấy, từ đó dấy lên phong trào thi đua lập công khắp miền Nam.",
+     "question": "Quân giải phóng ở Ấp Bắc có ít người và vũ khí hơn. Theo em, vì sao vẫn thắng?",
+     "hint": "Nghĩ tới địa hình kênh rạch, công sự chuẩn bị sẵn và sự giúp đỡ của người dân."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 20,
+     "lessonTitle": "Vùng Đồng bằng sông Cửu Long",
+     "mention": "related",
+     "summary": "Bài học nói về vùng sản xuất lúa, trái cây và thủy sản lớn nhất nước. Đồng Tháp góp vào đó gạo, cá tra, xoài, sầu riêng và hoa kiểng.",
+     "question": "Nếu bán được trái cây tươi và cả sản phẩm chế biến từ trái cây, người trồng có lợi gì hơn?",
+     "hint": "Nghĩ tới lúc trái cây chín rộ cùng lúc, giá giảm mạnh."
+    },
+    {
+     "grade": 9,
+     "subject": "geography",
+     "lesson": 21,
+     "lessonTitle": "Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long",
+     "mention": "related",
+     "summary": "Bài thực hành tìm hiểu nước biển dâng, hạn hán và xâm nhập mặn. Tại Đồng Tháp, vùng ven biển Gò Công dễ bị mặn, còn Tràm Chim chịu ảnh hưởng của khô hạn và cháy rừng.",
+     "question": "Hãy đề xuất một việc giúp sếu đầu đỏ quay lại Tràm Chim nhiều hơn.",
+     "hint": "Sếu cần đồng cỏ năng, mà cỏ năng cần mực nước lên xuống theo mùa."
+    }
+   ],
+   "words": [
+    {
+     "word": "Đất phèn",
+     "meaning": "Đất chua ở vùng trũng, chứa nhiều hợp chất của lưu huỳnh. Muốn trồng trọt phải rửa phèn bằng nước ngọt."
+    },
+    {
+     "word": "Phù sa",
+     "meaning": "Bùn và cát mịn do dòng sông mang theo, lắng lại làm đất thêm màu mỡ."
+    },
+    {
+     "word": "Cù lao",
+     "meaning": "Bãi đất nổi giữa sông do phù sa bồi đắp."
+    },
+    {
+     "word": "Khu Ramsar",
+     "meaning": "Vùng đất ngập nước được thế giới công nhận là quan trọng và cần bảo vệ."
+    },
+    {
+     "word": "Trực thăng vận",
+     "meaning": "Lối đánh dùng trực thăng chở quân đổ xuống bất ngờ."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Báo Tiền Phong: Quy hoạch Đồng Tháp sau sáp nhập",
+     "url": "https://tienphong.vn/quy-hoach-dong-thap-thay-doi-ra-sao-sau-sap-nhap-post1845192.html"
+    },
+    {
+     "title": "Báo Đại biểu Nhân dân: 102 đơn vị cấp xã của Đồng Tháp",
+     "url": "https://daibieunhandan.vn/chi-tiet-102-don-vi-hanh-chinh-cap-xa-cua-tinh-dong-thap-sau-hop-nhat-10372102.html"
+    },
+    {
+     "title": "Wikipedia: Đồng Tháp province (tiếp giáp)",
+     "url": "https://en.wikipedia.org/wiki/Dong_Thap"
+    },
+    {
+     "title": "Tạp chí Khoa học ĐHSP TP.HCM: Đồng Tháp Mười",
+     "url": "https://journal.hcmue.edu.vn/index.php/hcmuejos/article/download/2267/2249"
+    },
+    {
+     "title": "Báo VietnamPlus: Kinh tế biển Đồng Tháp",
+     "url": "https://www.vietnamplus.vn/dong-thap-khoi-thong-du-dia-phat-trien-hanh-lang-kinh-te-bien-post1148505.amp"
+    },
+    {
+     "title": "Báo Tuổi Trẻ: Về miền trái ngọt Đồng Tháp",
+     "url": "https://tuoitre.vn/ve-mien-trai-ngot-dong-thap-20260604104226098.htm"
+    },
+    {
+     "title": "VOV: Làng hoa Sa Đéc",
+     "url": "https://vov.vn/the-thao/lang-hoa-lon-nhat-mien-tay-chuan-bi-vao-xuan-post1166707.vov"
+    },
+    {
+     "title": "Báo Nông nghiệp và Môi trường: Phục hồi Tràm Chim",
+     "url": "https://nongnghiepmoitruong.vn/phuc-hoi-he-sinh-thai-vuon-quoc-gia-tram-chim-de-giu-chan-seu-o-lai-d390899.html"
+    },
+    {
+     "title": "Báo Nhân Dân: Gò Tháp",
+     "url": "https://nhandan.vn/post-838991.html"
+    },
+    {
+     "title": "Báo Giáo dục Việt Nam: Trận Rạch Gầm – Xoài Mút",
+     "url": "https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-rach-gam-xoai-mut-nam-1785-post205619.gd"
+    },
+    {
+     "title": "Báo Tuổi Trẻ: Tên gọi Tháp Mười",
+     "url": "https://tuoitre.vn/ten-goi-thap-muoico-tu-luc-na-741539.htm"
+    },
+    {
+     "title": "Báo Nhân Dân: Đình Long Hưng",
+     "url": "https://nhandan.vn/ve-noi-lan-dau-quoc-ky-xuat-hien-post341917.html"
+    },
+    {
+     "title": "Báo Sài Gòn Giải Phóng: Chiến thắng Ấp Bắc",
+     "url": "https://www.sggp.org.vn/ky-niem-60-nam-ngay-chien-thang-ap-bac-2-1-1963-2-1-2023-chien-thang-cua-muu-tri-va-dung-cam-post673947.html"
+    }
+   ]
+  }
+ }
+}

@@ -1,6 +1,7 @@
 import { MonopolyLivingScene } from './scene3d.js?v=77';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
+import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=1';
 import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
@@ -1915,7 +1916,16 @@ function renderLearnTabPanel(node) {
         .join('')}</div>`
     : '';
 
-  if (pLearn) {
+  if (node.type === 'province' && !lessonsLoaded()) {
+    loadProvinceLessons().then((d) => {
+      if (d && state.deedModalNodeId === node.id && !state.selectedLearnArchipelago) renderLearnTabPanel(node);
+    });
+  }
+  const lessonHtml = node.type === 'province' ? provinceLessonHtml(node.id, landmarksHtml) : null;
+
+  if (lessonHtml) {
+    els.deedLearnPanel.innerHTML = `${lessonHtml}${archButtonsHtml}`;
+  } else if (pLearn) {
     const objChips = (pLearn.objectiveCodes || [])
       .map((ma) => {
         const obj = objMap.get(ma);
