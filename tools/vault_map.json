@@ -1339,6 +1339,23 @@
       "related": [
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
       ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-24-claude-ban-4-8-1.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-24-Ban-4-8-1",
+      "title": "Báo cáo 24/12/2026 — Bản 4.8.1: vá lỗi trắng màn hình khi mua ô",
+      "aliases": [
+        "2026-12-24-claude-ban-4-8-1"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/do-hoa"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

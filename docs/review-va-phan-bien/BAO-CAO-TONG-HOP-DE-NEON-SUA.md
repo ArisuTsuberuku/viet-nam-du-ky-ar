@@ -62,6 +62,7 @@
 | `RV-049` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Người chơi chưa thấy lời giới thiệu và dữ kiện của địa danh trong tab Học | `DA_SUA` |
 | `RV-050` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Tên cụm ô lệch vùng địa lí chính thức (Ninh Bình trong "Bắc Trung Bộ"); vài ảnh thẻ và khối cần kiểm | `MO` |
 | `RV-052` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Bản 4.8.0 (Claude làm theo yêu cầu của Thầy): sa bàn địa hình thật, một mặt trời, nhân vật có khớp, tàu xe, tủ kính chỉ hiện khi đã mua. Neon không quay lại quân cờ `tokens.glb` và cách nhảy cóc cũ | `DA_SUA` |
+| `RV-053` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Trắng màn hình khi mua ô hoặc tách tỉnh (Thầy báo 24/12): `pow()` của số âm trong shader cột sáng sinh NaN, quầng sáng nhân lên. Shader mới phải kẹp cơ số của `pow()` về không âm; `tests/shader_an_toan.test.mjs` tự kiểm | `DA_SUA` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 

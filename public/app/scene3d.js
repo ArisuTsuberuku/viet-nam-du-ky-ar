@@ -17,7 +17,8 @@ import {
   dampFactor,
   drawDeckEmblemVector
 } from './animPresets.js?v=64';
-import { Terrain3D } from './terrain3d.js?v=65';
+import { Terrain3D } from './terrain3d.js?v=68';
+import { guardBloom, guardOutput } from './postGuard.js?v=68';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=67';
@@ -687,6 +688,8 @@ export class MonopolyLivingScene {
         post.bloomThreshold ?? 0.95
       );
       this.outputPass = new OutputPass();
+      guardBloom(this.bloomPass);
+      guardOutput(this.outputPass);
       this.composer.addPass(this.renderPass);
       this.composer.addPass(this.bloomPass);
       this.composer.addPass(this.outputPass);
