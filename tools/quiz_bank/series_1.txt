@@ -1,0 +1,165 @@
+# Bộ câu hỏi theo tỉnh: cộng với 3 câu trong tiles.txt là 12 câu mỗi tỉnh.
+# sao|lớp+môn|dạng|...   C chọn 1 trong 4: hỏi|đúng|nhiễu|nhiễu|nhiễu|giải thích
+# T đúng/sai: phát biểu|Đ hoặc S|giải thích      G đoán qua gợi ý: hỏi;;gợi ý;;gợi ý;;gợi ý|đúng|3 nhiễu|giải thích
+# X xếp thứ tự: hỏi|a > b > c|giải thích         N nối: hỏi|a=b ; c=d ; e=f|giải thích
+# S điền số: hỏi|số|đơn vị|sai số cho phép|giải thích
+@an_giang
+1|9D|C|Cây trồng chính trên các cánh đồng ở An Giang là cây nào?|Lúa nước|Cà phê|Chè|Cao su|An Giang là một trong những tỉnh trồng nhiều lúa nhất nước.
+1|8S|T|Kênh Vĩnh Tế ở vùng Châu Đốc – Hà Tiên do người Pháp đào.|S|Kênh do nhà Nguyễn cho đào. Kênh được đào từ năm 1819 đến năm 1824.
+1|9D|G|Đây là hòn đảo nào?;;Đảo lớn nhất Việt Nam;;Nằm trong vịnh Thái Lan;;Nổi tiếng với nước mắm và hồ tiêu|Phú Quốc|Lý Sơn|Cát Bà|Côn Đảo|Phú Quốc nay là đặc khu thuộc tỉnh An Giang.
+2|9D|C|Mùa nước nổi mang lại lợi ích gì cho ruộng đồng An Giang?|Thêm cá và phù sa|Thêm nước mặn để làm muối|Đất khô nhanh để trồng cà phê|Hết hẳn kênh rạch|Nước lũ sông Mê Công tràn đồng, mang theo phù sa và nhiều loại cá.
+2|6S|N|Nối mỗi quốc gia cổ với nơi có dấu tích tiêu biểu của quốc gia đó.|Văn Lang=Phú Thọ ; Phù Nam=An Giang ; Chăm-pa=Đà Nẵng|Đền Hùng ở Phú Thọ, Óc Eo ở An Giang, Mỹ Sơn ở Đà Nẵng.
+2|8S|C|Nhà Nguyễn đào kênh Vĩnh Tế dọc vùng biên giới để làm gì?|Thoát lũ, đi lại và giữ biên giới|Dẫn nước mặn vào ruộng lúa|Ngăn không cho thuyền ra biển|Làm nơi du ngoạn của nhà vua|Kênh vừa giúp giao thông, thủy lợi, vừa có vai trò phòng thủ.
+3|6S|C|Phù Nam tồn tại khoảng thế kỉ I đến thế kỉ VII. Khi đó miền Bắc nước ta đang ở thời kì nào?|Thời Bắc thuộc|Thời Văn Lang|Thời nhà Lý|Thời nhà Trần|Bắc thuộc kéo dài từ năm 179 TCN đến đầu thế kỉ X.
+3|8D|C|Núi Cấm cao khoảng 700 m nằm giữa vùng ruộng An Giang. Vì sao cảnh này hiếm ở Đồng bằng sông Cửu Long?|Phần lớn đồng bằng thấp và phẳng|Đồng bằng không có mưa|Đồng bằng nằm trên cao nguyên|Đồng bằng toàn là đảo nhỏ|Đồng bằng do phù sa bồi đắp nên bằng phẳng, vùng Bảy Núi là các núi sót.
+3|9D|S|Mỗi héc-ta lúa thu 6 tấn một vụ. Cánh đồng 50 ha làm 2 vụ một năm thu được bao nhiêu tấn lúa?|600|tấn|0|50 × 6 × 2 = 600 tấn.
+@can_tho
+1|8D|C|Trung tâm thành phố Cần Thơ nằm bên bờ con sông nào?|Sông Hậu|Sông Tiền|Sông Vàm Cỏ Đông|Sông Đồng Nai|Bến Ninh Kiều nằm gần nơi sông Cần Thơ gặp sông Hậu.
+1|8S|C|Từ thế kỉ XVII, những cư dân nào cùng khai phá vùng đất Cần Thơ – Sóc Trăng?|Người Việt, Khmer, Hoa|Người Thái, Mường, Mông|Người Ê Đê, Gia Rai, Ba Na|Người Tày, Nùng, Dao|Ba cộng đồng chung sống tạo nên nét văn hóa đa dạng của vùng.
+1|9D|G|Đây là công trình nào?;;Là cầu dây văng;;Bắc qua sông Hậu;;Nối Cần Thơ với Vĩnh Long|Cầu Cần Thơ|Cầu Mỹ Thuận|Cầu Rạch Miễu|Cầu Nhật Tân|Cầu Cần Thơ khánh thành năm 2010. Cầu Mỹ Thuận bắc qua sông Tiền.
+2|8S|X|Xếp theo thứ tự thời gian quá trình Pháp chiếm Nam Kì.|Pháp đánh thành Gia Định > Triều Nguyễn kí Hiệp ước Nhâm Tuất > Pháp chiếm ba tỉnh miền Tây Nam Kì|Ba mốc: năm 1859, 1862 và 1867.
+2|9S|C|Sau Hiệp định Pa-ri 1973, quân Sài Gòn hành quân vào vùng Chương Thiện (nay thuộc Cần Thơ). Vì sao gọi đó là “lấn chiếm”?|Họ vi phạm hiệp định, chiếm vùng giải phóng|Họ mua lại đất của nông dân|Họ đi khai hoang vùng đất chưa có chủ|Họ được hiệp định cho phép làm vậy|Hiệp định quy định ngừng bắn tại chỗ, nên đưa quân chiếm thêm đất là vi phạm.
+2|9D|N|Nối sản vật, cảnh đẹp với địa phương cũ nay thuộc Cần Thơ.|Bánh pía=Sóc Trăng ; Khóm Cầu Đúc=Hậu Giang ; Chợ nổi Cái Răng=Cần Thơ cũ|Thành phố Cần Thơ ngày nay gồm Cần Thơ, Sóc Trăng và Hậu Giang cũ.
+3|9D|C|Muốn phục vụ cả Đồng bằng sông Cửu Long, nên đặt cơ sở nào ở Cần Thơ?|Viện nghiên cứu giống lúa|Trạm nghiên cứu băng tuyết|Nhà máy thủy điện lớn|Khu khai thác than lộ thiên|Cần Thơ ở trung tâm vùng trồng lúa lớn nhất nước. Viện Lúa Đồng bằng sông Cửu Long đặt ở đây.
+3|8S|C|Nhà cổ Bình Thủy xây từ năm 1870, khi Nam Kì đã là thuộc địa. Vì vậy kiến trúc nhà có nét gì?|Pha trộn nét Việt và Pháp|Giống đền tháp Chăm-pa|Giống nhà sàn Tây Bắc|Giống thành đá nhà Hồ|Nhà có bố cục nhà Việt nhưng nhiều chi tiết trang trí kiểu Pháp.
+3|8S|S|Pháp nổ súng ở Đà Nẵng năm 1858, chiếm ba tỉnh miền Tây Nam Kì năm 1867. Hai việc cách nhau bao nhiêu năm?|9|năm|0|1867 − 1858 = 9 năm.
+@dong_thap
+1|9D|G|Đây là loài hoa nào?;;Mọc nhiều trong đầm ở Đồng Tháp Mười;;Lá tròn, hạt dùng nấu chè;;Có trong câu “Tháp Mười đẹp nhất bông...”|Hoa sen|Hoa mai|Hoa ban|Hoa đào|Sen là biểu tượng của Đồng Tháp.
+1|9D|T|Vườn quốc gia Tràm Chim là nơi bảo tồn loài sếu đầu đỏ.|Đ|Sếu đầu đỏ là loài chim quý hiếm thường tìm về đồng cỏ ở Tràm Chim.
+1|8S|C|Ai chỉ huy nghĩa quân chống Pháp ở Đồng Tháp Mười những năm 1860?|Võ Duy Dương|Hoàng Hoa Thám|Phan Đình Phùng|Nguyễn Thiện Thuật|Võ Duy Dương còn được gọi là Thiên hộ Dương.
+2|8S|C|Vì sao nghĩa quân Võ Duy Dương chọn Đồng Tháp Mười làm căn cứ?|Đầm lầy rộng, giặc khó tiến vào|Núi cao che kín bốn phía|Có thành đá xây từ thời Hồ|Ở sát kinh thành Huế|Vùng ngập nước, lau sậy um tùm rất khó đi nếu không quen đường.
+2|9S|C|Chiến thắng Ấp Bắc đầu năm 1963 (Tiền Giang cũ) cho thấy điều gì?|Có thể thắng chiến thuật trực thăng vận|Mĩ đã rút hết quân về nước|Chiến tranh đã kết thúc hoàn toàn|Quân ta đã có nhiều máy bay hơn|Lực lượng ít hơn nhưng quân giải phóng vẫn đánh bại quân Sài Gòn có trực thăng, xe bọc thép.
+2|9D|C|Đồng Tháp Mười có nhiều đất phèn. Muốn trồng lúa tốt cần làm gì?|Đào kênh dẫn nước ngọt rửa phèn|Đưa nước mặn vào ruộng|Đắp đất thành ruộng bậc thang|Lấp hết kênh mương|Nước ngọt hòa tan và cuốn bớt chất phèn ra khỏi đất.
+3|9S|X|Xếp các chiến thắng sau theo thứ tự thời gian.|Rạch Gầm – Xoài Mút > Điện Biên Phủ > Ấp Bắc > Chiến dịch Hồ Chí Minh|Các mốc: năm 1785, 1954, 1963 và 1975.
+3|9D|C|Đàn sếu về Tràm Chim ít dần. Việc nào giúp sếu quay lại?|Giữ mực nước hợp với đồng cỏ năng|Trữ nước ngập sâu quanh năm|Thay đồng cỏ bằng rừng cao su|Xây khu vui chơi giữa đồng cỏ|Sếu ăn củ năng. Ngập sâu quanh năm thì cỏ năng không phát triển.
+3|9D|S|Vườn xoài rộng 2 ha, mỗi héc-ta thu 10 tấn. Giá xoài 20.000 đồng/kg thì thu được bao nhiêu triệu đồng?|400|triệu đồng|0|2 × 10 = 20 tấn = 20.000 kg; 20.000 × 20.000 = 400 triệu đồng.
+@tay_ninh
+1|9D|C|Hồ Dầu Tiếng là hồ nhân tạo được dùng chủ yếu để làm gì?|Cấp nước tưới|Nuôi cá biển|Sản xuất muối|Đón tàu biển lớn|Đây là một trong những hồ thủy lợi lớn nhất nước ta.
+1|8S|G|Đây là ai?;;Đốt tàu Hi Vọng của Pháp trên sông Vàm Cỏ;;Đánh đồn Rạch Giá;;Nói: “Bao giờ người Tây nhổ hết cỏ nước Nam thì mới hết người Nam đánh Tây”|Nguyễn Trung Trực|Trương Định|Nguyễn Hữu Huân|Hoàng Hoa Thám|Trận Nhật Tảo năm 1861 diễn ra ở Long An cũ, nay thuộc Tây Ninh.
+1|9S|T|Thời chống Mĩ, căn cứ Trung ương Cục miền Nam đặt giữa trung tâm Sài Gòn.|S|Căn cứ đặt trong rừng ở Tây Ninh. Khu di tích nằm ở vùng rừng phía bắc tỉnh, gần biên giới Cam-pu-chia.
+2|9S|C|Vì sao rừng phía bắc Tây Ninh hợp để đặt căn cứ kháng chiến?|Rừng kín, gần đường chi viện|Gần sân bay của Mĩ, dễ mua hàng|Đông dân cư, nhiều phố xá|Ở sát biển, tiện đón tàu lớn|Rừng che giấu lực lượng, lại nối được với tuyến chi viện từ miền Bắc.
+2|8S|C|Nguyễn Trung Trực dùng cách nào để đốt được tàu Hi Vọng năm 1861?|Cho thuyền giả làm thuyền dân áp sát|Đóng cọc ngầm chờ thủy triều rút|Bắn đại bác từ trên núi xuống|Đắp đập chặn ngang dòng sông|Nghĩa quân cải trang, bất ngờ xông lên tàu rồi phóng hỏa.
+2|9D|N|Nối loại quả với vùng trồng nổi tiếng.|Mãng cầu=Quanh núi Bà Đen ; Thanh long=Châu Thành (Long An cũ) ; Xoài=Cao Lãnh (Đồng Tháp)|Hai vùng đầu nay đều thuộc tỉnh Tây Ninh.
+3|9D|C|Cửa khẩu Mộc Bài nằm gần TP. Hồ Chí Minh. Lợi thế lớn nhất của Tây Ninh nhờ cửa khẩu này là gì?|Buôn bán với Cam-pu-chia|Buôn bán với Trung Quốc|Đón tàu biển trọng tải lớn|Khai thác dầu khí|Đường qua Mộc Bài nối TP. Hồ Chí Minh với Phnôm Pênh.
+3|9D|S|Hồ Dầu Tiếng rộng khoảng 270 km². Diện tích đó bằng bao nhiêu héc-ta?|27000|ha|0|1 km² = 100 ha nên 270 km² = 27.000 ha.
+3|9S|C|Trận Tua Hai ở Tây Ninh diễn ra tháng 1/1960. Trận này thuộc phong trào nào?|Đồng khởi|Cần vương|Đông Du|Xô viết Nghệ – Tĩnh|Phong trào Đồng khởi diễn ra trong những năm 1959–1960.
+@dong_nai
+1|9D|C|Bình Phước cũ (nay thuộc Đồng Nai) nổi tiếng nhất nước về cây nào?|Điều|Chè|Vải|Cói|Vùng này được gọi là “thủ phủ” cây điều.
+1|9S|T|Trận Xuân Lộc tháng 4/1975 mở cánh cửa phía đông để tiến vào Sài Gòn.|Đ|Xuân Lộc nằm trên đường vào Sài Gòn từ phía đông, nay thuộc tỉnh Đồng Nai.
+1|8D|G|Đây là vườn quốc gia nào?;;Có rừng nhiệt đới rộng lớn;;Sông Đồng Nai chảy qua;;Có Bàu Sấu, nơi sống của cá sấu nước ngọt|Cát Tiên|Cúc Phương|Tràm Chim|Bạch Mã|Vườn quốc gia Cát Tiên nằm phần lớn trên đất Đồng Nai.
+2|8S|C|Năm 1698, Nguyễn Hữu Cảnh vào Nam lập phủ Gia Định, có huyện Phước Long ở Đồng Nai. Việc này có ý nghĩa gì?|Chúa Nguyễn đặt bộ máy quản lí ở Nam Bộ|Nhà Trịnh chiếm được Nam Bộ|Người Pháp bắt đầu cai trị Nam Bộ|Nam Bộ tách thành một nước riêng|Có phủ, huyện và sổ dân tức là đã có chính quyền quản lí.
+2|9D|C|Vì sao Đồng Nai có nhiều khu công nghiệp?|Gần TP. Hồ Chí Minh, cảng và sân bay|Có mỏ than lớn nhất nước|Khí hậu lạnh, ít tốn điện|Không có đất làm nông nghiệp|Vị trí thuận tiện giúp chở nguyên liệu và hàng hóa nhanh, rẻ.
+2|9D|X|Xếp các bước để có một chiếc lốp xe từ cây cao su.|Trồng và chăm cây > Cạo mủ > Chế biến mủ > Làm lốp xe|Cao su là cây công nghiệp, sản phẩm phải qua chế biến.
+3|9S|C|Phong trào “Phú Riềng Đỏ” của công nhân cao su nổ ra đầu tháng 2/1930. Cùng thời gian đó có sự kiện lớn nào?|Đảng Cộng sản Việt Nam ra đời|Cách mạng tháng Tám thành công|Chiến thắng Điện Biên Phủ|Hội nghị Pa-ri khai mạc|Phú Riềng nay thuộc Đồng Nai. Phong trào công nhân mạnh lên dẫn tới việc thành lập Đảng.
+3|9D|S|Thủy điện Trị An có công suất 400 MW. Chạy đủ công suất trong 5 giờ thì phát được bao nhiêu MWh điện?|2000|MWh|0|400 MW × 5 giờ = 2.000 MWh.
+3|8S|S|Phủ Gia Định, gồm đất Biên Hòa và Sài Gòn, được lập năm 1698. Lễ kỉ niệm 300 năm diễn ra vào năm nào?|1998||0|1698 + 300 = 1998.
+@tp_hcm
+1|9D|C|Hoạt động khai thác nào nổi bật ở vùng biển ngoài khơi Vũng Tàu?|Dầu khí|Than đá|Bô-xít|A-pa-tít|Các mỏ như Bạch Hổ nằm ở thềm lục địa phía nam.
+1|9S|G|Đây là nơi nào?;;Nằm bên sông Sài Gòn;;Nguyễn Tất Thành ra đi từ đây ngày 5/6/1911;;Nay là bảo tàng|Bến Nhà Rồng|Bến Ninh Kiều|Địa đạo Củ Chi|Dinh Độc Lập|Nơi đây nay là Bảo tàng Hồ Chí Minh – Chi nhánh TP. Hồ Chí Minh.
+1|9D|T|Côn Đảo hiện nay thuộc tỉnh Cà Mau.|S|Côn Đảo trước thuộc Bà Rịa – Vũng Tàu, nay là đặc khu của thành phố.
+2|9S|C|Quân dân Củ Chi đào địa đạo nhiều tầng để làm gì?|Ẩn nấp và đánh giặc bất ngờ|Khai thác than trong lòng đất|Dẫn nước tưới cho ruộng lúa|Làm đường tàu điện ngầm|Địa đạo có chỗ ở, chỗ nấu ăn, chữa thương và ụ chiến đấu.
+2|8D|C|Rừng ngập mặn Cần Giờ có vai trò gì với thành phố?|Lọc không khí, chắn gió và sóng|Cung cấp than cho nhà máy điện|Làm nước biển ngọt hơn|Giữ cho thành phố không có mưa|Vì vậy rừng Cần Giờ được gọi là “lá phổi xanh”.
+2|9D|N|Nối mỗi nơi với thế mạnh kinh tế.|Bình Dương cũ=Khu công nghiệp ; Vũng Tàu=Dầu khí, du lịch biển ; Cần Giờ=Rừng ngập mặn|Thành phố ngày nay có cả công nghiệp, biển và rừng.
+3|9S|X|Xếp các sự kiện ở Sài Gòn theo thứ tự thời gian.|Pháp đánh thành Gia Định > Nguyễn Tất Thành ra đi tìm đường cứu nước > Tổng tiến công Tết Mậu Thân > Chiến dịch Hồ Chí Minh|Các mốc: năm 1859, 1911, 1968 và 1975.
+3|9D|C|Đường trong thành phố thường xuyên kẹt xe. Giải pháp nào bền vững nhất?|Phát triển tàu điện và xe buýt|Khuyến khích mỗi người một ô tô|Bỏ vỉa hè để mở rộng lòng đường|Dời hết trường học vào trung tâm|Phương tiện công cộng chở nhiều người trên cùng một diện tích đường.
+3|8S|S|Pháp đánh thành Gia Định năm 1859. Từ đó đến ngày Sài Gòn được giải phóng năm 1975 là bao nhiêu năm?|116|năm|0|1975 − 1859 = 116 năm.
+@lam_dong
+1|6S|C|Cụm tháp Pô Sah Inư ở Phan Thiết do cư dân nào xây dựng?|Người Chăm|Người Khmer|Người Ê Đê|Người Mường|Đây là đền tháp của Vương quốc Chăm-pa.
+1|8S|T|Đà Lạt được xây thành đô thị nghỉ dưỡng từ thời Pháp thuộc.|Đ|Người Pháp chọn nơi đây vì khí hậu mát mẻ quanh năm.
+1|9D|G|Đây là sản vật nào?;;Làm từ cá ủ với muối;;Phan Thiết và Phú Quốc làm rất ngon;;Dùng để chấm và nêm món ăn|Nước mắm|Nước tương|Dầu ăn|Giấm gạo|Phan Thiết thuộc Bình Thuận cũ, nay thuộc Lâm Đồng.
+2|8D|C|Vùng Đắk Nông cũ, nay thuộc Lâm Đồng, có trữ lượng lớn loại khoáng sản nào?|Bô-xít|Than đá|Dầu mỏ|A-pa-tít|Bô-xít là nguyên liệu để luyện nhôm.
+2|8S|C|Khởi nghĩa N’Trang Lơng ở Tây Nguyên kéo dài từ năm 1912 đến năm 1935. Điều này cho thấy gì?|Đồng bào Tây Nguyên bền bỉ chống Pháp|Pháp chưa từng đặt chân tới Tây Nguyên|Tây Nguyên khi đó do nhà Thanh cai trị|Nhà Nguyễn cử quân giúp nghĩa quân|Cuộc khởi nghĩa kéo dài hơn 20 năm trên vùng cao nguyên M’Nông.
+2|9S|C|Trường Dục Thanh ở Phan Thiết gắn với Nguyễn Tất Thành thế nào?|Người từng dạy học ở đây|Người sinh ra ở đây|Người đọc Tuyên ngôn Độc lập ở đây|Người lập Đội Tuyên truyền ở đây|Thầy giáo Nguyễn Tất Thành dạy ở trường một thời gian trước khi vào Sài Gòn.
+3|6S|S|Tháp Pô Sah Inư được xây khoảng năm 800. Đến năm 2000 tháp có tuổi khoảng bao nhiêu thế kỉ?|12|thế kỉ|0|2000 − 800 = 1.200 năm, tức 12 thế kỉ.
+3|9S|X|Xếp theo thứ tự các chặng đời của Nguyễn Tất Thành.|Học ở Huế > Dạy học ở Phan Thiết > Rời Bến Nhà Rồng > Gửi yêu sách tới Hội nghị Véc-xai|Người rời Sài Gòn năm 1911, gửi bản yêu sách năm 1919.
+3|9D|C|Tỉnh Lâm Đồng nay gồm cả Đà Lạt và Phan Thiết. Du lịch của tỉnh có thể kết hợp điều gì?|Cao nguyên mát và biển nắng|Núi tuyết và hoang mạc|Chợ nổi và rừng đước|Vịnh đá vôi và ruộng bậc thang|Du khách có thể vừa nghỉ mát ở Đà Lạt, vừa tắm biển ở Mũi Né.
+@dak_lak
+1|9S|C|Trận nào mở màn thắng lợi cho chiến dịch Tây Nguyên tháng 3/1975?|Buôn Ma Thuột|Điện Biên Phủ|Ấp Bắc|Đồng Xoài|Quân ta tiến công Buôn Ma Thuột ngày 10/3/1975.
+1|9D|G|Đây là thắng cảnh nào?;;Nằm ven biển Phú Yên cũ;;Các cột đá xếp khít như tổ ong;;Hình thành từ dung nham núi lửa|Gành Đá Đĩa|Hòn Trống Mái|Hang Sơn Đoòng|Tràng An|Phú Yên nay thuộc tỉnh Đắk Lắk.
+1|9D|T|Trong gia đình Ê Đê truyền thống, con mang họ cha.|S|Con mang họ mẹ. Người Ê Đê theo chế độ mẫu hệ.
+2|9S|C|Vì sao ta chọn Buôn Ma Thuột làm trận then chốt của chiến dịch Tây Nguyên?|Nơi quan trọng nhưng địch phòng thủ sơ hở|Nơi ở sát biển, tiện đổ quân|Nơi không có quân địch nào|Nơi đặt thủ đô của chính quyền Sài Gòn|Ta nghi binh ở phía bắc Tây Nguyên, khiến địch tập trung quân ở Plei-cu, Kon Tum.
+2|9S|C|“Tàu không số” cập bến Vũng Rô (Phú Yên cũ) cuối năm 1964 để làm gì?|Chở vũ khí vào miền Nam|Chở khách đi du lịch|Mua cà phê đem xuất khẩu|Đo độ sâu Biển Đông|Đây là đường Hồ Chí Minh trên biển, chi viện cho chiến trường miền Nam.
+2|8S|C|Năm 1611, chúa Nguyễn Hoàng lập phủ Phú Yên. Việc này thuộc quá trình nào?|Mở rộng Đàng Trong về phía nam|Chống quân Nguyên – Mông|Dời đô ra Thăng Long|Chống thực dân Pháp|Các chúa Nguyễn từng bước khai phá, đặt đơn vị hành chính ở phía nam.
+3|6D|C|Vì sao đá ở Gành Đá Đĩa nứt thành những cột nhiều cạnh?|Dung nham nguội rồi co lại|Sóng biển đẽo đều các cạnh|Người xưa đẽo đá xây tháp|Phù sa nén chặt thành đá|Khi nguội, khối dung nham co lại và nứt đều thành cột.
+3|9S|X|Xếp ba chiến dịch lớn năm 1975 theo thứ tự.|Tây Nguyên > Huế – Đà Nẵng > Hồ Chí Minh|Ba chiến dịch diễn ra từ tháng 3 đến ngày 30/4/1975.
+3|9D|C|Giá cà phê thế giới lên xuống thất thường. Cách nào giúp nông dân Đắk Lắk giảm rủi ro?|Trồng xen nhiều cây, chế biến sâu|Chỉ trồng thêm cà phê|Phá rừng lấy đất trồng cà phê|Bán hết cà phê khi còn xanh|Có nhiều nguồn thu và sản phẩm giá trị cao thì ít phụ thuộc vào giá cà phê thô.
+@gia_lai
+1|9D|C|Nhà rông trong buôn làng Ba Na, Gia Rai dùng để làm gì?|Nơi họp và sinh hoạt chung|Nơi ở riêng của một gia đình|Kho chứa muối của làng|Nơi nhốt trâu bò|Nhà rông là nơi họp làng, tiếp khách và tổ chức lễ hội.
+1|8S|G|Đây là ai?;;Nữ tướng của nhà Tây Sơn;;Nổi tiếng giỏi huấn luyện voi chiến;;Vợ của tướng Trần Quang Diệu|Bùi Thị Xuân|Bà Triệu|Lê Chân|Nguyễn Thị Định|Bà quê ở vùng Tây Sơn, Bình Định cũ, nay thuộc Gia Lai.
+1|9D|T|Cảng Quy Nhơn giúp hàng hóa Tây Nguyên xuất khẩu bằng đường biển.|Đ|Quốc lộ 19 nối Plei-cu với cảng Quy Nhơn.
+2|7S|C|Thành Đồ Bàn (Vi-giay-a) ở Bình Định cũ từng là kinh đô của quốc gia nào?|Chăm-pa|Phù Nam|Đại Cồ Việt|Âu Lạc|Quanh vùng còn nhiều tháp Chăm như Tháp Đôi, tháp Dương Long.
+2|8S|C|Việc nào KHÔNG phải do quân Tây Sơn làm?|Đánh tan quân Nam Hán|Đánh tan quân Xiêm|Lật đổ chúa Trịnh|Đánh tan quân Thanh|Quân Nam Hán bị Ngô Quyền đánh tan năm 938.
+2|8D|C|Biển Hồ (hồ T’Nưng) ở Plei-cu hình thành từ đâu?|Miệng núi lửa đã tắt|Khúc sông cũ bị bỏ lại|Băng tan từ núi cao|Hố do bom để lại|Tây Nguyên từng có núi lửa hoạt động, để lại đất badan và các hồ miệng núi lửa.
+3|8S|X|Xếp các sự kiện của phong trào Tây Sơn theo thứ tự thời gian.|Dựng cờ khởi nghĩa ở Tây Sơn > Đánh tan quân Xiêm > Lật đổ chúa Trịnh > Đại phá quân Thanh|Các mốc: năm 1771, 1785, 1786 và 1789.
+3|8D|C|Tháng 7, Plei-cu mưa nhiều còn Quy Nhơn khô nóng. Vì sao?|Gió Tây Nam trút mưa ở sườn tây|Gió Đông Bắc trút mưa ở Quy Nhơn|Quy Nhơn cao hơn Plei-cu|Plei-cu nằm sát biển hơn|Gió mùa Tây Nam gặp cao nguyên thì mưa, vượt sang sườn đông trở nên khô nóng.
+3|9D|S|Đường từ Quy Nhơn lên Plei-cu dài khoảng 165 km. Ô tô chạy trung bình 55 km/h thì mất mấy giờ?|3|giờ|0|165 : 55 = 3 giờ.
+@son_la
+1|9D|C|Cao nguyên nào ở Sơn La nổi tiếng với bò sữa và đồi chè?|Mộc Châu|Đồng Văn|Lâm Viên|Di Linh|Mộc Châu mát mẻ, có đồng cỏ rộng nên hợp nuôi bò sữa.
+1|9D|G|Đây là nét văn hóa nào?;;Của người Thái ở Tây Bắc;;Mọi người nắm tay nhau thành vòng tròn;;UNESCO ghi danh năm 2021|Xòe Thái|Hát Xoan|Múa rối nước|Ca trù|Nghệ thuật Xòe Thái có ở Sơn La, Điện Biên, Lai Châu và Lào Cai.
+1|9S|T|Khu giam giữ trên đồi Khau Cả do nhà Nguyễn xây để chứa lương thực.|S|Công trình do thực dân Pháp xây năm 1908 để giam người yêu nước.
+2|9S|C|Các chiến sĩ bị giam ở Sơn La “biến nơi giam cầm thành trường học”. Họ đã làm gì?|Bí mật dạy chữ, học lí luận cho nhau|Xin Pháp mở trường tiểu học|Dạy lính Pháp nói tiếng Việt|Xây thư viện cho dân trong vùng|Nhiều cán bộ cách mạng trưởng thành từ những lớp học bí mật này.
+2|9S|C|Cuối năm 1952, ta mở chiến dịch nào giải phóng phần lớn Sơn La?|Chiến dịch Tây Bắc|Chiến dịch Biên giới|Chiến dịch Tây Nguyên|Chiến dịch Việt Bắc|Quân Pháp phải co về giữ tập đoàn cứ điểm Nà Sản.
+2|9D|C|Làm hồ thủy điện Sơn La, hàng vạn người phải chuyển nhà. Họ cần được giúp điều gì nhất?|Có nhà và đất sản xuất mới|Có vé tham quan nhà máy|Được dùng điện miễn phí mãi mãi|Được chuyển ra đảo sinh sống|Tái định cư tốt là người dân có chỗ ở và cách kiếm sống ổn định.
+3|9S|X|Xếp các sự kiện theo thứ tự thời gian.|Pháp xây khu giam giữ ở Sơn La > Cách mạng tháng Tám > Chiến dịch Tây Bắc > Chiến dịch Điện Biên Phủ|Các mốc: năm 1908, 1945, 1952 và 1954.
+3|9S|C|Pháp dựng cứ điểm lớn ở Nà Sản rồi Điện Biên Phủ. Mục đích chính là gì?|Giữ Tây Bắc và che chở Thượng Lào|Bảo vệ kinh thành Huế|Khai thác dầu khí ngoài biển|Mở đường xuống Cà Mau|Tây Bắc là vùng chiến lược nối miền Bắc Việt Nam với Lào.
+3|9D|S|Thủy điện Sơn La có công suất 2.400 MW, Trị An 400 MW. Sơn La lớn gấp mấy lần Trị An?|6|lần|0|2.400 : 400 = 6 lần.
+@lai_chau
+1|8D|C|Lai Châu có đường biên giới với nước nào?|Trung Quốc|Lào|Cam-pu-chia|Thái Lan|Ngã ba biên giới với Lào và Trung Quốc nằm ở Điện Biên.
+1|9D|T|Thủy điện Lai Châu nằm trên sông Mã.|S|Nhà máy nằm trên sông Đà. Đây là nhà máy lớn ở thượng nguồn sông Đà trên đất Việt Nam.
+1|9D|G|Đây là loại ruộng nào?;;Có ở vùng núi dốc;;Xếp thành từng bậc theo sườn núi;;Giúp giữ nước và chống trôi đất|Ruộng bậc thang|Ruộng muối|Ruộng nuôi tôm|Ruộng nước nổi|Đồng bào vùng cao làm ruộng bậc thang từ nhiều đời nay.
+2|8D|X|Đi từ chân núi lên đỉnh núi cao ở Lai Châu, ta lần lượt gặp các đai khí hậu nào?|Nhiệt đới > Cận nhiệt > Ôn đới|Càng lên cao càng lạnh nên cây cối và khí hậu thay đổi theo độ cao.
+2|9D|C|Vì sao mật độ dân số ở Lai Châu thấp hơn nhiều so với đồng bằng sông Hồng?|Núi cao, dốc, ít đất bằng|Không có sông suối nào|Khí hậu hoang mạc|Nằm ngoài khơi xa bờ|Địa hình khó đi lại, khó canh tác nên dân cư thưa.
+2|7S|C|Nhà Lý gả công chúa cho tù trưởng các vùng biên giới. Việc này nhằm mục đích gì?|Gắn kết, giữ yên vùng biên|Tìm thầy dạy chữ cho nhà vua|Đổi lấy đất của nhà Tống|Bắt dân miền núi về kinh thành|Đoàn kết các tù trưởng miền núi giúp bảo vệ biên giới.
+3|9D|C|Đi xuôi dòng sông Đà, ta gặp ba nhà máy thủy điện theo thứ tự nào?|Lai Châu – Sơn La – Hòa Bình|Hòa Bình – Sơn La – Lai Châu|Sơn La – Lai Châu – Hòa Bình|Lai Châu – Hòa Bình – Sơn La|Sông Đà chảy từ tây bắc xuống đông nam qua ba nơi này.
+3|9S|C|Bác Hồ gửi thư cho đồng bào Lai Châu tháng 12/1953. Vài tháng sau, sự kiện lớn nào diễn ra ở Tây Bắc?|Chiến dịch Điện Biên Phủ|Chiến dịch Việt Bắc|Cách mạng tháng Tám|Phong trào Đồng khởi|Chiến dịch mở màn ngày 13/3/1954.
+3|7S|S|Bia Lê Lợi khắc năm 1431, được công nhận Bảo vật quốc gia năm 2016. Khi đó bia bao nhiêu tuổi?|585|tuổi|0|2016 − 1431 = 585.
+@lao_cai
+1|9D|C|Khoáng sản nào ở Lào Cai dùng để sản xuất phân lân?|A-pa-tít|Than đá|Bô-xít|Cát trắng|Lào Cai có mỏ a-pa-tít lớn nhất nước ta.
+1|9S|G|Đây là ai?;;Đứng đầu Việt Nam Quốc dân đảng;;Lãnh đạo khởi nghĩa Yên Bái năm 1930;;Nói: “Không thành công cũng thành nhân”|Nguyễn Thái Học|Phan Bội Châu|Trần Phú|Lương Văn Can|Yên Bái nay thuộc tỉnh Lào Cai.
+1|8S|T|Tuyến đường sắt Hà Nội – Lào Cai được xây dựng từ thời Pháp thuộc.|Đ|Tuyến đường hoàn thành đầu thế kỉ XX.
+2|9S|C|Khởi nghĩa Yên Bái năm 1930 thất bại nhưng có ý nghĩa gì?|Cổ vũ lòng yêu nước, căm thù giặc|Giành được độc lập cho cả nước|Buộc Pháp kí Hiệp định Giơ-ne-vơ|Mở đầu công cuộc Đổi mới|Cuộc khởi nghĩa thể hiện tinh thần hi sinh vì độc lập dân tộc.
+2|8S|C|Pháp làm đường sắt từ Hải Phòng qua Lào Cai chủ yếu để làm gì?|Chở hàng, khai thác thuộc địa|Đưa học sinh vùng cao đi học|Chở khách du lịch lên Phan-xi-păng|Giúp nghĩa quân Yên Thế|Đường sắt giúp chở khoáng sản, hàng hóa và quân lính nhanh hơn.
+2|9D|N|Nối mỗi nơi với cảnh quan tiêu biểu.|Sa Pa=Thị trấn trong sương ; Mù Cang Chải=Ruộng bậc thang ; Thác Bà=Hồ nước nhân tạo|Mù Cang Chải và hồ Thác Bà thuộc Yên Bái cũ.
+3|9S|X|Xếp các sự kiện theo thứ tự thời gian.|Khởi nghĩa Yên Bái > Xô viết Nghệ – Tĩnh > Cách mạng tháng Tám > Chiến thắng Điện Biên Phủ|Các mốc: tháng 2/1930, cuối năm 1930, năm 1945 và 1954.
+3|8D|C|Sách cũ ghi Phan-xi-păng cao 3.143 m, lần đo năm 2019 ghi 3.147,3 m. Cách hiểu nào hợp lí nhất?|Phương pháp đo mới chính xác hơn|Núi cao thêm 4 m trong một năm|Một trong hai ngọn núi là giả|Mực nước biển hạ xuống 4 m|Số liệu địa lí có thể thay đổi khi đo lại bằng thiết bị tốt hơn.
+3|9D|S|Cao tốc Nội Bài – Lào Cai dài khoảng 245 km. Xe chạy trung bình 70 km/h thì đi hết tuyến mất bao nhiêu giờ?|3,5|giờ|0|245 : 70 = 3,5 giờ. Trước khi có cao tốc, đi đường cũ lâu hơn nhiều.
+@tuyen_quang
+1|9D|G|Đây là nơi nào?;;Là cao nguyên đá;;Được UNESCO công nhận Công viên địa chất toàn cầu;;Mùa thu có hoa tam giác mạch|Đồng Văn|Mộc Châu|Lâm Viên|Plei-cu|Đồng Văn thuộc Hà Giang cũ, nay thuộc Tuyên Quang.
+1|8D|T|Cao nguyên đá Đồng Văn được phủ kín bằng đất badan đỏ.|S|Nơi đây phần lớn là núi đá vôi. Đá vôi bị nước hòa tan tạo ra nhiều khe, hang và đỉnh nhọn.
+1|9S|C|Năm 1945, Bác Hồ ở và làm việc trong căn lán nào tại Tân Trào?|Lán Nà Nưa|Lán Khuổi Nặm|Hang Cốc Bó|Nhà sàn Ba Đình|Lán Khuổi Nặm và hang Cốc Bó ở Pác Bó, Cao Bằng.
+2|8D|C|Người dân Đồng Văn trồng ngô trong hốc đá. Vì sao?|Đất chỉ còn đọng trong hốc đá|Cây ngô không cần đất|Hốc đá giữ được nước biển|Để tránh gió Lào|Vùng núi đá vôi có rất ít đất, người dân gùi thêm đất đổ vào hốc để trồng.
+2|9D|N|Nối con sông với nơi nó chảy qua.|Sông Nho Quế=Hẻm Tu Sản ; Sông Gâm=Thủy điện Na Hang ; Sông Lô=Phường Minh Xuân, Tuyên Quang|Cả ba con sông đều chảy trên đất Tuyên Quang ngày nay.
+2|9S|C|Chiến thắng sông Lô cuối năm 1947 thuộc chiến dịch nào?|Việt Bắc thu – đông|Biên giới thu – đông|Tây Bắc|Điện Biên Phủ|Quân ta phục kích, bắn chìm tàu chiến Pháp trên sông Lô.
+3|9S|X|Xếp các sự kiện theo thứ tự thời gian.|Bác Hồ về Pác Bó > Quốc dân Đại hội Tân Trào > Đọc Tuyên ngôn Độc lập > Chiến thắng Việt Bắc thu – đông|Các mốc: đầu năm 1941, tháng 8/1945, 2/9/1945 và cuối năm 1947.
+3|8D|C|Cao nguyên đá không thiếu mưa nhưng mùa khô dân vẫn thiếu nước. Vì sao?|Nước ngấm qua khe đá xuống sâu|Nước mưa ở đây bị mặn|Trời quá lạnh nên nước bốc hơi hết|Sông ở đây chảy ngược lên trời|Đá vôi nhiều khe nứt nên nước không đọng lại trên mặt đất.
+3|9D|S|Tỉnh Tuyên Quang rộng khoảng 13.800 km², Công viên địa chất Đồng Văn rộng khoảng 2.350 km². Công viên chiếm khoảng bao nhiêu phần trăm diện tích tỉnh?|17|%|1|2.350 : 13.800 ≈ 0,17 = 17%.
+@thai_nguyen
+1|9D|C|Vùng Tân Cương ở Thái Nguyên nổi tiếng với cây nào?|Chè|Cà phê|Dừa|Điều|Đất và khí hậu trung du rất hợp với cây chè.
+1|9S|T|Khởi nghĩa Thái Nguyên năm 1917 do Đội Cấn và Lương Ngọc Quyến lãnh đạo.|Đ|Đội Cấn tên thật là Trịnh Văn Cấn, là lính trong quân đội Pháp.
+1|9D|G|Đây là ngành công nghiệp nào?;;Dùng quặng sắt và than;;Khu liên hợp đầu tiên của nước ta đặt ở Thái Nguyên;;Sản phẩm là thép|Luyện kim|Dệt may|Đóng tàu|Chế biến thủy sản|Khu gang thép Thái Nguyên khởi công năm 1959.
+2|9S|C|Khởi nghĩa Thái Nguyên nổ ra năm 1917, khi nước Pháp đang vướng vào việc gì?|Chiến tranh thế giới thứ nhất|Chiến tranh thế giới thứ hai|Chiến dịch Điện Biên Phủ|Cách mạng Pháp 1789|Chiến tranh thế giới thứ nhất kéo dài từ năm 1914 đến năm 1918.
+2|9S|N|Nối địa điểm với sự kiện.|Tỉn Keo=Quyết định mở chiến dịch Điện Biên Phủ ; Pác Bó=Bác Hồ về nước ; Tân Trào=Họp Quốc dân Đại hội|Tỉn Keo thuộc ATK Định Hóa, Thái Nguyên.
+2|9D|C|Vì sao khu gang thép đầu tiên của nước ta được đặt ở Thái Nguyên?|Gần mỏ sắt và mỏ than|Gần cảng biển nước sâu|Có nhiều gió để làm điện|Có nhiều cao su làm nguyên liệu|Nguyên liệu nặng nên đặt nhà máy gần mỏ sẽ đỡ tốn tiền chở.
+3|8D|C|Đất đá trôi xuống làm hồ Ba Bể cạn dần. Biện pháp nào hiệu quả lâu dài nhất?|Giữ rừng ở vùng quanh hồ|Đổ thêm đất vào lòng hồ|Tháo hết nước hồ mỗi năm|Mở nương trên sườn dốc|Rễ cây và lớp phủ rừng giữ đất, giảm xói mòn.
+3|9D|S|Hồ Ba Bể rộng khoảng 450 ha. Diện tích đó bằng bao nhiêu km²?|4,5|km²|0|100 ha = 1 km² nên 450 ha = 4,5 km².
+3|9S|C|Toàn quốc kháng chiến bắt đầu ngày 19/12/1946. Bác Hồ về ATK Định Hóa ngày 20/5/1947, tức là sau đó bao lâu?|Khoảng 5 tháng|Khoảng 1 tháng|Khoảng 12 tháng|Khoảng 2 năm|Từ 19/12/1946 đến 19/5/1947 là tròn 5 tháng.
+@lang_son
+1|7S|G|Đây là nơi nào?;;Cửa ải hiểm trở ở Lạng Sơn;;Tướng Liễu Thăng của quân Minh tử trận ở đây;;Nằm trên đường từ biên giới về Thăng Long|Ải Chi Lăng|Đèo Hải Vân|Đèo Ngang|Sông Như Nguyệt|Trận Chi Lăng diễn ra tháng 10/1427.
+1|9S|C|Cuộc khởi nghĩa nào nổ ra ở Lạng Sơn tháng 9/1940?|Bắc Sơn|Yên Bái|Nam Kì|Ba Đình|Đội du kích Bắc Sơn ra đời từ cuộc khởi nghĩa này.
+1|8D|T|Mùa đông, núi Mẫu Sơn ở Lạng Sơn có lúc xuất hiện băng giá.|Đ|Lạng Sơn đón gió mùa Đông Bắc sớm, đỉnh núi lại cao trên 1.500 m.
+2|6S|C|Hiện vật của văn hóa Bắc Sơn là rìu đá mài lưỡi. Văn hóa này thuộc thời nào?|Thời đồ đá|Thời đồ đồng|Thời đồ sắt|Thời Bắc thuộc|Rìu mài lưỡi cho thấy người Bắc Sơn đã biết mài đá, chưa biết dùng kim loại.
+2|7S|C|Vì sao ải Chi Lăng thuận lợi để đặt phục binh?|Đường hẹp, hai bên là núi|Đồng ruộng rộng, nhìn rất xa|Nằm sát biển, tiện đóng thuyền|Có sông lớn nối thẳng Thăng Long|Quân địch phải đi thành hàng dài trong thung lũng nên khó chống đỡ.
+2|9D|C|Cây nào là đặc sản của rừng Lạng Sơn, quả dùng làm gia vị và lấy tinh dầu?|Hồi|Điều|Cao su|Dừa|Quả hồi hình ngôi sao, là gia vị quan trọng của món phở.
+3|9D|C|Xe hàng ùn tắc nhiều ngày ở cửa khẩu Lạng Sơn. Mặt hàng nào chịu thiệt nhiều nhất?|Trái cây tươi|Đồ gỗ|Giày dép|Xi măng|Trái cây nhanh hỏng. Vì vậy cần kho lạnh và chế biến sâu.
+3|7S|X|Xếp các lần nước ta chống giặc phương Bắc theo thứ tự thời gian.|Chống quân Tống thời Lý > Chống quân Nguyên thời Trần > Chống viện binh Liễu Thăng > Chống quân Thanh thời Tây Sơn|Các mốc: năm 1077, thế kỉ XIII, năm 1427 và 1789.
+3|9S|C|Tháng 9/1940, quân Pháp ở Lạng Sơn thua chạy, nhân dân Bắc Sơn nổi dậy. Ai vừa đánh Pháp ở Lạng Sơn?|Quân Nhật|Quân Mĩ|Quân Anh|Quân Minh|Quân Nhật từ Trung Quốc kéo vào Lạng Sơn, Pháp nhanh chóng đầu hàng Nhật.
+@bac_ninh
+1|9D|G|Đây là loại hình nghệ thuật nào?;;Liền anh, liền chị hát đối đáp;;Có áo tứ thân, nón quai thao;;UNESCO ghi danh năm 2009|Dân ca Quan họ|Hát Xoan|Đờn ca tài tử|Hát ví, giặm|Quan họ là dân ca của vùng Kinh Bắc.
+1|8S|C|Dòng tranh dân gian nào ra đời ở Bắc Ninh, in trên giấy điệp?|Tranh Đông Hồ|Tranh Hàng Trống|Tranh Kim Hoàng|Tranh làng Sình|Tranh có các bức quen thuộc như “Đám cưới chuột”, “Đàn lợn âm dương”.
+1|9D|T|Bắc Ninh là nơi có nhiều nhà máy điện tử lớn.|Đ|Điện thoại và linh kiện điện tử là mặt hàng xuất khẩu chính của tỉnh.
+2|8S|C|Ai lãnh đạo khởi nghĩa Yên Thế trong giai đoạn mạnh nhất?|Hoàng Hoa Thám|Phan Đình Phùng|Nguyễn Trung Trực|Trương Định|Yên Thế thuộc Bắc Giang cũ, nay thuộc Bắc Ninh.
+2|9D|C|Vì sao nhiều công ty điện tử đặt nhà máy ở Bắc Ninh?|Gần Hà Nội, sân bay và cảng biển|Có mỏ dầu lớn trên đất liền|Dân cư rất thưa thớt|Có nhiều cao nguyên rộng|Giao thông thuận lợi giúp nhập linh kiện và xuất hàng nhanh.
+2|8D|C|Cây vải thiều Lục Ngạn cần rét mùa đông để ra hoa. Nếu mùa đông ấm bất thường, điều gì dễ xảy ra?|Vải ra hoa ít, mất mùa|Vải chín sớm vào Tết|Vải cho hai vụ một năm|Vải không cần tưới nước|Biến đổi khí hậu ảnh hưởng trực tiếp tới cây trồng ưa lạnh.
+3|8S|S|Khởi nghĩa Yên Thế kéo dài từ năm 1884 đến năm 1913. Cuộc khởi nghĩa kéo dài bao nhiêu năm?|29|năm|0|1913 − 1884 = 29 năm, dài nhất trong các cuộc khởi nghĩa cuối thế kỉ XIX.
+3|9D|C|Một làng nghề tái chế giấy đông việc nhưng làm bẩn sông. Cách giải quyết nào hợp lí nhất?|Gom vào cụm có xử lí nước thải|Xả thải vào ban đêm|Đổ nước thải sang làng bên|Đóng cửa sông không cho nước chảy|Cách này vừa giữ việc làm, vừa bảo vệ môi trường.
+3|9D|S|Vụ vải có 3.000 tấn cần chở đi xuất khẩu. Mỗi xe lạnh chở 20 tấn thì cần bao nhiêu chuyến?|150|chuyến|0|3.000 : 20 = 150 chuyến.

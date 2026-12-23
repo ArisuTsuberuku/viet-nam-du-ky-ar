@@ -1,0 +1,180 @@
+@ha_noi
+1|9D|T|Hà Nội thuộc vùng Trung du và miền núi phía Bắc.|S|Hà Nội thuộc vùng Đồng bằng sông Hồng. Vùng này gồm Hà Nội, Hải Phòng, Quảng Ninh, Bắc Ninh, Hưng Yên và Ninh Bình.
+1|8D|C|Con sông lớn nào chảy qua Hà Nội?|Sông Hồng|Sông Mã|Sông Hậu|Sông Hương|Sông Hồng bồi đắp nên vùng đất Thăng Long xưa.
+1|7S|G|Đây là nơi nào?;;Được coi là trường đại học đầu tiên của nước ta;;Lập năm 1076 dưới thời Lý;;Nằm cạnh Văn Miếu Thăng Long|Quốc Tử Giám|Quốc học Huế|Trường Dục Thanh|Đông Kinh Nghĩa Thục|Lúc đầu trường dạy con vua, về sau nhận cả con em dân thường học giỏi.
+2|9D|N|Nối làng nghề ở Hà Nội với sản phẩm.|Bát Tràng=Gốm sứ ; Vạn Phúc=Lụa ; Phú Vinh=Mây tre đan|Hà Nội là nơi có rất nhiều làng nghề thủ công.
+2|9S|C|Cuối năm 1946, quân dân Hà Nội giam chân quân Pháp gần 60 ngày đêm để làm gì?|Để cơ quan và dân rút lui an toàn|Để chờ quân Mĩ sang giúp|Để mở hội mừng chiến thắng|Để đổi Hà Nội lấy Hải Phòng|Nhờ đó Trung ương và kho tàng được chuyển lên Việt Bắc để kháng chiến lâu dài.
+2|8D|C|Vì sao nước sông Hồng thường có màu đỏ?|Chở nhiều phù sa|Có nhiều tảo biển|Chảy qua mỏ than|Bị nhiễm mặn|Nước mưa cuốn đất đỏ từ vùng đồi núi xuống sông.
+3|9S|X|Xếp các sự kiện ở Hà Nội theo thứ tự thời gian.|Tổng khởi nghĩa giành chính quyền > Toàn quốc kháng chiến > Giải phóng Thủ đô > Điện Biên Phủ trên không|Các mốc: tháng 8/1945, 12/1946, 10/1954 và 12/1972.
+3|9D|S|Hà Nội có khoảng 8,4 triệu người, diện tích khoảng 3.360 km². Mật độ dân số khoảng bao nhiêu người/km²?|2500|người/km²|20|8.400.000 : 3.360 = 2.500 người/km².
+3|6D|C|Mùa đông lặng gió, bụi mịn ở Hà Nội thường tăng cao. Vì sao?|Không khí lạnh nằm sát đất, bụi khó bay lên|Mùa đông xe chạy bằng than|Mưa rào mang thêm bụi xuống|Gió biển thổi bụi muối vào|Lớp khí lạnh nặng nằm dưới lớp khí ấm giữ bụi lại gần mặt đất.
+@hung_yen
+1|9D|C|Loại quả nào là đặc sản nổi tiếng của Hưng Yên, xưa dùng để tiến vua?|Nhãn lồng|Sầu riêng|Thanh long|Chôm chôm|Cây nhãn tổ hiện còn ở Phố Hiến.
+1|8S|G|Đây là cuộc khởi nghĩa nào?;;Thuộc phong trào Cần vương;;Căn cứ ở vùng lau sậy Hưng Yên;;Do Nguyễn Thiện Thuật lãnh đạo|Bãi Sậy|Ba Đình|Hương Khê|Yên Thế|Nghĩa quân đánh du kích trong những bãi lau sậy ngập nước.
+1|8S|T|Câu “Thứ nhất Kinh Kì, thứ nhì Phố Hiến” nói về nơi buôn bán sầm uất thời xưa.|Đ|Kinh Kì là Thăng Long, Phố Hiến nay thuộc Hưng Yên.
+2|8S|C|Vì sao thế kỉ XVII, Phố Hiến đông thuyền buôn trong và ngoài nước?|Nằm bên sông Hồng, tiện ra biển|Nằm trên cao nguyên mát mẻ|Có mỏ vàng lớn nhất nước|Là kinh đô của chúa Nguyễn|Tàu từ biển vào theo sông, dừng ở Phố Hiến trước khi lên Thăng Long.
+2|8D|C|Đất ven biển Thái Bình cũ mỗi năm lấn thêm ra biển. Nhờ đâu?|Phù sa sông bồi đắp|Núi lửa phun trào|Băng ở biển tan ra|Gió thổi cát từ sa mạc|Sông Hồng và sông Thái Bình mang phù sa ra cửa biển.
+2|9D|C|Vì sao Thái Bình cũ được gọi là “quê lúa”?|Đất phù sa, thâm canh lúa lâu đời|Là nơi duy nhất trồng được lúa|Có nhiều ruộng bậc thang nhất|Khí hậu lạnh quanh năm|Trong những năm 1960, Thái Bình đi đầu miền Bắc, đạt 5 tấn thóc/ha.
+3|8S|C|Năm 1828, Nguyễn Công Trứ tổ chức dân nghèo khai hoang, lập huyện Tiền Hải. Việc này giải quyết vấn đề gì?|Dân nghèo thiếu ruộng cày|Thiếu lính bảo vệ kinh thành|Thiếu trường dạy tiếng Pháp|Thiếu thuyền đi Hoàng Sa|Khai hoang ven biển giúp dân có đất làm ăn và tăng diện tích trồng lúa.
+3|9D|S|Một héc-ta ruộng thu 5 tấn thóc. Xay xát được 65% là gạo. Thu được bao nhiêu tấn gạo?|3,25|tấn|0|5 × 0,65 = 3,25 tấn.
+3|9D|C|Sau khi hợp nhất với Thái Bình năm 2025, Hưng Yên có thêm điều kiện nào?|Có bờ biển|Có núi cao|Có đường biên giới trên bộ|Có đất badan|Hưng Yên cũ không giáp biển. Nay tỉnh có thể phát triển kinh tế biển.
+@hai_phong
+1|9D|C|Loại bánh nào là đặc sản của Hải Dương cũ, nay thuộc Hải Phòng?|Bánh đậu xanh|Bánh pía|Bánh tét|Bánh căn|Bánh đậu xanh thường được dùng khi uống trà.
+1|8D|T|Quần đảo Cát Bà thuộc tỉnh Ninh Bình.|S|Cát Bà thuộc thành phố Hải Phòng. Năm 2023, Vịnh Hạ Long – Quần đảo Cát Bà được ghi danh Di sản Thế giới.
+1|6S|G|Đây là ai?;;Nữ tướng của Hai Bà Trưng;;Lập nên làng An Biên;;Được thờ ở đền Nghè, Hải Phòng|Lê Chân|Bùi Thị Xuân|Dương Vân Nga|Bà Triệu|Làng An Biên xưa là khởi đầu của vùng đất Hải Phòng.
+2|9D|C|Vì sao Hải Phòng là cửa ngõ ra biển của miền Bắc?|Có cảng lớn, giao thông thuận tiện|Có nhiều cao nguyên rộng|Có mỏ dầu lớn nhất nước|Nằm ngay trên biên giới Lào|Hàng từ Hà Nội và các tỉnh theo cao tốc, đường sắt ra cảng.
+2|7S|N|Nối địa điểm với nhân vật lịch sử gắn với nơi đó.|Kiếp Bạc=Trần Hưng Đạo ; Côn Sơn=Nguyễn Trãi ; Trung Am=Nguyễn Bỉnh Khiêm|Cả ba nơi nay đều thuộc thành phố Hải Phòng.
+2|8D|C|Quần đảo Cát Bà có nhiều núi đá vôi bị nước hòa tan thành hang động. Kiểu địa hình này gọi là gì?|Địa hình các-xtơ|Địa hình băng hà|Địa hình núi lửa|Địa hình cồn cát|Vịnh Hạ Long, Tràng An, Phong Nha cũng là địa hình các-xtơ.
+3|9S|C|Hà Nội được giải phóng tháng 10/1954 nhưng Hải Phòng đến tháng 5/1955. Vì sao muộn hơn?|Là nơi quân Pháp tập kết để rút đi|Quân ta chưa biết đường tới Hải Phòng|Hải Phòng không thuộc miền Bắc|Pháp đã bán Hải Phòng cho Nhật|Theo Hiệp định Giơ-ne-vơ, quân Pháp có 300 ngày để rút qua cảng Hải Phòng.
+3|9D|C|Cảng Lạch Huyện được xây ở cửa biển thay vì trong sông. Lí do chính là gì?|Nước sâu, đón được tàu lớn|Nước ngọt, dễ nuôi cá|Gần núi, dễ lấy đá|Xa đường bộ nên yên tĩnh|Luồng trong sông bị phù sa lấp cạn, tàu lớn khó vào.
+3|9D|S|Cao tốc Hà Nội – Hải Phòng dài khoảng 105 km. Xe chạy trung bình 70 km/h thì mất bao nhiêu giờ?|1,5|giờ|0|105 : 70 = 1,5 giờ.
+@ninh_binh
+1|7S|G|Đây là ai?;;Thuở nhỏ lấy bông lau làm cờ tập trận;;Dẹp loạn 12 sứ quân;;Đóng đô ở Hoa Lư|Đinh Bộ Lĩnh|Lê Hoàn|Ngô Quyền|Lý Công Uẩn|Ông lên ngôi năm 968, còn gọi là Đinh Tiên Hoàng.
+1|7S|C|Triều đại nào có quê hương ở phủ Thiên Trường, Nam Định cũ?|Nhà Trần|Nhà Lý|Nhà Hồ|Nhà Nguyễn|Nam Định cũ nay thuộc tỉnh Ninh Bình. Hằng năm ở đây có lễ khai ấn đền Trần.
+1|8D|T|Cúc Phương là vườn quốc gia đầu tiên của Việt Nam.|Đ|Rừng Cúc Phương được bảo vệ từ năm 1962.
+2|7S|C|Vua Đinh mất, quân Tống sắp sang xâm lược. Vì sao Lê Hoàn được suy tôn làm vua?|Cần người giỏi cầm quân đánh giặc|Ông là con trai của vua Đinh|Nhà Tống phong ông làm vua|Ông hứa dời đô ra Thăng Long|Vua nối ngôi khi đó mới 6 tuổi. Lê Hoàn lãnh đạo kháng chiến thắng lợi năm 981.
+2|7S|X|Xếp các triều đại theo thứ tự từ trước đến sau.|Nhà Đinh > Nhà Tiền Lê > Nhà Lý > Nhà Trần|Hai triều đầu đóng đô ở Hoa Lư, hai triều sau ở Thăng Long.
+2|9D|N|Nối làng nghề ở Ninh Bình ngày nay với sản phẩm.|Văn Lâm=Thêu ren ; Đọi Tam=Trống ; La Xuyên=Đồ gỗ|Đọi Tam thuộc Hà Nam cũ, La Xuyên thuộc Nam Định cũ.
+3|8S|C|Cuối năm 1788, quân Tây Sơn ở Thăng Long rút về Tam Điệp trước khi quân Thanh tới. Mục đích là gì?|Giữ lực lượng, chờ đại quân ra đánh|Đầu hàng quân Thanh|Chạy sang nước Lào|Về quê ăn Tết sớm|Vua Quang Trung khen đó là kế hay, rồi từ Tam Điệp tiến đánh Thăng Long.
+3|8D|C|Kim Sơn được khai hoang sát biển năm 1829, nay nhiều làng ở Kim Sơn đã cách biển khá xa. Vì sao?|Phù sa bồi đất lấn ra biển|Dân dời làng vào núi|Nước biển đã cạn hết|Động đất đẩy làng đi|Vùng cửa sông Đáy mỗi năm được bồi thêm đất.
+3|9D|C|Tràng An rất đông khách. Cách nào vừa giữ di sản, vừa có thu nhập?|Giới hạn lượt khách, dùng thuyền chèo|Lấp hang để làm bãi đỗ xe|Xây khách sạn trên đỉnh núi đá|Cho tàu máy chạy hết tốc độ|Thuyền chèo tay ít gây ồn, không xả dầu và tạo việc làm cho dân.
+@nghe_an
+1|8D|C|Con sông lớn nhất chảy qua Nghệ An là sông nào?|Sông Cả (sông Lam)|Sông Hồng|Sông Tiền|Sông Thu Bồn|Sông Lam bắt nguồn từ Lào, đổ ra biển ở Cửa Hội.
+1|9D|T|Hiện nay Nghệ An là tỉnh có diện tích lớn nhất cả nước.|S|Trước tháng 7/2025 là đúng. Nay Lâm Đồng là tỉnh rộng nhất.
+1|8S|G|Đây là ai?;;Quê ở Nam Đàn, Nghệ An;;Lập Hội Duy tân;;Đưa thanh niên sang Nhật học trong phong trào Đông Du|Phan Bội Châu|Phan Châu Trinh|Nguyễn Thái Học|Hoàng Hoa Thám|Phong trào Đông Du diễn ra từ năm 1905 đến năm 1909.
+2|8D|C|Gió Tây khô nóng thổi nhiều ngày ở Nghệ An dễ gây ra điều gì?|Hạn hán, cháy rừng|Sương muối, băng giá|Lũ quét, ngập úng|Mưa phùn kéo dài|Gió làm không khí rất khô và nóng, có ngày trên 40 °C.
+2|9D|N|Nối mỗi nơi ở Nghệ An với đặc điểm.|Cửa Lò=Bãi biển ; Pù Mát=Vườn quốc gia ; Nam Đàn=Quê Bác Hồ|Nghệ An có đủ biển, rừng và nhiều di tích lịch sử.
+2|9S|C|Mười ba chiến sĩ thanh niên xung phong hi sinh ở Truông Bồn năm 1968. Họ đang làm nhiệm vụ gì?|Sửa đường cho xe ra tiền tuyến|Xây nhà máy thủy điện|Đón khách quốc tế|Khai thác gỗ xuất khẩu|Truông Bồn là đoạn đường huyết mạch bị máy bay Mĩ đánh phá ác liệt.
+3|8D|C|Tương Dương ở miền tây Nghệ An có ngày nóng trên 42 °C. Nguyên nhân nào hợp lí nhất?|Thung lũng khuất gió, đón gió Tây khô nóng|Nằm sát biển, nhiều hơi nước|Ở độ cao hơn 3.000 m|Có núi lửa đang phun|Gió vượt Trường Sơn trở nên khô nóng, lại bị giữ trong thung lũng.
+3|9D|S|Nghệ An rộng khoảng 16.500 km², dân số khoảng 3,4 triệu người. Mật độ dân số khoảng bao nhiêu người/km²?|206|người/km²|5|3.400.000 : 16.500 ≈ 206 người/km².
+3|7S|C|Năm 1424, Nguyễn Chích đề nghị nghĩa quân Lam Sơn chuyển vào Nghệ An. Kế này hay ở điểm nào?|Đất rộng, người đông, địch sơ hở|Gần Thăng Long, dễ đánh ngay|Có viện binh nhà Minh ở đó|Có thành đá của nhà Nguyễn|Từ Nghệ An, nghĩa quân mở rộng vùng giải phóng tới Thuận Hóa.
+@ha_tinh
+1|9D|C|Bưởi Phúc Trạch là đặc sản của tỉnh nào?|Hà Tĩnh|Lào Cai|Cà Mau|Tây Ninh|Phúc Trạch là vùng đất ở miền núi Hương Khê.
+1|8D|T|Đèo Ngang nằm trên ranh giới giữa Hà Tĩnh và Quảng Trị ngày nay.|Đ|Trước tháng 7/2025, phía nam đèo là tỉnh Quảng Bình.
+1|8S|G|Đây là ai?;;Quê ở Hà Tĩnh, từng đỗ Đình nguyên Tiến sĩ;;Làm quan nổi tiếng cương trực;;Lãnh đạo khởi nghĩa Hương Khê|Phan Đình Phùng|Phan Bội Châu|Nguyễn Thiện Thuật|Tôn Thất Thuyết|Hương Khê là cuộc khởi nghĩa tiêu biểu nhất của phong trào Cần vương.
+2|9D|C|Nước Lào không giáp biển. Cảng Vũng Áng ở Hà Tĩnh giúp gì cho nước bạn?|Có đường đưa hàng ra biển|Có chỗ trồng cà phê|Có nơi khai thác than|Có nước ngọt để tưới lúa|Hàng từ Lào theo đường bộ qua cửa khẩu tới cảng rồi xuống tàu.
+2|8D|C|Sông ở Hà Tĩnh ngắn và dốc. Khi mưa lớn, điều gì dễ xảy ra?|Lũ lên rất nhanh|Sông đóng băng|Nước sông mặn thêm|Sông đổi hướng lên núi|Nước từ núi dồn xuống trong thời gian ngắn nên lũ lên nhanh.
+2|8S|N|Nối nhân vật với việc làm trong phong trào Cần vương.|Hàm Nghi=Ra chiếu Cần vương ; Phan Đình Phùng=Lãnh đạo khởi nghĩa Hương Khê ; Cao Thắng=Chế tạo súng trường|Cao Thắng chế được súng theo mẫu súng của Pháp.
+3|8S|S|Khởi nghĩa Hương Khê bắt đầu năm 1885, kết thúc năm 1896. Cuộc khởi nghĩa kéo dài bao nhiêu năm?|11|năm|0|1896 − 1885 = 11 năm.
+3|9D|C|Mỏ sắt Thạch Khê rất lớn nhưng nằm sát biển. Nếu đào mỏ rất sâu, lo ngại lớn nhất là gì?|Nước ngầm cạn, nước mặn tràn vào|Có thêm quá nhiều nước ngọt|Bờ biển lùi ra xa hơn|Tuyết rơi nhiều hơn|Khai thác khoáng sản phải cân nhắc lợi ích với môi trường và đời sống người dân.
+3|8D|C|Hà Tĩnh mưa lũ nhiều nhất vào tháng 9 đến tháng 11. Vụ lúa hè thu nên gặt xong khi nào?|Trước khi mùa lũ tới|Đúng tháng 10|Cuối tháng 11|Sau Tết Nguyên đán|Chọn thời vụ để tránh thiên tai là cách thích ứng với khí hậu.
+@hue
+1|8D|C|Đầm phá nước lợ rộng lớn ở Huế có tên là gì?|Phá Tam Giang|Đầm Thị Nại|Đầm Ô Loan|Hồ Ba Bể|Tam Giang – Cầu Hai là hệ đầm phá lớn nhất Đông Nam Á.
+1|9D|T|Huế là thành phố trực thuộc Trung ương.|Đ|Từ ngày 1/1/2025, Huế trở thành thành phố trực thuộc Trung ương.
+1|8S|G|Đây là ai?;;Vị vua trẻ yêu nước triều Nguyễn;;Rời kinh thành Huế tháng 7/1885;;Ra chiếu Cần vương|Hàm Nghi|Gia Long|Bảo Đại|Tự Đức|Vua Hàm Nghi về sau bị Pháp bắt và đày sang An-giê-ri.
+2|8S|C|Sau cuộc phản công ở kinh thành Huế năm 1885, Tôn Thất Thuyết đưa vua Hàm Nghi rời kinh thành để làm gì?|Kêu gọi cả nước chống Pháp|Sang Pháp xin giảng hòa|Dời đô ra Thăng Long|Nhường ngôi cho em|Chiếu Cần vương kêu gọi văn thân, nhân dân giúp vua cứu nước.
+2|8D|C|Vì sao nước ở phá Tam Giang là nước lợ?|Nước sông gặp nước biển|Nước chảy qua mỏ muối|Nước mưa ở Huế bị mặn|Nước đọng lâu trên núi đá|Phá nhận nước ngọt từ sông Hương, nước mặn vào qua các cửa biển.
+2|9D|N|Nối tên gọi với loại cảnh quan ở Huế.|Bạch Mã=Vườn quốc gia ; Lăng Cô=Vịnh biển ; Hương Giang=Dòng sông|Trong phạm vi nhỏ, Huế có cả núi, sông, đầm phá và biển.
+3|9S|X|Xếp các sự kiện ở Huế theo thứ tự thời gian.|Gia Long lên ngôi > Phản công ở kinh thành Huế > Vua Bảo Đại thoái vị > Tổng tiến công Tết Mậu Thân|Các mốc: năm 1802, 1885, 1945 và 1968.
+3|8D|C|Huế mưa rất nhiều vào tháng 10 và 11. Nguyên nhân nào hợp lí nhất?|Gió ẩm từ biển thổi vào gặp núi chắn|Gió khô thổi từ hoang mạc tới|Tuyết trên núi tan nhanh|Sông Hương bốc hơi mạnh|Gió Đông Bắc qua biển mang hơi nước, gặp dãy Trường Sơn và Bạch Mã thì gây mưa lớn.
+3|9D|S|Hệ đầm phá Tam Giang – Cầu Hai rộng khoảng 21.600 ha. Diện tích đó bằng bao nhiêu km²?|216|km²|0|100 ha = 1 km² nên 21.600 ha = 216 km².
+@khanh_hoa
+1|8S|G|Đây là ai?;;Bác sĩ sống nhiều năm ở Nha Trang;;Tìm ra vi khuẩn gây bệnh dịch hạch;;Người dân gọi thân mật là “ông Năm”|A. Yersin (Y-éc-xanh)|L. Pasteur (Pa-xtơ)|A. de Rhodes (Đờ Rốt)|A. Calmette (Can-mét)|Ông mất năm 1943, mộ ông ở Suối Dầu, Khánh Hòa.
+1|9D|C|Ninh Thuận cũ, nay thuộc Khánh Hòa, nổi tiếng với loại quả nào?|Nho|Vải|Nhãn|Mận|Khí hậu khô, nhiều nắng rất hợp với cây nho.
+1|9D|T|Ka-tê là lễ hội của đồng bào Mường.|S|Đây là lễ hội của đồng bào Chăm. Lễ hội diễn ra ở các đền tháp như Pô Klong Ga-rai.
+2|9S|C|Ngày 14/3/1988, 64 chiến sĩ hải quân hi sinh ở Gạc Ma. Họ đang làm nhiệm vụ gì?|Bảo vệ chủ quyền ở Trường Sa|Đánh bắt cá xa bờ|Tìm kiếm dầu mỏ|Chở hàng sang nước ngoài|Các anh nắm tay nhau thành “vòng tròn bất tử” để giữ lá cờ Tổ quốc.
+2|9S|C|Tháng 4/1975, ta giải phóng ngay các đảo ở Trường Sa do quân Sài Gòn đóng giữ. Vì sao cần làm sớm?|Để giữ trọn chủ quyền biển đảo|Để có chỗ nghỉ mát|Để tránh mùa thu hoạch nho|Để đón tàu buôn Nhật Bản|Nếu chậm, đảo có thể bị nước khác chiếm.
+2|8D|C|Vì sao biển Nha Trang thuận lợi cho du lịch gần như quanh năm?|Nhiều nắng, nước ấm, vịnh kín gió|Có mùa đông lạnh nhiều tuyết|Có mưa phùn suốt mùa xuân|Có thủy triều cao 15 m|Các đảo che chắn vịnh, mùa đông không lạnh như miền Bắc.
+3|8S|X|Xếp các mốc về chủ quyền biển đảo theo thứ tự thời gian.|Lập đội Hoàng Sa thời chúa Nguyễn > Vẽ Đại Nam nhất thống toàn đồ > Giải phóng Trường Sa > Ban hành Luật Biển Việt Nam|Các mốc: thế kỉ XVII, thời Minh Mạng, năm 1975 và 2012.
+3|9D|C|Vùng Ninh Thuận cũ ít mưa, thiếu nước ngọt. Hướng sản xuất nào phù hợp nhất?|Làm muối, nuôi dê và cừu|Trồng lúa nước ba vụ|Trồng cây ưa ẩm như chè|Nuôi cá nước ngọt trên đồng|Nên chọn vật nuôi, cây trồng chịu khô và nghề cần nhiều nắng.
+3|7S|S|Tháp Pô Klong Ga-rai xây khoảng năm 1300, tháp Bà Ponagar bắt đầu xây khoảng năm 750. Hai mốc cách nhau khoảng bao nhiêu năm?|550|năm|0|1300 − 750 = 550 năm. Người Chăm xây tháp trong nhiều thế kỉ.
+@dien_bien
+1|9D|C|Cánh đồng rộng lớn nhất Tây Bắc nằm ở Điện Biên có tên là gì?|Mường Thanh|Mường Lò|Mường Than|Mường Tấc|Câu “Nhất Thanh, nhì Lò, tam Than, tứ Tấc” xếp bốn cánh đồng lớn ở Tây Bắc.
+1|9S|T|Chiến dịch Điện Biên Phủ toàn thắng ngày 2/9/1945.|S|Ngày toàn thắng là 7/5/1954. Lá cờ “Quyết chiến, Quyết thắng” tung bay trên nóc hầm chỉ huy của quân Pháp.
+1|9D|G|Đây là loài hoa nào?;;Cánh hoa trắng pha tím;;Nở khoảng tháng 2 đến tháng 3;;Là hoa biểu tượng của Tây Bắc|Hoa ban|Hoa sen|Hoa mai|Hoa phượng|Điện Biên có Lễ hội Hoa Ban vào tháng 3.
+2|9S|C|Bộ đội ta kéo pháo vào trận địa Điện Biên Phủ chủ yếu bằng sức người. Vì sao?|Đường núi dốc, phải giữ bí mật|Pháo làm bằng gỗ rất nhẹ|Lúc đó chưa có ô tô trên thế giới|Pháp cấm dùng ô tô trong chiến tranh|Pháo được kéo vào ban đêm, qua các dốc cao để địch không phát hiện.
+2|9S|X|Xếp diễn biến chiến dịch Điện Biên Phủ theo thứ tự.|Tiêu diệt cứ điểm Him Lam > Đánh các đồi phía đông > Bắt tướng Đờ Cát|Ba đợt tiến công diễn ra từ ngày 13/3 đến 7/5/1954.
+2|8D|C|Điện Biên có đường biên giới với những nước nào?|Lào và Trung Quốc|Lào và Cam-pu-chia|Trung Quốc và Mi-an-ma|Thái Lan và Lào|Điện Biên là tỉnh duy nhất giáp cả Lào và Trung Quốc.
+3|9S|C|Hội nghị Giơ-ne-vơ bàn về Đông Dương bắt đầu ngày 8/5/1954. Chiến thắng Điện Biên Phủ giúp gì cho ta tại hội nghị?|Có lợi thế để buộc Pháp rút quân|Được Pháp bồi thường tiền vàng|Được chọn nơi họp ở Hà Nội|Không cần cử đoàn tới dự|Thắng lợi trên chiến trường quyết định thắng lợi trên bàn đàm phán.
+3|9D|S|Cánh đồng Mường Thanh có khoảng 4.000 ha lúa. Mỗi héc-ta thu 6 tấn một vụ thì cả cánh đồng thu bao nhiêu tấn?|24000|tấn|0|4.000 × 6 = 24.000 tấn.
+3|6D|C|Lòng chảo Mường Thanh hay có sương mù vào sáng mùa đông. Vì sao?|Khí lạnh đọng dưới đáy lòng chảo|Hơi muối từ biển bay vào|Khói núi lửa tràn xuống|Tuyết trên núi tan ra|Ban đêm, không khí lạnh nặng chìm xuống thung lũng, hơi nước ngưng tụ thành sương.
+@cao_bang
+1|9D|T|Non nước Cao Bằng là Công viên địa chất toàn cầu của UNESCO.|Đ|Danh hiệu được công nhận năm 2018.
+1|8D|C|Thác Bản Giốc nằm trên con sông nào?|Sông Quây Sơn|Sông Đà|Sông Cầu|Sông Lô|Sông Quây Sơn chảy dọc một đoạn biên giới Việt Nam – Trung Quốc.
+1|9S|G|Đây là ai?;;Thiếu niên người Nùng ở Cao Bằng;;Đội trưởng đầu tiên của Đội Nhi đồng cứu quốc;;Hi sinh khi làm nhiệm vụ liên lạc|Kim Đồng|Lê Văn Tám|Võ Thị Sáu|Vừ A Dính|Kim Đồng tên thật là Nông Văn Dèn, hi sinh năm 1943.
+2|9S|C|Đội Việt Nam Tuyên truyền Giải phóng quân ra đời ở Cao Bằng ngày 22/12/1944. Đó là tiền thân của tổ chức nào?|Quân đội nhân dân Việt Nam|Đảng Cộng sản Việt Nam|Công an nhân dân Việt Nam|Mặt trận Việt Minh|Vì vậy ngày 22/12 là ngày thành lập Quân đội nhân dân Việt Nam.
+2|8D|C|Vì sao Cao Bằng có nhiều hang động và núi nhọn?|Đá vôi bị nước hòa tan|Dung nham núi lửa phủ kín|Sóng biển đánh vào núi|Băng hà đẩy đá lên|Địa hình các-xtơ hình thành qua hàng triệu năm.
+2|9D|N|Nối đặc sản với vùng đất nổi tiếng về đặc sản đó.|Hạt dẻ=Trùng Khánh (Cao Bằng) ; Chè=Tân Cương (Thái Nguyên) ; Quả hồi=Lạng Sơn|Mỗi vùng có đất và khí hậu riêng nên có đặc sản riêng.
+3|9S|X|Xếp các sự kiện theo thứ tự thời gian.|Bác Hồ về Pác Bó > Thành lập Mặt trận Việt Minh > Lập Đội Việt Nam Tuyên truyền Giải phóng quân > Cách mạng tháng Tám|Các mốc: tháng 1/1941, 5/1941, 12/1944 và 8/1945.
+3|9D|C|Thác Bản Giốc nằm trên đường biên giới. Muốn làm du lịch bền vững ở đây cần gì nhất?|Hai nước hợp tác, giữ môi trường|Mỗi nước tự chặn nửa dòng sông|Xây nhà máy ngay chân thác|Chặt rừng để mở bãi đỗ xe|Dòng sông chung nên việc giữ nước, giữ rừng cần cả hai bên.
+3|6D|S|Trên bản đồ tỉ lệ 1 : 200.000, đường từ trung tâm Cao Bằng tới thác Bản Giốc dài 42 cm. Thực tế dài bao nhiêu km?|84|km|0|42 × 200.000 = 8.400.000 cm = 84 km.
+@phu_tho
+1|9D|G|Đây là loại hình nghệ thuật nào?;;Gắn với tục thờ Vua Hùng;;Có ở các làng cổ quanh Việt Trì;;Được UNESCO ghi danh|Hát Xoan|Quan họ|Nhã nhạc|Đờn ca tài tử|Hát Xoan thường được hát ở đình làng vào mùa xuân.
+1|6S|C|Giỗ Tổ Hùng Vương là ngày nào theo âm lịch?|10 tháng 3|15 tháng 1|5 tháng 5|15 tháng 8|“Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng Mười tháng Ba.”
+1|8D|T|Hồ Hòa Bình là hồ nước mặn tự nhiên.|S|Đây là hồ thủy điện trên sông Đà. Tỉnh Hòa Bình cũ nay thuộc Phú Thọ.
+2|6S|C|Ở các di chỉ văn hóa Hòa Bình có công cụ đá và dấu vết cây trồng. Điều đó cho biết gì?|Con người đã biết trồng trọt sơ khai|Con người đã dùng máy cày|Con người đã đúc trống đồng|Con người chưa biết dùng công cụ|Ngoài săn bắt, hái lượm, cư dân đã bắt đầu trồng một số loại cây.
+2|6S|C|Vùng Việt Trì là nơi sông Lô gặp sông Hồng. Điều này có lợi gì cho cư dân Văn Lang?|Đất tốt, đi lại bằng thuyền dễ dàng|Có nước mặn để làm muối|Tránh được hoàn toàn lũ lụt|Có cảng đón tàu châu Âu|Sông mang phù sa, cá tôm và là đường giao thông chính thời đó.
+2|8D|N|Nối nhà máy thủy điện với con sông.|Hòa Bình=Sông Đà ; Thác Bà=Sông Chảy ; Tuyên Quang=Sông Gâm|Cả ba con sông đều thuộc hệ thống sông Hồng.
+3|6S|X|Xếp theo thứ tự từ sớm đến muộn.|Văn hóa Hòa Bình > Văn hóa Phùng Nguyên > Văn hóa Đông Sơn > Nước Âu Lạc|Từ thời đồ đá, qua đồ đồng đến khi có nhà nước.
+3|6D|S|Chân núi Tam Đảo đang 34 °C. Thị trấn Tam Đảo cao hơn chân núi 800 m. Cứ lên 100 m giảm 0,6 °C thì thị trấn khoảng bao nhiêu độ?|29,2|°C|0,3|8 × 0,6 = 4,8 °C; 34 − 4,8 = 29,2 °C.
+3|9D|C|Ngoài phát điện, hồ Hòa Bình giúp gì cho Hà Nội vào mùa mưa?|Giữ bớt nước lũ sông Đà|Làm nước sông Hồng mặn hơn|Ngăn gió mùa Đông Bắc|Làm tăng đỉnh lũ sông Hồng|Hồ chứa nước lũ lại rồi xả dần, giảm nguy cơ ngập ở hạ lưu.
+@quang_ninh
+1|7S|G|Đây là ai?;;Vua nhà Trần, hai lần lãnh đạo chống quân Nguyên;;Nhường ngôi rồi đi tu ở Yên Tử;;Lập Thiền phái Trúc Lâm|Trần Nhân Tông|Trần Thái Tông|Trần Thủ Độ|Lý Thánh Tông|Nhân dân gọi ông là Phật hoàng.
+1|7S|C|Thương cảng nào ở Quảng Ninh được lập năm 1149 dưới thời Lý?|Vân Đồn|Hội An|Phố Hiến|Thị Nại|Thuyền buôn nhiều nước đến Vân Đồn trao đổi hàng hóa.
+1|8D|T|Phần lớn đảo ở Vịnh Hạ Long là đảo san hô.|S|Phần lớn là đảo đá vôi. Vịnh có gần 2.000 đảo lớn nhỏ.
+2|7S|C|Đầu năm 1288, Trần Khánh Dư đánh tan đoàn thuyền lương của giặc ở Vân Đồn. Kết quả là gì?|Quân Nguyên thiếu lương thực|Quân Nguyên có thêm viện binh|Nhà Trần phải dời đô|Nhà Tống sụp đổ|Thiếu lương, giặc phải rút lui và thua trận trên sông Bạch Đằng.
+2|9S|C|Tháng 11/1936, hơn 3 vạn thợ mỏ Quảng Ninh đình công. Họ đòi điều gì?|Tăng lương, không bị đánh đập|Được xuất khẩu than nhiều hơn|Được làm thêm giờ mỗi ngày|Mở thêm mỏ than mới|Ngày 12/11 nay là ngày Truyền thống công nhân Vùng mỏ.
+2|9D|C|Quảng Ninh phát triển “từ nâu sang xanh”. Câu này có nghĩa gì?|Bớt dựa vào than, tăng du lịch, dịch vụ|Sơn các nhà máy than thành màu xanh|Đổi nghề trồng rừng sang đào than|Bỏ hết ngành du lịch biển|“Nâu” là khai khoáng, “xanh” là các ngành ít hại môi trường.
+3|9S|X|Xếp các sự kiện ở Quảng Ninh theo thứ tự thời gian.|Lập thương cảng Vân Đồn > Chiến thắng Bạch Đằng thời Trần > Tổng bãi công của thợ mỏ > Vịnh Hạ Long thành Di sản Thế giới|Các mốc: năm 1149, 1288, 1936 và 1994.
+3|9D|C|Tàu du lịch tăng nhanh ở Vịnh Hạ Long. Việc nào cần làm để giữ nước vịnh sạch?|Thu gom, xử lí chất thải của tàu|Cho tàu xả thải ở xa bờ|Lấp bớt vịnh để có bến mới|Bỏ quy định về rác thải nhựa|Di sản bị ô nhiễm thì mất cả cảnh đẹp lẫn nguồn thu du lịch.
+3|9D|S|Một nhà máy nhiệt điện cần 10.000 tấn than mỗi ngày. Mỗi sà lan chở 500 tấn thì cần bao nhiêu chuyến một ngày?|20|chuyến|0|10.000 : 500 = 20 chuyến.
+@thanh_hoa
+1|9D|C|Bãi biển nào thuộc tỉnh Thanh Hóa?|Sầm Sơn|Cửa Lò|Đồ Sơn|Mỹ Khê|Cửa Lò ở Nghệ An, Đồ Sơn ở Hải Phòng, Mỹ Khê ở Đà Nẵng.
+1|6S|G|Đây là hiện vật nào?;;Đúc bằng đồng, có từ thời Văn Lang;;Giữa mặt có hình ngôi sao, quanh có chim bay;;Mang tên một làng ở Thanh Hóa|Trống đồng Đông Sơn|Chuông chùa Thiên Mụ|Ấn “Sắc mệnh chi bảo”|Súng thần cơ|Làng Đông Sơn nằm bên sông Mã, nơi tìm thấy nhiều đồ đồng cổ.
+1|9D|T|Thanh Hóa là tỉnh miền núi, không giáp biển.|S|Thanh Hóa có cả núi, đồng bằng và biển. Tỉnh trải từ biên giới Việt – Lào ra tới Biển Đông.
+2|6S|C|Bà Triệu nói: “Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ...”. Câu nói thể hiện điều gì?|Ý chí không chịu làm nô lệ|Ước mơ đi buôn đường biển|Mong muốn làm hoàng hậu|Sở thích chèo thuyền|Bà lãnh đạo khởi nghĩa chống quân Ngô năm 248 ở vùng núi Nưa, Thanh Hóa.
+2|9D|C|Vùng Nga Sơn nổi tiếng với chiếu cói. Cây cói hợp với loại đất nào?|Đất ven biển hơi mặn|Đất badan trên cao nguyên|Đất đá vôi trên núi|Đất đóng băng|Cói mọc tốt ở bãi bồi ven biển, nơi có nước lợ.
+2|9D|N|Nối mỗi nơi ở Thanh Hóa với đặc điểm.|Pù Luông=Khu bảo tồn thiên nhiên ; Nghi Sơn=Cảng và lọc hóa dầu ; Thọ Xuân=Di tích Lam Kinh|Ba nơi thể hiện thế mạnh rừng, công nghiệp và di sản.
+3|7S|X|Xếp các sự kiện gắn với Thanh Hóa theo thứ tự thời gian.|Khởi nghĩa Bà Triệu > Lê Hoàn lên ngôi vua > Xây thành Tây Đô > Khởi nghĩa Lam Sơn|Các mốc: năm 248, 980, 1397 và 1418.
+3|8D|C|Miền núi Thanh Hóa hay bị lũ quét, sạt lở. Cách phòng tránh nào hiệu quả nhất?|Giữ rừng, dời nhà khỏi sườn nguy hiểm|San đồi dốc để làm nhà sát núi|Chặt cây to quanh bản làng|Xây nhà ngay cạnh khe suối|Rừng giữ đất và nước. Nhà cạnh khe suối, chân dốc rất nguy hiểm khi mưa lớn.
+3|9D|S|Thanh Hóa rộng khoảng 11.000 km², dân số khoảng 3,7 triệu người. Mật độ dân số khoảng bao nhiêu người/km²?|336|người/km²|5|3.700.000 : 11.000 ≈ 336 người/km².
+@quang_tri
+1|9S|C|Cầu Hiền Lương bắc qua con sông nào?|Sông Bến Hải|Sông Gianh|Sông Hương|Sông Mã|Sông Bến Hải là giới tuyến quân sự tạm thời từ năm 1954.
+1|9S|G|Đây là ai?;;Quê ở Lệ Thủy, Quảng Bình cũ;;Từng là thầy giáo dạy Sử;;Đại tướng đầu tiên của Quân đội nhân dân Việt Nam|Võ Nguyên Giáp|Nguyễn Chí Thanh|Văn Tiến Dũng|Phạm Văn Đồng|Quê hương Đại tướng nay thuộc tỉnh Quảng Trị.
+1|8D|T|Phong Nha – Kẻ Bàng là Di sản Thiên nhiên Thế giới.|Đ|Vườn quốc gia được UNESCO ghi danh lần đầu năm 2003.
+2|9S|C|Người dân Vĩnh Linh đào địa đạo Vịnh Mốc và sống dưới lòng đất. Vì sao?|Tránh bom, bám trụ quê hương|Tìm vàng trong lòng đất|Tránh cái lạnh mùa đông|Làm nơi nuôi cá|Địa đạo có nhiều tầng, có cả giếng nước và nơi sinh em bé.
+2|9S|N|Nối địa danh với sự kiện.|Cầu Hiền Lương=Chia cắt hai miền ; Thành cổ Quảng Trị=81 ngày đêm năm 1972 ; Khe Sanh=Chiến dịch Đường 9 năm 1968|Quảng Trị là vùng chiến trường ác liệt thời chống Mĩ.
+2|8D|C|Ven biển Quảng Bình cũ có nhiều cồn cát lấn vào ruộng. Cách nào hạn chế?|Trồng phi lao chắn gió, giữ cát|Tưới nước biển lên ruộng|Phá rừng ven biển|San phẳng hết đê|Hàng cây chắn gió giúp cát không bay vào làng và đồng ruộng.
+3|9S|S|Đất nước bị chia cắt ở vĩ tuyến 17 từ năm 1954 đến năm 1975. Thời gian đó kéo dài bao nhiêu năm?|21|năm|0|1975 − 1954 = 21 năm.
+3|6D|C|Trong hang Sơn Đoòng có cả một khu rừng nhỏ. Vì sao cây mọc được ở đó?|Trần hang sập, ánh sáng lọt vào|Cây ở đó không cần ánh sáng|Nham thạch soi sáng suốt ngày|Người ta lắp đèn cho cây|Chỗ trần hang sụp gọi là hố sụt, đón được ánh sáng và nước mưa.
+3|9D|C|Hành lang kinh tế Đông – Tây đi qua cửa khẩu Lao Bảo. Tuyến này có lợi gì?|Nối Lào, Thái Lan với biển miền Trung|Nối Trung Quốc với Cà Mau|Nối đảo Phú Quốc với đất liền|Nối Hà Nội với Lào Cai|Hàng hóa từ Mi-an-ma, Thái Lan, Lào theo tuyến này ra cảng miền Trung.
+@da_nang
+1|8D|C|Bán đảo nào che chắn cho vịnh Đà Nẵng?|Sơn Trà|Hòn Gốm|Cam Ranh|Đồ Sơn|Năm 1858, liên quân Pháp – Tây Ban Nha đánh vào bán đảo này trước tiên.
+1|9D|T|Sông Thu Bồn đổ ra vịnh Thái Lan.|S|Sông đổ ra Biển Đông ở gần phố cổ Hội An. Cửa sông có tên là Cửa Đại.
+1|8S|G|Đây là ai?;;Quê ở Quảng Nam cũ, nay thuộc Đà Nẵng;;Muốn cứu nước bằng khai dân trí;;Không tán thành dùng bạo động|Phan Châu Trinh|Phan Bội Châu|Phan Đình Phùng|Hoàng Hoa Thám|Ông khởi xướng cuộc vận động Duy tân ở Trung Kì năm 1906.
+2|9S|C|Tháng 3/1965, lính thủy đánh bộ Mĩ đổ bộ lên Đà Nẵng. Việc đó mở đầu chiến lược nào?|Chiến tranh cục bộ|Chiến tranh đặc biệt|Việt Nam hóa chiến tranh|Đánh nhanh thắng nhanh|Mĩ đưa quân trực tiếp tham chiến ở miền Nam.
+2|9D|C|Vì sao khách đến Cù Lao Chàm được yêu cầu không mang túi ni-lông?|Bảo vệ san hô và sinh vật biển|Túi ni-lông làm thuyền nặng hơn|Trên đảo có nhà máy ni-lông|Ni-lông thu hút sấm sét|Rác nhựa lâu phân hủy, gây hại cho rùa, cá và rạn san hô.
+2|9D|N|Nối mỗi nơi với sản phẩm nổi tiếng.|Ngũ Hành Sơn=Đá mĩ nghệ ; Hội An=Đèn lồng ; Trà My=Sâm Ngọc Linh|Hội An và Trà My thuộc Quảng Nam cũ.
+3|6S|C|Người Chăm-pa dùng chữ Phạn, thờ thần Si-va ở Mỹ Sơn. Điều này cho thấy họ giao lưu mạnh với nền văn hóa nào?|Ấn Độ|Nhật Bản|La Mã|Ai Cập|Chữ viết và tôn giáo theo các thuyền buôn từ Ấn Độ tới.
+3|8D|C|Hội An hầu như năm nào cũng ngập vào mùa mưa. Nguyên nhân tự nhiên nào hợp lí nhất?|Đất thấp ở cuối sông Thu Bồn|Nằm trên cao nguyên dốc|Có nhiều núi lửa hoạt động|Ở xa sông và xa biển|Nước lũ từ núi dồn về, gặp triều cường thì càng khó thoát.
+3|9D|S|Quần đảo Hoàng Sa cách Đà Nẵng khoảng 170 hải lí. Biết 1 hải lí = 1,852 km, khoảng cách đó là bao nhiêu km?|315|km|3|170 × 1,852 ≈ 315 km.
+@quang_ngai
+1|9D|C|Đảo Lý Sơn nổi tiếng với loại cây gia vị nào?|Tỏi|Gừng|Nghệ|Sả|Tỏi trồng trên đất badan trộn cát san hô nên có hương vị riêng.
+1|6S|G|Đây là nền văn hóa nào?;;Có ở ven biển miền Trung, thời đồ sắt;;Chôn người chết trong chum gốm;;Được phát hiện ở Quảng Ngãi|Sa Huỳnh|Đông Sơn|Óc Eo|Hòa Bình|Cư dân Sa Huỳnh là tổ tiên của người Chăm.
+1|9S|T|Khởi nghĩa Ba Tơ tháng 3/1945 nổ ra ở Lạng Sơn.|S|Ba Tơ thuộc Quảng Ngãi. Đội du kích Ba Tơ ra đời từ cuộc khởi nghĩa này.
+2|9S|C|Vụ thảm sát Sơn Mỹ (Mỹ Lai) ngày 16/3/1968 khiến dư luận thế giới phản đối điều gì?|Tội ác của quân đội Mĩ ở Việt Nam|Việc xây nhà máy lọc dầu|Hiệp định Giơ-ne-vơ|Việc trồng tỏi trên đảo|504 người dân, phần lớn là phụ nữ và trẻ em, đã bị giết hại.
+2|6S|N|Nối nền văn hóa cổ với nơi tiêu biểu.|Đông Sơn=Thanh Hóa ; Sa Huỳnh=Quảng Ngãi ; Óc Eo=An Giang|Ba nền văn hóa gắn với miền Bắc, miền Trung và miền Nam.
+2|9D|C|Vì sao nhà máy lọc dầu Dung Quất đặt bên vịnh nước sâu?|Tàu chở dầu lớn cập bến được|Nước biển dùng làm xăng|Gần mỏ than Quảng Ninh|Tránh được mọi cơn bão|Dầu thô được chở tới bằng tàu biển rất lớn.
+3|8S|C|Người dân Lý Sơn giữ Lễ Khao lề thế lính Hoàng Sa hằng năm. Lễ này có ý nghĩa gì?|Tưởng nhớ người lính đi giữ đảo|Cầu cho mùa tỏi được giá|Mừng ngày khánh thành hải đăng|Đón đoàn thuyền buôn nước ngoài|Lễ còn là minh chứng cho việc thực thi chủ quyền của Việt Nam ở Hoàng Sa.
+3|8D|C|Giếng nước ngọt ở đảo Lý Sơn ngày càng nhiễm mặn. Nguyên nhân nào hợp lí nhất?|Bơm quá nhiều nước ngầm|Trồng quá nhiều cây xanh|Có quá nhiều mưa|Hải đăng chiếu sáng ban đêm|Nước ngọt bị rút cạn, nước biển thấm vào thay chỗ.
+3|9D|S|Đảo Lý Sơn rộng khoảng 10 km², có khoảng 22.000 người. Mật độ dân số là bao nhiêu người/km²?|2200|người/km²|0|22.000 : 10 = 2.200 người/km².
+@ca_mau
+1|9D|C|Cà Mau dẫn đầu cả nước về diện tích nuôi con gì?|Tôm|Bò sữa|Cừu|Cá hồi|Vùng ven biển có nhiều nước lợ, nước mặn rất hợp nuôi tôm.
+1|9S|G|Đây là ai?;;Nhạc sĩ sống ở Bạc Liêu;;Sáng tác bản “Dạ cổ hoài lang” năm 1919;;Bản nhạc góp phần sinh ra bài ca vọng cổ|Cao Văn Lầu|Văn Cao|Lưu Hữu Phước|Đỗ Nhuận|Bạc Liêu nay thuộc tỉnh Cà Mau.
+1|9S|T|Sau Hiệp định Giơ-ne-vơ, nhiều cán bộ, bộ đội miền Nam tập kết ra Bắc từ Cà Mau.|Đ|Cửa sông Ông Đốc là nơi tàu đón cán bộ, chiến sĩ, học sinh ra Bắc.
+2|9S|C|Khởi nghĩa Hòn Khoai tháng 12/1940 ở Cà Mau diễn ra cùng thời kì với cuộc khởi nghĩa nào?|Khởi nghĩa Nam Kì|Khởi nghĩa Yên Bái|Khởi nghĩa Yên Thế|Khởi nghĩa Bãi Sậy|Khởi nghĩa Nam Kì nổ ra cuối tháng 11/1940. Hòn Khoai do Phan Ngọc Hiển lãnh đạo.
+2|9S|C|Bến Vàm Lũng ở Cà Mau từng đón “tàu không số” chở vũ khí. Vì sao nơi này được chọn?|Rừng đước kín, kênh rạch chằng chịt|Có cầu cảng lớn và đèn sáng|Gần sân bay của Mĩ|Có núi cao che khuất|Tàu dễ ẩn mình dưới tán rừng ngập mặn.
+2|8D|N|Nối loại cây với môi trường sống.|Cây đước=Bãi bùn ngập mặn ven biển ; Cây tràm=Đất phèn ngập nước ở U Minh ; Cây lúa=Ruộng phù sa nước ngọt|Cà Mau có hai loại rừng đặc trưng là rừng đước và rừng tràm.
+3|8D|C|Một số đoạn bờ biển Cà Mau sạt lở mạnh. Nhóm nguyên nhân nào hợp lí nhất?|Mất rừng, ít phù sa, nước biển dâng|Nhiều núi lửa, động đất lớn|Tuyết tan, sông băng trượt|Quá nhiều phù sa bồi đắp|Phù sa về ít do các đập ở thượng nguồn và việc khai thác cát.
+3|9D|S|Có nơi ở Mũi Cà Mau, đất lấn ra biển khoảng 80 m mỗi năm. Sau 25 năm đất lấn ra bao nhiêu km?|2|km|0|80 × 25 = 2.000 m = 2 km.
+3|9S|X|Xếp các sự kiện theo thứ tự thời gian.|Khởi nghĩa Hòn Khoai > Tập kết ra Bắc > Tàu không số cập bến Vàm Lũng > Giải phóng miền Nam|Các mốc: năm 1940, 1954, 1962 và 1975.
+@vinh_long
+1|9D|C|Bến Tre cũ, nay thuộc Vĩnh Long, được gọi là “xứ sở” của cây nào?|Dừa|Chè|Cà phê|Quế|Cây dừa chịu được đất hơi mặn ở vùng cửa sông.
+1|8S|G|Đây là ai?;;Nhà thơ mù, thầy giáo và thầy thuốc;;Sống nhiều năm ở Ba Tri, Bến Tre;;Viết “Lục Vân Tiên”|Nguyễn Đình Chiểu|Nguyễn Du|Cao Bá Quát|Nguyễn Trãi|Thơ văn của ông cổ vũ tinh thần chống Pháp của nhân dân Nam Bộ.
+1|9S|T|Nữ tướng Nguyễn Thị Định gắn với phong trào Đồng khởi ở Bến Tre.|Đ|Bà là một trong những người lãnh đạo cuộc Đồng khởi năm 1960.
+2|9S|C|“Đội quân tóc dài” trong phong trào Đồng khởi là ai?|Phụ nữ đấu tranh trực diện với địch|Bộ đội từ miền Bắc vào|Đoàn văn công thành phố|Lính của chính quyền Sài Gòn|Hàng nghìn phụ nữ kéo tới đồn, quận đòi địch ngừng bắn giết.
+2|8D|C|Giữa sông Tiền, sông Hậu có nhiều cù lao. Chúng hình thành nhờ đâu?|Phù sa lắng đọng giữa sông|Núi lửa phun dưới lòng sông|Đá trên núi lăn xuống|Con người đắp thành đảo|Cù lao An Bình, cù lao Minh là vùng trồng cây ăn quả trù phú.
+2|6S|N|Nối công trình với cộng đồng đã dựng nên.|Chùa Âng=Người Khmer ; Tháp Bà Ponagar=Người Chăm ; Chùa Cầu Hội An=Thương nhân Nhật Bản|Mỗi công trình mang dấu ấn văn hóa của cộng đồng xây nên nó.
+3|9S|C|Đầu năm 1960, nhân dân Bến Tre nổi dậy bằng cả đấu tranh vũ trang. Vì sao không chỉ đấu tranh hòa bình?|Mĩ – Diệm đàn áp khốc liệt, giết hại người dân|Hiệp định Giơ-ne-vơ cho phép dùng vũ khí|Quân Pháp vừa quay lại Bến Tre|Nhân dân đã có nhiều xe tăng|Luật 10/59 cho phép xử tử người yêu nước, buộc nhân dân phải vùng lên.
+3|9D|C|Mùa khô, nước mặn theo sông vào sâu ở Bến Tre. Nhà vườn nên làm gì?|Trữ nước ngọt trong mương, hồ từ trước|Lấy nước mặn tưới cây ăn quả|Phá bờ bao để nước mặn vào|Chặt hết cây che bóng|Đắp đập tạm, trữ nước mưa và nước sông khi chưa mặn giúp cứu vườn cây.
+3|9D|S|Vườn dừa có 200 cây, mỗi cây cho 60 quả một năm. Cả vườn cho bao nhiêu quả một năm?|12000|quả|0|200 × 60 = 12.000 quả.

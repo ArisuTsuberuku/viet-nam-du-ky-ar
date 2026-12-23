@@ -1,0 +1,19 @@
+ch_13|nhận|2|9|Vải thiều Lục Ngạn nay thuộc tỉnh nào?|Bắc Ninh|Hưng Yên|Thái Nguyên|Quảng Ninh|Bắc Giang hợp nhất với Bắc Ninh từ 1/7/2025, lấy tên Bắc Ninh.
+ch_14|nhận|1|8|Sông Hàn chảy qua thành phố nào?|Đà Nẵng|Huế|Hải Phòng|Cần Thơ|Sông Hàn chảy qua trung tâm Đà Nẵng rồi đổ ra vịnh Đà Nẵng.
+ch_16|trả|2|7|Đình làng ở làng Việt xưa thường dùng để làm gì?|Thờ Thành hoàng và họp việc làng|Làm nơi ở cho quan huyện|Làm kho chứa vũ khí của triều đình|Dạy chữ cho hoàng tử, công chúa|Đình là nơi thờ người có công với làng và là chỗ dân làng hội họp.
+ch_17|trả|2|9|Quốc lộ 1 chạy dọc đất nước từ Lạng Sơn đến tỉnh nào?|Cà Mau|Đồng Nai|An Giang|Tây Ninh|Quốc lộ 1 nối cửa khẩu Hữu Nghị (Lạng Sơn) với Cà Mau.
+ch_18|nhận|2|6|Đảo Lý Sơn được hình thành chủ yếu nhờ quá trình nào?|Núi lửa phun trào|Phù sa sông bồi đắp|Băng tan để lại|Gió cát bồi tụ|Lý Sơn còn dấu tích miệng núi lửa và đá do dung nham nguội tạo thành.
+ch_19|nhận|2|8|Áp thấp nhiệt đới mạnh lên thành bão khi sức gió từ cấp mấy trở lên?|Cấp 8|Cấp 5|Cấp 10|Cấp 12|Gió cấp 6–7 là áp thấp nhiệt đới, từ cấp 8 trở lên là bão.
+ch_20|trả|2|6|Phở, bún, bánh cuốn đều làm từ gạo. Điều này phản ánh nền nông nghiệp nào?|Trồng lúa nước|Trồng lúa mì|Chăn nuôi du mục|Trồng nho và ô liu|Lúa nước là cây lương thực chính của người Việt từ thời Văn Lang.
+kv_08|nhận|2|9|Vì sao chợ nổi phát triển ở đồng bằng sông Cửu Long?|Sông ngòi, kênh rạch dày đặc|Địa hình nhiều núi cao|Có nhiều cảng biển nước sâu|Mưa ít, đường sá luôn khô ráo|Người dân đi lại, chở hàng bằng ghe thuyền rất thuận tiện.
+kv_09|nhận|1|8|Cà phê ở Tây Nguyên trồng chủ yếu trên loại đất nào?|Đất badan|Đất phèn|Đất cát ven biển|Đất mặn|Đất badan hình thành từ dung nham núi lửa, tơi xốp và màu mỡ.
+kv_10|nhận|1|7|Làng gốm Bát Tràng nằm bên con sông nào?|Sông Hồng|Sông Đà|Sông Mã|Sông Hương|Làng ở ven sông Hồng nên tiện chở đất sét và gốm bằng thuyền.
+kv_11|nhận|2|8|Vì sao Hội An phồn thịnh trong các thế kỉ XVII – XVIII?|Là cảng buôn bán với nước ngoài|Là kinh đô của triều Nguyễn|Là nơi khai thác than lớn|Là vùng trồng cà phê lớn|Thuyền buôn Nhật Bản, Trung Quốc và châu Âu thường cập cảng Hội An.
+kv_12|nhận|1|6|Đào được một hũ tiền cổ dưới đất, em nên làm gì?|Báo cho chính quyền hoặc bảo tàng|Bán ngay cho người sưu tầm|Đánh bóng rồi giữ làm của riêng|Chôn lại và không nói với ai|Cổ vật trong lòng đất thuộc sở hữu của Nhà nước và là tư liệu lịch sử quý.
+kv_13|nhận|1|9|Đua ghe ngo là lễ hội truyền thống của đồng bào dân tộc nào?|Khmer|Mường|Ba Na|Tày|Đua ghe ngo thường diễn ra dịp lễ Ok Om Bok của đồng bào Khmer Nam Bộ.
+kv_14|trả|2|9|Sau Cách mạng tháng Tám, phong trào nào được mở ra để xóa nạn mù chữ?|Bình dân học vụ|Tuần lễ vàng|Hũ gạo cứu đói|Đồng khởi|Ngày 8/9/1945, Chủ tịch Hồ Chí Minh kí sắc lệnh lập Nha Bình dân học vụ.
+kv_15|trả|2|8|Hải Thượng Lãn Ông là tên hiệu của danh y nào?|Lê Hữu Trác|Tuệ Tĩnh|Chu Văn An|Lương Thế Vinh|Lê Hữu Trác sống ở thế kỉ XVIII, soạn bộ “Hải Thượng y tông tâm lĩnh”.
+kv_16|trả|2|8|Vào Việt Nam, sông Mê Công chảy theo hai nhánh lớn nào?|Sông Tiền và sông Hậu|Sông Hồng và sông Đà|Sông Đồng Nai và sông Sài Gòn|Sông Mã và sông Cả|Hai nhánh này đổ ra biển qua nhiều cửa, nên có tên Cửu Long.
+kv_17|trả|2|8|Nhã nhạc cung đình Huế và dân ca Quan họ thuộc loại di sản nào?|Di sản văn hóa phi vật thể|Di sản thiên nhiên|Di tích khảo cổ|Danh lam thắng cảnh|Âm nhạc được truyền từ người này sang người khác, không phải công trình hay cảnh vật.
+kv_18|nhận|2|8|Di sản nào của Việt Nam được UNESCO ghi danh Di sản Thế giới đầu tiên?|Quần thể di tích Cố đô Huế|Vịnh Hạ Long|Phố cổ Hội An|Thánh địa Mỹ Sơn|Cố đô Huế được ghi danh năm 1993, Vịnh Hạ Long năm 1994, Hội An và Mỹ Sơn năm 1999.
+kv_19|nhận|2|8|Đi từ bắc vào nam qua đèo Hải Vân là đi từ đâu sang đâu?|Từ Huế sang Đà Nẵng|Từ Đà Nẵng sang Quảng Ngãi|Từ Hà Tĩnh sang Quảng Trị|Từ Nghệ An sang Hà Tĩnh|Đèo Hải Vân là ranh giới tự nhiên giữa thành phố Huế và Đà Nẵng.
