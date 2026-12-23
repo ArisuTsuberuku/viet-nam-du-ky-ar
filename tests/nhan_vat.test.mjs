@@ -64,3 +64,10 @@ describe('Nhân vật quân cờ', () => {
     assert.deepEqual(rm.getRoom(c.roomCode).engine.players.map((p) => p.characterId), ['nguyen_trai', 'ngo_quyen']);
   });
 });
+
+describe('Động tác nhân vật lịch sử', () => {
+  it('mừng bằng cúi chào, không nhảy', () => {
+    for (const c of list.filter((x) => x.group === 'lich_su')) assert.equal(c.cheer, 'salute', c.id);
+    assert.match(fs.readFileSync(path.join(ROOT, 'public/app/characters3d.js'), 'utf8'), /cheer === 'salute'/);
+  });
+});

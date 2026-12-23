@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=70';
+import { MonopolyLivingScene } from './scene3d.js?v=71';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { MonopolyWsClient } from './wsClient.js';
