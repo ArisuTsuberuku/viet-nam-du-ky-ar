@@ -7,7 +7,7 @@
     "start": "node src/server/index.mjs",
     "start:v2": "node src/server/index.mjs",
     "dev": "node src/server/index.mjs",
-    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs tests/vercel_online_api.test.mjs tests/kn_ar_gates.test.mjs tests/wheelSim.test.mjs tests/nen_glb.test.mjs tests/ar_print_board.test.mjs tests/shader_an_toan.test.mjs",
+    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs tests/vercel_online_api.test.mjs tests/kn_ar_gates.test.mjs tests/wheelSim.test.mjs tests/nen_glb.test.mjs tests/ar_print_board.test.mjs tests/shader_an_toan.test.mjs tests/nhan_vat.test.mjs",
     "audit:licenses": "node scripts/audit_licenses.mjs",
     "test:engine": "node --test tests/gd2_graph_engine.test.mjs",
     "build:graph": "node scripts/generate_board_graph.mjs",

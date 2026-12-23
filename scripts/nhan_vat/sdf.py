@@ -270,15 +270,16 @@ class Part:
         if uv is not None:
             UV = A(uv(V, N), float)
             per = UV[T, 0]
-            hi = per.max(1) - per.min(1) > .5
+            lap = getattr(uv, 'lap', 1)     # số lần ảnh lặp quanh thân: qua đường nối thì cộng đúng lap vòng
+            hi = per.max(1) - per.min(1) > .5 * lap
             m = np.zeros(per.shape, bool)
-            m[hi] = per[hi] < np.floor(per[hi].min(1, keepdims=True)) + .5
+            m[hi] = per[hi] < (np.floor(per[hi].min(1, keepdims=True)) + .5 if lap == 1 else .5 * lap)
             if m.any():
                 old = T[m]
                 T = T.copy()
                 T[m] = len(V) + np.arange(len(old))
                 V, N = np.concatenate([V, V[old]]), np.concatenate([N, N[old]])
-                UV = np.concatenate([UV, UV[old] + [1, 0]])
+                UV = np.concatenate([UV, UV[old] + [lap, 0]])
         self.pieces.append([mat, V, N, T, col, f, ao, UV])
         return self
 
@@ -400,15 +401,20 @@ def write_glb(path, groups, mats, scale=.01, images=None, extras=None):
                 C = np.concatenate([p[3] for p in L])
                 off = np.cumsum([0] + [len(p[0]) for p in L[:-1]])
                 T = np.concatenate([p[2] + o for p, o in zip(L, off)])
-                nt += len(T)
                 P = np.zeros((len(V), 4), np.int16)
                 P[:, :3] = np.round(V * scale / half_ * 32767)
                 Nq = np.zeros((len(V), 4), np.int8)
                 Nq[:, :3] = np.round(np.clip(N, -1, 1) * 127)
                 Cq = np.full((len(V), 4), 255, np.uint8)
                 Cq[:, :3] = np.round(np.clip(C, 0, 1) * 255)
-                idx = T.astype(np.uint16 if len(V) < 65535 else np.uint32).ravel()
-                prims.append({"attributes": {"POSITION": acc(P, 5122, "VEC3", 34962, True, True, 8), "NORMAL": acc(Nq, 5120, "VEC3", 34962, True, stride=4), "COLOR_0": acc(Cq, 5121, "VEC4", 34962, True, stride=4),                               **({"TEXCOORD_0": acc(np.concatenate([p[4] for p in L]).astype(np.float32), 5126, "VEC2", 34962)} if L[0][4] is not None else {})},
+                UVq = np.concatenate([p[4] for p in L]).astype(np.float32) if L[0][4] is not None else None
+                khoa = np.concatenate([P[:, :3], Nq[:, :3], Cq[:, :3]] + ([np.round(UVq * 4096)] if UVq is not None else []), 1).astype(np.int64)
+                _, i0, inv = np.unique(khoa, axis=0, return_index=True, return_inverse=True)     # gộp đỉnh trùng hệt nhau
+                P, Nq, Cq, T, UVq = P[i0], Nq[i0], Cq[i0], inv.ravel()[T], UVq[i0] if UVq is not None else None
+                T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]
+                nt += len(T)
+                idx = T.astype(np.uint16 if len(P) < 65535 else np.uint32).ravel()
+                prims.append({"attributes": {"POSITION": acc(P, 5122, "VEC3", 34962, True, True, 8), "NORMAL": acc(Nq, 5120, "VEC3", 34962, True, stride=4), "COLOR_0": acc(Cq, 5121, "VEC4", 34962, True, stride=4),                               **({"TEXCOORD_0": acc(UVq, 5126, "VEC2", 34962)} if UVq is not None else {})},
                               "indices": acc(idx, 5123 if idx.dtype == np.uint16 else 5125, "SCALAR", 34963), "material": names.index(mat)})
             J["meshes"].append({"name": f"{gname}_{q.name}", "primitives": prims})
             J["nodes"].append({"name": f"{gname}_{q.name}_M", "mesh": len(J["meshes"]) - 1, "scale": [half_] * 3})

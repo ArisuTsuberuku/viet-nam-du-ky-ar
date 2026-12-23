@@ -4,6 +4,22 @@ function formatXu(amount) {
   return `${Math.round(Number(amount) || 0).toLocaleString('vi-VN')} Xu`;
 }
 
+/** Mã 12 nhân vật quân cờ, đúng thứ tự trong data/characters.json (bốn mã đầu là mặc định cho người chơi 1–4). */
+export const CHARACTER_IDS = Object.freeze([
+  'co_gai',
+  'lai_do',
+  'dong_son',
+  'em_be',
+  'trung_trac',
+  'ba_trieu',
+  'ngo_quyen',
+  'ly_thuong_kiet',
+  'tran_hung_dao',
+  'le_loi',
+  'nguyen_trai',
+  'quang_trung'
+]);
+
 export const GAME_PHASES = Object.freeze({
   WAITING: 'WAITING',
   PRE_ROLL: 'PRE_ROLL',
@@ -150,6 +166,7 @@ export class GraphGameEngineCore {
       id,
       name: name.trim(),
       isBot: Boolean(options?.isBot),
+      characterId: this._assignCharacter(options?.characterId),
       nodeId: this.board.getStartNodeId(),
       money: this.eco.initialMoney || 1500,
       cards: [],
@@ -171,6 +188,33 @@ export class GraphGameEngineCore {
     this.players.push(player);
     this._pushEvent(`Người chơi "${player.name}" đã tham gia phòng.`, 'join', { playerId: id });
     return { ok: true, player };
+  }
+
+  /** Nhân vật cho người mới vào: đúng mã đã xin nếu còn trống (bot đang giữ thì nhường), không thì mã trống đầu tiên. */
+  _assignCharacter(wanted, forPlayerId = null) {
+    const holder = (id) => this.players.find((p) => p.characterId === id && p.id !== forPlayerId);
+    const firstFree = () => CHARACTER_IDS.find((id) => id !== wanted && !holder(id));
+    if (CHARACTER_IDS.includes(wanted)) {
+      const other = holder(wanted);
+      if (!other) return wanted;
+      if (other.isBot) {
+        other.characterId = firstFree();
+        return wanted;
+      }
+    }
+    return firstFree();
+  }
+
+  /** Người chơi đổi nhân vật quân cờ (chỉ đổi hình, không đổi luật). Mỗi nhân vật chỉ một người dùng. */
+  setPlayerCharacter(playerId, characterId) {
+    const player = this.getPlayer(playerId);
+    if (!player) return { ok: false, error: 'Không tìm thấy người chơi.' };
+    if (this.phase !== GAME_PHASES.WAITING) return { ok: false, error: 'Chỉ đổi nhân vật khi ván chưa bắt đầu.' };
+    if (!CHARACTER_IDS.includes(characterId)) return { ok: false, error: 'Nhân vật không hợp lệ.' };
+    const other = this.players.find((p) => p.characterId === characterId && p.id !== playerId);
+    if (other && !other.isBot) return { ok: false, error: `${other.name} đã chọn nhân vật này rồi.` };
+    player.characterId = this._assignCharacter(characterId, playerId);
+    return { ok: true, characterId: player.characterId };
   }
 
   getPlayer(playerId) {
@@ -2581,6 +2625,7 @@ export class GraphGameEngineCore {
         id: p.id,
         name: p.name,
         isBot: Boolean(p.isBot),
+        char: CHARACTER_IDS.indexOf(p.characterId), // số thứ tự cho gói tin gọn (trần 2 KB)
         nodeId: p.nodeId,
         money: p.money,
         cards: p.cards,

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=62" />
-  <link rel="stylesheet" href="./app/ui.css?v=60" />
+  <link rel="stylesheet" href="./app/ui.css?v=65" />
   <script type="importmap">
   {
     "imports": {
@@ -249,6 +249,10 @@
           <input id="input-player-name" class="input" type="text" maxlength="20" placeholder="Ví dụ: Thầy Linh" value="Người chơi 1" />
         </div>
 
+        <div id="character-slot-setup">
+          <div id="character-picker" class="nv-picker"></div>
+        </div>
+
         <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
         <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
@@ -286,6 +290,8 @@
           <button id="btn-add-bot" class="btn btn-ghost">🤖 + Thêm Bot AI</button>
           <button id="btn-start-game" class="btn btn-emerald">🚀 Bắt Đầu Ván</button>
         </div>
+
+        <div id="character-slot-waiting"></div>
       </div>
     </div>
   </div>
