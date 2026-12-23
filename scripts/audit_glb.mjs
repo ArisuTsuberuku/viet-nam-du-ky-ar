@@ -242,7 +242,9 @@ const TARGETS = [
   ...fs.readdirSync(path.join(MODELS_DIR, 'nhan_vat')).filter((f) => f.endsWith('.glb')).sort().map((f) => ({
     file: `nhan_vat/${f}`, maxTris: 18000, maxKB: 360, requiredNodes: ['NV', 'NV_BODY', 'NV_HEAD', 'NV_ARM_L', 'NV_ARM_R', 'NV_LEG_L', 'NV_LEG_R'], matRe: /^MAT_(CHU|FIX)_/
   })),
-  { file: 'room_dong_duong.glb', maxTris: 40000, maxKB: 1400, requiredNodes: [] }
+  // Căn phòng tải sau bàn cờ; từ bản 4.10.0 có thêm bình gốm, sách in gáy, đồng hồ, nón lá và ánh sáng nướng theo đỉnh
+  { file: 'room_dong_duong.glb', maxTris: 50000, maxKB: 2000, requiredNodes: [] },
+  { file: 'do_ban.glb', maxTris: 14000, maxKB: 260, requiredNodes: ['TRA', 'THAM_HIEM', 'DEN', 'SO_TAY', 'KIM', 'LUA'], matRe: /^BAN_(DO|KINH|LUA)$/ }
 ];
 
 console.log('=== KIỂM TOÁN TÀI NGUYÊN 3D (.GLB AUDIT) ===');

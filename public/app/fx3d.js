@@ -44,9 +44,11 @@ void main(){
   else if (vKind < 1.5) { vec4 t = texture2D(uAtlas, vec2((vQ.x*.42+.5+3.)/4., (.5-vQ.y*.5)/2.)); float r = smoothstep(1.,.2,length(vQ)); o = vec4(vCol.rgb*uLight*(.85+.15*vQ.y), max(t.a,.25)*r*vCol.a); }
   else o = vec4(vCol.rgb*uLight*vLit, vCol.a);
   if (o.a < .004) discard;
-  gl_FragColor = vec4(o.rgb*o.a, o.a*(1.-add));
+  // Chỉnh màu trước rồi mới nhân độ trong: khi vẽ thẳng (không hậu kỳ) mây, khói không bị cháy sáng
+  gl_FragColor = vec4(o.rgb, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  gl_FragColor = vec4(gl_FragColor.rgb*o.a, o.a*(1.-add));
 }`;
 
 const SHELL_COLORS = [

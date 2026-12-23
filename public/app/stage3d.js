@@ -7,6 +7,8 @@ import * as THREE from 'three';
 
 const MAT_DIR = './assets/materials/';
 const VER = 'v=60';
+/** Căn phòng dựng lại ở bản 4.9.1: đổi riêng mã này để trình duyệt tải ảnh và mô hình phòng mới. */
+const ROOM_VER = 'v=72';
 
 /** Trải UV theo hộp trong hệ toạ độ thế giới; thớ gỗ chạy dọc cạnh bàn như ghép mộng chéo góc. */
 export function applyBoxUV(mesh, scale = 6, { mitre = true } = {}) {
@@ -52,17 +54,58 @@ export class Stage3D {
       uDayGain: { value: 1 },
       uNightGain: { value: 1 },
       uTint: { value: new THREE.Color(1, 1, 1) },
-      uLmNight: { value: null }
+      uLmNight: { value: null },
+      uPropDay: { value: 1 },
+      uPropNight: { value: 1 }
     };
     this._tintTarget = new THREE.Color(1, 1, 1);
     this._envDay = null;
     this._envNight = null;
   }
 
-  tex(name, { srgb = false, repeat = 1, flipY = true, channel = 0 } = {}) {
+  /**
+   * Đồ vật nhỏ trong phòng (sách, bình gốm, cánh chớp, cây, đèn): ánh sáng ngày/đêm nướng theo đỉnh (_lmd, _lmn)
+   * nên không loang lổ như ảnh lightmap; hoa văn men lam, gáy sách ở tấm ghép do_vat.webp.
+   * Alpha của màu đỉnh: 0–0,5 là kim loại (độ nhám = 2a), 0,5–1 là phi kim (độ nhám = 2a − 1).
+   */
+  _propMaterial() {
+    const m = new THREE.MeshStandardMaterial({
+      map: this.tex('do_vat', { srgb: true, flipY: false, ver: ROOM_VER }),
+      vertexColors: true,
+      side: THREE.DoubleSide,
+      roughness: 1,
+      metalness: 0,
+      envMapIntensity: 0.75
+    });
+    const u = this.uniforms;
+    m.onBeforeCompile = (sh) => {
+      for (const k of ['uNight', 'uPropDay', 'uPropNight', 'uTint']) sh.uniforms[k] = u[k];
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec3 _lmd; attribute vec3 _lmn; varying vec3 vBaked; uniform float uNight; uniform float uPropDay; uniform float uPropNight; uniform vec3 uTint;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBaked = mix(_lmd * _lmd * uPropDay * uTint, _lmn * _lmn * uPropNight, uNight);');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vBaked;')
+        .replace('#include <color_fragment>', 'diffuseColor.rgb *= vColor.rgb * vColor.rgb;')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vColor.a < 0.5 ? vColor.a * 2.0 : vColor.a * 2.0 - 1.0;')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vColor.a < 0.5 ? 1.0 : 0.0;')
+        .replace(
+          '#include <lights_fragment_end>',
+          `#include <lights_fragment_end>
+          vec3 baked = max(vBaked, vec3(0.0));
+          reflectedLight.directDiffuse = vec3(0.0);
+          reflectedLight.directSpecular = vec3(0.0);
+          reflectedLight.indirectDiffuse = material.diffuseColor * baked;
+          reflectedLight.indirectSpecular *= clamp(dot(baked, vec3(0.6)), 0.0, 1.0);`
+        );
+    };
+    m.customProgramCacheKey = () => 'room-prop';
+    return m;
+  }
+
+  tex(name, { srgb = false, repeat = 1, flipY = true, channel = 0, ver = VER } = {}) {
     const key = `${name}|${repeat}|${flipY}|${channel}`;
     if (this._tex.has(key)) return this._tex.get(key);
-    const t = this.loader.load(`${MAT_DIR}${name}.webp?${VER}`);
+    const t = this.loader.load(`${MAT_DIR}${name}.webp?${ver}`);
     t.wrapS = THREE.RepeatWrapping;
     t.wrapT = THREE.RepeatWrapping;
     t.repeat.setScalar(repeat);
@@ -176,11 +219,11 @@ export class Stage3D {
 
   async loadRoom(gltfLoad) {
     const [gltf, meta] = await Promise.all([
-      gltfLoad(`./models/room_dong_duong.glb?${VER}`),
-      fetch(`${MAT_DIR}phong_lightmap.json?${VER}`).then((r) => r.json())
+      gltfLoad(`./models/room_dong_duong.glb?${ROOM_VER}`),
+      fetch(`${MAT_DIR}phong_lightmap.json?${ROOM_VER}`).then((r) => r.json())
     ]);
     const lm = (k) => {
-      const t = this.loader.load(`${MAT_DIR}phong_lm_${k}.webp?${VER}`);
+      const t = this.loader.load(`${MAT_DIR}phong_lm_${k}.webp?${ROOM_VER}`);
       t.channel = 1;
       t.flipY = false;
       t.colorSpace = THREE.SRGBColorSpace;
@@ -190,6 +233,8 @@ export class Stage3D {
     const day = lm('ngay');
     this.uniforms.uDayGain.value = meta.ngay;
     this.uniforms.uNightGain.value = meta.dem;
+    this.uniforms.uPropDay.value = meta.dinh_ngay;
+    this.uniforms.uPropNight.value = meta.dinh_dem;
     this.uniforms.uLmNight.value = day;
     this._loadNight = () => {
       if (this._nightReq) return;
@@ -203,9 +248,10 @@ export class Stage3D {
       PH_GO_DAM: () => this._roomMaterial({ ...wood, color: new THREE.Color(0.3, 0.17, 0.13) }, day),
       PH_VUA: () => this._roomMaterial({ map: this.tex('vua_mau', { srgb: true }), normalMap: this.tex('vua_n'), color: 0xe6c98c, roughness: 0.95, envMapIntensity: 0.1 }, day),
       PH_TRAN: () => this._roomMaterial({ map: this.tex('vua_mau', { srgb: true }), color: 0xefe6d0, roughness: 0.95, envMapIntensity: 0.1 }, day),
-      PH_MAU: () => this._roomMaterial({ vertexColors: true, roughness: 0.42, envMapIntensity: 0.6, side: THREE.DoubleSide }, day),
-      PH_TRANH: () => this._roomMaterial({ map: this.tex('tranh', { srgb: true }), roughness: 0.6, envMapIntensity: 0.3 }, day),
-      PH_NGOAI: () => (this.skyMat = new THREE.MeshBasicMaterial({ map: this.tex('ngoai', { srgb: true }) })),
+      PH_MAU: () => this._propMaterial(),
+      // Ảnh theo quy ước glTF (gốc trên trái) nên không lật dọc
+      PH_TRANH: () => this._roomMaterial({ map: this.tex('tranh', { srgb: true, flipY: false, ver: ROOM_VER }), roughness: 0.6, envMapIntensity: 0.3 }, day),
+      PH_NGOAI: () => (this.skyMat = new THREE.MeshBasicMaterial({ map: this.tex('ngoai', { srgb: true, flipY: false, ver: ROOM_VER }) })),
       PH_DEN: () => (this.lampMat = new THREE.MeshBasicMaterial({ vertexColors: true }))
     };
     const root = gltf.scene;

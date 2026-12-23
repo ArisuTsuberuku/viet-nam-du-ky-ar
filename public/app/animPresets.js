@@ -625,7 +625,7 @@ export class DiceRig3D {
 }
 
 // Hệ hạt (bụi, tàn lửa, pháo hoa, giấy màu): fx3d.js
-export { ParticlePool } from './fx3d.js?v=64';
+export { ParticlePool } from './fx3d.js?v=78';
 
 // Bàn quay Trống Đồng: vật lí ở wheelSim.js, trình diễn ở wheelRig3d.js
 export { BronzeDrumRig3D } from './wheelRig3d.js?v=60';

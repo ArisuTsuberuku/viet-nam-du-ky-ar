@@ -16,14 +16,15 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=64';
+} from './animPresets.js?v=78';
 import { Terrain3D } from './terrain3d.js?v=68';
+import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=67';
+import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=78';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
-import { WeatherRig3D } from './weather3d.js?v=64';
+import { WeatherRig3D } from './weather3d.js?v=78';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=71';
 import { createGlassCase } from './glassCase3d.js?v=67';
 import { BoardFaces } from './boardFaces3d.js?v=67';
@@ -754,6 +755,8 @@ export class MonopolyLivingScene {
       .loadRoom((url) => this._boardFirst(12000).then(() => this._loadGlb(url, LOAD_PRIORITY.room)))
       .then(() => this.setWeatherAndRound(this._lastWeather, this._lastRound))
       .catch(() => null);
+    this.tableProps = new TableProps3D(this.scene, this.stage);
+    this._roomPromise.then(() => this.tableProps.load((url) => this._loadGlb(url, LOAD_PRIORITY.room))).catch((e) => console.warn('Không nạp được đồ bày trên bàn', e));
   }
 
   _setupDiceOverlayScene(w, h) {
@@ -4199,6 +4202,7 @@ export class MonopolyLivingScene {
     // 2. Cập nhật Sa bàn Việt Nam 34 tỉnh nổi lơ lửng + Trống đồng quay bi + Xu Đông Sơn + Máy bay + Bài 3D + Hạt + Xúc xắc fallback
     this._updateVietnamDiorama(dt, elapsed);
     this.stage?.update(dt);
+    this.tableProps?.update(dt, elapsed);
     if (this.weatherRig) {
       this.weatherRig.update(dt, this.camera, this.controls.target);
       this.terrain?.update(dt, this.stage?.mix || 0, this.weatherRig.engineWeather === 'storm', this.weatherRig);

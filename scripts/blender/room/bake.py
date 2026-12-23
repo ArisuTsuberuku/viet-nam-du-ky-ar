@@ -4,7 +4,7 @@ for _ in range(4): REPO=os.path.dirname(REPO)
 REPO=REPO.replace('\\','/'); WORK=os.environ.get('ROOM_WORK',REPO+'/art/tmp_tex/room_work'); os.makedirs(WORK,exist_ok=True)
 import bpy,sys,time,numpy as np; sys.path[:0]=[REPO+'/scripts/blender/room',REPO+'/scripts/textures',REPO+'/scripts/wheel']
 k,N,sp=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); t=time.time()
-bpy.ops.wm.open_mainfile(filepath=WORK+'/room.blend'); import light; light.setup(k=='dem')
+bpy.context.preferences.filepaths.use_scripts_auto_execute=False; bpy.ops.wm.open_mainfile(filepath=WORK+'/room.blend'); import light; light.setup(k=='dem')
 sc=bpy.context.scene; sc.cycles.samples=sp; sc.cycles.use_denoising=False; sc.cycles.max_bounces=6; sc.cycles.diffuse_bounces=5; sc.cycles.sample_clamp_indirect=6; sc.cycles.caustics_reflective=False
 o=bpy.data.objects['PHONG']; im=bpy.data.images.new('LM',N,N,float_buffer=True,alpha=False); 
 for m in o.data.materials:

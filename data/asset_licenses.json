@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "policy": "Hồ sơ nguồn gốc và giấy phép tài nguyên Việt Nam Du Ký AR (RV-023, RV-030). Mọi ảnh và dữ liệu chưa xác minh được ghi trung thực source=\"chua-ro\" và commercialOk=false để nhóm học sinh bổ sung hoặc thay thế trước khi phát hành thương mại.",
   "assets": [
     {
@@ -4352,6 +4352,46 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/materials/do_vat.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/blender/room/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Men gốm, gáy sách, hoa văn trống, mặt đồng hồ, nón lá cho đồ đạc trong phòng, vẽ bằng mã."
+    },
+    {
+      "file": "public/assets/materials/do_ban.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/blender/room/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Vân men, bản đồ cũ, mặt la bàn, bìa sách, trang sổ tay cho đồ bày trên bàn, vẽ bằng mã."
+    },
+    {
+      "file": "public/assets/materials/do_ban_bong.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/blender/room/*.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Bóng đổ của đồ bày trên bàn, nướng từ khối 3D tự dựng."
+    },
+    {
+      "file": "public/models/do_ban.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/blender/room/do_ban.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Khay trà men lam, bản đồ và la bàn, đèn dầu, sổ tay bày trên bàn, dựng bằng mã Blender."
     }
   ]
 }

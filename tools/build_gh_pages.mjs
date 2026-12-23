@@ -12,6 +12,7 @@ const RUNTIME_MODELS = [
   'vietnam_provinces_34.glb',
   'bronze_drum_wheel.glb',
   'room_dong_duong.glb',
+  'do_ban.glb',
   'houses_kit.glb',
   'tokens.glb',
   'sa_ban_nen.glb',

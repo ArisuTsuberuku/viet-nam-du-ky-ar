@@ -112,9 +112,10 @@ void main(){
     o = vec4(c, tx.a*vAlpha*smoothstep(.02,.55,vLow));
   }
   if (o.a < .004) discard;
-  gl_FragColor = vec4(o.rgb*o.a*uGain, o.a*(1.-vAdd));
+  gl_FragColor = vec4(o.rgb*uGain, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
+  gl_FragColor = vec4(gl_FragColor.rgb*o.a, o.a*(1.-vAdd));
 }`;
 
 const TYPHOON_FRAG = /* glsl */ `

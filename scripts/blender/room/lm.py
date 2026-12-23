@@ -8,7 +8,7 @@ from PIL import Image
 import pyoidn
 D=REPO+'/public/assets/materials/'; meta={}
 for k in sys.argv[1:]:
-    a=np.load(f'lm_{k}.npy')[::-1].copy()   # goc tren trai
+    a=np.load(f'{WORK}/lm_{k}.npy')[::-1].copy()   # goc tren trai
     m=a.max(-1)>1e-6
     idx=nd.distance_transform_edt(~m,return_distances=False,return_indices=True); a=a[idx[0],idx[1]]
     a=np.minimum(a,np.percentile(a,99.93)*1.0)
