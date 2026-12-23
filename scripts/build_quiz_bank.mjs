@@ -78,12 +78,28 @@ function numericDistractors(value, unit) {
 const SUBJECTS = { S: 'history', D: 'geography' };
 const TYPES = { C: 'choice', T: 'true_false', G: 'riddle', X: 'order', N: 'match', S: 'number' };
 
-function baseFields(starText, gradeSubject) {
+/* Nhãn ghi sau dấu +: câu rèn kĩ năng, câu tích hợp hoặc hiểu biết địa phương, không bám một bài cụ thể. */
+const SKILLS = { doc: 'reading_sources', gdcd: 'integrated_civics', dp: 'local_knowledge' };
+const sgk = JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, 'sgk_lessons.json'), 'utf8'));
+
+/* Mã "7S11.13+doc": lớp 7, môn Sử, bài 11 và 13 trong sách, nhãn đọc tư liệu. */
+function baseFields(starText, code) {
   const star = Number(starText);
-  const grade = Number(gradeSubject?.[0]);
-  const subject = SUBJECTS[gradeSubject?.[1]];
-  if (![1, 2, 3].includes(star) || !(grade >= 6 && grade <= 9) || !subject) fail('Sai sao/lớp/môn', [starText, gradeSubject]);
-  return { star, grade, subject };
+  const match = /^([6-9])([SD])(\d+(?:\.\d+)*)?(?:\+(\w+))?$/.exec(code || '');
+  if (![1, 2, 3].includes(star) || !match) fail('Sai sao/lớp/môn/bài', [starText, code]);
+  const [, grade, subjectCode, lessonText, skillCode] = match;
+  const lessonNumbers = lessonText ? lessonText.split('.') : [];
+  const titles = sgk.lessons[grade + subjectCode];
+  if (lessonNumbers.some((number) => !titles[number])) fail('Bài không có trong mục lục sách', [starText, code]);
+  if (skillCode && !SKILLS[skillCode]) fail('Nhãn kĩ năng lạ', [starText, code]);
+  if (!lessonNumbers.length && !skillCode) fail('Câu cần có số bài hoặc nhãn', [starText, code]);
+  return {
+    star,
+    grade: Number(grade),
+    subject: SUBJECTS[subjectCode],
+    ...(lessonNumbers.length ? { lesson: lessonNumbers.join(', ') } : {}),
+    ...(skillCode ? { skill: SKILLS[skillCode] } : {})
+  };
 }
 
 function parseSeriesRow(row) {
@@ -182,7 +198,7 @@ const lessons = readLines('lessons.txt').map((line) => {
   const relatedNodes = row[9].split(',').map((id) => id.trim()).filter(Boolean);
   if (relatedNodes.some((id) => !nodeById.has(id))) fail('Ô liên quan không tồn tại', row);
   return {
-    id: row[0], ...baseFields(row[1], row[0]), type: 'choice', lesson: row[2], question: row[3], ...placeAnswer(row[4], row.slice(5, 8)), explanation: row[8], relatedNodes
+    id: row[0], ...baseFields(row[1], row[0].slice(0, 2) + row[2].replaceAll(', ', '.')), type: 'choice', question: row[3], ...placeAnswer(row[4], row.slice(5, 8)), explanation: row[8], relatedNodes
   };
 });
 
@@ -194,7 +210,7 @@ for (const line of readLines('cards.txt')) {
   const row = line.split('|');
   if (row.length !== 10 || !cardIds.has(row[0])) fail('Câu của thẻ sai cột hoặc sai mã thẻ', row);
   cards[row[0]] = {
-    id: `card_${row[0]}`, direction: row[1] === 'trả' ? 'pay' : 'receive', star: Number(row[2]), grade: Number(row[3]), type: 'choice', question: row[4], ...placeAnswer(row[5], row.slice(6, 9)), explanation: row[9]
+    id: `card_${row[0]}`, direction: row[1] === 'trả' ? 'pay' : 'receive', ...baseFields(row[2], row[3]), type: 'choice', question: row[4], ...placeAnswer(row[5], row.slice(6, 9)), explanation: row[9]
   };
 }
 
@@ -216,7 +232,8 @@ for (const node of graph.nodes.filter((item) => item.type === 'province')) {
 }
 const banned = /nhà tù|cơ hội|khí vận|monopoly/i;
 const output = JSON.stringify({
-  version: '2026-12-23',
+  version: '2026-12-24',
+  textbookSeries: sgk.series,
   reviewStatus: 'Chờ giáo viên Lịch sử – Địa lí duyệt',
   tiles, lessons, cards
 }, null, 1);
@@ -228,4 +245,6 @@ const choices = everything.filter((q) => q.options.length === 4);
 const longest = choices.filter((q) => q.options.every((option, i) => i === q.answerIndex || option.length < q.options[q.answerIndex].length)).length;
 console.log(`Tổng ${everything.length} câu: ${Object.values(tiles).reduce((n, t) => n + t.questions.length, 0)} câu theo ô, ${lessons.length} câu theo bài, ${Object.keys(cards).length} câu thẻ.`);
 console.log('Dạng', count('type'), 'Môn', count('subject'), 'Lớp', count('grade'), 'Sao', count('star'));
+const byLesson = everything.filter((q) => q.lesson).length;
+console.log(`Có số bài theo sách ${sgk.series}: ${byLesson}/${everything.length} câu.`);
 console.log(`Đáp án dài nhất trong ${longest}/${choices.length} câu.`);
