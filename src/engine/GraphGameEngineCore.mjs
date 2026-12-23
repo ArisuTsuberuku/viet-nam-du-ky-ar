@@ -4,6 +4,9 @@ function formatXu(amount) {
   return `${Math.round(Number(amount) || 0).toLocaleString('vi-VN')} Xu`;
 }
 
+/** Số chữ tối đa của tên người chơi, khớp maxlength ở sảnh. */
+export const PLAYER_NAME_MAX = 20;
+
 /** Mã 12 nhân vật quân cờ, đúng thứ tự trong data/characters.json (bốn mã đầu là mặc định cho người chơi 1–4). */
 export const CHARACTER_IDS = Object.freeze([
   'co_gai',
@@ -153,7 +156,8 @@ export class GraphGameEngineCore {
     if (this.phase !== GAME_PHASES.WAITING) {
       return { ok: false, error: 'Ván đấu đã bắt đầu, không thể thêm người chơi mới.' };
     }
-    if (!id || !name || typeof name !== 'string' || !name.trim()) {
+    const cleanName = this._cleanPlayerName(name);
+    if (!id || !cleanName) {
       return { ok: false, error: 'Tên người chơi không hợp lệ.' };
     }
     if (this.players.length >= this.maxPlayers) {
@@ -165,7 +169,7 @@ export class GraphGameEngineCore {
 
     const player = {
       id,
-      name: name.trim(),
+      name: this._uniquePlayerName(cleanName),
       isBot: Boolean(options?.isBot),
       characterId: this._assignCharacter(options?.characterId),
       nodeId: this.board.getStartNodeId(),
@@ -189,6 +193,41 @@ export class GraphGameEngineCore {
     this.players.push(player);
     this._pushEvent(`Người chơi "${player.name}" đã tham gia phòng.`, 'join', { playerId: id });
     return { ok: true, player };
+  }
+
+  /** Tên gọn để hiện trên mọi máy: bỏ ký tự điều khiển và ký tự chen được mã HTML, tối đa 20 chữ. */
+  _cleanPlayerName(raw) {
+    if (typeof raw !== 'string') return '';
+    const text = raw.normalize('NFC').replace(/[\p{Cc}<>"`]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return Array.from(text).slice(0, PLAYER_NAME_MAX).join('').trim();
+  }
+
+  _isNameTaken(name, exceptPlayerId = null) {
+    const key = name.toLocaleLowerCase('vi');
+    return this.players.some((p) => p.id !== exceptPlayerId && p.name.toLocaleLowerCase('vi') === key);
+  }
+
+  /** Người vào sau trùng tên thì thêm số: "Người chơi 1" thành "Người chơi 2", "An" thành "An 2". */
+  _uniquePlayerName(name) {
+    if (!this._isNameTaken(name)) return name;
+    const base = name.replace(/ \d+$/, '');
+    for (let n = 2; ; n += 1) {
+      const suffix = ` ${n}`;
+      const candidate = Array.from(base).slice(0, PLAYER_NAME_MAX - suffix.length).join('').trimEnd() + suffix;
+      if (!this._isNameTaken(candidate)) return candidate;
+    }
+  }
+
+  /** Người chơi đổi tên mình ở phòng chờ. Không cho trùng để nhật ký ván không lẫn người. */
+  setPlayerName(playerId, name) {
+    const player = this.getPlayer(playerId);
+    if (!player) return { ok: false, error: 'Không tìm thấy người chơi.' };
+    if (this.phase !== GAME_PHASES.WAITING) return { ok: false, error: 'Chỉ đổi tên khi ván chưa bắt đầu.' };
+    const cleanName = this._cleanPlayerName(name);
+    if (!cleanName) return { ok: false, error: 'Tên người chơi không hợp lệ.' };
+    if (this._isNameTaken(cleanName, playerId)) return { ok: false, error: `Tên "${cleanName}" đã có người dùng, hãy chọn tên khác.` };
+    player.name = cleanName;
+    return { ok: true, name: cleanName };
   }
 
   /** Nhân vật cho người mới vào: đúng mã đã xin nếu còn trống (bot đang giữ thì nhường), không thì mã trống đầu tiên. */
