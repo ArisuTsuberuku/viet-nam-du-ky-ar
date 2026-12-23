@@ -332,6 +332,15 @@ export class SocketServer {
       this._handleRoomActionIntent(socket, ack, (engine, playerId) => engine.setPlayerCharacter(playerId, payload.characterId));
     });
 
+    socket.on('player:rename', (payload = {}, ack) => {
+      this._handleRoomActionIntent(socket, ack, (engine, playerId, room) => {
+        const res = engine.setPlayerName(playerId, payload.name);
+        const session = room.sessions.get(playerId);
+        if (res.ok && session) session.name = res.name;
+        return res;
+      });
+    });
+
     socket.on('game:start', (_payload = {}, ack) => {
       this._handleRoomActionIntent(socket, ack, (engine, playerId, room) => {
         if (room.hostPlayerId !== playerId) {

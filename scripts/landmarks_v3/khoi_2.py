@@ -8,7 +8,7 @@ def tuongbao(s,x0,z0,x1,z1,h,col,cap='#c9bfae',t=2.,m='vuacu',n=4,post=None):
 def ninh_binh_l1(s):
     """Thap Pho Minh: be da vuong co cua vom + 13 tang gach, mai hien mong xoe ra, chop nhon; quanh co tuong lung"""
     s.cell('vom',4,6,lambda d,W,H:d.rectangle((0,0,W,H),fill='#1d1a18'),4)
-    g=s.ground('co','#6b9546'); g.paint(('r',-36,-42,36,30),'gach','#b9977c',12,edge='#8e8678'); g.paint(('r',-7,30,7,62),'lat','#bdb3a2',11); g.paint(('r',-52,-55,52,-42),'dat','#b79a70',rough=.8)
+    g=s.ground('co','#6b9546'); g.paint(('r',-36,-42,36,30),'gach','#b9977c',12,edge='#8e8678'); g.paint(('r',-7,30,7,62),'lat','#bdb3a2',11); g.paint(('r',-7,-62,7,-42),'lat','#bdb3a2',11)
     Z=-6; D='#aaa59c'
     s.loft('da',s.rect(44,44),[(0,0),(0,2.4),(-1,3)],'#a7a197',0,0,Z,cap=True,capm='lat',capc='#b7ae9f',sub=8)
     # tuong lung thap quanh thap, mo cua truoc

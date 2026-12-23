@@ -139,7 +139,7 @@ def dong_thap_l2(s):
     # mai hai doc, bo noc vong dai kieu Hoa
     zc=Z-22.5; yb=y0+H+1.; hw=w/2+1; n=16; xs=np.linspace(-hw,hw,n+1); up=4.6*np.abs(xs/hw)**3
     for sg in(-1,1):
-        v=np.linspace(0,1,6); X=np.stack([np.stack([np.full(6,x),yb+15*(v**1.25)+u*(.25+.75*v),zc+sg*18.6*(1-v)],1) for x,u in zip(xs,up)],0); U=np.stack([np.broadcast_to(xs[:,None],(n+1,6)),np.broadcast_to(-v*24,(n+1,6))],2); s.grid('ngoiong',X,M,U,smooth=True,flip=ccw(X) is False)
+        v=np.linspace(0,1,6); X=np.stack([np.stack([np.full(6,x),yb+15*(v**1.25)+u*(.25+.75*v),zc+sg*18.6*(1-v)],1) for x,u in zip(xs,up)],0); U=np.stack([np.broadcast_to(xs[:,None],(n+1,6)),np.broadcast_to(-v*24,(n+1,6))],2); s.grid('ngoiong',X,M,U,smooth=True,flip=not ccw(X))
         for i in(0,-1): s.tube('vua',X[i]+A([0,.5,0]),.9,T,5)
     for sgx in(-1,1):   # dau hoi
         x=sgx*(hw-.6); t=np.linspace(-1,1,9); top=yb+15*(1-np.abs(t))**1.25+4.4*(1-np.abs(t))*.9; G=np.stack([np.stack([np.full(9,x),np.full(9,yb-1.),zc+t*18.4],1),np.stack([np.full(9,x),top,zc+t*18.4],1)],1); s.grid('vuacu',G,V,G[...,[2,1]]*A([1,-1]),flip=sgx>0)

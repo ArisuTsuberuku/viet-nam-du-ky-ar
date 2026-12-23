@@ -1390,6 +1390,23 @@
       "related": [
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
       ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-24-claude-soi-khoi-3d.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-24-Soi-Khoi-3D",
+      "title": "Báo cáo 24/12/2026 — Soi 140 khối 3D, dựng lại sân bay và điểm cực",
+      "aliases": [
+        "2026-12-24-claude-soi-khoi-3d"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/do-hoa"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

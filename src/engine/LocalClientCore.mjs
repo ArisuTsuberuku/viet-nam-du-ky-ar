@@ -374,6 +374,9 @@ export class LocalMonopolyClient {
     if (event === 'player:character') {
       return this._runEngineAction((engine, pid) => engine.setPlayerCharacter(pid, payload.characterId));
     }
+    if (event === 'player:rename') {
+      return this._runEngineAction((engine, pid) => engine.setPlayerName(pid, payload.name));
+    }
     if (event === 'game:start') {
       return this._runEngineAction((engine) => engine.startGame());
     }

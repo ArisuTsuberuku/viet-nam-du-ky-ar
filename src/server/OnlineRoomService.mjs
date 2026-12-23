@@ -445,6 +445,10 @@ export async function handleAction({
       case 'player:character':
         actionRes = engine.setPlayerCharacter(playerId, payload.characterId);
         break;
+      case 'player:rename':
+        actionRes = engine.setPlayerName(playerId, payload.name);
+        if (actionRes.ok) session.name = actionRes.name;
+        break;
       case 'turn:use_card':
         actionRes = engine.useJourneyCard(playerId, payload.cardId, payload.params || {});
         break;

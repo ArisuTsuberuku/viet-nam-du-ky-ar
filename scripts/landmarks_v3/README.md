@@ -13,6 +13,8 @@ node scripts/audit_glb.mjs                                    # kiểm giới h�
 - `khoi_*.py`: mỗi hàm `<tinh>_l1..3` là một khối. Sửa số trong hàm rồi chạy lại `run.py`.
 - `quan_co.py`: 4 quân cờ (`python scripts/landmarks_v3/quan_co.py public/models/tokens.glb`). Vật liệu `MAT_TOKEN_<i>_*` đổi theo màu người chơi. Người cô gái lấy từ `art/statues/co_gai_ao_dai.npz`, tạc bằng `scripts/blender/statue_sculpt/co_gai.py`.
 - `o_chuc_nang.py`: 14 mẫu trên ô chức năng (`python scripts/landmarks_v3/o_chuc_nang.py khi_van_nam --out out`). Tên hàm là mã ô.
+- `san_bay.py`, `diem_cuc.py`: 4 sân bay và 3 điểm cực Bắc, Tây, Nam (`python scripts/landmarks_v3/san_bay.py sb_da_nang --out out`), chép vào `public/models/specials/`.
+- `khoi_17.py`: `lang_son_l2`, dùng tượng `art/statues/to_thi.glb`.
 - `textures.py`, `noise.py`: vẽ vân gạch, ngói, gỗ, đá, vữa, tranh, lá. Tất cả sinh bằng mã, không dùng ảnh chụp.
 
 Quy ước: 1 đơn vị = 1 cm trên khay 156 × 124; Y hướng lên; mặt tiền nhìn về +Z. Khối ra game tối đa 12.000 tam giác, 450 KB.
