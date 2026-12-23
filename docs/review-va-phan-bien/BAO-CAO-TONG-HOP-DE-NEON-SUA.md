@@ -577,7 +577,7 @@
   Đạt đủ 7 tiêu chí ở `docs/06` mục 5 (nhận mốc ≥ 90 %/mức sáng trong ≤ 2 s; lệch ô ≤ 10 mm; ≥ 30 FPS trên 2 máy chuẩn; 0 crash khi mất dấu/chuyển tab; 4 máy cùng phòng đồng bộ; `npm test` PASS).
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `DANG_SUA`
-  - **Da-xu-ly:** (Claude, 23/12/2026) So hai cách nhận bàn trên 90 khung hình dựng máy tính: mốc ô vuông js-aruco2 đúng 81 %, MindAR 1.2.5 đúng 49 %, chọn mốc ô vuông. Có trang chạy thử `public/ar/` tách khỏi client chính. **Còn lại:** đo trên 1 iPhone và 1 Android với bản in thật, đồng bộ nhiều máy cùng phòng, Thầy duyệt trước khi vào bản chính.
+  - **Da-xu-ly:** (Claude, 23/12/2026) So hai cách nhận bàn trên 90 khung hình dựng máy tính: mốc ô vuông js-aruco2 đúng 81 %, MindAR 1.2.5 đúng 49 %, chọn mốc ô vuông. Có trang chạy thử `public/ar/` tách khỏi client chính. **Còn lại:** đo trên 1 iPhone và 1 Android với bản in thật, đồng bộ nhiều máy cùng phòng. Thầy duyệt đưa vào bản web chính ngày 24/12/2026, có lối vào ở trang chủ.
   - **Bang-chung-kiem-lai:** `tools/ar/make_bench_frames.py` + `tools/ar/bench_browser.cjs`; chạy trang bằng camera giả lập không có lỗi; [`báo cáo`](../bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md) mục 3, 4.
 
 ---

@@ -2,7 +2,7 @@
 
 **Người làm:** Claude. **Căn cứ:** gói 5 của kế hoạch nâng cấp, các mục `RV-025`, `RV-026`, `RV-031` và phần bản in của `RV-024`.
 
-**Trạng thái:** nằm ở nhánh `ban-in-va-ar-thu`. Trang `/ar` không có trong bản web chính, chờ Thầy Linh đồng ý. Chưa in thật, chưa thử trên điện thoại thật.
+**Trạng thái:** Thầy Linh duyệt ngày 24/12/2026, trang `/ar` nằm trong bản web chính và có lối vào ở trang chủ. Chưa in thật, chưa thử trên điện thoại thật.
 
 ## 1. Đã có gì
 
@@ -41,6 +41,7 @@ Kết luận: dùng mốc ô vuông. Ở 30 và 60 cm mốc ô vuông đúng t�
 
 ## 4. Trang quét `/ar`
 
+- Lối vào: nút "Quét bàn in bằng camera (AR)" ở sảnh trang chủ, hoặc mã QR trên bàn in.
 - Mở camera, nhận bàn, dựng công trình lên các ô gần tâm nhìn (tối đa 14 ô một lúc cho nhẹ máy), chạm ô để đọc thông tin và xem ba bậc, quay trống đồng ảo cùng bộ tính bi lăn với game chính (`public/ar/drum.js`), bi dừng đúng ô có số được báo.
 - Mất dấu bàn quá 1 giây thì chuyển sang bàn 3D xem bằng tay. Không có camera vẫn xem được bàn 3D.
 - Mở trong Zalo, Facebook thì nhắc mở bằng trình duyệt và có nút chép địa chỉ. Bản in cũ hơn trang web thì có thông báo.
@@ -61,7 +62,7 @@ Thêm `do=1` vào địa chỉ trang (`/ar/?b=B1&do=1`) để hiện bảng đo.
 
 ## 7. Còn vướng
 
-1. Mã QR trên bản in chưa mở được cho tới khi `/ar` vào bản chính. Trong lúc thử, mở trang bằng link xem thử.
+1. Mã QR trên bản in mở thẳng trang `/ar` của bản web chính từ 24/12/2026, chưa thử quét bằng điện thoại thật.
 2. Chữ "Bạn có biết?" trên thẻ sở hữu lấy từ dữ kiện đã soát nguồn (`data/landmark_facts_verified.json`), giáo viên Sử – Địa chưa duyệt.
 3. Mô hình sân bay có máy bay mang màu của Vietnam Airlines và Bamboo Airways. Mô hình được phép dùng, nhưng nhãn hiệu của hãng thì chưa xin phép; nên sơn lại trước khi bán.
-4. Gói web chính đang ở 54,88 MB, sát ngưỡng 55 MB của công cụ đóng gói. Gộp nhánh nén khối 3D (`claude/tai-nhanh-dien-thoai`) trước thì còn khoảng 42 MB; trang `/ar` đã thử chạy được với khối nén đó.
+4. Trang `/ar` tính vào dung lượng gói web (khoảng 46 MB, ngưỡng 55 MB).
