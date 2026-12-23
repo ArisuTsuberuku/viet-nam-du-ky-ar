@@ -371,14 +371,18 @@ export class CoinTable3D {
   // ---------------------------------------------------------------- xu bay
   /**
    * Chuỗi chặng bay. Mỗi điểm: { pos, playerId } — playerId nghĩa là chồng xu trên thảm người đó.
-   * Điểm giữa là nơi xu rơi xuống, nảy, nằm phẳng rồi được hất tiếp.
+   * Điểm giữa là nơi xu rơi xuống, nảy, nằm phẳng rồi được hất tiếp; quick: chỉ nảy một cái rồi bay tiếp.
+   * onTouch gọi mỗi khi một xu chạm đích. Trả về lời hứa xong khi đồng xu CUỐI CÙNG đã chạm đích,
+   * để việc nhận hàng (đất nhô lên, công trình mọc, tiền cộng vào) luôn xảy ra sau khi trả tiền.
    */
-  transfer(points, { amount = 0, count = 0, stagger = 0.055, accentHex = 0xfacc15, onArrive = null } = {}) {
+  transfer(points, { amount = 0, count = 0, stagger = 0.055, accentHex = 0xfacc15, onArrive = null, onTouch = null, quick = false } = {}) {
     const pts = points.filter((p) => p && (p.pos || (p.playerId && this.banks.has(p.playerId))));
     if (pts.length < 2) {
       onArrive?.();
-      return;
+      return Promise.resolve();
     }
+    const batch = { left: 0, onTouch };
+    const landed = new Promise((res) => { batch.done = res; });
     const list = amount ? coinsForAmount(amount) : new Array(Math.max(1, count || 6)).fill(100);
     const last = pts[pts.length - 1];
     list.forEach((denom, i) => {
@@ -390,16 +394,35 @@ export class CoinTable3D {
         return { ground: k > 0, pos: new THREE.Vector3(p.pos.x + Math.cos(a) * rr, p.pos.y, p.pos.z + Math.sin(a) * rr) };
       });
       if (last.playerId) this.banks.get(last.playerId).inflight++;
-      const c = { denom, stops, leg: -1, t: -i * stagger, accentHex, lead: i === 0, onArrive: i === list.length - 1 ? onArrive : null, yaw: Math.random() * 6.28 };
+      const c = { denom, stops, leg: -1, t: -i * stagger, accentHex, lead: i === 0, onArrive: i === list.length - 1 ? onArrive : null, batch, quick, yaw: Math.random() * 6.28 };
       this._nextLeg(c, true);
       this.fly.push(c);
+      batch.left++;
     });
+    if (!batch.left) batch.done();
+    return landed;
+  }
+
+  _touchEnd(c) {
+    if (c.touched) return;
+    c.touched = true;
+    c.batch.onTouch?.(c.lead);
+    if (--c.batch.left <= 0) c.batch.done();
+  }
+
+  /** Bấm "Tua nhanh": mọi xu đang bay coi như đã tới nơi. */
+  finishAll() {
+    for (const c of this.fly.splice(0)) {
+      this._touchEnd(c);
+      this._arrive(c);
+    }
+    this._dirty = true;
   }
 
   /** Giữ chữ ký cũ cho các chỗ gọi từ toạ độ tới toạ độ. */
   spawnTransfer(fromPos, toPos, opts = {}) {
-    if (!fromPos || !toPos) return;
-    this.transfer([{ pos: fromPos }, { pos: toPos }], opts);
+    if (!fromPos || !toPos) return Promise.resolve();
+    return this.transfer([{ pos: fromPos }, { pos: toPos }], opts);
   }
 
   _nextLeg(c, keepT = false) {
@@ -439,6 +462,7 @@ export class CoinTable3D {
       this._q.setFromAxisAngle(c.axis, (c.turns + c.tilt) * (t / c.T)).multiply(this._q2.setFromAxisAngle(UP, c.yaw));
       if (c.t >= c.T) {
         this._clink(c.lead ? 1 : 0.6);
+        if (c.leg + 2 >= c.stops.length) this._touchEnd(c);
         if (!s.ground) return this._arrive(c);
         if (c.lead) this.particlePool?.spawnBurstRing(s.pos, c.accentHex, 8);
         // Nảy lên: hệ số hồi phục 0,34; giữ lại một phần vận tốc ngang
@@ -458,6 +482,11 @@ export class CoinTable3D {
       this._q.setFromAxisAngle(c.axis, c.tilt * (1 - u) + Math.PI * u + c.tilt * u).multiply(this._q2.setFromAxisAngle(UP, c.yaw));
       if (u >= 1) {
         this._clink(0.4);
+        if (c.quick && c.leg + 2 < c.stops.length) {
+          c.stops[c.leg + 1].pos.set(c.p0.x + c.dx, c.p0.y, c.p0.z + c.dz);
+          this._nextLeg(c);
+          return false;
+        }
         c.mode = 'settle';
         c.t = 0;
         c.phi = Math.atan2(c.axis.z, c.axis.x);
@@ -477,8 +506,8 @@ export class CoinTable3D {
         if (c.leg + 2 < c.stops.length) {
           c.stops[c.leg + 1].pos.copy(c.p0);
           this._nextLeg(c);
-        } else if (c.t > D + 0.28) {
-          const k = Math.min(1, (c.t - D - 0.28) / 0.22);
+        } else if (c.t > D + (c.quick ? 0 : 0.28)) {
+          const k = Math.min(1, (c.t - D - (c.quick ? 0 : 0.28)) / 0.22);
           c.fade = 1 - k * k;
           if (k >= 1) return this._arrive(c);
         }

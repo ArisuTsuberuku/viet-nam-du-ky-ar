@@ -22,7 +22,7 @@ import { guardBloom, guardOutput } from './postGuard.js?v=68';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=67';
-import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=60';
+import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
 import { WeatherRig3D } from './weather3d.js?v=64';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=64';
 import { createGlassCase } from './glassCase3d.js?v=67';
@@ -3074,8 +3074,12 @@ export class MonopolyLivingScene {
       const d = nodeId ? this.provinceDiorama.get(nodeId) : null;
       const stops = [{ playerId }, { pos: socketTarget }];
       if (d) stops.push({ pos: this.getProvinceWorldPos(nodeId) });
-      this.coinRig?.transfer(stops, { amount: absAmt, accentHex: 0xfacc15 });
       this.callbacks.onMoneyFloat?.(socketTarget.clone().add(new THREE.Vector3(0, 1.6, 0)), -absAmt);
+      // Xu chạm tới đâu mảnh tỉnh nhún xuống tới đó; đất chỉ nhô lên sau đồng xu cuối
+      return this.coinRig?.transfer(stops, {
+        amount: absAmt, accentHex: 0xfacc15, quick: true, stagger: 0.045,
+        onTouch: (lead) => { if (d) d.vY = (d.vY || 0) - (lead ? 1.5 : 0.8); }
+      }) ?? Promise.resolve();
     }
     return Promise.resolve();
   }
@@ -3326,9 +3330,15 @@ export class MonopolyLivingScene {
     });
   }
 
+  /** Tua nhanh: cho mọi xu đang bay tới nơi ngay. */
+  finishCoins() {
+    this.coinRig?.finishAll();
+  }
+
+  /** Trả về lời hứa xong khi xu đã tới tay người nhận. */
   playMoneyTransfer({ fromPlayerId = null, toPlayerId = null, amount = 0, anchorNodeId = null, colorHex = 0x22c55e }) {
     const absAmt = Math.abs(Math.round(Number(amount) || 0));
-    if (absAmt === 0) return;
+    if (absAmt === 0) return Promise.resolve();
 
     this.soundFx.playCashRegister();
     const fromTv = fromPlayerId ? this.tokenVisuals.get(fromPlayerId) : null;
@@ -3343,30 +3353,31 @@ export class MonopolyLivingScene {
       const stops = [{ playerId: fromPlayerId }];
       if (nodeVis) stops.push({ pos: this._coinDropPos(fromPlayerId, anchorNodeId) });
       stops.push({ playerId: toPlayerId });
-      this.coinRig?.transfer(stops, { amount: absAmt, accentHex: colorHex });
+      const landed = this.coinRig?.transfer(stops, { amount: absAmt, accentHex: colorHex, quick: true, stagger: 0.045 });
       this.callbacks.onMoneyFloat?.(fromTv.mesh.position.clone().add(new THREE.Vector3(0, 1.5, 0)), -absAmt);
       this.callbacks.onMoneyFloat?.(toTv.mesh.position.clone().add(new THREE.Vector3(0, 1.7, 0)), absAmt);
       this.setEmote(fromPlayerId, 'sad', 1.6);
       this.setEmote(toPlayerId, 'cheer', 1.7);
-      return;
+      return landed ?? Promise.resolve();
     }
 
     if (toTv && Number(amount) >= 0) {
-      this.coinRig?.transfer([{ pos: bankPos }, { pos: this._coinDropPos(toPlayerId) }, { playerId: toPlayerId }], { amount: absAmt, accentHex: 0x22c55e });
+      const landed = this.coinRig?.transfer([{ pos: bankPos }, { pos: this._coinDropPos(toPlayerId) }, { playerId: toPlayerId }], { amount: absAmt, accentHex: 0x22c55e });
       this.callbacks.onMoneyFloat?.(toTv.mesh.position.clone().add(new THREE.Vector3(0, 1.6, 0)), absAmt);
-      return;
+      return landed ?? Promise.resolve();
     }
 
     if (fromTv) {
-      this.coinRig?.transfer(
+      const landed = this.coinRig?.transfer(
         [{ playerId: fromPlayerId }, { pos: nodeVis ? this._coinDropPos(fromPlayerId, anchorNodeId) : bankPos }],
         { amount: absAmt, accentHex: 0xf43f5e }
       );
       this.callbacks.onMoneyFloat?.(fromTv.mesh.position.clone().add(new THREE.Vector3(0, 1.5, 0)), -absAmt);
-      return;
+      return landed ?? Promise.resolve();
     }
 
     this.callbacks.onMoneyFloat?.(bankPos.clone().add(new THREE.Vector3(0, 1.5, 0)), Number(amount));
+    return Promise.resolve();
   }
 
   playPassGoFx(playerId, totalGain = 0) {
@@ -3419,7 +3430,7 @@ export class MonopolyLivingScene {
     this.particlePool.spawnBurstRing(pos, 0xf43f5e, 24);
     this._spawnRipple(pos, 0xf43f5e);
     this._shakeTime = 0.22;
-    this.playMoneyTransfer({
+    return this.playMoneyTransfer({
       fromPlayerId: buyerId,
       toPlayerId: oldOwnerId,
       amount: Math.abs(amount),
@@ -3453,12 +3464,14 @@ export class MonopolyLivingScene {
       : new THREE.Vector3(DRUM_CENTER.x, 2.2, DRUM_CENTER.z);
     const absCost = Math.abs(Math.round(Number(cost) || 0));
     this.soundFx.playCashRegister();
+    let landed = null;
     if (absCost > 0) {
       if (tv) {
-        this.coinRig?.transfer([{ playerId }, { pos: this._coinDropPos(playerId, nodeId) || toPos }], { amount: absCost, accentHex: 0xfacc15 });
+        landed = this.coinRig?.transfer([{ playerId }, { pos: this._coinDropPos(playerId, nodeId) || toPos }], { amount: absCost, accentHex: 0xfacc15 });
       }
       this.callbacks.onMoneyFloat?.(toPos.clone().add(new THREE.Vector3(0, 1.5, 0)), -absCost);
     }
+    return landed ?? Promise.resolve();
   }
 
   playVictoryFx(winnerId) {
@@ -4025,7 +4038,10 @@ export class MonopolyLivingScene {
 
       const bob = d.owned ? Math.sin(elapsed * 2.1 + d.phase) * 0.085 : 0;
       const desiredY = d.targetY + bob + (d.isHoveredOrSelected && !d.owned ? 0.14 : 0);
-      d.currentY = THREE.MathUtils.lerp(d.currentY, desiredY, lerpf);
+      // Lò xo có giảm chấn: bật lên hơi quá rồi lắng, và nhún xuống khi xu rơi trúng
+      const hs = Math.min(dt, 0.033);
+      d.vY = (d.vY || 0) + (72 * (desiredY - d.currentY) - 11.5 * (d.vY || 0)) * hs;
+      d.currentY = Math.max(d.restY - 0.09, d.currentY + d.vY * hs);
 
       // Tách nhẹ vị trí X/Z theo tỷ lệ liftT (bố cục kiểm toán 0 chồng lấn)
       const curX = THREE.MathUtils.lerp(d.baseX, d.liftX ?? d.baseX, d.liftT);

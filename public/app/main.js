@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=69';
+import { MonopolyLivingScene } from './scene3d.js?v=70';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { MonopolyWsClient } from './wsClient.js';
@@ -496,6 +496,27 @@ function waitPresentationMs(ms) {
       }
     };
     setTimeout(tick, Math.min(40, ms));
+  });
+}
+
+/** Đợi đồng xu cuối cùng chạm đích rồi mới giao hàng; bấm Tua nhanh thì xu tới ngay; có trần thời gian phòng khi thẻ trình duyệt bị ẩn. */
+function waitCoinsLanded(landed, speed = 1) {
+  return new Promise((resolve) => {
+    let over = false;
+    const end = () => {
+      if (over) return;
+      over = true;
+      resolve();
+    };
+    Promise.resolve(landed).then(end, end);
+    const start = performance.now();
+    const tick = () => {
+      if (over) return;
+      if (state.skipRequested) scene3d?.finishCoins?.();
+      if (state.skipRequested || performance.now() - start > 4200 / Math.max(0.5, speed)) end();
+      else setTimeout(tick, 40);
+    };
+    tick();
   });
 }
 
@@ -1221,7 +1242,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (ev.type === 'pay_toll') {
       const toll = Math.abs(ev.data?.toll || ev.data?.amount || 0);
       setAnimStatus(`💸 ${actorName} thanh toán phí ${fmtMoney(toll)}...`);
-      scene3d.playMoneyTransfer({
+      const tollLanded = scene3d.playMoneyTransfer({
         fromPlayerId: ev.data?.playerId,
         toPlayerId: ev.data?.ownerId,
         amount: toll,
@@ -1231,9 +1252,9 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       stepCreditMoney(ev.data?.playerId, -toll);
       showTxBanner(`💸 ${ev.text}`, 'is-loss');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(380 / getSpeed()));
+      await waitCoinsLanded(tollLanded, getSpeed());
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, toll);
-      await waitPresentationMs(Math.round(670 / getSpeed()));
+      await waitPresentationMs(Math.round(380 / getSpeed()));
     } else if (ev.type === 'parking') {
       const gain = Math.abs(ev.data?.gain || ev.data?.amount || 0);
       scene3d.playFestivalPotFx(ev.data?.playerId, gain, true);
@@ -1264,8 +1285,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       }
       if (cost > 0) {
         stepCreditMoney(ev.data?.playerId, -cost);
-        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed());
-        await waitPresentationMs(Math.round(880 / getSpeed()));
+        await waitCoinsLanded(scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, cost, getSpeed()), getSpeed());
+        await waitPresentationMs(Math.round(200 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
@@ -1290,11 +1311,11 @@ async function presentPatchTransition(prevPatch, nextPatch) {
           speedMult: getSpeed()
         });
       }
-      scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
+      const tkLanded = scene3d.playTakeoverFx(ev.data?.nodeId, ev.data?.playerId, ev.data?.ownerId, tk);
       stepCreditMoney(ev.data?.playerId, -tk);
-      await waitPresentationMs(Math.round(380 / getSpeed()));
+      await waitCoinsLanded(tkLanded, getSpeed());
       if (ev.data?.ownerId) stepCreditMoney(ev.data.ownerId, tk);
-      await waitPresentationMs(Math.round(540 / getSpeed()));
+      await waitPresentationMs(Math.round(240 / getSpeed()));
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
         animateNew: true,
@@ -1305,15 +1326,18 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(720 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
+      if (ev.type === 'unmortgage') {
+        const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
+        const landed = scene3d.playUnmortgageFx?.(ev.data?.nodeId, ev.data?.playerId, cost);
+        if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
+        await waitCoinsLanded(landed, getSpeed());
+      }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, { animateNew: false });
       if (ev.type === 'bankrupt') {
         scene3d.playBankruptFx(ev.data?.playerId);
         showTxBanner(`⚠️ ${ev.text}`, 'is-loss');
       } else if (ev.type === 'unmortgage') {
-        const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
-        scene3d.playUnmortgageFx?.(ev.data?.nodeId, ev.data?.playerId, cost);
-        if (cost > 0) stepCreditMoney(ev.data?.playerId, -cost);
         showTxBanner(`🔓 ${ev.text}`, 'is-gain');
       } else {
         const rec = Math.abs(ev.data?.recovered || ev.data?.loan || ev.data?.refund || ev.data?.amount || 0);
@@ -1352,8 +1376,8 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       if (isWon && ev.data?.price > 0) {
         const winPrice = Math.abs(ev.data.price);
         stepCreditMoney(ev.data?.playerId, -winPrice);
-        await scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed());
-        await waitPresentationMs(Math.round(880 / getSpeed()));
+        await waitCoinsLanded(scene3d.playPurchasePaymentFx(ev.data?.playerId, ev.data?.nodeId, winPrice, getSpeed()), getSpeed());
+        await waitPresentationMs(Math.round(200 / getSpeed()));
       }
       workingPatch.ownership = nextPatch.ownership;
       scene3d.syncOwnership(nextPatch.ownership, nextPatch.players, {
