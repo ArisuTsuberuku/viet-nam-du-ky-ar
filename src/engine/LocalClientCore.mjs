@@ -1,4 +1,5 @@
 import { GAME_PHASES, GraphGameEngineCore } from './GraphGameEngineCore.mjs';
+import { answerQuiz, createGameEngine } from './QuizMode.mjs';
 
 const LOCAL_SESSION_KEY = 'monopoly_viet_3d_local_session_v1';
 const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Du Hành'];
@@ -23,6 +24,7 @@ export class LocalMonopolyClient {
     this.boardGraphData = null;
     this.cardsData = null;
     this.landmarksLore = null;
+    this.quizBank = null;
     this.engine = null;
     this.roomCode = null;
     this.playerId = 'p1';
@@ -141,6 +143,9 @@ export class LocalMonopolyClient {
       const target = engine.getPlayer(engine.pendingTrade.toId);
       if (target?.isBot) return true;
     }
+    if (engine.phase === GAME_PHASES.QUIZ) {
+      return Boolean(engine.hasPendingBotQuiz?.());
+    }
     if (engine.phase === GAME_PHASES.AUCTION) {
       const bidder = engine.getPlayer(engine.getCurrentAuctionBidderId());
       return Boolean(bidder?.isBot);
@@ -197,6 +202,13 @@ export class LocalMonopolyClient {
         this._scheduleBotTurnIfNeeded();
         return;
       }
+    }
+
+    if (engine.phase === GAME_PHASES.QUIZ) {
+      engine.runBotQuizAnswers();
+      this._emitStatePatch();
+      this._scheduleBotTurnIfNeeded();
+      return;
     }
 
     if (engine.phase === GAME_PHASES.AUCTION) {
@@ -310,11 +322,17 @@ export class LocalMonopolyClient {
       this.roomCode = makeLocalRoomCode();
       this.playerId = 'p1';
       this.nextPlayerNum = 2;
-      this.engine = new GraphGameEngineCore(this.boardGraphData, this.cardsData, {
+      if (payload.options?.quizMode && !this.quizBank) {
+        const bankRes = await fetch('./data/quiz_bank.json');
+        if (!bankRes.ok) return { ok: false, error: 'Không thể tải ngân hàng câu hỏi.' };
+        this.quizBank = await bankRes.json();
+      }
+      this.engine = createGameEngine(GraphGameEngineCore, this.boardGraphData, this.cardsData, {
         landmarksLore: this.landmarksLore,
         confirmPaymentBeforeDeduct: true,
         auctionBankruptProperties: true,
-        ...(payload.options || {})
+        ...(payload.options || {}),
+        ...(payload.options?.quizMode ? { quizBank: this.quizBank } : {})
       });
       const addRes = this.engine.addPlayer(this.playerId, payload.name || 'Người chơi 1');
       if (!addRes.ok) return addRes;
@@ -380,6 +398,9 @@ export class LocalMonopolyClient {
     }
     if (event === 'turn:pay_fee') {
       return this._runEngineAction((engine, pid) => engine.confirmPendingPayment(pid));
+    }
+    if (event === 'quiz:answer') {
+      return this._runEngineAction((engine, pid) => answerQuiz(engine, pid, payload));
     }
     if (event === 'turn:buy') {
       return this._runEngineAction((engine, pid) => engine.buyCurrentNode(pid));

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=62" />
   <link rel="stylesheet" href="./app/ui.css?v=60" />
+  <link rel="stylesheet" href="./app/quiz.css?v=1" />
   <script type="importmap">
   {
     "imports": {
@@ -249,6 +250,29 @@
           <input id="input-player-name" class="input" type="text" maxlength="20" placeholder="Ví dụ: Thầy Linh" value="Người chơi 1" />
         </div>
 
+        <div id="quiz-lobby">
+          <div class="quiz-mode-row" role="group" aria-label="Chế độ chơi">
+            <button type="button" class="quiz-mode-btn" data-play-mode="normal" aria-pressed="true">🎲 Chơi thường<small>Mua đất bằng Xu, vốn 1.500 Xu</small></button>
+            <button type="button" class="quiz-mode-btn" data-play-mode="quiz" aria-pressed="false">🧠 Học mà chơi<small>Trả lời câu hỏi để giành đất, vốn 400 Xu</small></button>
+          </div>
+          <div class="quiz-lobby-options">
+            <label class="field-label">Mức câu hỏi
+              <select id="quiz-grade" class="input">
+                <option value="0">Cả lớp 6 đến 9</option>
+                <option value="6">Chỉ lớp 6</option>
+                <option value="7">Đến lớp 7</option>
+                <option value="8">Đến lớp 8</option>
+              </select>
+            </label>
+            <label class="field-label">Độ dài ván
+              <select id="quiz-rounds" class="input">
+                <option value="8">8 vòng, một tiết học</option>
+                <option value="24">24 vòng, ván đầy đủ</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
         <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
         <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
@@ -280,6 +304,7 @@
           <button id="btn-copy-code" class="btn btn-ghost" style="min-height:40px">📋 Sao chép</button>
         </div>
 
+        <div id="quiz-room-note" class="mode-badge hidden"></div>
         <div id="waiting-players-list" class="waiting-list"></div>
 
         <div class="row-2">
@@ -290,11 +315,17 @@
     </div>
   </div>
 
+  <!-- Hộp câu hỏi của chế độ Học mà chơi (nội dung do app/quiz.js vẽ) -->
+  <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <div id="quiz-shell" class="modal-card quiz-card"></div>
+  </div>
+
   <!-- Modal Vinh Danh Chiến Thắng -->
   <div id="winner-modal" class="modal-backdrop hidden">
     <div class="modal-card" style="text-align:center">
       <h2 id="winner-title" class="modal-title">🏆 Chiến Thắng!</h2>
       <p id="winner-desc" style="color:var(--text-soft);font-size:14.5px;margin:0"></p>
+      <div id="quiz-review" class="hidden"></div>
       <button id="btn-play-again" class="btn btn-primary" style="width:100%">🔄 Về Sảnh Tạo Ván Mới</button>
     </div>
   </div>
@@ -443,6 +474,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=62"></script>
+  <script type="module" src="./app/main.js?v=63"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GAME_PHASES, GraphGameEngineCore } from '../engine/GraphGameEngineCore.mjs';
+import { answerQuiz, createGameEngine, expireQuiz } from '../engine/QuizMode.mjs';
 import { getRoomStore, withRoomLock } from './OnlineRoomStore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,6 +13,7 @@ const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Tỷ Phú'];
 
 let cachedGameData = null;
+let cachedQuizBank = null;
 
 function readDataJson(fileName) {
   const cwdPath = path.join(process.cwd(), 'data', fileName);
@@ -29,6 +31,12 @@ function getGameData() {
     };
   }
   return cachedGameData;
+}
+
+/* Ngân hàng câu hỏi khá lớn, chỉ đọc khi có phòng bật chế độ Học mà chơi. */
+function getQuizBank() {
+  if (!cachedQuizBank) cachedQuizBank = readDataJson('quiz_bank.json');
+  return cachedQuizBank;
 }
 
 function generateToken() {
@@ -51,6 +59,9 @@ export function computeShouldBotAct(engine) {
   if (engine.pendingTrade) {
     const target = engine.getPlayer(engine.pendingTrade.toId);
     if (target?.isBot) return true;
+  }
+  if (engine.phase === GAME_PHASES.QUIZ) {
+    return Boolean(engine.hasPendingBotQuiz?.());
   }
   if (engine.phase === GAME_PHASES.AUCTION) {
     const bidder = engine.getPlayer(engine.getCurrentAuctionBidderId());
@@ -76,7 +87,7 @@ function evaluateBotTradeOffer(engine, trade, bot) {
   return gainVal >= giveVal * 0.92 && bot.money >= (trade.requestMoney || 0);
 }
 
-function executeOneBotStepOnEngine(engine) {
+export function executeOneBotStepOnEngine(engine) {
   if (!computeShouldBotAct(engine)) return false;
 
   if (engine.pendingTrade) {
@@ -86,6 +97,11 @@ function executeOneBotStepOnEngine(engine) {
       engine.respondTrade(receiver.id, accept);
       return true;
     }
+  }
+
+  if (engine.phase === GAME_PHASES.QUIZ) {
+    engine.runBotQuizAnswers();
+    return true;
   }
 
   if (engine.phase === GAME_PHASES.AUCTION) {
@@ -172,12 +188,12 @@ function executeOneBotStepOnEngine(engine) {
 
 function createEngineFromData(options = {}) {
   const { boardGraphData, cardsData, landmarksLore } = getGameData();
-  return new GraphGameEngineCore(boardGraphData, cardsData, {
+  return createGameEngine(GraphGameEngineCore, boardGraphData, cardsData, {
     landmarksLore,
     confirmPaymentBeforeDeduct: true,
     auctionBankruptProperties: true,
     ...options
-  });
+  }, getQuizBank);
 }
 
 const MAX_PERSISTED_EVENTS = 15;
@@ -197,7 +213,7 @@ function computeRoomTtlSec(engine) {
 }
 
 function restoreEngine(record) {
-  const engine = createEngineFromData();
+  const engine = createEngineFromData(record.snapshot?.quizSettings || {});
   engine.importSnapshot(record.snapshot);
   return engine;
 }
@@ -446,6 +462,12 @@ export async function handleAction({
         break;
       case 'turn:pay_fee':
         actionRes = engine.confirmPendingPayment(playerId);
+        break;
+      case 'quiz:answer':
+        actionRes = answerQuiz(engine, playerId, payload);
+        break;
+      case 'quiz:expire':
+        actionRes = expireQuiz(engine);
         break;
       case 'turn:buy':
         actionRes = engine.buyCurrentNode(playerId);

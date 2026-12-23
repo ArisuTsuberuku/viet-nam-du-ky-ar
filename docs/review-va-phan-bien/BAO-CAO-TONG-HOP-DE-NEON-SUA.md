@@ -61,6 +61,7 @@
 | `RV-048` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Soát lịch sử, địa lí 102 địa danh: sửa ý sai ở 32 địa danh và 2 điểm cực, thêm nguồn, tab Học ghi đúng tỉnh hợp nhất | `DA_SUA` |
 | `RV-049` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Người chơi chưa thấy lời giới thiệu và dữ kiện của địa danh trong tab Học | `DA_SUA` |
 | `RV-050` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Tên cụm ô lệch vùng địa lí chính thức (Ninh Bình trong "Bắc Trung Bộ"); vài ảnh thẻ và khối cần kiểm | `MO` |
+| `RV-051` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Chế độ Học mà chơi: câu hỏi chờ giáo viên duyệt; giá trên hình thẻ đất khác giá của chế độ này | `MO` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 
@@ -1045,4 +1046,22 @@
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `MO`
   - **Da-xu-ly:** Ý 2: Claude đã thay toàn bộ ảnh thẻ bằng hình dựng từ khối 3D của dự án (23/12/2026), không còn hai ảnh sai nơi. Ý 1 chờ Thầy chọn tên cụm.
+  - **Bang-chung-kiem-lai:**
+
+### [RV-051] [REVIEW] [P1-Quan-Trong] Chế độ Học mà chơi: duyệt câu hỏi và giá trên hình thẻ đất
+- **Ngay:** 2026-12-23
+- **Giai-doan:** KN-AR
+- **Agent-bao-cao:** Claude - Review
+- **File-lien-quan:** `data/quiz_bank.json`, `tools/quiz_bank/`, `src/engine/QuizMode.mjs`, `public/app/quiz.js`
+- **Mo-ta-va-bang-chung:**
+  1. 571 câu hỏi mới là bản nháp; phần lớn chưa đối chiếu từng câu với nguồn hay sách giáo khoa.
+  2. Hình thẻ đất in sẵn "Giá đất" và giá xây của ván thường. Chế độ học không bán đất và giá xây gấp 3 lần, nên số trên hình không khớp. Nút bấm và dòng chữ dưới hình đã ghi giá đúng.
+- **De-xuat-sua:**
+  1. Giáo viên Sử – Địa duyệt bảng Excel, sửa ở `tools/quiz_bank/*.txt` rồi chạy `npm run build:quiz`.
+  2. Dựng thêm bộ hình thẻ không in giá, hoặc che dòng giá khi ở chế độ học.
+- **Tieu-chi-dat:**
+  Mọi câu có kết quả duyệt; người chơi không thấy hai mức giá khác nhau cho cùng một công trình.
+- **Phan-hoi-cua-Neon:**
+  - **Trang-thai:** `MO`
+  - **Da-xu-ly:**
   - **Bang-chung-kiem-lai:**

@@ -21,11 +21,13 @@ const ALLOWED_DATA_FILES = new Set([
   'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
-  'province_lifted_layout.json'
+  'province_lifted_layout.json',
+  'quiz_bank.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
+  'QuizMode.mjs',
   'LocalClientCore.mjs'
 ]);
 
