@@ -257,7 +257,7 @@ export class SocketServer {
 
   _bindSocketEvents(socket) {
     socket.on('room:create', (payload = {}, ack) => {
-      const res = this.roomManager.createRoom(socket.id, payload.name, payload.options || {});
+      const res = this.roomManager.createRoom(socket.id, payload.name, payload.options || {}, payload.characterId);
       if (!res.ok) {
         this._reply(socket, ack, { message: res.error }, res);
         return;
@@ -268,7 +268,7 @@ export class SocketServer {
     });
 
     socket.on('room:join', (payload = {}, ack) => {
-      const res = this.roomManager.joinRoom(payload.roomCode, socket.id, payload.name);
+      const res = this.roomManager.joinRoom(payload.roomCode, socket.id, payload.name, payload.characterId);
       if (!res.ok) {
         this._reply(socket, ack, { message: res.error }, res);
         return;
@@ -312,6 +312,10 @@ export class SocketServer {
       const room = this.roomManager.getRoom(res.roomCode);
       this._broadcastRoomPatch(room, room.engine.eventSeq);
       this._reply(socket, ack, null, res);
+    });
+
+    socket.on('player:character', (payload = {}, ack) => {
+      this._handleRoomActionIntent(socket, ack, (engine, playerId) => engine.setPlayerCharacter(playerId, payload.characterId));
     });
 
     socket.on('game:start', (_payload = {}, ack) => {

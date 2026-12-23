@@ -5,6 +5,8 @@ Dựng bằng hàm khoảng cách (SDF) trong Python, không cần Blender. Cầ
 ```bash
 python3 scripts/nhan_vat/nhan_vat.py                 # 4 nhân vật -> public/models/nhan_vat/<id>.glb
 python3 scripts/nhan_vat/nhan_vat.py /tmp co_gai     # chỉ một người, ra thư mục khác
+python3 scripts/nhan_vat/lich_su.py                 # 8 nhân vật lịch sử
+node scripts/nhan_vat/chan_dung.mjs                  # chân dung cho bảng chọn -> public/assets/nhan_vat/
 python3 scripts/nhan_vat/xe_co.py public/models/xe_co.glb
 ```
 
@@ -12,6 +14,7 @@ python3 scripts/nhan_vat/xe_co.py public/models/xe_co.glb
 |---|---|
 | `sdf.py` | khối cơ bản (`ell cone box revolve torus tube slab`), ghép mềm `union(k=)`, khoét `cut`, tấm vải `Part.vai(fn)`, lưới có UV `Part.raw`, nướng bóng, ghi `.glb` |
 | `nhan_vat.py` | `head() hand() foot() sen()`, 4 nhân vật, `xuat()` ghi tệp |
+| `lich_su.py` | 8 nhân vật lịch sử; `tien()` khối tiện tròn, `than_giap()`, `ao_choang()`, `kiem()`, `rau()`... |
 | `xe_co.py` | đầu máy, toa hở, xe mui trần, thuyền buồm |
 
 ## Quy ước chung cho mọi nhân vật (12 người dùng chung một bộ chuyển động)

@@ -4072,6 +4072,206 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Tàu hoả, toa tàu, ô tô, thuyền; tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/assets/nhan_vat/co_gai.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/assets/nhan_vat/lai_do.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/assets/nhan_vat/dong_son.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/assets/nhan_vat/em_be.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/trung_trac.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/trung_trac.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/ba_trieu.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/ba_trieu.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/ngo_quyen.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/ngo_quyen.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/ly_thuong_kiet.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/ly_thuong_kiet.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/tran_hung_dao.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/tran_hung_dao.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/le_loi.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/le_loi.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/nguyen_trai.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/nguyen_trai.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/models/nhan_vat/quang_trung.glb",
+      "type": "model",
+      "source": "tu-ve (scripts/nhan_vat/lich_su.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Nhân vật lịch sử có khớp, tạc hoàn toàn bằng mã Python; căn cứ trang phục ở docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md."
+    },
+    {
+      "file": "public/assets/nhan_vat/quang_trung.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/nhan_vat/chan_dung.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
     }
   ]
 }

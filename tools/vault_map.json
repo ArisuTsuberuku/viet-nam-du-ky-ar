@@ -1304,6 +1304,23 @@
       "related": [
         "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
       ]
+    },
+    {
+      "src": "docs/bao-cao/2026-12-23-claude-12-nhan-vat.md",
+      "note": "Viet-Nam-Du-Ky-AR-Bao-Cao-2026-12-23-12-Nhan-Vat",
+      "title": "Báo cáo 23/12/2026 — Bộ 12 nhân vật",
+      "aliases": [
+        "2026-12-23-claude-12-nhan-vat"
+      ],
+      "tags": [
+        "du-an/monopoly-viet",
+        "loai/bao-cao",
+        "linh-vuc/phan-mem"
+      ],
+      "status": "dang-thuc-hien",
+      "related": [
+        "Monopoly-Viet-Bao-Cao-Tong-Hop-De-Neon-Sua"
+      ]
     }
   ]
 }

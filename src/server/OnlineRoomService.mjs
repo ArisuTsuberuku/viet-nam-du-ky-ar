@@ -233,7 +233,7 @@ export async function handleAction({
     const code = await allocateUniqueRoomCode(store);
     return withRoomLock(code, async () => {
       const engine = createEngineFromData(payload.options || {});
-      const addRes = engine.addPlayer('p1', payload.name);
+      const addRes = engine.addPlayer('p1', payload.name, { characterId: payload.characterId });
       if (!addRes.ok) return addRes;
 
       const token = generateToken();
@@ -284,7 +284,7 @@ export async function handleAction({
 
     if (event === 'room:join') {
       const playerId = `p${record.nextPlayerNum}`;
-      const addRes = engine.addPlayer(playerId, payload.name);
+      const addRes = engine.addPlayer(playerId, payload.name, { characterId: payload.characterId });
       if (!addRes.ok) return addRes;
 
       const token = generateToken();
@@ -425,6 +425,9 @@ export async function handleAction({
           return { ok: false, error: 'Chỉ chủ phòng mới có quyền bắt đầu ván cờ.' };
         }
         actionRes = engine.startGame();
+        break;
+      case 'player:character':
+        actionRes = engine.setPlayerCharacter(playerId, payload.characterId);
         break;
       case 'turn:use_card':
         actionRes = engine.useJourneyCard(playerId, payload.cardId, payload.params || {});

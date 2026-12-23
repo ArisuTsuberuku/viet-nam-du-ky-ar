@@ -1,5 +1,6 @@
 import { MonopolyLivingScene } from './scene3d.js?v=64';
 import { paintDeckCard } from './deckCard.js?v=60';
+import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -717,6 +718,32 @@ function maybeNotifyIdle() {
   const turnModalOpen = els.turnOrderModal && !els.turnOrderModal.classList.contains('hidden');
   if (turnModalOpen) return;
   netClient?.notifyPresentationIdle?.();
+}
+
+/** Nhân vật quân cờ: bảng chọn ở sảnh và hình trên bàn đều theo danh sách máy chủ gửi về. */
+const characterPicker = new CharacterPicker(document.getElementById('character-picker'), {
+  onPick: (characterId) => sendAction('player:character', { characterId }),
+  colors: () => PLAYER_COLORS
+});
+characterPicker.load().then(() => state.patch && renderAll()).catch(() => { characterPicker.root.hidden = true; });
+
+function syncCharacters(patch) {
+  for (const pl of patch?.players || []) {
+    const id = characterPicker.idOf(pl);
+    if (id) scene3d?.setPlayerCharacter?.(pl.id, id).catch(() => {});
+  }
+  const waiting = patch?.phase === 'WAITING' && !state.qaPilotMode;
+  const slot = document.getElementById(waiting ? 'character-slot-waiting' : 'character-slot-setup');
+  if (slot && characterPicker.root.parentElement !== slot) slot.append(characterPicker.root);
+  characterPicker.setRoom(waiting ? { players: patch.players, myId: state.playerId } : null);
+}
+
+/** Chân dung tròn viền màu người chơi; chưa có nhân vật thì chấm màu như cũ. */
+function playerFaceHtml(pl, color) {
+  const id = characterPicker.idOf(pl);
+  return id
+    ? `<span class="nv-face" style="border-color:${color}"><img src="${portraitUrl(id)}" alt="" width="256" height="256" /></span>`
+    : `<span class="player-dot" style="background:${color}"></span>`;
 }
 
 async function applyFullSync(res) {
@@ -1444,7 +1471,7 @@ function renderPlayersDock(p) {
       return `
       <div class="player-card ${isActive ? 'active' : ''} ${isDrawerOpen ? 'pinned' : ''} ${pl.bankrupt ? 'bankrupt' : ''}" data-open-drawer="${pl.id}" title="Bấm để mở ngăn kéo tài sản & ghim camera">
         <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
-          <span class="player-dot" style="background:${PLAYER_COLORS[i % 4]}"></span>
+          ${playerFaceHtml(pl, PLAYER_COLORS[i % 4])}
           <div class="player-meta">
             <span class="player-name">${pl.name}${pl.id === state.playerId ? ' (Bạn)' : ''}</span>
             <span class="player-sub" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
@@ -1578,6 +1605,7 @@ function renderLeftAssetDrawer(p) {
 function renderAll() {
   const p = state.patch;
   if (!p) return;
+  syncCharacters(p);
 
   els.hudRoomCode.textContent = state.roomCode || '----';
   const maxR = state.boardGraph?.meta?.economy?.maxRounds || 24;
@@ -1599,7 +1627,7 @@ function renderAll() {
       .map(
         (pl, i) => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--surface-soft)">
-        <span><strong style="color:${PLAYER_COLORS[i % 4]}">●</strong> ${pl.name} ${pl.id === state.playerId ? '(Bạn)' : ''}</span>
+        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} ${pl.name} ${pl.id === state.playerId ? '(Bạn)' : ''}</span>
         <span style="font-size:12px;color:var(--muted)">${pl.isBot ? '🤖 Bot AI' : '👤 Người chơi'}</span>
       </div>`
       )
@@ -2625,7 +2653,7 @@ if (els.btnQuickPlay) {
         setConnectionModeUi('local');
       }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-      const cRes = await netClient.emit('room:create', { name });
+      const cRes = await netClient.emit('room:create', { name, characterId: characterPicker?.selected });
       if (!cRes?.ok) {
         showToast(cRes?.error || 'Không thể tạo phòng nhanh.');
         return;
@@ -2657,7 +2685,7 @@ els.btnCreateRoom.onclick = async () => {
   els.btnCreateRoom.classList.add('is-pending');
   try {
     const name = els.playerNameInput.value.trim() || 'Thầy Linh';
-    const res = await netClient.emit('room:create', { name });
+    const res = await netClient.emit('room:create', { name, characterId: characterPicker?.selected });
     if (!res.ok) return showToast(res.error);
     await applyFullSync(res);
   } finally {
@@ -2676,7 +2704,7 @@ els.btnJoinRoom.onclick = async () => {
   els.btnJoinRoom.disabled = true;
   els.btnJoinRoom.classList.add('is-pending');
   try {
-    const res = await netClient.emit('room:join', { roomCode, name });
+    const res = await netClient.emit('room:join', { roomCode, name, characterId: characterPicker?.selected });
     if (!res.ok) return showToast(res.error);
     await applyFullSync(res);
   } finally {
