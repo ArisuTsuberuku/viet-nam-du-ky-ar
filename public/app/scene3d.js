@@ -18,7 +18,7 @@ import {
   drawDeckEmblemVector
 } from './animPresets.js?v=64';
 import { Terrain3D } from './terrain3d.js?v=68';
-import { guardBloom, guardOutput } from './postGuard.js?v=68';
+import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=67';
@@ -510,6 +510,7 @@ export class MonopolyLivingScene {
 
     container.innerHTML = '';
     container.appendChild(this.renderer.domElement);
+    this._watchContext(container);
 
     // Nhãn CSS2DRenderer gọn cho ô đang chọn/hover (không che bàn)
     this.labelRenderer = new CSS2DRenderer();
@@ -693,6 +694,7 @@ export class MonopolyLivingScene {
       this.composer.addPass(this.renderPass);
       this.composer.addPass(this.bloomPass);
       this.composer.addPass(this.outputPass);
+      this._screenWatch = new ScreenWatch(this.renderer);
     } catch {
       this.composer = null;
     }
@@ -804,6 +806,39 @@ export class MonopolyLivingScene {
     if (next < cur) this._adaptDown = true;
     this.renderer.setPixelRatio(next);
     this.composer?.setPixelRatio(next);
+  }
+
+  /** Máy thiếu bộ nhớ đồ hoạ có thể tắt khung 3D giữa ván: báo cho người chơi, dựng lại ở mức nhẹ khi trình duyệt cho phép. */
+  _watchContext(container) {
+    const el = this.renderer.domElement;
+    let note = null, timer = 0;
+    const show = (text, reload) => {
+      note ||= container.appendChild(Object.assign(document.createElement('div'), { className: 'gl-note' }));
+      note.textContent = text;
+      if (reload) {
+        const b = note.appendChild(Object.assign(document.createElement('button'), { type: 'button', textContent: 'Mở lại trang' }));
+        b.addEventListener('click', () => location.reload());
+      }
+    };
+    el.addEventListener('webglcontextlost', () => {
+      show('Máy đang nạp lại hình 3D, chờ vài giây…');
+      timer = setTimeout(() => show('Máy thiếu bộ nhớ đồ hoạ nên hình 3D bị tắt. Đóng bớt thẻ trình duyệt rồi mở lại trang.', true), 7000);
+    });
+    el.addEventListener('webglcontextrestored', () => {
+      clearTimeout(timer);
+      note?.remove();
+      note = null;
+      this.setQuality('low');
+      if (this.stage?.room) this.stage._captureEnv();
+    });
+  }
+
+  /** Hậu kỳ hỏng trên máy này: vẽ thẳng từ khung kế tiếp trở đi, bàn cờ vẫn hiện đủ, chỉ bớt quầng sáng. */
+  _dropPost() {
+    console.warn('Khâu hậu kỳ cho khung hình hỏng trên máy này, chuyển sang vẽ thẳng.');
+    this.composer.dispose();
+    this.composer = null;
+    this.useComposer = false;
   }
 
   setQuality(level) {
@@ -4479,6 +4514,7 @@ export class MonopolyLivingScene {
 
     if (this.useComposer && this.composer) {
       this.composer.render();
+      if (this._screenWatch.step(rawDt, () => this.renderer.render(this.scene, this.camera))) this._dropPost();
     } else {
       this.renderer.render(this.scene, this.camera);
     }
