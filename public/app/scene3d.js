@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createGltfLoader, prefersLiteModels, LOAD_PRIORITY } from './modelLoader.js?v=63';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -865,7 +865,10 @@ export class MonopolyLivingScene {
     this.controls.target.set(...(camCfg.overviewTarget || [0, 0.5, 1.0]));
     this.cam = new CameraDirector(this.camera, this.controls);
 
-    this.gltfLoader = new GLTFLoader();
+    this.gltfLoader = createGltfLoader();
+    this._glbQueue = [];
+    this._glbActive = 0;
+    this.liteModels = prefersLiteModels();
     this.raycaster = new THREE.Raycaster();
     this.raycaster.params.Line.threshold = 0.08;
     this.pointer = new THREE.Vector2();
@@ -1062,7 +1065,7 @@ export class MonopolyLivingScene {
     });
   }
 
-  /** Phòng Đông Dương quanh bàn: tải sau bàn cờ để không làm chậm lần hiện đầu tiên. */
+  /** Phòng Đông Dương quanh bàn: tải sau bàn cờ và sa bàn để không giành đường mạng của chúng. */
   _setupTabletop() {
     this.stage = new Stage3D(this.scene, this.renderer);
     this.stage.onEnv = () => {
@@ -1072,7 +1075,7 @@ export class MonopolyLivingScene {
       if (this.diceScene) this.diceScene.environment = env;
     };
     this._roomPromise = this.stage
-      .loadRoom((url) => this._loadGlb(url))
+      .loadRoom((url) => this._boardFirst(12000).then(() => this._loadGlb(url, LOAD_PRIORITY.room)))
       .then(() => this.setWeatherAndRound(this._lastWeather, this._lastRound))
       .catch(() => null);
   }
@@ -1548,6 +1551,11 @@ export class MonopolyLivingScene {
     }
   }
 
+  _loadManifests() {
+    this._manifestsPromise ||= Promise.all([this._loadCardManifest(), this._loadLandmarkManifest()]);
+    return this._manifestsPromise;
+  }
+
   async _loadLandmarkManifest() {
     try {
       const res = await fetch('./data/landmark_models_manifest.json?v=62');
@@ -1563,10 +1571,15 @@ export class MonopolyLivingScene {
     }
   }
 
-  _getLandmarkTemplate(url) {
+  _getLandmarkTemplate(url, priority = LOAD_PRIORITY.landmark) {
     if (!url) return Promise.resolve(null);
-    if (this._landmarkGlbCache.has(url)) return this._landmarkGlbCache.get(url);
-    const p = this._loadGlb(url)
+    if (this._landmarkGlbCache.has(url)) {
+      // Khối đang chờ tải trước mà nay cần ngay thì đẩy lên đầu hàng
+      const waiting = this._glbQueue.find((j) => j.url === url);
+      if (waiting && waiting.priority > priority) { waiting.priority = priority; this._pumpGlbQueue(); }
+      return this._landmarkGlbCache.get(url);
+    }
+    const p = this._loadGlb(url, priority)
       .then((gltf) => {
         const root = gltf?.scene;
         if (!root) return null;
@@ -1661,7 +1674,7 @@ export class MonopolyLivingScene {
     if (container.userData.mountedRealKey === pendingKey) return true;
     container.userData.pendingModelUrl = url;
     container.userData.pendingModelKey = pendingKey;
-    const tpl = await this._getLandmarkTemplate(url);
+    const tpl = await this._getLandmarkTemplate(url, options?.priority);
     if (!tpl || container.userData.pendingModelKey !== pendingKey) return false;
     while (container.children.length > 0) {
       container.remove(container.children[0]);
@@ -1725,8 +1738,7 @@ export class MonopolyLivingScene {
     this.boardNodes = boardGraph.nodes;
 
     await Promise.all([
-      this._loadCardManifest(),
-      this._loadLandmarkManifest(),
+      this._loadManifests(),
       this._loadLiftedProvinceLayout(),
       this._loadTerrainGlb(),
       this._loadHousesKitGlb(),
@@ -1751,10 +1763,74 @@ export class MonopolyLivingScene {
     this.setWeatherAndRound(this._lastWeather, this._lastRound);
   }
 
-  _loadGlb(url) {
-    return new Promise((resolve, reject) => {
-      this.gltfLoader.load(url, (gltf) => resolve(gltf), undefined, (err) => reject(err));
+  /** Chờ bàn cờ và sa bàn tải xong (tối đa `ms`), dùng cho những thứ hiện sau cũng được. */
+  _boardFirst(ms) {
+    return new Promise((resolve) => {
+      const t = setTimeout(resolve, ms);
+      // Đợi hết lượt khởi tạo rồi mới nối vào, vì phòng được gọi trước khi bàn cờ bắt đầu tải
+      setTimeout(() => {
+        const board = this._starterPromise || new Promise((r) => { this._onTerrainStart = r; });
+        board.then(() => { clearTimeout(t); resolve(); }, resolve);
+      }, 0);
     });
+  }
+
+  /**
+   * Tải một khối 3D theo thứ tự ưu tiên: bàn cờ, quân cờ trước; phòng và ô xa quân cờ sau.
+   * Chỉ mở vài đường tải cùng lúc để thứ cần trước không bị chia băng thông với thứ cần sau.
+   */
+  _loadGlb(url, priority = LOAD_PRIORITY.board) {
+    return new Promise((resolve, reject) => {
+      this._glbQueue.push({ url, priority, resolve, reject });
+      this._pumpGlbQueue();
+    });
+  }
+
+  _pumpGlbQueue() {
+    while (this._glbActive < 6 && this._glbQueue.length) {
+      let best = 0;
+      for (let i = 1; i < this._glbQueue.length; i++) if (this._glbQueue[i].priority < this._glbQueue[best].priority) best = i;
+      const job = this._glbQueue[best];
+      // Hàng hoá không gấp chỉ dùng tối đa 4 đường, chừa chỗ cho khối vừa mua
+      if (job.priority >= LOAD_PRIORITY.special && this._glbActive >= 4) return;
+      this._glbQueue.splice(best, 1);
+      this._glbActive++;
+      const done = () => { this._glbActive--; this._pumpGlbQueue(); };
+      // Chỉ giữ đường tải trong lúc truyền dữ liệu; giải nén và dựng lưới chạy ngoài hàng đợi
+      fetch(job.url)
+        .then((res) => {
+          if (!res.ok) throw new Error(`${job.url}: ${res.status}`);
+          return res.arrayBuffer();
+        })
+        .finally(done)
+        .then((buf) => this.gltfLoader.parseAsync(buf, THREE.LoaderUtils.extractUrlBase(job.url)))
+        .then(job.resolve, job.reject);
+    }
+  }
+
+  /** Địa chỉ khối theo danh mục; máy yếu dùng bản nhẹ. Đã chọn bản nào thì giữ bản đó cả ván. */
+  _modelUrl(entry) {
+    if (!entry?.url) return '';
+    entry.chosenUrl ||= this.liteModels && entry.lite ? entry.lite : `${entry.url}?v=${entry.version || 1}`;
+    return entry.chosenUrl;
+  }
+
+  /** Quân cờ vừa bắt đầu đi: tải trước khối của ô sắp tới để mua xong là hiện ngay. */
+  _prefetchLandmarkAt(nodeId) {
+    const vis = this.nodeVisuals.get(nodeId);
+    if (vis?.node?.type !== 'province') return;
+    const next = Math.min(3, (vis.stageLevel || 0) + 1);
+    const url = this._modelUrl(this.landmarkManifest?.landmarks?.[`${nodeId}_l${next}`]);
+    if (url) this._getLandmarkTemplate(url, LOAD_PRIORITY.prefetch);
+  }
+
+  /** Ô chức năng gần quân cờ được tải trước; lúc đầu ván mọi quân ở ô Khởi Hành. */
+  _specialPriority(node) {
+    const total = this.boardNodes.length || 56;
+    const at = [...this.tokenVisuals.values()].map((tv) => this.nodeVisuals.get(tv.nodeId)?.node?.boardIndex).filter(Number.isFinite);
+    const from = at.length ? at : [0];
+    const steps = Math.min(...from.map((i) => Math.abs((node.boardIndex || 0) - i)).map((d) => Math.min(d, total - d)));
+    return LOAD_PRIORITY.special + steps / 100;
   }
 
   async _loadTerrainGlb() {
@@ -1765,6 +1841,9 @@ export class MonopolyLivingScene {
       this._loadVietnamDioramaGlb(),
       this._loadBronzeDrumGlb()
     ]);
+    // Người chơi còn đang ở sảnh: tải luôn quân cờ và nhà mẫu để bấm "Chơi" là vào bàn ngay
+    this._starterPromise = Promise.all([this._terrainPromise, this._loadTokenTemplatesGlb(), this._loadHousesKitGlb(), this._loadManifests()]);
+    this._onTerrainStart?.(this._starterPromise);
     return this._terrainPromise;
   }
 
@@ -2836,7 +2915,7 @@ export class MonopolyLivingScene {
         houseAnchor.add(specialSlot);
         const realSpec = this.landmarkManifest?.specials?.[node.id];
         if (realSpec?.url) {
-          this._mountRealModelIntoSlot(specialSlot, `${realSpec.url}?v=${realSpec.version || 1}`, SPECIAL_MODEL_SCALE.go, node.id);
+          this._mountRealModelIntoSlot(specialSlot, this._modelUrl(realSpec), SPECIAL_MODEL_SCALE.go, node.id, { priority: this._specialPriority(node) });
         }
       } else if (['airport', 'extreme_point', 'chance', 'chest'].includes(node.type)) {
         const keyMap = {
@@ -2853,7 +2932,7 @@ export class MonopolyLivingScene {
         houseAnchor.add(specialSlot);
         const realSpec = this.landmarkManifest?.specials?.[node.id];
         if (realSpec?.url) {
-          this._mountRealModelIntoSlot(specialSlot, `${realSpec.url}?v=${realSpec.version || 1}`, SPECIAL_MODEL_SCALE[node.type] || 1.02, node.id);
+          this._mountRealModelIntoSlot(specialSlot, this._modelUrl(realSpec), SPECIAL_MODEL_SCALE[node.type] || 1.02, node.id, { priority: this._specialPriority(node) });
         }
         if (node.type === 'airport' || node.type === 'extreme_point') {
           glassDome = this._createGlassDomeShowcase(1.88, 1.54, 1.66, node.id);
@@ -2866,7 +2945,7 @@ export class MonopolyLivingScene {
         if (realSpec?.url) {
           const specialSlot = new THREE.Group();
           houseAnchor.add(specialSlot);
-          this._mountRealModelIntoSlot(specialSlot, `${realSpec.url}?v=${realSpec.version || 1}`, SPECIAL_MODEL_SCALE[node.type] || 1.0, node.id);
+          this._mountRealModelIntoSlot(specialSlot, this._modelUrl(realSpec), SPECIAL_MODEL_SCALE[node.type] || 1.0, node.id, { priority: this._specialPriority(node) });
         }
       }
 
@@ -3162,7 +3241,7 @@ export class MonopolyLivingScene {
           }
           const houseKey = `HOUSE_STAGE_${lv}`;
           const realLandmark = this.landmarkManifest?.landmarks?.[`${nodeId}_l${lv}`];
-          const targetUrl = realLandmark?.url ? `${realLandmark.url}?v=${realLandmark.version || 1}` : '';
+          const targetUrl = this._modelUrl(realLandmark);
           const desiredKey = targetUrl
             ? `REAL_${targetUrl}|${slot.footprint}|${slot.maxHeight}`
             : `KIT_${houseKey}|${slot.footprint}|${slot.maxHeight}`;
@@ -3218,7 +3297,7 @@ export class MonopolyLivingScene {
         const realEntry = this.landmarkManifest?.landmarks?.[`${nodeId}_l${own.s}`];
         const stageGrp = vis.stages[own.s - 1];
         if (realEntry?.url && stageGrp) {
-          const targetUrl = `${realEntry.url}?v=${realEntry.version || 1}`;
+          const targetUrl = this._modelUrl(realEntry);
           if (stageGrp.userData.pendingModelUrl !== targetUrl) {
             this._mountRealModelIntoSlot(stageGrp, targetUrl, 1.0, nodeId, { mapCoreOnly: false });
           }
@@ -3492,6 +3571,7 @@ export class MonopolyLivingScene {
     if (!tv || !Array.isArray(path) || path.length === 0) {
       return Promise.resolve();
     }
+    this._prefetchLandmarkAt(path[path.length - 1]);
 
     this.followTargetPos.copy(tv.mesh.position);
     if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
@@ -3573,6 +3653,7 @@ export class MonopolyLivingScene {
     this.setSpeedMultiplier(speedMult);
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return Promise.resolve();
+    this._prefetchLandmarkAt(toNodeId);
 
     const fromPos = this._getTokenWorldPos(fromNodeId, tv.idx);
     const toPos = this._getTokenWorldPos(toNodeId, tv.idx);
