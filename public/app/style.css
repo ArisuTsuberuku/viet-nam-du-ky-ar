@@ -2260,6 +2260,105 @@ textarea {
   color: var(--text);
 }
 
+/* Bài học của tỉnh (public/app/lessonTab.js) */
+.lesson-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.lesson-open {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #8a2f1d;
+  color: #fff6e0;
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.lesson-open:hover {
+  background: #a03a25;
+}
+
+.lesson-open:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.lesson-open strong {
+  display: block;
+  font-size: 15px;
+}
+
+.lesson-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0 18px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lesson-facts div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lesson-facts dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lesson-facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lesson-h {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.lesson-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.lesson-timeline li {
+  padding: 5px 0;
+}
+
+.lesson-timeline span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.lesson-timeline strong {
+  color: var(--text);
+}
+
+.lesson-timeline p {
+  margin: 0;
+}
+
+.lesson-status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .learn-archipelago-pills {
   display: flex;
   gap: 6px;

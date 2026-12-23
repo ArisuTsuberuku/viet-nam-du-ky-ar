@@ -1,0 +1,129 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-24",
+  "textbookSeries": "Kết nối tri thức với cuộc sống",
+  "textbookNote": "Tên bài lấy theo mục lục bộ Kết nối tri thức với cuộc sống đăng trên mạng. Phần tóm tắt do nhóm làm trò chơi tự viết, không chép từ sách. Số bài cần đối chiếu lại với sách in năm học 2026 – 2027.",
+  "reviewStatus": "Bản thử, chờ giáo viên Lịch sử – Địa lí duyệt",
+  "provinces": {
+    "dong_thap": {
+      "intro": "Vùng đất sông Tiền chảy qua, nối từ biên giới Cam-pu-chia ra tới Biển Đông. Nơi đây có đồng sen, vườn trái cây và nhiều trận đánh nổi tiếng trong lịch sử.",
+      "quickFacts": [
+        { "label": "Hợp nhất từ", "value": "Đồng Tháp và Tiền Giang (từ 01/7/2025)" },
+        { "label": "Trung tâm hành chính", "value": "Phường Mỹ Tho" },
+        { "label": "Diện tích", "value": "Hơn 5.900 km²" },
+        { "label": "Dân số", "value": "Hơn 4,2 triệu người" },
+        { "label": "Đơn vị cấp xã", "value": "102 xã, phường" },
+        { "label": "Tiếp giáp", "value": "Cam-pu-chia, Tây Ninh, TP. Hồ Chí Minh, Vĩnh Long, Cần Thơ, An Giang và Biển Đông" }
+      ],
+      "geography": [
+        {
+          "title": "Địa hình và sông nước",
+          "text": "Đồng Tháp nằm trong Đồng bằng sông Cửu Long. Đất ở đây thấp và bằng phẳng, nhiều nơi chỉ cao hơn mực nước biển 1 – 2 m. Sông Tiền chảy qua tỉnh rồi đổ ra Biển Đông, mang theo phù sa và nước ngọt cho ruộng vườn. Phía đông, vùng Gò Công có 32 km bờ biển."
+        },
+        {
+          "title": "Đồng Tháp Mười và mùa nước nổi",
+          "text": "Phía bắc tỉnh là một phần của Đồng Tháp Mười, vùng trũng rộng gần 700.000 ha, trải sang cả Tây Ninh. Đất phèn chiếm phần lớn nhất, nên trước đây rất khó trồng lúa. Người dân đào kênh dẫn nước ngọt sông Tiền về để rửa phèn, nhờ vậy vùng này nay là vựa lúa lớn. Từ khoảng tháng 7 đến tháng 11, nước sông Mê Công dâng cao làm ngập đồng, người dân gọi là mùa nước nổi."
+        },
+        {
+          "title": "Khí hậu",
+          "text": "Tỉnh có khí hậu nhiệt đới gió mùa, nóng quanh năm và chia hai mùa. Mùa mưa từ tháng 5 đến tháng 11, khi gió mùa mùa hạ mang hơi ẩm từ biển vào. Mùa này chiếm 80 – 90% lượng mưa cả năm. Mùa khô từ tháng 12 đến tháng 4."
+        },
+        {
+          "title": "Con người làm gì ở đây",
+          "text": "Đồng Tháp có gần 135.000 ha cây ăn trái, thuộc nhóm đứng đầu cả nước. Nổi tiếng nhất là xoài Cao Lãnh, xoài cát Hòa Lộc, sầu riêng Ngũ Hiệp, thanh long Chợ Gạo và quýt hồng Lai Vung. Người dân còn trồng lúa, nuôi cá tra và nuôi thủy sản ven biển. Ở làng hoa Sa Đéc, hoa được trồng trên giàn cao, bên dưới là nước, nên người trồng phải lội nước hoặc đi xuồng để chăm hoa."
+        },
+        {
+          "title": "Tràm Chim, nhà của sếu đầu đỏ",
+          "text": "Vườn quốc gia Tràm Chim rộng khoảng 7.500 ha, là khu đất ngập nước quan trọng của thế giới (khu Ramsar) từ năm 2012. Sếu đầu đỏ thường về đây ăn củ cỏ năng. Khi đồng cỏ bị thu hẹp vì hạn hán, cháy rừng và mực nước thay đổi, sếu về ít dần, có năm không về. Tỉnh đang giữ mực nước hợp với cỏ năng và nuôi thả lại đàn sếu."
+        }
+      ],
+      "timeline": [
+        { "time": "Thế kỉ I – VII", "title": "Cư dân văn hóa Óc Eo ở Gò Tháp", "text": "Trên các gò đất cao giữa vùng ngập nước, người xưa dựng nhà ở và đền thờ. Gò Tháp gắn với Vương quốc Phù Nam, là Di tích quốc gia đặc biệt từ năm 2012." },
+        { "time": "Tháng 1/1785", "title": "Chiến thắng Rạch Gầm – Xoài Mút", "text": "Nguyễn Huệ nhử khoảng 5 vạn quân Xiêm vào khúc sông Tiền dài chừng 7 km rồi cho quân mai phục đánh từ hai đầu và hai bờ. Quân Xiêm bị đánh tan chỉ trong một ngày." },
+        { "time": "1862 – 1864", "title": "Trương Định chống Pháp ở Gò Công", "text": "Triều đình lệnh bãi binh, nhưng Trương Định ở lại cùng nhân dân đánh Pháp. Ông hi sinh ngày 20/8/1864 tại Gò Công." },
+        { "time": "1864 – 1866", "title": "Căn cứ Đồng Tháp Mười", "text": "Võ Duy Dương (Thiên hộ Dương) và Đốc binh Kiều dựa vào đầm lầy, lau sậy để chống Pháp. Đại bản doanh đặt ở Gò Tháp, bị quân Pháp chiếm tháng 4/1866." },
+        { "time": "23/11/1940", "title": "Khởi nghĩa Nam Kì ở Mỹ Tho", "text": "Đình Long Hưng là trụ sở của nghĩa quân tỉnh Mỹ Tho. Đây là một trong những nơi đầu tiên treo cờ đỏ sao vàng." },
+        { "time": "2/1/1963", "title": "Chiến thắng Ấp Bắc", "text": "Quân giải phóng ít hơn nhiều vẫn đánh bại quân đội Sài Gòn có trực thăng và xe bọc thép của Mỹ yểm trợ." },
+        { "time": "01/7/2025", "title": "Hợp nhất Đồng Tháp và Tiền Giang", "text": "Tỉnh mới mang tên Đồng Tháp, trải từ biên giới Cam-pu-chia ra Biển Đông." }
+      ],
+      "people": [
+        { "name": "Trương Định (1820 – 1864)", "text": "Thủ lĩnh nghĩa quân Gò Công, được nhân dân suy tôn là Bình Tây Đại nguyên soái." },
+        { "name": "Võ Duy Dương (1827 – 1866)", "text": "Còn gọi là Thiên hộ Dương, lãnh đạo nghĩa quân ở Đồng Tháp Mười." },
+        { "name": "Nguyễn Hữu Huân (1830 – 1875)", "text": "Còn gọi là Thủ khoa Huân, quê ở vùng Chợ Gạo ngày nay, nhiều lần nổi dậy chống Pháp." },
+        { "name": "Nguyễn Sinh Sắc (1862 – 1929)", "text": "Thân sinh Chủ tịch Hồ Chí Minh, sống những năm cuối đời và an nghỉ ở Cao Lãnh." }
+      ],
+      "textbook": [
+        {
+          "grade": 6, "subject": "history", "lesson": 20, "lessonTitle": "Vương quốc Phù Nam", "mention": "related",
+          "summary": "Bài học kể về vương quốc cổ ở vùng Nam Bộ ngày nay, phát triển nhờ trồng lúa và buôn bán đường biển. Gò Tháp là một nơi còn giữ dấu tích của cư dân thời ấy.",
+          "question": "Xung quanh Gò Tháp là vùng ngập nước. Vì sao người xưa chọn các gò đất cao để ở và dựng đền?",
+          "hint": "Hãy nghĩ tới việc xảy ra với nhà cửa vào mùa nước nổi hằng năm."
+        },
+        {
+          "grade": 8, "subject": "history", "lesson": 8, "lessonTitle": "Phong trào Tây Sơn", "mention": "direct",
+          "summary": "Quân Xiêm lấy cớ giúp Nguyễn Ánh để tràn vào Gia Định. Nguyễn Huệ chọn khúc sông Tiền từ Rạch Gầm đến Xoài Mút làm nơi quyết chiến và thắng lớn. Bốn năm sau, ông lại đánh tan quân Thanh.",
+          "question": "Khúc sông Rạch Gầm – Xoài Mút có gì thuận lợi cho việc mai phục?",
+          "hint": "Sông rộng nhưng có rạch nhỏ ở hai đầu và cù lao ở giữa. Hãy thử vẽ lại sơ đồ trận đánh."
+        },
+        {
+          "grade": 8, "subject": "history", "lesson": 17, "lessonTitle": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884", "mention": "direct",
+          "summary": "Pháp chiếm dần các tỉnh Nam Kì, trong đó có Định Tường, tức vùng Mỹ Tho ngày nay. Trong khi triều đình nhượng bộ, nhân dân vẫn tự đứng lên chống giặc. Tiêu biểu là nghĩa quân Trương Định ở Gò Công.",
+          "question": "Trương Định đã chọn nghe lệnh vua hay ở lại với nhân dân? Em nghĩ gì về lựa chọn đó?",
+          "hint": "So sánh thái độ của triều đình với thái độ của nhân dân Nam Kì sau năm 1862."
+        },
+        {
+          "grade": 8, "subject": "geography", "lesson": 6, "lessonTitle": "Thủy văn Việt Nam", "mention": "related",
+          "summary": "Bài học nói về các hệ thống sông lớn, trong đó có sông Mê Công. Phần chảy trên đất nước ta gồm sông Tiền, sông Hậu và nhiều kênh rạch. Mùa lũ kéo dài khoảng 5 tháng, nước lên và xuống từ từ.",
+          "question": "Mùa nước nổi vừa có hại vừa có lợi. Hãy kể ít nhất một điều cho mỗi bên.",
+          "hint": "Nghĩ tới đường đi, nhà cửa, rồi tới phù sa, cá tôm, nước ngầm và việc rửa phèn."
+        },
+        {
+          "grade": 8, "subject": "geography", "lesson": 9, "lessonTitle": "Thổ nhưỡng Việt Nam", "mention": "related",
+          "summary": "Bài học giới thiệu các nhóm đất chính và cách sử dụng. Ở đồng bằng, đất phù sa ven sông rất tốt cho lúa và cây ăn trái, còn đất phèn ở vùng trũng phải cải tạo mới trồng trọt được.",
+          "question": "Vì sao vườn cây ăn trái thường nằm ven sông Tiền, còn Đồng Tháp Mười phải đào nhiều kênh mới trồng được lúa?",
+          "hint": "So sánh loại đất ở hai nơi."
+        },
+        {
+          "grade": 9, "subject": "history", "lesson": 16, "lessonTitle": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965", "mention": "direct",
+          "summary": "Mỹ dùng trực thăng và xe bọc thép để đưa quân đội Sài Gòn đi càn quét. Trận Ấp Bắc cho thấy lực lượng ít hơn vẫn có thể thắng lối đánh ấy, từ đó dấy lên phong trào thi đua lập công khắp miền Nam.",
+          "question": "Quân giải phóng ở Ấp Bắc có ít người và vũ khí hơn. Theo em, vì sao vẫn thắng?",
+          "hint": "Nghĩ tới địa hình kênh rạch, công sự chuẩn bị sẵn và sự giúp đỡ của người dân."
+        },
+        {
+          "grade": 9, "subject": "geography", "lesson": 20, "lessonTitle": "Vùng Đồng bằng sông Cửu Long", "mention": "related",
+          "summary": "Bài học nói về vùng sản xuất lúa, trái cây và thủy sản lớn nhất nước. Đồng Tháp góp vào đó gạo, cá tra, xoài, sầu riêng và hoa kiểng.",
+          "question": "Nếu bán được trái cây tươi và cả sản phẩm chế biến từ trái cây, người trồng có lợi gì hơn?",
+          "hint": "Nghĩ tới lúc trái cây chín rộ cùng lúc, giá giảm mạnh."
+        },
+        {
+          "grade": 9, "subject": "geography", "lesson": 21, "lessonTitle": "Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long", "mention": "related",
+          "summary": "Bài thực hành tìm hiểu nước biển dâng, hạn hán và xâm nhập mặn. Tại Đồng Tháp, vùng ven biển Gò Công dễ bị mặn, còn Tràm Chim chịu ảnh hưởng của khô hạn và cháy rừng.",
+          "question": "Hãy đề xuất một việc giúp sếu đầu đỏ quay lại Tràm Chim nhiều hơn.",
+          "hint": "Sếu cần đồng cỏ năng, mà cỏ năng cần mực nước lên xuống theo mùa."
+        }
+      ],
+      "words": [
+        { "word": "Đất phèn", "meaning": "Đất chua ở vùng trũng, chứa nhiều hợp chất của lưu huỳnh. Muốn trồng trọt phải rửa phèn bằng nước ngọt." },
+        { "word": "Phù sa", "meaning": "Bùn và cát mịn do dòng sông mang theo, lắng lại làm đất thêm màu mỡ." },
+        { "word": "Cù lao", "meaning": "Bãi đất nổi giữa sông do phù sa bồi đắp." },
+        { "word": "Khu Ramsar", "meaning": "Vùng đất ngập nước được thế giới công nhận là quan trọng và cần bảo vệ." },
+        { "word": "Trực thăng vận", "meaning": "Lối đánh dùng trực thăng chở quân đổ xuống bất ngờ." }
+      ],
+      "sources": [
+        { "title": "Báo Tiền Phong: Quy hoạch Đồng Tháp sau sáp nhập", "url": "https://tienphong.vn/quy-hoach-dong-thap-thay-doi-ra-sao-sau-sap-nhap-post1845192.html" },
+        { "title": "Báo Đại biểu Nhân dân: 102 đơn vị cấp xã của Đồng Tháp", "url": "https://daibieunhandan.vn/chi-tiet-102-don-vi-hanh-chinh-cap-xa-cua-tinh-dong-thap-sau-hop-nhat-10372102.html" },
+        { "title": "Wikipedia: Đồng Tháp province (tiếp giáp)", "url": "https://en.wikipedia.org/wiki/Dong_Thap" },
+        { "title": "Tạp chí Khoa học ĐHSP TP.HCM: Đồng Tháp Mười", "url": "https://journal.hcmue.edu.vn/index.php/hcmuejos/article/download/2267/2249" },
+        { "title": "Báo VietnamPlus: Kinh tế biển Đồng Tháp", "url": "https://www.vietnamplus.vn/dong-thap-khoi-thong-du-dia-phat-trien-hanh-lang-kinh-te-bien-post1148505.amp" },
+        { "title": "Báo Tuổi Trẻ: Về miền trái ngọt Đồng Tháp", "url": "https://tuoitre.vn/ve-mien-trai-ngot-dong-thap-20260604104226098.htm" },
+        { "title": "VOV: Làng hoa Sa Đéc", "url": "https://vov.vn/the-thao/lang-hoa-lon-nhat-mien-tay-chuan-bi-vao-xuan-post1166707.vov" },
+        { "title": "Báo Nông nghiệp và Môi trường: Phục hồi Tràm Chim", "url": "https://nongnghiepmoitruong.vn/phuc-hoi-he-sinh-thai-vuon-quoc-gia-tram-chim-de-giu-chan-seu-o-lai-d390899.html" },
+        { "title": "Báo Nhân Dân: Gò Tháp", "url": "https://nhandan.vn/post-838991.html" },
+        { "title": "Báo Giáo dục Việt Nam: Trận Rạch Gầm – Xoài Mút", "url": "https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-rach-gam-xoai-mut-nam-1785-post205619.gd" },
+        { "title": "Báo Tuổi Trẻ: Tên gọi Tháp Mười", "url": "https://tuoitre.vn/ten-goi-thap-muoico-tu-luc-na-741539.htm" },
+        { "title": "Báo Nhân Dân: Đình Long Hưng", "url": "https://nhandan.vn/ve-noi-lan-dau-quoc-ky-xuat-hien-post341917.html" },
+        { "title": "Báo Sài Gòn Giải Phóng: Chiến thắng Ấp Bắc", "url": "https://www.sggp.org.vn/ky-niem-60-nam-ngay-chien-thang-ap-bac-2-1-1963-2-1-2023-chien-thang-cua-muu-tri-va-dung-cam-post673947.html" }
+      ]
+    }
+  }
+}

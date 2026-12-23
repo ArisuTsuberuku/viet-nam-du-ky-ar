@@ -28,6 +28,7 @@ const RUNTIME_DATA_FILES = [
   'landmark_models_manifest.json',
   'asset_licenses.json',
   'learning_objectives.json',
+  'province_lessons.json',
   'characters.json',
   'province_lifted_layout.json'
 ];
@@ -265,6 +266,9 @@ async function main() {
   // 2b. Trang quét bàn in /ar (thầy Linh cho đưa vào bản chính ngày 24/12/2026)
   copyDirRecursive(path.join(REPO_ROOT, 'public/ar'), path.join(outDir, 'ar'));
   copyFileEnsureDir(path.join(REPO_ROOT, 'data/ar_board_spec.json'), path.join(outDir, 'data/ar_board_spec.json'));
+
+  // 2c. Trang tài liệu học của từng tỉnh /hoc
+  copyDirRecursive(path.join(REPO_ROOT, 'public/hoc'), path.join(outDir, 'hoc'));
 
   // 3. Các file .glb runtime cần thiết (bỏ các .glb legacy không dùng ở runtime), nén ngay lúc đóng gói
   const modelStats = await packModels(outDir);
