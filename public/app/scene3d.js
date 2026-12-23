@@ -23,7 +23,7 @@ import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=60';
 import { WeatherRig3D } from './weather3d.js?v=64';
-import { CharacterRig, makeFootRing } from './characters3d.js?v=64';
+import { CharacterRig, makeFootRing } from './characters3d.js?v=66';
 import { TravelRig, MODES, chooseMode } from './travel3d.js?v=64';
 
 // Kẹp ánh phản xạ quá gắt trên đồng/gỗ bóng để không loé trắng cả cạnh bàn khi nắng chiếu nghiêng

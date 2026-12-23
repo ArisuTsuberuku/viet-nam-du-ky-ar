@@ -7,6 +7,7 @@ Nhánh `claude/nhan-vat-lich-su`, đã ghép với main 4.8.0. Kiểm thử: `np
 - **Tám người:** Trưng Trắc, Bà Triệu, Ngô Quyền, Lý Thường Kiệt, Trần Hưng Đạo, Lê Lợi, Nguyễn Trãi, Quang Trung. Mã dựng `scripts/nhan_vat/lich_su.py`, cùng bộ khớp với `nhan_vat.py`. Căn cứ trang phục: `docs/12-nhan-vat-lich-su-can-cu-trang-phuc.md`.
 - **Bảng chọn ở sảnh** (`public/app/characterPicker.js`): 12 ô, có tên, năm sinh năm mất, tiểu sử ngắn, căn cứ trang phục. Máy nhớ lựa chọn lần trước. Ở phòng chờ vẫn đổi được.
 - **Luật giữ chỗ ở máy chủ:** mỗi nhân vật một người dùng; bot đang giữ thì nhường. Sự kiện `player:character`, chỉ nhận khi ván chưa bắt đầu. Chạy cả ba kiểu chơi: trên máy, WebSocket, online.
+- Nhân vật lịch sử không nhảy mừng: `cheer: "salute"` là cúi chào, hai chân đứng yên (`characters3d.js`).
 - Chân dung tròn viền màu người chơi thay chấm màu ở danh sách người chơi. Ảnh chụp từ mô hình bằng `scripts/nhan_vat/chan_dung.mjs`.
 - `scripts/nhan_vat/sdf.py`: gộp đỉnh trùng khi ghi tệp, sửa đường nối ảnh khi hoa văn lặp nhiều vòng.
 
@@ -28,5 +29,4 @@ Nhánh `claude/nhan-vat-lich-su`, đã ghép với main 4.8.0. Kiểm thử: `np
 ## Còn lại
 
 - Thầy duyệt danh sách và hình; giáo viên Lịch sử duyệt `bio`, `costume`.
-- Kiểu mừng trang nghiêm (`cheer: "salute"`) đã khai cho 8 người, chờ thêm động tác trong `characters3d.js`.
 - Chưa thử trên điện thoại thật.

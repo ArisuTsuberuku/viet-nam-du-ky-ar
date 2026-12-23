@@ -114,6 +114,17 @@ export class CharacterRig {
       this._set('SKIRT_B', 0.6);
       this._set('CAPE', 0.9);
       this._set('HEAD', -0.18);
+    } else if (st === 'cheer' && this.def.cheer === 'salute') {
+      // Nhân vật lịch sử mừng trang nghiêm: cúi chào rồi ngẩng lên, tay đưa nhẹ, hai chân đứng yên
+      const e = this.emote ? this.emote.t / this.emote.sec : 0.4;
+      const b = Math.sin(Math.min(1, e * 1.5) * Math.PI);
+      this._set('BODY', 0.15 * b);
+      this._set('HEAD', 0.20 * b - 0.05 * (1 - b));
+      this._set('ARM_L', -0.45 * b * aL, 0, 0.10 * aL);
+      this._set('ARM_R', -0.45 * b * aR, 0, -0.10 * aR);
+      this._set('SKIRT_B', 0.12 * b);
+      this._set('CAPE', 0.10 * b);
+      stiff = 10;
     } else if (st === 'cheer') {
       const e = this.emote ? this.emote.t : t;
       const h = Math.abs(Math.sin(e * 7.4));
