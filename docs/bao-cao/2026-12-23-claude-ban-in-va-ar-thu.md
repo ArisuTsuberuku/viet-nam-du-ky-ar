@@ -64,4 +64,4 @@ Thêm `do=1` vào địa chỉ trang (`/ar/?b=B1&do=1`) để hiện bảng đo.
 1. Mã QR trên bản in chưa mở được cho tới khi `/ar` vào bản chính. Trong lúc thử, mở trang bằng link xem thử.
 2. Chữ "Bạn có biết?" trên thẻ sở hữu lấy từ dữ kiện đã soát nguồn (`data/landmark_facts_verified.json`), giáo viên Sử – Địa chưa duyệt.
 3. Mô hình sân bay có máy bay mang màu của Vietnam Airlines và Bamboo Airways. Mô hình được phép dùng, nhưng nhãn hiệu của hãng thì chưa xin phép; nên sơn lại trước khi bán.
-4. Gói web chính đang ở 54,88 MB, sát ngưỡng 55 MB của công cụ đóng gói. Trang `/ar` không tính vào ngưỡng này.
+4. Gói web chính đang ở 54,88 MB, sát ngưỡng 55 MB của công cụ đóng gói. Gộp nhánh nén khối 3D (`claude/tai-nhanh-dien-thoai`) trước thì còn khoảng 42 MB; trang `/ar` đã thử chạy được với khối nén đó.

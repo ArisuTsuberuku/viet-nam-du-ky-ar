@@ -29,6 +29,11 @@ export class BoardScene {
     this.table = new THREE.Group();
     this.root.add(this.table);
     this.loader = new GLTFLoader();
+    // Gói web đã nén khối 3D (manifest có bản nhẹ `lite`) thì cần thêm bộ giải nén; chạy từ tệp gốc thì không
+    const packed = Object.values(manifest.landmarks).some((e) => e.lite);
+    this.loaderReady = packed
+      ? import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) => { this.loader.setMeshoptDecoder(MeshoptDecoder); })
+      : Promise.resolve();
     this.slots = new Map(); // mã ô -> { holder, key, usedAt, scale }
     this.cache = new Map();
     this.pending = 0;
@@ -71,6 +76,7 @@ export class BoardScene {
     g.position.set(c.x, 0, c.z);
     this.root.add(g);
     try {
+      await this.loaderReady;
       const { scene } = await this.loader.loadAsync(new URL('models/bronze_drum_wheel.glb', BASE).href);
       const box = new THREE.Box3().setFromObject(scene);
       const s = (c.r * 2) / (box.max.x - box.min.x);
@@ -94,7 +100,8 @@ export class BoardScene {
 
   modelOf(node, stage = 3) {
     const e = node.type === 'province' ? this.manifest.landmarks[node.stages[stage - 1].modelKey] : this.manifest.specials[node.id];
-    return e ? { url: `${e.url.replace(/^\.\//, '')}?v=${e.version || 1}`, key: `${node.id}:${node.type === 'province' ? stage : 0}` } : null;
+    const url = e && (e.lite || `${e.url}?v=${e.version || 1}`);
+    return e ? { url: url.replace(/^\.\//, ''), key: `${node.id}:${node.type === 'province' ? stage : 0}` } : null;
   }
 
   async _load(node, stage) {
@@ -102,7 +109,7 @@ export class BoardScene {
     if (!m) return null;
     if (!this.cache.has(m.key)) {
       this.pending++;
-      this.cache.set(m.key, this.loader.loadAsync(new URL(m.url, BASE).href).then(({ scene }) => {
+      this.cache.set(m.key, this.loaderReady.then(() => this.loader.loadAsync(new URL(m.url, BASE).href)).then(({ scene }) => {
         const box = new THREE.Box3().setFromObject(scene);
         const s = 1 / Math.max(box.max.x - box.min.x, box.max.z - box.min.z);
         const g = new THREE.Group();
