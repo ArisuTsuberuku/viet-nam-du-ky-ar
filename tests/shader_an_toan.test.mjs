@@ -57,3 +57,32 @@ test('lưới chặn khớp với shader của bản three đang dùng', async (
   assert.ok(out.includes('gl_FragColor = texture2D( tDiffuse, vUv );'));
   assert.ok(hp.includes('void main() {') && out.includes('void main() {'));
 });
+
+test('số nguyên trong lưới chặn luôn là highp, nếu không điện thoại sẽ đen màn hình', () => {
+  const s = read('postGuard.js');
+  const glsl = s.match(/IS_BAD = \/\* glsl \*\/ `([^`]+)`/)[1];
+  assert.match(glsl, /precision highp int;/);
+  for (const m of glsl.matchAll(/(\w+\s+)?\b[iu]vec[234]\s+\w+\s*=/g)) assert.match(m[0], /^highp\s/, `thiếu highp: ${m[0]}`);
+  // 0x7f800000 cắt còn 16 bit là 0: mọi điểm ảnh sẽ bị coi là hỏng
+  assert.equal(0x7f800000 & 0xffff, 0);
+  for (const f of fs.readdirSync(APP).filter((x) => x.endsWith('.js'))) {
+    const t = read(f);
+    if (/floatBitsTo|0x[0-9a-f]{5,}u/i.test(t)) assert.match(t, /precision highp int;/, `${f}: phép tính bit trong shader phải khai báo precision highp int`);
+  }
+});
+
+test('có người gác tự bỏ hậu kỳ khi khung hình đen hoặc trắng xoá', async () => {
+  const { register } = await import('node:module');
+  register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s,c,n){return s==='three'?{url:'data:text/javascript,export default 0',shortCircuit:true}:n(s,c)}`));
+  const { ScreenWatch } = await import(path.join(APP, 'postGuard.js'));
+  let level = 0;
+  const gl = { drawingBufferWidth: 64, drawingBufferHeight: 32, isContextLost: () => false, readPixels: (x, y, w, h, f, t, buf) => buf.fill(level) };
+  const w = new ScreenWatch({ getContext: () => gl, setRenderTarget() {} });
+  assert.equal(w.step(0.5, () => assert.fail('chưa tới hạn kiểm')), false);
+  assert.equal(w.step(1, () => { level = 120; }), true, 'đen qua hậu kỳ, vẽ thẳng có hình: phải bỏ hậu kỳ');
+  assert.equal(w.step(5, () => assert.fail('khung đang có hình')), false);
+  level = 0;
+  assert.equal(w.step(5, () => {}), false, 'vẽ thẳng cũng đen (đang tải): giữ nguyên');
+  level = 255;
+  assert.equal(w.step(5, () => { level = 90; }), true);
+});
