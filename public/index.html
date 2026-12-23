@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./app/style.css?v=72" />
-  <link rel="stylesheet" href="./app/ui.css?v=72" />
+  <link rel="stylesheet" href="./app/style.css?v=73" />
+  <link rel="stylesheet" href="./app/ui.css?v=73" />
   <link rel="stylesheet" href="./app/quiz.css?v=2" />
   <script type="importmap">
   {
@@ -321,6 +321,15 @@
         <div id="quiz-room-note" class="mode-badge hidden"></div>
         <div id="waiting-players-list" class="waiting-list"></div>
 
+        <form id="rename-form" class="rename-form hidden" autocomplete="off">
+          <label class="field-label" for="input-rename">Tên mới của bạn</label>
+          <div class="rename-row">
+            <input id="input-rename" class="input" type="text" maxlength="20" enterkeyhint="done" />
+            <button id="btn-rename-save" type="submit" class="btn btn-primary">Lưu</button>
+            <button id="btn-rename-cancel" type="button" class="btn btn-ghost">Huỷ</button>
+          </div>
+        </form>
+
         <div class="row-2">
           <button id="btn-add-bot" class="btn btn-ghost">🤖 + Thêm Bot AI</button>
           <button id="btn-start-game" class="btn btn-emerald">🚀 Bắt Đầu Ván</button>
@@ -500,6 +509,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=74"></script>
+  <script type="module" src="./app/main.js?v=76"></script>
 </body>
 </html>

@@ -91,7 +91,7 @@
 @cao_bang
 1|9D+dp|T|Non nước Cao Bằng là Công viên địa chất toàn cầu của UNESCO.|Đ|Danh hiệu được công nhận năm 2018.
 1|8D6|C|Thác Bản Giốc nằm trên con sông nào?|Sông Quây Sơn|Sông Đà|Sông Cầu|Sông Lô|Sông Quây Sơn chảy dọc một đoạn biên giới Việt Nam – Trung Quốc.
-1|9S8|G|Đây là ai?;;Thiếu niên người Nùng ở Cao Bằng;;Đội trưởng đầu tiên của Đội Nhi đồng cứu quốc;;Hi sinh khi làm nhiệm vụ liên lạc|Kim Đồng|Lê Văn Tám|Võ Thị Sáu|Vừ A Dính|Kim Đồng tên thật là Nông Văn Dèn, hi sinh năm 1943.
+1|9S8|G|Đây là ai?;;Thiếu niên người Nùng ở Cao Bằng;;Đội trưởng đầu tiên của Đội Nhi đồng cứu quốc;;Hi sinh khi làm nhiệm vụ liên lạc|Kim Đồng|Lê Văn Tám|Võ Thị Sáu|Vừ A Dính|Kim Đồng tên thật là Nông Văn Dền (có sách ghi là Dèn), hi sinh năm 1943.
 2|9S8|C|Đội Việt Nam Tuyên truyền Giải phóng quân ra đời ở Cao Bằng ngày 22/12/1944. Đó là tiền thân của tổ chức nào?|Quân đội nhân dân Việt Nam|Đảng Cộng sản Việt Nam|Công an nhân dân Việt Nam|Mặt trận Việt Minh|Vì vậy ngày 22/12 là ngày thành lập Quân đội nhân dân Việt Nam.
 2|8D2|C|Vì sao Cao Bằng có nhiều hang động và núi nhọn?|Đá vôi bị nước hòa tan|Dung nham núi lửa phủ kín|Sóng biển đánh vào núi|Băng hà đẩy đá lên|Địa hình các-xtơ hình thành qua hàng triệu năm.
 2|7S12|C|Năm 1075, Tông Đản cùng các tù trưởng dân tộc ở vùng Cao Bằng, Lạng Sơn đem quân theo Lý Thường Kiệt đánh Tống. Điều này cho thấy gì?|Các dân tộc cùng góp sức giữ nước|Miền núi muốn theo nhà Tống|Nhà Lý không có quân đội|Cao Bằng khi đó là một nước riêng|Đạo quân miền núi tiến theo đường bộ, đạo quân của Lý Thường Kiệt tiến theo đường biển.

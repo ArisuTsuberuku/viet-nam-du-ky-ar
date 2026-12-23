@@ -24,7 +24,7 @@ Chụp lại 9 hình thẻ (4 sân bay, 3 điểm cực, Hà Nội, Lạng Sơn)
 
 ## Kiểm tra
 
-- `npm test`: SOTEST. `node scripts/audit_glb.mjs`: mọi mục đạt (tối đa 12.000 tam giác, 450 KB mỗi khối).
+- `npm test`: 158/158. `node scripts/audit_glb.mjs`: mọi mục đạt (tối đa 12.000 tam giác, 450 KB mỗi khối).
 - Đóng gói web: khoảng 51 MB, dưới hạn 55 MB.
 - Mở bàn chơi thật trong trình duyệt: 4 sân bay, 3 điểm cực và Lạng Sơn nằm gọn trong tủ kính.
 
@@ -35,4 +35,4 @@ Chụp lại 9 hình thẻ (4 sân bay, 3 điểm cực, Hà Nội, Lạng Sơn)
 
 ## Lùi bản
 
-Khối cũ có trong lịch sử git trước bản này: `git checkout HASHCU -- public/models public/assets data/landmark_models_manifest.json`.
+Khối cũ có trong lịch sử git trước bản này: `git checkout c4a26e9 -- public/models public/assets data/landmark_models_manifest.json`.
