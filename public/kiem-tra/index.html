@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <title>Soi khối 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../kiem-tra/kiem-tra.css?v=1" />
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>Soi khối 3D</h1>
+      <p id="summary" role="status"></p>
+      <button type="button" id="copy" class="btn primary">Chép danh sách lỗi</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" placeholder="Tìm tên, tỉnh hoặc mã khối" aria-label="Tìm khối" />
+      <label>Nhóm <select id="group"></select></label>
+      <label>Hiện <select id="state">
+        <option value="">tất cả</option>
+        <option value="nghi">Claude nghi lỗi</option>
+        <option value="chua">chưa đánh dấu</option>
+        <option value="loi">đã đánh dấu lỗi</option>
+        <option value="dat">đã đánh dấu đạt</option>
+      </select></label>
+    </div>
+  </header>
+
+  <main id="grid" class="grid"></main>
+  <p id="empty" class="empty" hidden>Không có khối nào khớp bộ lọc này.</p>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="v-name">
+    <div id="stage" class="stage">
+      <p id="v-load" class="load" role="status"></p>
+      <div class="stage-tools">
+        <button type="button" class="btn" id="v-reset">Góc mặc định</button>
+        <button type="button" class="btn toggle" id="v-spin" aria-pressed="false">Tự xoay</button>
+        <button type="button" class="btn toggle" id="v-night" aria-pressed="false">Ban đêm</button>
+        <button type="button" class="btn toggle" id="v-wire" aria-pressed="false">Lưới</button>
+        <button type="button" class="btn toggle" id="v-lite" aria-pressed="false">Bản nhẹ</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="side-head">
+        <button type="button" class="btn" id="v-prev">Trước</button>
+        <span id="v-pos"></span>
+        <button type="button" class="btn" id="v-next">Sau</button>
+        <button type="button" class="btn" id="v-close">Đóng</button>
+      </div>
+      <h2 id="v-name"></h2>
+      <p id="v-sub" class="muted"></p>
+      <p id="v-spec" class="muted spec"></p>
+      <div id="v-note" class="note" hidden><strong>Claude nhận xét</strong><p></p></div>
+      <div class="marks">
+        <button type="button" class="btn mark ok" id="v-ok" aria-pressed="false">Đạt</button>
+        <button type="button" class="btn mark bad" id="v-bad" aria-pressed="false">Lỗi</button>
+      </div>
+      <div id="v-tags" class="tags" role="group" aria-label="Loại lỗi"></div>
+      <label class="field">Ghi chú<textarea id="v-text" rows="3" placeholder="Ví dụ: máy bay vỡ hình, cột đứng lệch mái"></textarea></label>
+      <p class="muted">Đánh dấu được lưu trên máy này. Bấm “Chép danh sách lỗi” rồi dán vào khung chat để Claude sửa.</p>
+    </aside>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="../kiem-tra/main.js?v=1"></script>
+</body>
+</html>

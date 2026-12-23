@@ -11,7 +11,7 @@ def son_la_l3(s):
         y=Y[...,None]; g=hx('#6f9a48'); f=hx('#4f7f3a'); d=hx('#b58a5a'); da=hx('#a59a86'); t=np.clip((y-14)/26,0,1); c=g*(1-t)+f*t; r=(np.sin(X*.31+Z*.17)+np.sin(Z*.29-X*.13))[...,None]; c=np.where(r>1.15,d,c); k=np.clip((sl[...,None]-1.5)/.6,0,1); return c*(1-k)+da*k
     s.terrain(h_,mau_,nx=34,nz=26,m='co',skirt='#8a7456',base=-4.5)
     # nuoc ho va song ha luu
-    X=np.linspace(-77.6,77.6,16); yh=y0+H*.80; Z=np.linspace(zd-6,-61.8,6); s.grid('nuoc',np.stack([np.stack([X,X*0+yh,X*0+z],1) for z in Z],1),'#4f8f86',ao=.3); s.quad('nuoc',(77.8,-1,-62),(-77.8,-1,-62),(-77.8,yh,-62),(77.8,yh,-62),'#3f7a74',12) 
+    X=np.linspace(-78,78,16); yh=y0+H*.80; Z=np.linspace(zd-6,-62,6); s.grid('nuoc',np.stack([np.stack([X,X*0+yh,X*0+z],1) for z in Z],1),'#4f8f86',ao=.3); Xs=np.linspace(78,-78,34); dy=np.minimum(h_(Xs,Xs*0-62.),yh); s.grid('nuoc',np.stack([np.stack([Xs,dy,Xs*0-62],1),np.stack([Xs,Xs*0+yh,Xs*0-62],1)],1),'#3f7a74',np.stack([np.stack([Xs,-dy],1),np.stack([Xs,Xs*0-yh],1)],1)); [s.grid('nuoc',np.stack([np.stack([Zs*0+sg*78,np.minimum(h_(Zs*0+sg*78,Zs),yh),Zs],1),np.stack([Zs*0+sg*78,Zs*0+yh,Zs],1)],1),'#3f7a74',flip=sg<0) for sg in(-1,1) for Zs in(np.linspace(zd-6,-62,8),) if (h_(Zs*0+sg*78,Zs)<yh).any()] 
     X=np.linspace(-46,46,10); s.grid('nuoc',np.stack([np.stack([X,X*0+.35,X*0+z],1) for z in np.linspace(61.8,14,7)],1),'#8fa88a',ao=.3); s.quad('nuoc',(-44,-2,62),(44,-2,62),(44,.35,62),(-44,.35,62),'#7a957a',12)
     # than dap: mat cat hinh thang, moi don nguyen mot khoi
     W=132.; n=22; b=W/n; ov=range(3,11)      # khoang xa tran o ben trai

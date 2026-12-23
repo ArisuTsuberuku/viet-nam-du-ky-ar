@@ -151,7 +151,7 @@ def an_giang_l3(s):
     M=[('#e8b25a','#4a5a60','#f6ead0'),('#d9705a','#4f6f5f','#f3dccb'),('#f0dcb4','#7a4a3a','#fff6e2'),('#8fb7b8','#5a4a40','#eef4ee'),('#e79a7a','#4a5a60','#fbe9dc')]
     for i,m in enumerate(M): s.cell(f'm{i}',12,20,mt(*m),6)
     s.sea('#2f9fc0','#9fe6dc',lambda X,Z:np.clip(1-(Z-2)/26,0,1)*.95,'#1f7f98',nx=18,nz=16)
-    y0=3.; s.box('da',0,-DE,-30,156,DE+y0,64,'#c9b998',sub=11,topm='lat',topc='#dccdb0'); s.box('vua',0,y0,1.4,156,1.,1.4,'#efe6d2',sub=16); s.rail([(-77,.6),(-8,.6)],y0+1,2.6,'#f1e9d6',cell='contien',post='#f1e9d6',every=8.6,pw=1.3); s.rail([(8,.6),(77,.6)],y0+1,2.6,'#f1e9d6',cell='contien',post='#f1e9d6',every=8.6,pw=1.3)
+    y0=3.; s.box('da',0,-DE,-30,156.4,DE+y0,64.4,'#c9b998',sub=11,topm='lat',topc='#dccdb0'); s.box('vua',0,y0,1.4,156,1.,1.4,'#efe6d2',sub=16); s.rail([(-77,.6),(-8,.6)],y0+1,2.6,'#f1e9d6',cell='contien',post='#f1e9d6',every=8.6,pw=1.3); s.rail([(8,.6),(77,.6)],y0+1,2.6,'#f1e9d6',cell='contien',post='#f1e9d6',every=8.6,pw=1.3)
     # day nha Dia Trung Hai bac cap
     r=s.r; k=0
     for z,ys,hs in((-24,y0,17),(-48,y0+6,22)):
@@ -229,7 +229,7 @@ def dong_nai_l3(s):
     C='#d3cec2'; f=lambda X,Z:np.sin(X*.11+Z*.07)*.5+np.sin(X*.23-Z*.19)*.3
     # ho phia sau cao, song phia truoc thap
     yh=27.; s.sea('#4f9aa0','#e6f4f2',lambda X,Z:np.clip(1-(Z+2)/26,0,1)*np.clip((44-np.abs(X-6))/8,0,1),'#2f6f78',nx=26,nz=16,z0=-8)
-    X=np.linspace(-78,78,10); s.grid('nuoc',np.stack([np.stack([X,X*0+yh,X*0-22],1),np.stack([X,X*0+yh,X*0-62],1)],1),'#3f97a0',ao=.4); s.box('datho',0,-DE,-42,156,DE+yh-.05,40,'#7d8a7a',sub=11,top=False); s.box('datho',0,-DE,-15,156,DE+.2,14.4,'#8a7355',sub=11)
+    X=np.linspace(-78,78,10); s.grid('nuoc',np.stack([np.stack([X,X*0+yh,X*0-22],1),np.stack([X,X*0+yh,X*0-62],1)],1),'#3f97a0',ao=.4); s.box('datho',0,-DE,-41.8,155.4,DE+yh-.05,39.8,'#7d8a7a',sub=11,top=False); s.box('datho',0,-DE,-15,155.4,DE+.2,14.4,'#8a7355',sub=11)
     # than dap + mat tran
     x0,x1=-38.,50.; n=8; w=(x1-x0)/n; t=np.linspace(0,1,9); zt=-16+30*t**.85; yt=yh-2-(yh-3)*np.clip(t*1.12,0,1)**1.35; 
     for i in range(n):

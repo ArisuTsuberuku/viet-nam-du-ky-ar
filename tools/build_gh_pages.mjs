@@ -268,6 +268,9 @@ async function main() {
   copyDirRecursive(path.join(REPO_ROOT, 'public/ar'), path.join(outDir, 'ar'));
   copyFileEnsureDir(path.join(REPO_ROOT, 'data/ar_board_spec.json'), path.join(outDir, 'data/ar_board_spec.json'));
 
+  // 2c. Trang soi khối 3D /kiem-tra (xem từng khối, đánh dấu lỗi)
+  copyDirRecursive(path.join(REPO_ROOT, 'public/kiem-tra'), path.join(outDir, 'kiem-tra'));
+
   // 3. Các file .glb runtime cần thiết (bỏ các .glb legacy không dùng ở runtime), nén ngay lúc đóng gói
   const modelStats = await packModels(outDir);
   await minifyThree(outDir);
