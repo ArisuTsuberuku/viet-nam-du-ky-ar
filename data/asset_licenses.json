@@ -4292,6 +4292,66 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Ảnh chụp mô hình nhân vật cho bảng chọn."
+    },
+    {
+      "file": "public/assets/board/mat_o_canh.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/board/mat_o_canh_nhe.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/board/mat_o_canh_vang.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/board/mat_o_goc.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/board/mat_o_goc_nhe.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
+    },
+    {
+      "file": "public/assets/board/mat_o_goc_vang.webp",
+      "type": "texture",
+      "source": "tu-ve (scripts/board_faces/)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR",
+      "commercialOk": true,
+      "note": "Mặt 56 ô: tranh nét khắc dựng từ chính khối 3D của dự án, hoạ tiết và khung vẽ bằng mã, chữ dùng phông Be Vietnam Pro (OFL)."
     }
   ]
 }
