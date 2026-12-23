@@ -62,9 +62,10 @@ def to_world_rings(g):
 def main():
     phu = np.load(os.path.join(W, "phu.npy"), mmap_mode="r")
     dem = np.load(os.path.join(W, "dem.npy"))
-    water = np.asarray(phu[7]) > 127
-    nodata = np.asarray(phu).sum(0, dtype=np.int32) < 60
-    wet = water | nodata
+    a = np.asarray(phu)
+    dry = a.sum(0, dtype=np.int32) - a[7]
+    wet = dry < 127
+    nodata = a.sum(0, dtype=np.int32) < 60
     # biển = phần nước rộng, nối với khơi; sông và hồ bị phép mở cắt rời
     core = ndi.binary_erosion(wet, iterations=4)
     lab, _ = ndi.label(core)

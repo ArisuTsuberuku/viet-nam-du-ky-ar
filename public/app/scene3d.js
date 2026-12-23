@@ -17,6 +17,7 @@ import {
   dampFactor,
   drawDeckEmblemVector
 } from './animPresets.js?v=60';
+import { Terrain3D } from './terrain3d.js?v=61';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';
@@ -923,8 +924,6 @@ export class MonopolyLivingScene {
     this._wasDrumZooming = false;
     this._drumZoomReturnAt = 0;
     this._savedCamBeforeDrum = null;
-    this._reliefColorTex = null;
-    this._reliefBumpTex = null;
     this._playmatGroup = new THREE.Group();
     this.scene.add(this._playmatGroup);
     this._playmatInteractiveTargets = [];
@@ -1710,7 +1709,7 @@ export class MonopolyLivingScene {
   async _loadLiftedProvinceLayout() {
     if (this._liftedLayoutData) return this._liftedLayoutData;
     if (this._liftedLayoutPromise) return this._liftedLayoutPromise;
-    this._liftedLayoutPromise = fetch('./data/province_lifted_layout.json?v=58')
+    this._liftedLayoutPromise = fetch('./data/province_lifted_layout.json?v=61')
       .then((res) => (res.ok ? res.json() : null))
       .catch(() => null)
       .then((data) => {
@@ -1768,22 +1767,13 @@ export class MonopolyLivingScene {
     return this._terrainPromise;
   }
 
-  _getReliefTextures() {
-    if (!this._reliefColorTex) {
-      const loader = new THREE.TextureLoader();
-      const maxAniso = this.renderer?.capabilities?.getMaxAnisotropy?.() || 4;
-      const colorTex = loader.load('./assets/vietnam_relief_2048.webp?v=56');
-      colorTex.flipY = false;
-      colorTex.colorSpace = THREE.SRGBColorSpace;
-      colorTex.anisotropy = Math.min(8, maxAniso);
-      this._reliefColorTex = colorTex;
-
-      const bumpTex = loader.load('./assets/vietnam_relief_bump_1024.webp?v=56');
-      bumpTex.flipY = false;
-      bumpTex.anisotropy = Math.min(4, maxAniso);
-      this._reliefBumpTex = bumpTex;
+  /** Bộ vật liệu sa bàn (tạo khi cần); máy tính có thẻ đồ hoạ rời dùng ảnh 4096. */
+  _getTerrain() {
+    if (!this.terrain) {
+      const mobile = matchMedia?.('(pointer: coarse)')?.matches;
+      this.terrain = new Terrain3D(this.renderer, { high: !mobile && this.quality !== 'low' && (navigator.deviceMemory || 8) >= 8 });
     }
-    return { colorTex: this._reliefColorTex, bumpTex: this._reliefBumpTex };
+    return this.terrain;
   }
 
   _createGoldStarBeacon(center) {
@@ -1955,14 +1945,13 @@ export class MonopolyLivingScene {
   }
 
   async _loadBoardTableBase() {
-    const seaTex = createSeaWellTexture();
-    const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
+    const terrain = this._getTerrain();
     const playmatTex = createPlaymatTexture(this.currencyLabel);
     const chanceTex = createCardFaceTexture('HÀNH TRÌNH', 'backpack', '#C8102E');
     const chestTex = createCardFaceTexture('LỄ HỘI', 'lantern', '#2D6C8F');
 
     try {
-      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=56');
+      const gltf = await this._loadGlb('./models/board_tabletop_56.glb?v=61');
       const archipelagoMeshes = new Map();
       gltf.scene.traverse((obj) => {
         if (!obj.isMesh) return;
@@ -2006,38 +1995,12 @@ export class MonopolyLivingScene {
           }
         } else if (obj.name === 'CENTER_SEA_WELL') {
           obj.castShadow = false;
-          obj.material = new THREE.MeshStandardMaterial({
-            map: reliefColor || seaTex,
-            bumpMap: reliefBump,
-            bumpScale: 0.14,
-            color: 0xffffff,
-            roughness: 0.88,
-            metalness: 0.01,
-            envMapIntensity: 0.22,
-            side: THREE.DoubleSide
-          });
+          obj.material = terrain.sea();
         } else if (obj.name === 'INDOCHINA_LAND' || obj.name === 'INDOCHINA_PLATEAU') {
+          obj.visible = false; // thay bằng đất láng giềng dựng từ số liệu độ cao (sa_ban_nen.glb)
           obj.castShadow = false;
-          obj.material = new THREE.MeshStandardMaterial({
-            map: reliefColor,
-            bumpMap: reliefBump,
-            bumpScale: 0.12,
-            color: 0xffffff,
-            roughness: 0.88,
-            metalness: 0.01,
-            envMapIntensity: 0.24,
-            side: THREE.DoubleSide
-          });
         } else if (obj.name === 'HOANG_SA_ISLANDS' || obj.name === 'TRUONG_SA_ISLANDS') {
-          obj.material = new THREE.MeshStandardMaterial({
-            map: reliefColor,
-            bumpMap: reliefBump,
-            bumpScale: 0.10,
-            color: 0xffffff,
-            roughness: 0.86,
-            metalness: 0.01,
-            envMapIntensity: 0.24
-          });
+          obj.material = terrain.land();
           archipelagoMeshes.set(obj.name, obj);
         } else if (obj.name === 'CARD_CHANCE_TOP') {
           obj.material = new THREE.MeshStandardMaterial({ map: chanceTex, roughness: 0.84, metalness: 0.0, envMapIntensity: 0.20, side: THREE.DoubleSide });
@@ -2065,6 +2028,21 @@ export class MonopolyLivingScene {
       });
       this.scene.add(gltf.scene);
       this._attachSovereigntyLabels(archipelagoMeshes);
+      this._loadGlb('./models/sa_ban_nen.glb?v=61').then((nen) => {
+        const mat = terrain.land({ normal: 0.9, env: 0.22 });
+        nen.scene.traverse((o) => {
+          if (!o.isMesh) return;
+          o.material = mat;
+          o.castShadow = false;
+          o.receiveShadow = true;
+          o.raycast = () => {};
+        });
+        nen.scene.position.y = this._getLayoutHeights().seaWellY;
+        this.scene.add(nen.scene);
+        this.neighborLand = nen.scene;
+      }).catch(() => {
+        gltf.scene.traverse((o) => { if (o.name.startsWith('INDOCHINA')) o.visible = true; });
+      });
     } catch {
       // Fallback an toàn giữ cấu trúc hộp bàn 52.8 x 52.8
       const fallback = new THREE.Mesh(
@@ -2081,13 +2059,13 @@ export class MonopolyLivingScene {
     if (this.provinceGroup) return;
     try {
       const [gltf, liftedData] = await Promise.all([
-        this._loadGlb('./models/vietnam_provinces_34.glb?v=56'),
+        this._loadGlb('./models/vietnam_provinces_34.glb?v=61'),
         this._loadLiftedProvinceLayout()
       ]);
       const root = gltf.scene;
       this.provinceGroup = root;
       this._provinceHitMeshes = [];
-      const { colorTex: reliefColor, bumpTex: reliefBump } = this._getReliefTextures();
+      const terrain = this._getTerrain();
 
       let phaseIdx = 0;
       root.traverse((obj) => {
@@ -2096,22 +2074,12 @@ export class MonopolyLivingScene {
         obj.castShadow = true;
         obj.receiveShadow = true;
 
-        const mat = new THREE.MeshStandardMaterial({
-          map: reliefColor,
-          bumpMap: reliefBump,
-          bumpScale: 0.18,
-          color: 0xffffff,
-          roughness: 0.86,
-          metalness: 0.01,
-          envMapIntensity: 0.24,
-          emissive: 0x000000,
-          emissiveIntensity: 0
-        });
+        const mat = terrain.land();
         obj.material = mat;
         obj.userData.nodeId = pid;
         this._provinceHitMeshes.push(obj);
 
-        const edgesGeo = new THREE.EdgesGeometry(obj.geometry, 28);
+        const edgesGeo = terrain.rimLines(obj.geometry);
         const edgeMat = new THREE.LineBasicMaterial({ color: 0xfff0c2, transparent: true, opacity: 0.45 });
         const edges = new THREE.LineSegments(edgesGeo, edgeMat);
         obj.add(edges);
@@ -2215,6 +2183,10 @@ export class MonopolyLivingScene {
           currentY: restY,
           targetY: restY,
           topY,
+          slotY: [0, 1, 2].map((i) => {
+            const sl = liftedEntry?.landmarkSlots?.[i];
+            return sl ? Terrain3D.groundY(obj.geometry, sl.x, sl.z, sl.footprint * 0.42) : topY;
+          }),
           spanW,
           phase: phaseIdx++ * 0.65,
           owned: false,
@@ -2291,7 +2263,7 @@ export class MonopolyLivingScene {
 
     const obstacles = [
       { x: DRUM_CENTER.x, z: DRUM_CENTER.z, r: 5.5 },
-      { x: 4.2, z: -12.2, r: 2.6 },
+      { x: 7.3, z: -7.7, r: 2.2 },
       { x: 15.6, z: -4.8, r: 2.8 },
       { x: -14.2, z: 8.2, r: 2.8 },
       { x: -8.2, z: 14.2, r: 2.8 }
@@ -3170,7 +3142,7 @@ export class MonopolyLivingScene {
             if (slotGrp) d.mesh.remove(slotGrp);
             slotGrp = new THREE.Group();
             slotGrp.add(this._createFittedProceduralLandmark(houseKey, slot.footprint, slot.maxHeight, nodeId));
-            slotGrp.position.set(slot.x, d.topY + 0.004, slot.z);
+            slotGrp.position.set(slot.x, (d.slotY?.[idx] ?? d.topY) + 0.004, slot.z);
             slotGrp.userData.kitKey = desiredKey;
             slotGrp.userData.nodeId = nodeId;
             d.mesh.add(slotGrp);
@@ -3183,7 +3155,7 @@ export class MonopolyLivingScene {
               });
             }
           }
-          slotGrp.position.set(slot.x, d.topY + 0.004, slot.z);
+          slotGrp.position.set(slot.x, (d.slotY?.[idx] ?? d.topY) + 0.004, slot.z);
           slotGrp.visible = true;
         });
 
@@ -4423,6 +4395,7 @@ export class MonopolyLivingScene {
     this.stage?.update(dt);
     if (this.weatherRig) {
       this.weatherRig.update(dt, this.camera, this.controls.target);
+      this.terrain?.update(dt, this.stage?.mix || 0, this.weatherRig.engineWeather === 'storm');
       if (this._baseHemi) this.hemiLight.intensity = this._baseHemi * (1 + 1.1 * (this.weatherRig.flash || 0) * (this._lastWeather === 'storm' ? 1 : 0.35));
     }
     this.drumRig.update(dt);

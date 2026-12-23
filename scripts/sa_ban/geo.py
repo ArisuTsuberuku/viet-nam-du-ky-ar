@@ -57,3 +57,8 @@ def grid_lonlat(size):
     c = (np.arange(size) + 0.5) / size * SPAN - SEA_HALF
     wx, wz = np.meshgrid(c, c)
     return world_to_lonlat(wx, wz)
+
+
+# Hai cụm đảo vẽ phóng to ở chỗ trống trên Biển Đông (vị trí thật nằm dưới bàn quay và ngoài mép bàn).
+# Khớp với HOANG_SA_ISLANDS, TRUONG_SA_ISLANDS trong board_tabletop_56.glb sau khi dời (xem scene3d.js).
+INSET = {"hoangSaRaw": ((7.3, -7.7), 3.5, 2.7), "truongSaRaw": ((15.6, -4.8), 4.4, 3.6)}

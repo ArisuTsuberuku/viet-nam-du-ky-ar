@@ -26,7 +26,6 @@ FONTS = os.path.join(geo.REPO, "art", "fonts")
 rng = np.random.default_rng(20261223)
 PX = geo.SPAN / S
 
-INSET = {"hoangSaRaw": ((4.2, -12.2), 4.2, 3.2), "truongSaRaw": ((15.6, -4.8), 4.4, 3.6)}
 
 
 def g(a, s):
@@ -76,7 +75,7 @@ def cells(step, seed):
 
 def islet_rings():
     out = []
-    for key, ((tx, tz), bw, bd) in INSET.items():
+    for key, ((tx, tz), bw, bd) in geo.INSET.items():
         rings = [np.array(r, float) for r in geo.MAP["islands"][key] if len(r) >= 3]
         allp = np.concatenate(rings)
         mn, mx = allp.min(0), allp.max(0)
@@ -162,12 +161,13 @@ def main():
     bank = np.clip(g(inl, 3) - inl, 0, 1)[..., None]
     col = col * (1 - bank * 0.35)
     wcol = np.array([66, 142, 168], np.float32)
+    wcol = np.where((smooth(70 - dsea, 0, 40) * (es < 8))[..., None] > .5, np.array([112, 196, 188], np.float32), wcol)   # vịnh, đầm, ao nuôi ven biển
     col = col * (1 - inl[..., None]) + wcol * inl[..., None]
 
     # láng giềng dịu hơn để Việt Nam nổi bật
     fo = g((land & ~vn & ~island).astype(np.float32), 0.7)[..., None]
     grey = col.mean(-1, keepdims=True)
-    mute = (grey + (col - grey) * 0.46) * 0.62 + np.array([196, 180, 140], np.float32) * 0.31
+    mute = (grey + (col - grey) * 0.42) * 0.62 + np.array([218, 198, 152], np.float32) * 0.40
     mute = mute * (1 - inl[..., None]) + np.array([92, 142, 156], np.float32) * inl[..., None]
     col = col * (1 - fo) + mute * fo
     vcol = np.clip((col - 118) * 1.07 + 122, 0, 255)
@@ -240,16 +240,18 @@ def main():
 
     # ---- chữ ----
     L = lambda lo, la: tuple(float(v) for v in geo.lonlat_to_world(lo, la))
-    label(img, "BIỂN ĐÔNG", 11.4, -5.6, 104, (214, 240, 244, 235), track=0.34)
+    label(img, "BIỂN ĐÔNG", 12.7, -5.5, 80, (214, 240, 244, 235), track=0.30)
     label(img, "Vịnh Bắc Bộ", *L(107.75, 19.55), 50, (222, 244, 244, 225), track=0.10)
-    label(img, "Vịnh Thái Lan", *L(102.55, 9.9), 58, (214, 240, 244, 225), track=0.10)
+    label(img, "Vịnh Thái Lan", 2.3, 16.2, 50, (214, 240, 244, 225), track=0.10)
     brown = (96, 70, 44, 205)
     pale = (244, 232, 200, 110)
     for t, lo, la, sz in [("TRUNG QUỐC", 104.6, 24.6, 66), ("LÀO", 102.9, 19.25, 66), ("THÁI LAN", 102.6, 16.0, 66), ("CAMPUCHIA", 105.1, 13.1, 60), ("MI-AN-MA", 98.2, 19.5, 56)]:
-        x, zc = L(lo, la)
+        x, zc = L(lo, la) if t != "TRUNG QUỐC" else (-14.6, -15.2)
+        if t == "MI-AN-MA":
+            x, zc = -17.0, 3.2
         print(t, round(x, 1), round(zc, 1))
         label(img, t, x, zc, sz, brown, track=0.30, font="BeVietnamPro-SemiBold.ttf", stroke=pale, sw=2)
-    label(img, "Q.đ. Hoàng Sa\n(Việt Nam)", 5.0, -10.1, 40, (250, 250, 246, 245), stroke=(8, 34, 56, 220))
+    label(img, "Q.đ. Hoàng Sa\n(Việt Nam)", 8.5, -6.0, 40, (250, 250, 246, 245), stroke=(8, 34, 56, 220))
     label(img, "Q.đ. Trường Sa\n(Việt Nam)", 16.2, -2.6, 40, (250, 250, 246, 245), stroke=(8, 34, 56, 220))
     rgb = np.asarray(img.convert("RGB")).astype(np.float32)
 
