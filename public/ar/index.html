@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#260c0b" />
+  <title>Quét bàn cờ (bản thử)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../ar/ar.css" />
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+  <video id="camera" playsinline muted hidden></video>
+  <canvas id="view" aria-label="Bàn cờ 3D"></canvas>
+
+  <section id="start" class="start">
+    <div class="start-inner">
+      <p class="trial">Bản thử cho bàn in</p>
+      <h1 id="brand"></h1>
+      <p class="lead">Hướng điện thoại vào bàn in để thấy công trình của 34 tỉnh, thành nổi lên trên từng ô.</p>
+      <div id="inapp" class="note" hidden>
+        <strong>Trang đang mở trong ứng dụng khác</strong>
+        <p>Ứng dụng này thường chặn camera. Bấm nút ba chấm ở góc màn hình, chọn “Mở bằng trình duyệt”, hoặc chép địa chỉ rồi dán vào Chrome, Safari.</p>
+        <button type="button" id="copy-link" class="btn quiet">Chép địa chỉ</button>
+      </div>
+      <p id="version-note" class="note" hidden></p>
+      <div class="start-actions">
+        <button type="button" id="open-camera" class="btn">Mở camera</button>
+        <button type="button" id="open-3d" class="btn quiet">Xem bàn 3D, không cần camera</button>
+      </div>
+      <p class="privacy">Hình từ camera chỉ xử lí ngay trên máy của bạn. Trang không gửi, không lưu hình.</p>
+    </div>
+  </section>
+
+  <div id="hud" hidden>
+    <div id="status" class="status" role="status"></div>
+    <div class="tools">
+      <button type="button" id="spin" class="btn small">Quay trống</button>
+      <button type="button" id="switch" class="btn small quiet">Bàn 3D</button>
+    </div>
+    <div id="spin-result" class="spin-result" hidden></div>
+  </div>
+
+  <aside id="panel" class="panel" hidden>
+    <button type="button" id="panel-close" class="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <p id="panel-kind" class="kind"></p>
+    <h2 id="panel-name"></h2>
+    <div id="panel-tabs" class="tabs"></div>
+    <h3 id="panel-title"></h3>
+    <p id="panel-text"></p>
+    <p id="panel-fact" class="fact"></p>
+    <p id="panel-price" class="price"></p>
+  </aside>
+
+  <div id="measure" class="measure" hidden>
+    <div id="measure-live"></div>
+    <label>Khổ bàn <select id="measure-size"><option>A3</option><option>A1</option></select></label>
+    <label>Ánh sáng <select id="measure-light"><option>phòng học</option><option>đèn bàn</option><option>thiếu sáng</option><option>ngoài trời</option></select></label>
+    <button type="button" id="measure-add" class="btn small">Ghi một dòng</button>
+    <button type="button" id="measure-copy" class="btn small quiet">Chép bảng (0)</button>
+  </div>
+  <script type="module" src="../ar/main.js"></script>
+</body>
+</html>

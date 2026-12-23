@@ -1,0 +1,45 @@
+:root { --lacquer: #260c0b; --lacquer-2: #3b1512; --gold: #f0d28a; --gold-deep: #c9973a; --paper: #fbf5e8; --ink: #34261c; --muted: #6b5646; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--lacquer); color: var(--paper); font: 500 16px/1.5 "Be Vietnam Pro", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+#camera, #view { position: fixed; inset: 0; width: 100%; height: 100%; }
+#camera { object-fit: cover; }
+#view { touch-action: none; }
+.start { position: fixed; inset: 0; overflow: auto; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); background: rgb(38 12 11 / .86); }
+.start-inner { width: min(460px, 100%); }
+.trial { margin: 0; color: var(--gold); font-weight: 600; }
+h1 { margin: 4px 0 12px; font-size: clamp(30px, 9vw, 44px); line-height: 1.12; font-weight: 800; }
+.lead { margin: 0 0 20px; font-size: 18px; }
+.note { margin: 0 0 16px; padding: 14px 16px; border-radius: 10px; background: var(--paper); color: var(--ink); }
+.note p { margin: 4px 0 10px; }
+.start-actions { display: grid; gap: 10px; }
+.btn { min-height: 52px; padding: 10px 20px; border: 0; border-radius: 10px; background: var(--gold); color: var(--lacquer); font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.btn.quiet { background: var(--lacquer-2); color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--gold-deep); }
+.btn.small { min-height: 48px; padding: 8px 16px; font-size: 15px; }
+.btn:focus-visible, .close:focus-visible, .tabs button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn:disabled { opacity: .55; }
+.privacy { margin: 18px 0 0; font-size: 14px; color: #e4d3bd; }
+.status { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); padding: 8px 14px; border-radius: 10px; background: rgb(38 12 11 / .88); font-size: 14px; font-weight: 600; text-align: center; }
+.status:empty { display: none; }
+.tools { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+.spin-result { position: fixed; left: 50%; top: 32%; transform: translate(-50%, -50%); min-width: 150px; padding: 12px 22px 16px; border-radius: 16px; background: var(--lacquer-2); box-shadow: inset 0 0 0 2px var(--gold-deep); text-align: center; font-weight: 600; pointer-events: none; }
+.spin-result b { display: block; font-size: 64px; line-height: 1.05; font-weight: 800; color: var(--gold); }
+.panel { position: fixed; left: 12px; right: 12px; bottom: calc(78px + env(safe-area-inset-bottom)); max-height: 46vh; overflow: auto; padding: 16px 18px; border-radius: 14px; background: var(--paper); color: var(--ink); }
+.panel h2 { margin: 0 44px 8px 0; font-size: 24px; line-height: 1.2; font-weight: 800; }
+.panel h3 { margin: 10px 0 4px; font-size: 17px; font-weight: 700; }
+.panel p { margin: 0 0 8px; }
+.kind { font-size: 14px; font-weight: 600; color: var(--muted); }
+.fact { padding-left: 12px; border-left: 3px solid var(--gold-deep); }
+.price { font-weight: 700; }
+.panel p:empty { display: none; }
+.close { position: absolute; top: 6px; right: 6px; width: 48px; height: 48px; border: 0; background: none; color: inherit; cursor: pointer; }
+.close svg { width: 24px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.tabs { display: flex; gap: 6px; }
+.tabs:empty { display: none; }
+.tabs button { flex: 1; min-height: 48px; border: 0; border-radius: 8px; background: #eadfc9; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--lacquer-2); color: var(--gold); }
+.measure { position: fixed; top: calc(58px + env(safe-area-inset-top)); left: 12px; width: 230px; padding: 10px 12px; border-radius: 10px; background: rgb(38 12 11 / .9); font-size: 14px; display: grid; gap: 8px; }
+.measure select { min-height: 36px; font: inherit; }
+.measure label { display: flex; justify-content: space-between; align-items: center; }
+@media (min-width: 760px) { .panel { left: auto; right: 20px; bottom: 20px; width: 380px; max-height: 70vh; } }
+@media (max-height: 480px) and (orientation: landscape) { .panel { left: auto; right: 12px; bottom: 12px; top: 12px; width: 340px; max-height: none; } }

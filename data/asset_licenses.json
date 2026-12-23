@@ -4072,6 +4072,26 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "Tàu hoả, toa tàu, ô tô, thuyền; tạc hoàn toàn bằng mã Python."
+    },
+    {
+      "file": "public/ar/ban_in.webp",
+      "type": "texture",
+      "source": "tu-ve (tools/export_print_board.mjs)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project + ODbL-1.0 + CC BY 4.0 + SIL OFL 1.1",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0); Natural Earth (Public Domain); Terrain Tiles của Mapzen trên AWS (SRTM, GMTED2010, ETOPO1); font Be Vietnam Pro (OFL); mô hình Sketchfab CC BY 4.0 ghi công theo từng tệp .glb trong danh sách này",
+      "commercialOk": true,
+      "note": "Ảnh tờ bàn in khổ A1 thu nhỏ, dùng cho chế độ xem 3D của trang thử /ar."
+    },
+    {
+      "file": "public/ar/vendor/js-aruco2/",
+      "type": "library",
+      "source": "https://github.com/damianofalcioni/js-aruco2 (2.0.0)",
+      "author": "Damiano Falcioni, Juan Mellado",
+      "license": "MIT",
+      "attribution": "js-aruco2 2.0.0 — MIT License",
+      "commercialOk": true,
+      "note": "Dò mốc ô vuông đen trắng cho trang thử /ar, chạy trong Web Worker trên máy người chơi."
     }
   ]
 }
