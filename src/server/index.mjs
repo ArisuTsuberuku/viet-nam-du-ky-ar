@@ -22,7 +22,8 @@ const ALLOWED_DATA_FILES = new Set([
   'asset_licenses.json',
   'learning_objectives.json',
   'characters.json',
-  'province_lifted_layout.json'
+  'province_lifted_layout.json',
+  'ar_board_spec.json'
 ]);
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',

@@ -35,13 +35,13 @@
 | `RV-022` | `PHAN-BIEN` | `P1-Quan-Trong` | `KN-AR` | Ô phạt "Nhà Tù Côn Đảo" → ô trung tính (giữ Côn Đảo là địa danh) | `DA_SUA` |
 | `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) — `397/397` đạt sau khi vẽ lại thẻ từ khối của dự án (23/12) | `DA_SUA` |
 | `RV-024` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hoàng Sa, Trường Sa hiện ở mọi góc nhìn 3D và bản in | `DANG_SUA` |
-| `RV-025` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Chế độ AR bàn cờ thật — spike MindAR vs ArUco trước | `MO` |
-| `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `MO` |
+| `RV-025` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Chế độ AR bàn cờ thật — spike MindAR vs ArUco trước | `DANG_SUA` |
+| `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `DA_SUA` |
 | `RV-027` | `PHAN-BIEN` | `P2-Cai-Thien` | `KN-AR` | Gỡ tham chiếu ROKR/Monopoly khỏi nội dung công khai + khai báo AI | `DA_SUA` |
 | `RV-028` | `HUONG-DAN` | `P3-Goi-Y` | `KN-AR` | Chế độ lớp học (sau 20/02/2027) | `MO` |
 | `RV-029` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Dấu hiệu thương hiệu còn sót (tiền giấy "MONOPOLY VIỆT"/"VNĐ", "Cờ Tỷ Phú", "ROKR" trong lore) + gom tên vào `data/brand.json` | `DA_SUA` |
 | `RV-030` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ranh giới 34 tỉnh chuyển sang **OSM `ODbL-1.0` + Natural Earth 10m (`Public Domain`)** + font OFL `Be Vietnam Pro` | `DA_SUA` |
-| `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `MO` |
+| `RV-031` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Bổ sung AR bàn in: khổ vuông, mốc bất đối xứng, thước tỉ lệ, QR + trình duyệt Zalo, khớp phiên bản mốc | `DANG_SUA` |
 | `RV-032` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Lớp học tập Sử – Địa theo GDPT 2018 (sửa bởi TT 17/2025): `learning_objectives.json`, tab "Học", đo trước/sau | `DANG_SUA` |
 | `RV-033` | `HUONG-DAN` | `P2-Cai-Thien` | `KN-AR` | Đổi repo GitHub/Pages, gắn Vercel **`vietnamduky.vercel.app`** + chuyển hướng `motvongvietnam.vercel.app` & nhân bản `Viet_Nam_Du_Ky_AR` (chờ Thầy xoá `Monopoly Việt`) | `DANG_SUA` |
 | `RV-034` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Ba tượng Bác Hồ ghép thân sĩ quan với đầu Bác, sai tư thế và chất liệu | `DA_SUA` |
@@ -61,6 +61,7 @@
 | `RV-048` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Soát lịch sử, địa lí 102 địa danh: sửa ý sai ở 32 địa danh và 2 điểm cực, thêm nguồn, tab Học ghi đúng tỉnh hợp nhất | `DA_SUA` |
 | `RV-049` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Người chơi chưa thấy lời giới thiệu và dữ kiện của địa danh trong tab Học | `DA_SUA` |
 | `RV-050` | `REVIEW` | `P2-Cai-Thien` | `KN-AR` | Tên cụm ô lệch vùng địa lí chính thức (Ninh Bình trong "Bắc Trung Bộ"); vài ảnh thẻ và khối cần kiểm | `MO` |
+| `RV-052` | `REVIEW` | `P1-Quan-Trong` | `KN-AR` | Bản 4.8.0 (Claude làm theo yêu cầu của Thầy): sa bàn địa hình thật, một mặt trời, nhân vật có khớp, tàu xe, tủ kính chỉ hiện khi đã mua. Neon không quay lại quân cờ `tokens.glb` và cách nhảy cóc cũ | `DA_SUA` |
 
 *(Vòng 1: `RV-001`–`RV-010`; Vòng 2 (bản Đợt 1, 2026-12-14): `RV-011`–`RV-016`; Vòng 3 (ý Thầy Linh): `RV-017`–`RV-018` — bản đầy đủ: [`2026-12-14-claude-review-do-hoa.md`](2026-12-14-claude-review-do-hoa.md); `RV-019` quan sát bản đồ: [`2026-12-14-claude-review-quan-sat-ban-do.md`](2026-12-14-claude-review-quan-sat-ban-do.md); Vòng 4 (dự án khởi nghiệp AR, 2026-12-17): `RV-020`–`RV-028` — đặc tả [`docs/06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md`](../06-du-an-khoi-nghiep-mot-vong-viet-nam-ar.md); bổ sung `RV-029`–`RV-032` (tên, AR bàn in, Sử – Địa, bản quyền) — bản đầy đủ: [`2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md`](2026-12-17-claude-review-khoi-nghiep-ar-su-dia-ban-quyen.md))*
 
@@ -555,7 +556,7 @@
   Ảnh chụp 4 chế độ camera ở `1366×768` và `768×1024` đều thấy rõ hai quần đảo kèm nhãn; test tự động PASS; bản in A3 thử có hai quần đảo.
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `DANG_SUA`
-  - **Da-xu-ly:** Bắt buộc kiểm tra `HOANG_SA_ISLANDS` & `TRUONG_SA_ISLANDS` trong `scripts/audit_glb.mjs`; giữ nhãn `"Q.đ. Hoàng Sa (Việt Nam)"`, `"Q.đ. Trường Sa (Việt Nam)"` trên texture `vietnam_relief_2048.webp`, nhãn 3D `scene3d.js`, và bổ sung widget `#sovereignty-inset` (`🇻🇳 Biển Đông · Chủ quyền`) góc dưới-phải trong `public/index.html`/`style.css`/`main.js` tự bật khi ở góc `cinematic`, `pov`, hoặc nhãn 3D ra ngoài khung/bị HUD che. **Còn lại:** phần thể hiện trên bản in A1/A3 gắn với `RV-026` ở phiên sau.
+  - **Da-xu-ly:** Bắt buộc kiểm tra `HOANG_SA_ISLANDS` & `TRUONG_SA_ISLANDS` trong `scripts/audit_glb.mjs`; giữ nhãn `"Q.đ. Hoàng Sa (Việt Nam)"`, `"Q.đ. Trường Sa (Việt Nam)"` trên texture `vietnam_relief_2048.webp`, nhãn 3D `scene3d.js`, và bổ sung widget `#sovereignty-inset` (`🇻🇳 Biển Đông · Chủ quyền`) góc dưới-phải trong `public/index.html`/`style.css`/`main.js` tự bật khi ở góc `cinematic`, `pov`, hoặc nhãn 3D ra ngoài khung/bị HUD che. Bản in A1/A3 có nhãn và hình hai quần đảo từ 23/12/2026 (`RV-026`).
   - **Bang-chung-kiem-lai:** `node scripts/audit_glb.mjs` `12/12 PASS`; `tests/kn_ar_gates.test.mjs` subtest 3 PASS; Browser QA `http://localhost:3001/?mode=local&qa=1` qua đủ 4 chế độ (`overview`, `topdown`, `cinematic`, `pov`) trên cả `1366×768` và `768×1024`: `8/8` trạng thái `#qa-status-pill` đều xác nhận `HS`/`TS` là `3D`, `Inset`, hoặc `3D+Inset` (`0 OFF`), `0` console error HUD.
 
 ---
@@ -574,9 +575,9 @@
 - **Tieu-chi-dat:**
   Đạt đủ 7 tiêu chí ở `docs/06` mục 5 (nhận mốc ≥ 90 %/mức sáng trong ≤ 2 s; lệch ô ≤ 10 mm; ≥ 30 FPS trên 2 máy chuẩn; 0 crash khi mất dấu/chuyển tab; 4 máy cùng phòng đồng bộ; `npm test` PASS).
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** (Claude, 23/12/2026) So hai cách nhận bàn trên 90 khung hình dựng máy tính: mốc ô vuông js-aruco2 đúng 81 %, MindAR 1.2.5 đúng 49 %, chọn mốc ô vuông. Có trang chạy thử `public/ar/` tách khỏi client chính. **Còn lại:** đo trên 1 iPhone và 1 Android với bản in thật, đồng bộ nhiều máy cùng phòng, Thầy duyệt trước khi vào bản chính.
+  - **Bang-chung-kiem-lai:** `tools/ar/make_bench_frames.py` + `tools/ar/bench_browser.cjs`; chạy trang bằng camera giả lập không có lỗi; [`báo cáo`](../bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md) mục 3, 4.
 
 ---
 
@@ -594,9 +595,9 @@
 - **Tieu-chi-dat:**
   `node tools/export_print_board.mjs --size A3` và `--size A1` tạo file không lỗi; test mới PASS; bản in A3 đặt dưới camera thì ô AR lệch ô in ≤ 10 mm.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DA_SUA`
+  - **Da-xu-ly:** (Claude, 23/12/2026) `data/ar_board_spec.json`, `tools/export_print_board.mjs` xuất PDF (và PNG với `--png`) bàn, thẻ, xu khổ A1 và A3. Toạ độ 56 ô suy từ `board_graph.json`. Bàn 570 và 285 mm vì cần lề in.
+  - **Bang-chung-kiem-lai:** `tests/ar_print_board.test.mjs` 8/8; cỡ trang và 300 dpi kiểm bằng `pdfinfo`, `pdfimages`; lệch ô trên bản in thật chờ đo ở `RV-025`; [`báo cáo`](../bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md).
 
 ---
 
@@ -700,9 +701,9 @@
 - **Tieu-chi-dat:**
   Bản in A3 thử có thước, mã phiên bản, QR; đo thước sai ≤ 0,5 % sau hiệu chỉnh; mở từ QR qua Zalo trên 2 máy chuẩn đều vào được AR hoặc hiện đúng màn hướng dẫn; che 30 % mốc trung tâm vẫn giữ bàn ≥ 90 % số khung hình; `do-kiem-ar.csv` có đủ số liệu cho 7 tiêu chí.
 - **Phan-hoi-cua-Neon:**
-  - **Trang-thai:** `MO`
-  - **Da-xu-ly:** *(Để trống — Agent Neon sẽ điền sau khi sửa)*
-  - **Bang-chung-kiem-lai:** *(Để trống — Agent Neon sẽ điền log/kết quả kiểm chứng sau khi sửa)*
+  - **Trang-thai:** `DANG_SUA`
+  - **Da-xu-ly:** (Claude, 23/12/2026) Trên bản in có QR, ba bước quét, thước 100 mm, mã bản in B1, 8 mốc khác nhau. Trang quét nhận ra trình duyệt trong Zalo, Facebook và nhắc mở bằng trình duyệt, báo khi bản in cũ. Có mẫu `docs/khoi-nghiep/do-kiem-ar.csv` và bảng đo `do=1`. Các điểm làm khác đề xuất ghi ở [`báo cáo`](../bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md) mục 6. **Còn lại:** quét QR qua Zalo trên máy thật, đo thước trên bản in thật.
+  - **Bang-chung-kiem-lai:** `tests/ar_print_board.test.mjs` test 3, 5, 8; QR đọc được từ bản kết xuất.
 
 ---
 

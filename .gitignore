@@ -70,3 +70,6 @@ Thumbs.db
 # --- Python ---
 __pycache__/
 *.pyc
+
+# --- PDF bàn in xuất ra (tools/export_print_board.mjs) ---
+dist-print/

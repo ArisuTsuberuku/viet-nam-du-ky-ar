@@ -17,7 +17,7 @@ import {
   dampFactor,
   drawDeckEmblemVector
 } from './animPresets.js?v=64';
-import { Terrain3D } from './terrain3d.js?v=64';
+import { Terrain3D } from './terrain3d.js?v=65';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=60';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=62';

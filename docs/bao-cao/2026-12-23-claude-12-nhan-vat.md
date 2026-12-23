@@ -1,6 +1,6 @@
 # Bộ 12 nhân vật và bảng chọn nhân vật — 23/12/2026
 
-Nhánh `claude/nhan-vat-lich-su`. Thêm 8 nhân vật lịch sử vào bốn nhân vật phổ thông đã có và làm phần chọn ở sảnh. Không đổi luật chơi, đồ thị bàn cờ.
+Nhánh `claude/nhan-vat-lich-su`, đã ghép với main 4.8.0. Kiểm thử: `npm test` 119/119, kiểm toán khối 3D và giấy phép đều đạt. Thêm 8 nhân vật lịch sử vào bốn nhân vật phổ thông đã có và làm phần chọn ở sảnh. Không đổi luật chơi, đồ thị bàn cờ.
 
 ## Đã làm
 
