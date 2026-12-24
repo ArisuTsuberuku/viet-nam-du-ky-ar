@@ -10,6 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ROOM_CODE_PATTERN = /^[A-Z0-9]{4}$/;
 const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Tỷ Phú'];
 
 let cachedGameData = null;
@@ -218,6 +219,20 @@ function restoreEngine(record) {
   return engine;
 }
 
+/** Chỉ nhận các lựa chọn phòng mà sảnh thật sự gửi; trường lạ (số người, dữ liệu địa danh...) bị bỏ qua. */
+function sanitizeRoomOptions(raw) {
+  const options = raw && typeof raw === 'object' ? raw : {};
+  const clean = {};
+  if (typeof options.shuffleTurnOrder === 'boolean') clean.shuffleTurnOrder = options.shuffleTurnOrder;
+  if (options.quizMode) {
+    clean.quizMode = true;
+    for (const key of ['quizRounds', 'quizGrade', 'quizSeconds']) {
+      if (Number.isFinite(Number(options[key]))) clean[key] = Number(options[key]);
+    }
+  }
+  return clean;
+}
+
 async function allocateUniqueRoomCode(store) {
   for (let i = 0; i < 20; i++) {
     const code = randomRoomCode();
@@ -248,7 +263,7 @@ export async function handleAction({
   if (event === 'room:create') {
     const code = await allocateUniqueRoomCode(store);
     return withRoomLock(code, async () => {
-      const engine = createEngineFromData(payload.options || {});
+      const engine = createEngineFromData(sanitizeRoomOptions(payload.options));
       const addRes = engine.addPlayer('p1', payload.name, { characterId: payload.characterId });
       if (!addRes.ok) return addRes;
 
@@ -285,7 +300,7 @@ export async function handleAction({
   }
 
   const targetCode = String(roomCode || payload.roomCode || '').trim().toUpperCase();
-  if (!targetCode || targetCode.length !== 4) {
+  if (!ROOM_CODE_PATTERN.test(targetCode)) {
     return { ok: false, error: 'Mã phòng không hợp lệ (cần đúng 4 ký tự).' };
   }
 
@@ -560,7 +575,7 @@ export async function getRoomDelta({
   store = getRoomStore()
 }) {
   const targetCode = String(roomCode || '').trim().toUpperCase();
-  if (!targetCode || targetCode.length !== 4) {
+  if (!ROOM_CODE_PATTERN.test(targetCode)) {
     return { ok: false, error: 'Mã phòng không hợp lệ.' };
   }
 
@@ -588,7 +603,8 @@ export async function getRoomDelta({
     return { ok: false, error: `Phòng "${targetCode}" không tồn tại hoặc đã hết hạn.` };
   }
 
-  if (reconnectToken && !findSession(record, reconnectToken)) {
+  // Trạng thái ván có tên người chơi nên chỉ gửi cho máy đã vào phòng, biết mã phòng thôi là chưa đủ.
+  if (!findSession(record, reconnectToken)) {
     return { ok: false, error: 'Mã khôi phục kết nối không hợp lệ.' };
   }
 

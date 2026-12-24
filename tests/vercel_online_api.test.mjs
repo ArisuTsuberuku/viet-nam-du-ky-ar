@@ -369,4 +369,41 @@ describe('VN34 AR Board — Vercel Online API & Snapshot Serialization', () => {
     assert.equal(queuedPromises.length, 1, 'set() phải đẩy GC vào waitUntil thay vì await chặn response');
     await queuedPromises[0];
   });
+
+  it('5. Bảo mật phòng: phải có mã phiên mới đọc được ván, không nhận lựa chọn lạ, không lộ lỗi nội bộ', async () => {
+    const created = await handleAction({
+      event: 'room:create',
+      payload: { name: 'An', options: { quizMode: true, quizRounds: 6, maxPlayers: 500, landmarksLore: { la: 1 } } }
+    });
+    assert.equal(created.ok, true);
+    assert.equal(created.fullSync.landmarksLore.la, undefined);
+    assert.equal(created.fullSync.boardGraph.meta.quizMode.quizRounds, 6);
+    const { roomCode, reconnectToken } = created;
+
+    for (const token of ['', 'sai-ma-phien', undefined]) {
+      const peek = await getRoomDelta({ roomCode, reconnectToken: token });
+      assert.equal(peek.ok, false);
+      assert.equal(JSON.stringify(peek).includes('statePatch'), false);
+    }
+    assert.equal((await getRoomDelta({ roomCode, reconnectToken })).ok, true);
+
+    const bots = [];
+    for (let i = 0; i < 5; i += 1) bots.push((await handleAction({ event: 'room:add_bot', roomCode, reconnectToken })).ok);
+    assert.deepEqual(bots, [true, true, true, false, false]);
+
+    for (const bad of ['../A', '////', 'A?B#']) {
+      assert.match((await handleAction({ event: 'room:join', roomCode: bad, payload: { name: 'B' } })).error, /Mã phòng không hợp lệ/);
+      assert.equal((await getRoomDelta({ roomCode: bad, reconnectToken })).ok, false);
+    }
+
+    const originalError = console.error;
+    console.error = () => {};
+    try {
+      const res = await apiRoomPost({ json: async () => { throw new Error('https://bi-mat.example/srv_abc'); } });
+      assert.equal(res.status, 500);
+      assert.equal((await res.text()).includes('bi-mat'), false);
+    } finally {
+      console.error = originalError;
+    }
+  });
 });

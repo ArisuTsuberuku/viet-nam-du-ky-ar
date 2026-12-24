@@ -136,6 +136,12 @@
 
 ## 3. Nhật Ký Phiên Làm Việc (Mới nhất ở trên)
 
+### Ngày 24/12/2026 (Claude, PR #4) — Soát Bảo Mật Phòng Online
+
+- **Đã sửa:** đọc trạng thái phòng phải có mã phiên (trước đây chỉ cần mã phòng 4 ký tự là xem được tên người chơi và cả ván); `room:create` chỉ nhận lựa chọn của sảnh (trước đây gửi `maxPlayers` lớn là thêm được bot không giới hạn); mã phòng phải đúng `[A-Z0-9]{4}`; lỗi máy chủ không gửi chi tiết nội bộ về trình duyệt; thêm tiêu đề `nosniff` và `Referrer-Policy`.
+- **Đã soát, không thấy lỗi:** không có khoá bí mật trong toàn bộ lịch sử git; tên người chơi đã lọc ký tự HTML; mã phiên không gửi cho người khác; camera AR xử lý ngay trên máy.
+- **Kiểm chứng:** `npm test` `183 / 183 PASS`; hai trình duyệt cùng phòng, một máy tải lại giữa ván vẫn nhận lượt mới, người ngoài đọc bị từ chối.
+
 ### Ngày 23/12/2026 (Hoàn tất `RV-046` · `MSI`) — Sửa `12` Khối Kiến Trúc Mục 2 & `12` Thư Mục Ảnh Mục 3 *(Giữ Nguyên `da_nang_l2` Của Claude)*
 - **Bảo toàn phần Claude tạc:** Khôi phục sạch `scripts/blender/statue_sculpt/` về `dn_ba` của Claude, giữ nguyên `public/models/landmarks/da_nang_l2.glb` (`11.608 tris · 343,4 KB`) và `art/previews/landmarks/da_nang_l2.png`.
 - **Sửa `12 / 12` khối Mục 2 (`v3.1 · 2026-12-23`):** Dựng lại mái 9 cánh sen `dong_thap_l3` (`4.358 tris / 95,3 KB`), mái vòm uốn cong `dak_lak_l3` (`2.578 / 78,8 KB`), Cổng Quốc Môn ngang xám trắng + mái đỏ nhọn + 3 gò núi tự nhiên `lang_son_l3` (`3.338 / 89,6 KB`), sáng đá `ha_noi_l3` `--albedo-lift 0.85` (`7.267 / 431,2 KB`), đá xám sẫm `ninh_binh_l1` (`6.808 / 222,5 KB`), cầu 5 trụ H `son_la_l1` (`4.914 / 211,7 KB`), Cầu đi bộ Ninh Kiều + 2 tháp sen `can_tho_l3` (`4.864 / 192,5 KB`), bỏ mảng cỏ nóc `thanh_hoa_l3` (`1.888 / 120,4 KB`), ngói `tex_vt_ngoi` + `S.gable_roof` `bac_ninh_l1` (`3.308 / 103,9 KB`), câu đối & mái sẫm `phu_tho_l3` (`5.028 / 227,1 KB`), đầu hồi Khmer chạm `tex_khmer_gable_ang/xc` cho `vinh_long_l2` (`2.368 / 95,3 KB`) & `ca_mau_l3` (`2.376 / 101,4 KB`).

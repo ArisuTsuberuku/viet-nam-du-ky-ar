@@ -1,3 +1,4 @@
+// Lỗi chi tiết chỉ ghi vào nhật ký máy chủ, vì có thể chứa địa chỉ cơ sở dữ liệu.
 import { getRoomDelta, handleAction } from '../src/server/OnlineRoomService.mjs';
 
 export async function GET(request) {
@@ -21,7 +22,7 @@ export async function GET(request) {
   } catch (err) {
     console.error('[api/room GET] Error:', err);
     return Response.json(
-      { ok: false, error: err?.message || 'Lỗi máy chủ khi đồng bộ phòng.' },
+      { ok: false, error: 'Lỗi máy chủ khi đồng bộ phòng.' },
       { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
@@ -43,7 +44,7 @@ export async function POST(request) {
   } catch (err) {
     console.error('[api/room POST] Error:', err);
     return Response.json(
-      { ok: false, error: err?.message || 'Lỗi máy chủ khi xử lý hành động.' },
+      { ok: false, error: 'Lỗi máy chủ khi xử lý hành động.' },
       { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }

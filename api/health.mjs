@@ -14,7 +14,7 @@ export async function GET() {
   } catch (err) {
     console.error('[api/health] Error:', err);
     return Response.json(
-      { ok: false, error: err?.message || 'Health check error' },
+      { ok: false, error: 'Health check error' },
       { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
