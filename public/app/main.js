@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=82';
+import { MonopolyLivingScene } from './scene3d.js?v=83';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
 import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=2';
