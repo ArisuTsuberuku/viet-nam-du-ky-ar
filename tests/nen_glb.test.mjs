@@ -90,3 +90,21 @@ test('ảnh vân: máy cảm ứng dùng ảnh thu nhỏ, điện thoại dùng 
   assert.deepEqual(textureLimits(env(true, 1280, 800), ''), { phone: false, max: 1024 });
   assert.deepEqual(textureLimits(env(true, 390, 844), '?ban=day'), { phone: false, max: Infinity });
 });
+
+test('Đứt mạng thì tự tải lại, tệp không tồn tại thì dừng ngay', async () => {
+  const { fetchBody, withRetry } = await import('../public/app/netRetry.js');
+  const nghi = [];
+  const pause = async (ms) => { nghi.push(ms); };
+  const ok = { ok: true, json: async () => ({ a: 1 }) };
+  let lan = 0;
+  const chapChon = async () => { lan++; if (lan === 1) throw new TypeError('mất mạng'); if (lan === 2) return { ok: false, status: 503 }; return ok; };
+  assert.deepEqual(await fetchBody('x', 'json', { fetch: chapChon, pause }), { a: 1 });
+  assert.equal(lan, 3);
+  assert.deepEqual(nghi, [700, 1400]);
+  lan = 0;
+  await assert.rejects(fetchBody('x', 'json', { fetch: async () => { lan++; return { ok: false, status: 404 }; }, pause }), /404/);
+  assert.equal(lan, 1);
+  lan = 0;
+  await assert.rejects(withRetry(async () => { lan++; throw new Error('hỏng'); }, { pause }), /hỏng/);
+  assert.equal(lan, 4);
+});

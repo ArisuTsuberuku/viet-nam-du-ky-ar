@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { AudioBank, SAMPLE_MAP } from './audioBank.js?v=2';
+import { AudioBank, SAMPLE_MAP } from './audioBank.js?v=3';
 
 // ============================================================================
 // HÀM NỘI SUY & CHUYỂN ĐỘNG CÓ ĐÀ (ANIMATION PRESETS)

@@ -5,6 +5,7 @@
  */
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { withRetry } from './netRetry.js?v=1';
 
 export { prefersLiteModels, textureLimits } from './deviceTier.js?v=64';
 
@@ -21,7 +22,11 @@ function sharedImagePlugin(parser) {
     if (!uri || uri.startsWith('data:')) return loadOwn(index, loader);
     const url = new URL(uri, new URL(parser.options.path || './', document.baseURI)).href;
     if (!sharedImages.has(url)) {
-      const p = loadOwn(index, loader).then((tex) => {
+      const p = withRetry((lan) => {
+        // Bộ đọc của three.js giữ cả kết quả hỏng, phải bỏ đi thì lần sau mới tải thật
+        if (lan > 1) delete parser.sourceCache[index];
+        return loadOwn(index, loader);
+      }).then((tex) => {
         // Mỗi lần nhân bản, three.js tăng số phiên bản của ảnh và sẽ đẩy lại ảnh lên GPU; ảnh này không đổi nên khoá lại
         Object.defineProperty(tex.source, 'version', { get: () => 1, set() {} });
         return tex;

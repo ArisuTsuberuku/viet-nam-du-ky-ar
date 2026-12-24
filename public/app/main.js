@@ -1,6 +1,7 @@
-import { MonopolyLivingScene } from './scene3d.js?v=83';
+import { MonopolyLivingScene } from './scene3d.js?v=84';
+import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { CharacterPicker, portraitUrl } from './characterPicker.js?v=65';
+import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
 import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=2';
 import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
@@ -2900,7 +2901,7 @@ if (els.btnQuickPlay) {
         netClient?.close?.();
         netClient = new LocalMonopolyClient();
         bindNetClientEvents(netClient);
-        await netClient.connect();
+        await withRetry(() => netClient.connect());
         setConnectionModeUi('local');
       }
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
@@ -3219,6 +3220,7 @@ els.btnPlayAgain?.addEventListener('click', () => {
 });
 
 async function bootstrap() {
+  retryImages();
   let savedTheme = 'dark';
   try {
     savedTheme = localStorage.getItem(UI_THEME_KEY) || 'dark';
@@ -3240,27 +3242,22 @@ async function bootstrap() {
 
   let preset = null;
   try {
-    const [pRes, bRes, licRes, loRes] = await Promise.all([
-      fetch('./art/preset.json?v=60'),
-      fetch('./data/brand.json?v=56'),
-      fetch('./data/asset_licenses.json?v=62'),
-      fetch('./data/learning_objectives.json?v=62')
+    // Thiếu một tệp thì phần còn lại vẫn dùng được
+    const read = (url) => fetchBody(url, 'json').catch(() => null);
+    const [presetData, brand, licenses, objectives] = await Promise.all([
+      read('./art/preset.json?v=60'),
+      read('./data/brand.json?v=56'),
+      read('./data/asset_licenses.json?v=62'),
+      read('./data/learning_objectives.json?v=62')
     ]);
-    if (pRes.ok) {
-      preset = await pRes.json();
+    if (presetData) {
+      preset = presetData;
       if (preset.palette?.players?.length) PLAYER_COLORS = preset.palette.players;
       if (preset.currency?.multiplier) CURRENCY_MULT = preset.currency.multiplier;
     }
-    if (bRes.ok) {
-      const brand = await bRes.json();
-      applyBrandDataUi(brand);
-    }
-    if (licRes.ok) {
-      state.assetLicenses = await licRes.json();
-    }
-    if (loRes.ok) {
-      state.learningObjectives = await loRes.json();
-    }
+    if (brand) applyBrandDataUi(brand);
+    if (licenses) state.assetLicenses = licenses;
+    if (objectives) state.learningObjectives = objectives;
   } catch {
     preset = null;
   }
@@ -3379,7 +3376,7 @@ async function bootstrap() {
     netClient = new LocalMonopolyClient();
     bindNetClientEvents(netClient);
     try {
-      await netClient.connect();
+      await withRetry(() => netClient.connect());
       setConnectionModeUi('local');
     } catch {
       showToast('Không thể khởi tạo dữ liệu bàn cờ cục bộ.');
@@ -3396,7 +3393,7 @@ async function bootstrap() {
       netClient = new LocalMonopolyClient();
       bindNetClientEvents(netClient);
       try {
-        await netClient.connect();
+        await withRetry(() => netClient.connect());
         setConnectionModeUi('local');
         showToast('Chưa thấy máy chủ Online — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
       } catch {
@@ -3434,7 +3431,7 @@ async function bootstrap() {
         netClient = new LocalMonopolyClient();
         bindNetClientEvents(netClient);
         try {
-          await netClient.connect();
+          await withRetry(() => netClient.connect());
           setConnectionModeUi('local');
           showToast('Chưa thấy máy chủ WebSocket — đã chuyển sang chế độ chơi 1 Người + Bot AI.');
         } catch {

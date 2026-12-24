@@ -8,6 +8,7 @@
 
 | Ngày chốt | Hạng mục | Quyết định chính thức |
 |---|---|---|
+| **24/12/2026 (Bản 4.11.3 · Claude)** | **Mạng chập chờn thì khối 3D, ảnh vân, dữ liệu, tiếng, ảnh thẻ tự tải lại (tối đa 4 lần, đợi 0,7 rồi 1,4 rồi 2,8 giây)** | Không đổi luật. Tệp mới `public/app/netRetry.js`, `public/app/textureRetry.js`. Thử giả lập: 103 tệp đều hỏng lần tải đầu, ván vẫn vào đủ 56 ô, 34 tỉnh, 12 nhân vật. `npm test` 169/169. Báo cáo: `docs/bao-cao/2026-12-24-claude-ban-4-11-0.md` |
 | **24/12/2026 (Bản 4.11.2 · Claude)** | **Điện thoại, máy tính bảng: ảnh vân vừa cỡ máy, bộ nhớ ảnh vân ở điện thoại từ khoảng 394 MB còn 224 MB; nhãn Hoàng Sa, Trường Sa không còn chồng lên nhau ở màn dọc** | Không đổi luật chơi. Chưa thử máy thật. Thử tay: `?ban=nhe`, `?ban=day`. Chi tiết: mục cuối [`báo cáo 4.11.0`](docs/bao-cao/2026-12-24-claude-ban-4-11-0.md). |
 | **24/12/2026 (Sân bay, điểm cực chỉ hiện khi đã mua · Claude)** | **4 sân bay và 4 điểm cực để trống tới khi có người mua: mua xong khối mọc lên rồi tủ kính chụp xuống; trả lại đất thì ẩn cả hai** | Theo yêu cầu của Thầy Linh. Trước đó tủ kính đã ẩn đúng nhưng khối bên trong luôn hiện. Chỉ sửa `public/app/scene3d.js`, không đổi luật chơi. |
 | **24/12/2026 (Bản 4.11.1 · Claude)** | **Cân lại nhạc nền (tiếng sáo to hơn đàn tranh khoảng 6 dB), giàn giáo tre dựng vừa cỡ công trình** | Không đổi luật chơi. `npm test` 167/167. Hai lỗi thấy được khi quay phim giới thiệu từ trò chơi. Chi tiết: mục cuối [`báo cáo 4.11.0`](docs/bao-cao/2026-12-24-claude-ban-4-11-0.md). |

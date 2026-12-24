@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
+import { RetryTextureLoader } from './textureRetry.js?v=1';
 
 const VER = 'v=61';
 const MAP_V = 31 / 32;
@@ -23,7 +24,7 @@ export class Terrain3D {
 
   textures() {
     if (this._tex) return this._tex;
-    const loader = new THREE.TextureLoader();
+    const loader = new RetryTextureLoader();
     const aniso = Math.min(8, this.renderer?.capabilities?.getMaxAnisotropy?.() || 4);
     const { max } = textureLimits();
     const load = (file, srgb = false) => {

@@ -5,6 +5,8 @@
  */
 import * as THREE from 'three';
 import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
+import { fetchBody } from './netRetry.js?v=1';
+import { RetryTextureLoader } from './textureRetry.js?v=1';
 
 const MAT_DIR = './assets/materials/';
 const VER = 'v=60';
@@ -44,7 +46,7 @@ export class Stage3D {
   constructor(scene, renderer) {
     this.scene = scene;
     this.renderer = renderer;
-    this.loader = new THREE.TextureLoader();
+    this.loader = new RetryTextureLoader();
     this.texMax = textureLimits().max;
     this.aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
     this._tex = new Map();
@@ -222,7 +224,7 @@ export class Stage3D {
   async loadRoom(gltfLoad) {
     const [gltf, meta] = await Promise.all([
       gltfLoad(`./models/room_dong_duong.glb?${ROOM_VER}`),
-      fetch(`${MAT_DIR}phong_lightmap.json?${ROOM_VER}`).then((r) => r.json())
+      fetchBody(`${MAT_DIR}phong_lightmap.json?${ROOM_VER}`, 'json')
     ]);
     const lm = (k) => {
       const t = this.loader.load(`${MAT_DIR}phong_lm_${k}.webp?${ROOM_VER}`, (x) => shrinkTexture(x, this.texMax));

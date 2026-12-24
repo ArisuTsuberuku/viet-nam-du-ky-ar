@@ -5,6 +5,7 @@
  */
 import * as THREE from 'three';
 import { FACE_LAYOUT } from './boardFacesLayout.js';
+import { RetryTextureLoader } from './textureRetry.js?v=1';
 
 const MAX = 56;
 const { edge: EDGE, corner: CORNER } = FACE_LAYOUT;
@@ -85,7 +86,7 @@ export class BoardFaces {
   }
 
   _texture(name, srgb, anisotropy) {
-    const t = new THREE.TextureLoader().load(`./assets/board/${name}.webp`);
+    const t = new RetryTextureLoader().load(`./assets/board/${name}.webp`);
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = anisotropy;
     return t;

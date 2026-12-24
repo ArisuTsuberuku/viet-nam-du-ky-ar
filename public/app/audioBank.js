@@ -4,6 +4,8 @@
  * Tệp tiếng dựng bằng mã trong scripts/am_thanh, không dùng bản thu của ai. Mọi tiếng động nằm nối tiếp trong một tệp mp3,
  * am_thanh.json ghi vị trí từng tiếng. Chưa tải xong hoặc máy không giải mã được thì SoundFX dùng tiếng bíp như trước.
  */
+import { fetchBody } from './netRetry.js?v=1';
+
 const DIR = './assets/audio/';
 const VER = 'v=2';
 const MUSIC_GAIN = 0.22;
@@ -41,7 +43,7 @@ export class AudioBank {
   }
 
   async _load() {
-    const cfg = await fetch(`${DIR}am_thanh.json?${VER}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const cfg = await fetchBody(`${DIR}am_thanh.json?${VER}`, 'json');
     const buf = await this._decode('hieu_ung');
     // Bộ giải mã mp3 của từng trình duyệt chèn thêm một quãng lặng khác nhau: dò xung mốc để bù
     const d = buf.getChannelData(0);
@@ -55,7 +57,7 @@ export class AudioBank {
   }
 
   async _decode(name) {
-    const raw = await fetch(`${DIR}${name}.mp3?${VER}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+    const raw = await fetchBody(`${DIR}${name}.mp3?${VER}`);
     return new Promise((res, rej) => { const p = this.ctx.decodeAudioData(raw, res, rej); p?.catch?.(rej); });
   }
 

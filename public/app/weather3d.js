@@ -8,6 +8,7 @@
  * đất ướt, đất nắng, bóng mây do chính vật liệu sa bàn vẽ từ "bản đồ thời tiết" (weatherMap).
  */
 import * as THREE from 'three';
+import { fetchBody } from './netRetry.js?v=1';
 
 const KIND = { cloud: 0, mist: 1, beam: 2, bit: 4, rain: 5 };
 const MAP = 48; // bản đồ thời tiết phủ sa bàn (ô), truyền cho mặt đất để đổi màu đất ướt, đất nắng
@@ -231,8 +232,7 @@ export class WeatherRig3D {
     this.group = new THREE.Group();
     this.group.name = 'WEATHER_RIG';
     scene.add(this.group);
-    this._ready = fetch('./assets/weather_calendar.json?v=60')
-      .then((r) => (r.ok ? r.json() : null))
+    this._ready = fetchBody('./assets/weather_calendar.json?v=60', 'json')
       .then((c) => { this.calendar = c; this._index(); this._apply(); })
       .catch(() => null);
   }

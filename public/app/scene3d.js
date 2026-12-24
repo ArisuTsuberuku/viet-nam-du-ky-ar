@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createGltfLoader, prefersLiteModels, textureLimits, LOAD_PRIORITY } from './modelLoader.js?v=64';
+import { createGltfLoader, prefersLiteModels, textureLimits, LOAD_PRIORITY } from './modelLoader.js?v=65';
+import { fetchBody } from './netRetry.js?v=1';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -16,19 +17,19 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=81';
-import { Terrain3D } from './terrain3d.js?v=69';
+} from './animPresets.js?v=82';
+import { Terrain3D } from './terrain3d.js?v=70';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=62';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=79';
+import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=80';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
-import { WeatherRig3D } from './weather3d.js?v=78';
+import { WeatherRig3D } from './weather3d.js?v=79';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=71';
 import { createGlassCase } from './glassCase3d.js?v=67';
-import { BoardFaces } from './boardFaces3d.js?v=67';
+import { BoardFaces } from './boardFaces3d.js?v=68';
 import { TravelRig, MODES, chooseMode } from './travel3d.js?v=64';
 
 // Kẹp ánh phản xạ quá gắt trên đồng/gỗ bóng để không loé trắng cả cạnh bàn khi nắng chiếu nghiêng
@@ -1240,24 +1241,21 @@ export class MonopolyLivingScene {
   async _loadCardManifest() {
     if (Object.keys(this.cardManifest).length > 0) return;
     try {
-      const res = await fetch('./assets/card_manifest.json?v=63');
-      if (res.ok) {
-        const raw = await res.json();
-        const norm = (u) => {
-          if (typeof u !== 'string' || !u) return u;
-          const rel = u.startsWith('/') ? `.${u}` : u;
-          return rel.includes('?') ? rel : `${rel}?v=63`;
+      const raw = await fetchBody('./assets/card_manifest.json?v=63', 'json');
+      const norm = (u) => {
+        if (typeof u !== 'string' || !u) return u;
+        const rel = u.startsWith('/') ? `.${u}` : u;
+        return rel.includes('?') ? rel : `${rel}?v=63`;
+      };
+      const normalized = {};
+      for (const [k, v] of Object.entries(raw || {})) {
+        normalized[k] = {
+          ...v,
+          cardUrl: norm(v?.cardUrl),
+          tileUrl: norm(v?.tileUrl)
         };
-        const normalized = {};
-        for (const [k, v] of Object.entries(raw || {})) {
-          normalized[k] = {
-            ...v,
-            cardUrl: norm(v?.cardUrl),
-            tileUrl: norm(v?.tileUrl)
-          };
-        }
-        this.cardManifest = normalized;
       }
+      this.cardManifest = normalized;
     } catch {
       this.cardManifest = {};
     }
@@ -1270,14 +1268,11 @@ export class MonopolyLivingScene {
 
   async _loadLandmarkManifest() {
     try {
-      const res = await fetch('./data/landmark_models_manifest.json?v=63');
-      if (res.ok) {
-        const data = await res.json();
-        this.landmarkManifest = {
-          landmarks: data?.landmarks || {},
-          specials: data?.specials || {}
-        };
-      }
+      const data = await fetchBody('./data/landmark_models_manifest.json?v=63', 'json');
+      this.landmarkManifest = {
+        landmarks: data?.landmarks || {},
+        specials: data?.specials || {}
+      };
     } catch {
       this.landmarkManifest = { landmarks: {}, specials: {} };
     }
@@ -1435,8 +1430,7 @@ export class MonopolyLivingScene {
   async _loadLiftedProvinceLayout() {
     if (this._liftedLayoutData) return this._liftedLayoutData;
     if (this._liftedLayoutPromise) return this._liftedLayoutPromise;
-    this._liftedLayoutPromise = fetch('./data/province_lifted_layout.json?v=61')
-      .then((res) => (res.ok ? res.json() : null))
+    this._liftedLayoutPromise = fetchBody('./data/province_lifted_layout.json?v=61', 'json')
       .catch(() => null)
       .then((data) => {
         if (data?.provinces) this._liftedLayoutData = data;
@@ -1509,11 +1503,7 @@ export class MonopolyLivingScene {
       this._glbActive++;
       const done = () => { this._glbActive--; this._pumpGlbQueue(); };
       // Chỉ giữ đường tải trong lúc truyền dữ liệu; giải nén và dựng lưới chạy ngoài hàng đợi
-      fetch(job.url)
-        .then((res) => {
-          if (!res.ok) throw new Error(`${job.url}: ${res.status}`);
-          return res.arrayBuffer();
-        })
+      fetchBody(job.url)
         .finally(done)
         .then((buf) => this.gltfLoader.parseAsync(buf, THREE.LoaderUtils.extractUrlBase(job.url)))
         .then(job.resolve, job.reject);
@@ -2357,8 +2347,7 @@ export class MonopolyLivingScene {
     if (this._tokensPromise) return this._tokensPromise;
     this._tokensPromise = (async () => {
       try {
-        const res = await fetch('./data/characters.json?v=64');
-        this.characters = await res.json();
+        this.characters = await fetchBody('./data/characters.json?v=64', 'json');
         await Promise.all(this.characters.characters.slice(0, 4).map((c) => this._loadCharacter(c.id)));
       } catch {
         this.characters = null;

@@ -4,6 +4,8 @@
  * Một bảng dùng cho cả lúc chưa vào phòng (nhớ lựa chọn trong máy) và lúc ở phòng chờ (gửi lên máy chủ).
  * Máy chủ giữ luật: mỗi nhân vật chỉ một người dùng, bot đang giữ thì nhường.
  */
+import { fetchBody } from './netRetry.js?v=1';
+
 const STORE_KEY = 'vndk_character';
 const VER = 'v=65';
 
@@ -29,8 +31,7 @@ export class CharacterPicker {
   }
 
   async load() {
-    const res = await fetch(`./data/characters.json?${VER}`);
-    this.list = (await res.json()).characters || [];
+    this.list = (await fetchBody(`./data/characters.json?${VER}`, 'json')).characters || [];
     let saved = null;
     try { saved = localStorage.getItem(STORE_KEY); } catch { /* trình duyệt chặn lưu trữ */ }
     this.selected = this.list.some((c) => c.id === saved) ? saved : this.list[0]?.id;
