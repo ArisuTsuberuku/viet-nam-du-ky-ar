@@ -47,7 +47,7 @@ export class ArUi {
         <button type="button" class="ar-btn" data-ar="stop">Tắt AR</button>
       </div>
       <div class="ar-options hidden"></div>
-      <div class="ar-peek hidden" aria-hidden="true"></div>`;
+      <div class="ar-peek is-tiny" aria-hidden="true"></div>`;
     this.text = this.dock.querySelector('.ar-text');
     this.options = this.dock.querySelector('.ar-options');
     this.peek = this.dock.querySelector('.ar-peek');
@@ -66,8 +66,8 @@ export class ArUi {
     if (kind === 'live') this._quiet = setTimeout(() => { this.text.textContent = ''; }, 3000); // khỏi che bàn
     // Chưa thấy bàn thì hiện khung camera nhỏ để người chơi ngắm lại
     const aiming = kind === 'search' || kind === 'lost';
-    this.peek.classList.toggle('hidden', !aiming);
-    if (aiming && video && video.parentElement !== this.peek) this.peek.replaceChildren(video);
+    this.peek.classList.toggle('is-tiny', !aiming);
+    if (video && video.parentElement !== this.peek) { video.className = ''; this.peek.replaceChildren(video); }
     video?.play().catch(() => {});
   }
 
@@ -79,7 +79,7 @@ export class ArUi {
     this.starting = true;
     this.menuBtn.disabled = true;
     try {
-      const { ArMode, AR_SWITCHES } = await import('./arMode.js?v=1');
+      const { ArMode, AR_SWITCHES } = await import('./arMode.js?v=2');
       if (!this.mode) {
         this.mode = new ArMode(this.getScene(), { onStatus: (kind, video) => this._status(kind, video), onStop: (why) => why && this.toast(why) });
         this.options.replaceChildren(...AR_SWITCHES.map(([key, name]) => {

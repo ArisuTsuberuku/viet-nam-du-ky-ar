@@ -13,7 +13,7 @@
   gap: 6px;
   pointer-events: none;
 }
-.ar-dock.hidden, .ar-options.hidden, .ar-peek.hidden { display: none; }
+.ar-dock.hidden, .ar-options.hidden { display: none; }
 .ar-dock > * { pointer-events: auto; }
 .ar-bar {
   display: flex;
@@ -57,6 +57,10 @@
 .ar-options input { width: 20px; height: 20px; flex: none; accent-color: #d99a24; }
 .ar-peek { width: 150px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255, 201, 77, 0.8); }
 .ar-peek video { display: block; width: 100%; height: auto; }
+
+/* Không dùng display: none, Safari sẽ ngừng cấp hình camera */
+.ar-peek.is-tiny { position: absolute; top: 0; right: 0; width: 2px; height: 2px; border: 0; opacity: 0.01; pointer-events: none; }
+.ar-film { position: fixed; top: 0; left: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
 
 /* Màn hình dọc: bảng người chơi nằm ngay dưới thanh trên, đẩy thanh AR xuống dưới bảng đó */
 @media (orientation: portrait) {
