@@ -36,6 +36,8 @@ export class BoardTracker {
     track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
     track.addEventListener('ended', () => this.onEnd());
     this.video.srcObject = stream;
+    // Safari chỉ chạy hình khi thẻ video nằm trong trang và còn hiện, dù rất nhỏ
+    if (!this.video.isConnected) { this.video.className = 'ar-film'; document.body.append(this.video); }
     await this.video.play();
     this.worker = new Worker(new URL('./markerWorker.js', import.meta.url));
     this.worker.onmessage = ({ data }) => { if (data.type === 'markers') this._onMarkers(data); };
@@ -46,6 +48,7 @@ export class BoardTracker {
   close() {
     this.stream?.getTracks().forEach((t) => t.stop());
     this.video.srcObject = null;
+    this.video.remove();
     this.worker?.terminate();
     this.stream = this.worker = this.pose = null;
     this.busy = false;

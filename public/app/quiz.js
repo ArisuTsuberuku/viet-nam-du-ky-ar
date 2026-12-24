@@ -282,6 +282,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       : `✅ ${mine.star === 0 ? 'Bạn đã bỏ qua' : 'Đã chốt'}. Đang chờ các bạn khác trả lời...`;
     const scrollTop = shell.scrollTop;
     const showFacts = quiz.kind === 'land' && quiz.facts.length > 0;
+    shell.classList.toggle('is-picking', isPicking);
     shell.innerHTML = `
       <div class="quiz-head">
         <span class="quiz-badge">${head.badge}</span>
@@ -289,9 +290,10 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       </div>
       <h2 class="quiz-title" id="quiz-title">${escapeHtml(head.title)}</h2>
       <p class="quiz-lead">${escapeHtml(head.lead)}</p>
+      ${isPicking ? participantsHtml(quiz, patch) : ''}
       ${showFacts ? `<div class="quiz-facts"><div class="quiz-section-title">📖 Thẻ tư liệu</div><ul>${quiz.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>` : ''}
       ${waiting ? `<p class="quiz-waiting">${waitingText}</p>` : question ? questionHtml(question) : starPickerHtml(quiz)}
-      ${participantsHtml(quiz, patch)}
+      ${isPicking ? '' : participantsHtml(quiz, patch)}
       ${waiting ? '' : actionsHtml(quiz, question)}`;
     // Người khác đổi lựa chọn thì hộp vẽ lại, giữ nguyên chỗ đang đọc.
     shell.scrollTop = scrollTop;
@@ -370,6 +372,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
 
     clearInterval(countdownTimer);
     renderedKey = '';
+    shell.classList.remove('is-picking');
     shell.innerHTML = `
       <div class="quiz-head"><span class="quiz-badge">📣 Đáp án</span></div>
       <h2 class="quiz-title" id="quiz-title">${escapeHtml(title)}</h2>

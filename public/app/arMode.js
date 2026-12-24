@@ -6,7 +6,7 @@
  * Không thấy bàn in thì tự về bàn 3D quen thuộc để ván không bị ngắt.
  */
 import * as THREE from 'three';
-import { BoardTracker, CAMERA_ERROR } from '../ar/tracker.js';
+import { BoardTracker, CAMERA_ERROR } from '../ar/tracker.js?v=2';
 
 const SET_KEY = 'vndk-choi-ar';
 const HOUSE_GROW = 1.45; // vừa khít bề ngang ô

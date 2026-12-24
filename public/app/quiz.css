@@ -338,4 +338,10 @@
 @media (max-height: 480px) and (orientation: landscape) {
   .quiz-card { max-width: 760px; }
   .quiz-options { grid-template-columns: 1fr 1fr; }
+  /* Màn thấp: mức sao và lựa chọn của các bạn hiện trước, thẻ tư liệu nằm dưới. */
+  .quiz-card.is-picking { display: flex; flex-direction: column; }
+  .quiz-card.is-picking > * { flex-shrink: 0; }
+  .quiz-card.is-picking > .quiz-lead { display: none; }
+  .quiz-card.is-picking > .quiz-facts { order: 1; }
+  .quiz-card.is-picking > .quiz-actions { order: 2; }
 }
