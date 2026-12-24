@@ -17,12 +17,12 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=83';
+} from './animPresets.js?v=84';
 import { Terrain3D } from './terrain3d.js?v=70';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
-import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=63';
+import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=64';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=80';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';

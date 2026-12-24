@@ -684,7 +684,9 @@ export class CardDrawRig3D {
     this.soundFx?.playCardFlip();
     this._state = {
       t: 0, duration: 1.3, speedMult: Math.max(0.5, speedMult), isChance, start, slide, target, startQ, endQ, endScale, camera,
-      curve: new THREE.CubicBezierCurve3(slide, c1, c2, target), // target dùng chung nên đường bay tự bám máy quay spark: 0, burst: false, bend: 0, bendV: 0, onDone
+      // target dùng chung nên đường bay tự bám máy quay
+      curve: new THREE.CubicBezierCurve3(slide, c1, c2, target),
+      spark: 0, burst: false, bend: 0, bendV: 0, onDone
     };
   }
 
