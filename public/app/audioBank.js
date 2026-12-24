@@ -5,8 +5,8 @@
  * am_thanh.json ghi vị trí từng tiếng. Chưa tải xong hoặc máy không giải mã được thì SoundFX dùng tiếng bíp như trước.
  */
 const DIR = './assets/audio/';
-const VER = 'v=1';
-const MUSIC_GAIN = 0.17;
+const VER = 'v=2';
+const MUSIC_GAIN = 0.22;
 const FADE = 2.4;
 
 export class AudioBank {

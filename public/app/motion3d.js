@@ -236,14 +236,28 @@ export class BambooScaffold {
 /**
  * Dựng công trình: giàn tre dựng lên → ba nhịp nện, khối vươn theo từng nhịp → dỡ giàn, khối lắng như lò xo.
  * a.scaffold = false: chỉ bật lên (công trình nhỏ trên sa bàn). a.onTop: gọi một lần lúc xong phần thô.
+ * a.sizeKey: chuỗi đổi khi khối thật tải xong; giàn đợi khối tối đa 0,7 giây và dựng lại theo cỡ mới nếu khối tới muộn.
  * Trả về true khi xong.
  */
 export function stepBuild(a, dt, { particlePool, soundFx, getWorld } = {}) {
+  const key = a.sizeKey?.();
+  if (key === null && (a.waited = (a.waited || 0) + dt) < 0.7) return false;
+  if (!a.started) {
+    a.started = true;
+    a.onStart?.();
+  }
   a.t += dt;
   const p = clamp((a.t - (a.delay || 0)) / (a.duration || BUILD_SEC), 0, 1);
   const s = a.targetScale || 0.96;
   const y0 = a.baseY ?? 0;
-  if (a.scaffold !== false && !a.frame && a.obj.parent) a.frame = new BambooScaffold(a.obj, s);
+  if (a.frame && a.frameKey !== key) {
+    a.frame.dispose();
+    a.frame = null;
+  }
+  if (a.scaffold !== false && !a.frame && a.obj.parent) {
+    a.frame = new BambooScaffold(a.obj, s);
+    a.frameKey = key;
+  }
   let h = 0;
   KNOCK.forEach((k, i) => { h += [0.3, 0.32, 0.3][i] * spring01(clamp((p - k) / 0.2, 0, 1), 0.6, 9); });
   h += 0.08 * spring01(clamp((p - TOP_OUT) / 0.4, 0, 1), 0.2, 13);

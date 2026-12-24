@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { AudioBank, SAMPLE_MAP } from './audioBank.js?v=1';
+import { AudioBank, SAMPLE_MAP } from './audioBank.js?v=2';
 
 // ============================================================================
 // HÀM NỘI SUY & CHUYỂN ĐỘNG CÓ ĐÀ (ANIMATION PRESETS)
@@ -659,7 +659,7 @@ export { ParticlePool } from './fx3d.js?v=78';
 export { BronzeDrumRig3D } from './wheelRig3d.js?v=60';
 
 // Máy bay và rút thẻ: xem motion3d.js, biểu tượng xấp bài: xem deckCard.js
-export { AirplaneFlightRig3D, CardDrawRig3D } from './motion3d.js?v=61';
+export { AirplaneFlightRig3D, CardDrawRig3D } from './motion3d.js?v=62';
 export { drawDeckEmblemVector } from './deckCard.js?v=60';
 
 // Xu bay và ngân quỹ trên thảm: xem coins3d.js

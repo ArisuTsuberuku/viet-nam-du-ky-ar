@@ -44,11 +44,11 @@ def ngay():
         if k in (0, 12): b.dat(t0, nho(trong_dong, 196, 4.5), .15, 0, .35)
     def cau(ds, o, nc, l):
         for i, (p, d, le) in enumerate(ds):
-            t = (o * 4 + p) * q + r.normal(0, .008); m = not_(d) + (12 if nc == 'sao' else 0)
-            if nc == 'sao': b.dat(t, sao(m, le * q * .96, .9, tu=not_(d - 1) + 12 if i % 3 == 0 else None, rung=.2 if le >= 1 else .05), l, -.32, .34)
+            t = (o * 4 + p) * q + r.normal(0, .008); m = not_(d)
+            if nc == 'sao': b.dat(t, sao(m, le * q * .96, .9, tu=not_(d - 1) if i % 3 == 0 else None, rung=.2 if le >= 1 else .05), l, -.32, .34)
             else: b.dat(t, dan_tranh(m, 2.4, .9, rung=.28 if le >= 1.5 else 0, vuot=-1.2 if i % 4 == 1 else 0), l, .15, .3)
-    cau(A, 0, 'tranh', .46); cau(A2, 4, 'tranh', .46); cau(A, 4, 'sao', .20) if False else None
-    cau(B, 8, 'sao', .30); cau(A, 12, 'sao', .27); cau(A, 12, 'tranh', .22); cau(A2, 16, 'sao', .28); cau(A2, 16, 'tranh', .20)
+    cau(A, 0, 'tranh', .46); cau(A2, 4, 'tranh', .46)
+    cau(B, 8, 'sao', .15); cau(A, 12, 'sao', .13); cau(A, 12, 'tranh', .30); cau(A2, 16, 'sao', .14); cau(A2, 16, 'tranh', .28)      # sáo ngân liền hơi nên chỉ cần nửa mức đàn gảy
     return ghep(b, dai, 'nhac_ngay', vang(1.5)), dai
 
 def dem():
@@ -65,9 +65,9 @@ def dem():
             for j in range(9): b.dat(t0 + 2.6 + j * .075, nho(dan_tranh, not_(12 - j), 2.4), .13, .5 - .1 * j, .5)
         if k % 2: b.dat(t0 + 2, nho(go, 640, .3, .7, .05), .05, -.35, .6)
     C = [(4, 7, 2.5), (6.5, 6, .5), (7, 5, 3), (12, 8, 2), (14, 7, 1), (15, 6, 1), (16, 7, 4), (24, 9, 2.5), (26.5, 8, .5), (27, 7, 1), (28, 8, 3), (32, 7, 1.5), (33.5, 6, .5), (34, 5, 2), (36, 6, 1), (37, 5, 1), (38, 4, 2), (44, 7, 2), (46, 9, 1), (47, 8, 1), (48, 7, 2), (50, 6, 2), (52, 5, 5)]
-    for i, (p, d, le) in enumerate(C): b.dat(p + r.normal(0, .015), sao(not_(d), le * .97, .9, tu=not_(d) - 1.6 if i % 2 == 0 else None, rung=.3, luyen=not_(d) - .8 if le >= 3 else None), .27, -.25, .55)
+    for i, (p, d, le) in enumerate(C): b.dat(p + r.normal(0, .015), sao(not_(d), le * .97, .9, tu=not_(d) - 1.6 if i % 2 == 0 else None, rung=.3, luyen=not_(d) - .8 if le >= 3 else None), .16, -.25, .55)
     for p, d in ((0, 9), (1.5, 8), (20, 9), (21, 10), (22, 9), (40, 7), (41, 8), (42, 9), (43, 7), (58, 5), (59, 7)): b.dat(p, dan_tranh(not_(d), 3, .8, rung=.35, vuot=-1.), .30, .2, .45)
-    return ghep(b, dai, 'nhac_dem', vang(2.4, 4200)), dai
+    return ghep(b, dai, 'nhac_dem', vang(2.4, 4200), .64), dai      # đêm nhỏ hơn ngày một chút
 
 if __name__ == '__main__':
     J = {}

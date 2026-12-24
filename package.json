@@ -1,6 +1,6 @@
 {
   "name": "viet-nam-du-ky-ar",
-  "version": "4.11.0",
+  "version": "4.11.1",
   "description": "Interactive 3D & AR Vietnamese Geography and History Tabletop Game",
   "main": "src/server/index.mjs",
   "scripts": {

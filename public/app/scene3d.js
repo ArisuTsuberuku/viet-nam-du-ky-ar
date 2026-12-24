@@ -16,12 +16,12 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=80';
+} from './animPresets.js?v=81';
 import { Terrain3D } from './terrain3d.js?v=68';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
-import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=61';
+import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=62';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=78';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
@@ -2924,10 +2924,21 @@ export class MonopolyLivingScene {
             const fxPos = new THREE.Vector3(vis.node.socketPos?.x ?? vis.node.coords.x, 2.2, vis.node.socketPos?.z ?? vis.node.coords.z);
             const level = own.s;
             stObj.scale.setScalar(0.02);
-            this.soundFx.playPopup(level);
-            if (vis.glassDome) vis.domeT = -(BUILD_SEC - 0.3) / 0.75; // nhấc tủ kính ra, dỡ giàn giáo xong mới chụp lại
+            const liftDome = () => {
+              if (vis.glassDome) vis.domeT = -(BUILD_SEC - 0.3) / 0.75; // nhấc tủ kính ra, dỡ giàn giáo xong mới chụp lại
+            };
+            liftDome();
             this.popAnimations.push({
               obj: stObj,
+              // null khi khối thật còn đang tải: giàn giáo đợi để dựng vừa cỡ công trình
+              sizeKey: () => {
+                const u = stObj.userData;
+                return u.pendingModelKey && u.pendingModelKey !== u.mountedRealKey ? null : u.mountedRealKey || '';
+              },
+              onStart: () => {
+                liftDome();
+                this.soundFx.playPopup(level);
+              },
               targetScale: activeTileScale,
               t: 0,
               duration: BUILD_SEC,
