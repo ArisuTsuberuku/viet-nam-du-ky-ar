@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=90';
+import { MonopolyLivingScene } from './scene3d.js?v=91';
 import { ArUi } from './arUi.js?v=2';
 import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
@@ -9,6 +9,7 @@ import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
+import { passGoGift, signedPct, tollChange, weatherEffect } from '../engine/YearCalendar.mjs';
 import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=3';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
@@ -324,6 +325,31 @@ const SOUND_ICONS = {
   off: '<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>'
 };
 
+const TRAIT_SHORT = { coastal_heritage: 'biển', highland_pass: 'vùng cao', mekong_orchard: 'miệt vườn' };
+
+/** Mức cộng trừ tiền tham quan của một vùng theo thời tiết, ví dụ "−10% · biển +30%". */
+function zoneTollNote(cal, zone) {
+  const base = weatherEffect(cal, zone.key).pct;
+  const provinces = (cal.zones[zone.id]?.provinces || []).map((id) => state.nodeById?.get?.(id)).filter(Boolean);
+  const special = new Map();
+  let hasBase = false;
+  for (const { trait } of provinces) {
+    const { pct } = weatherEffect(cal, zone.key, trait);
+    if (pct !== base) special.set(trait, pct);
+    else hasBase = true;
+  }
+  const chip = (pct, name = '') => `<i class="toll-chip ${pct > 0 ? 'is-up' : pct < 0 ? 'is-down' : ''}">${name ? `${name} ` : ''}${pct ? signedPct(pct) : 'giữ giá'}</i>`;
+  return [...(hasBase && base ? [chip(base)] : []), ...[...special].map(([t, pct]) => chip(pct, hasBase ? TRAIT_SHORT[t] : ''))].join('');
+}
+
+/** Dòng trên thẻ đất: tháng này tiền tham quan tăng giảm bao nhiêu, vì sao. */
+function tollChangeHtml(node) {
+  const { pct, parts } = tollChange(state.boardGraph?.meta?.yearCalendar, node, state.patch?.month || 1, state.patch?.weather);
+  if (!parts.length) return '';
+  const why = parts.map((p) => `${p.icon} ${escapeHtml(p.label)}${p.pct ? ` ${signedPct(p.pct)}` : ''}${p.why ? ` <small>(${escapeHtml(p.why)})</small>` : ''}`).join('<br>');
+  return `<div class="deed-month-note ${pct > 0 ? 'is-up' : pct < 0 ? 'is-down' : ''}"><b>Tháng ${state.patch?.month || 1}: tiền tham quan ${pct ? signedPct(pct) : 'giữ nguyên'}</b><span>${why}</span></div>`;
+}
+
 /** Đồng bộ lịch thời tiết và lễ hội trong tháng lên thanh trên và bảng lịch. */
 function renderAlmanac(info) {
   if (!info || !els.almanacBody) return;
@@ -337,8 +363,9 @@ function renderAlmanac(info) {
     els.btnAlmanac.title = info.storm ? `Bão đổ bộ ${landName || ''}` : 'Thời tiết và lễ hội tháng này';
   }
   els.almanacTitle.textContent = `🗓️ Tháng ${info.month}${info.storm ? ` · Bão đổ bộ ${landName || 'đất liền'}` : ''}`;
+  const cal = state.boardGraph?.meta?.yearCalendar;
   const zones = info.zones
-    .map((z) => `<div class="almanac-zone"><span>${z.icon}</span><b>${escapeHtml(z.name)}</b><span>${escapeHtml(z.label)}</span></div>`)
+    .map((z) => `<div class="almanac-zone"><span>${z.icon}</span><b>${escapeHtml(z.name)}</b><span>${escapeHtml(z.label)}${cal ? zoneTollNote(cal, z) : ''}</span></div>`)
     .join('');
   const fests = info.festivals
     .map((f) => {
@@ -346,7 +373,9 @@ function renderAlmanac(info) {
       return `<button type="button" class="almanac-fest" data-fest-node="${f.nodeId || ''}">${escapeHtml(f.title)}<small>${escapeHtml([where, f.when].filter(Boolean).join(' · '))}</small></button>`;
     })
     .join('');
-  els.almanacBody.innerHTML = `<div class="almanac-grid">${zones}</div>${fests ? `<div class="almanac-sub">Lễ hội trong tháng</div><div class="almanac-grid">${fests}</div>` : ''}`;
+  const goGift = passGoGift(cal, info.month);
+  const festRule = cal ? `<p class="almanac-rule">Nơi mở hội: tiền tham quan <b>${signedPct(cal.rules.festivalTollPct)}</b>, ai dừng chân được tặng <b>${fmtMoney(cal.rules.festivalVisitGift)}</b>.${goGift ? ` ${escapeHtml(goGift.festival.title)}: qua Khởi Hành thêm <b>${fmtMoney(goGift.amount)}</b>.` : ''}</p>` : '';
+  els.almanacBody.innerHTML = `${cal ? '<div class="almanac-sub is-first">Thời tiết và tiền tham quan</div>' : ''}<div class="almanac-grid">${zones}</div>${fests ? `<div class="almanac-sub">Lễ hội trong tháng</div>${festRule}<div class="almanac-grid">${fests}</div>` : ''}`;
   els.almanacBody.querySelectorAll('[data-fest-node]').forEach((btn) => {
     btn.onclick = () => {
       if (!btn.dataset.festNode) return;
@@ -1458,6 +1487,16 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       showTxBanner(`🎉 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(820 / getSpeed()));
+    } else if (ev.type === 'festival_gift') {
+      scene3d.playPassGoFx(ev.data?.playerId, ev.data?.amount || 0);
+      stepCreditMoney(ev.data?.playerId, ev.data?.amount || 0);
+      showTxBanner(`🎏 ${ev.text}`, 'is-gain');
+      appendLogEntry(ev);
+      await waitPresentationMs(Math.round(780 / getSpeed()));
+    } else if (ev.type === 'weather') {
+      showTxBanner(`${nextPatch.weather === 'storm' ? '🌀' : '🗓️'} ${ev.text}`, 'is-special', 4200);
+      appendLogEntry(ev);
+      await waitPresentationMs(Math.round(1100 / getSpeed()));
     } else if (ev.type === 'auction_bid' || ev.type === 'auction_pass') {
       if (ev.type === 'auction_bid') scene3d?.soundFx?.playGavel?.();
       else scene3d?.soundFx?.playWoodTap?.();
@@ -2331,7 +2370,7 @@ function renderLandingDeedModal(p) {
         (st) => `<button type="button" class="deed-stage-pill ${own && own.s >= st.stage ? 'unlocked' : ''}" data-model-stage="${st.stage}" title="Xem mô hình">S${st.stage}: ${st.title} (${isQuizMode() ? `xây ${fmtMoney(st.upgradeCost)}, thu ` : ''}${fmtMoney(st.toll)})</button>`
       )
     ].join('');
-    els.deedModalTable.innerHTML = `<div class="deed-stage-pills">${pills}</div>`;
+    els.deedModalTable.innerHTML = `${tollChangeHtml(node)}<div class="deed-stage-pills">${pills}</div>`;
     els.deedModalTable.querySelectorAll('[data-model-stage]').forEach((btn) => {
       btn.onclick = () => {
         scene3d?.soundFx?.playWoodTap?.();

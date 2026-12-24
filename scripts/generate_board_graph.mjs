@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { applyYearCalendar } from './build_year_calendar.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -68,9 +69,6 @@ const META_CONFIG = {
     airportFlightTicket: 70,
     airportTolls: [0, 25, 50, 100, 200],
     takeoverMultiplier: 1.75,
-    weatherCycleRounds: 2,
-    coastalSunMultiplier: 1.3,
-    coastalStormMultiplier: 0.75,
     highlandCardMaxHand: 4,
     highlandOverflowBonus: 30,
     itemShopOverflowBonus: 30,
@@ -92,45 +90,6 @@ const META_CONFIG = {
     clustersToWin: 2,
     extremePointsToWin: 4
   },
-  calendarSeasons: [
-    {
-      id: 'spring',
-      name: 'Mùa Xuân (Tháng 1–3)',
-      months: [1, 2, 3],
-      weather: 'sunny',
-      focusRegion: 'bac',
-      focusTrait: 'highland_pass',
-      bonusMult: 1.2,
-      desc: 'Lễ hội mùa Xuân: các tỉnh miền Bắc & Cao nguyên tăng +20% phí tham quan.'
-    },
-    {
-      id: 'summer',
-      name: 'Mùa Hè Biển Đảo (Tháng 4–7)',
-      months: [4, 5, 6, 7],
-      weather: 'sunny',
-      focusTrait: 'coastal_heritage',
-      bonusMult: 1.3,
-      desc: 'Cao điểm du lịch hè: các tỉnh Biển & Di sản tăng +30% phí tham quan.'
-    },
-    {
-      id: 'autumn',
-      name: 'Mùa Thu Mưa Bão (Tháng 8–10)',
-      months: [8, 9, 10],
-      weather: 'storm',
-      focusTrait: 'coastal_heritage',
-      bonusMult: 0.75,
-      desc: 'Mùa mưa bão: các tỉnh Biển & Di sản giảm -25% phí; Miệt vườn sông nước miễn ảnh hưởng.'
-    },
-    {
-      id: 'winter',
-      name: 'Mùa Đông Cao Nguyên (Tháng 11–12)',
-      months: [11, 12],
-      weather: 'sunny',
-      focusTrait: 'highland_pass',
-      bonusMult: 1.25,
-      desc: 'Mùa săn mây cuối năm: các tỉnh Cao nguyên & Đỉnh đèo tăng +25% phí tham quan.'
-    }
-  ],
   layoutSpec: {
     gridSize: 15,
     edgeSlotsPerSide: 13,
@@ -164,11 +123,8 @@ const META_CONFIG = {
     nam_trung_bo: { name: 'Nam Trung Bộ Biển Xanh', color: '#06B6D4', region: 'trung', size: 2 }
   },
   traits: {
-    coastal_heritage: 'Biển & Di sản (Hè +30% / Thu Bão -25%)',
-    highland_pass: 'Cao nguyên & Đỉnh đèo (Xuân/Đông +20–25%, nhận Thẻ khi xây Kỳ quan)',
     metro_hub: 'Đô thị Đầu tàu (Thu phí khi dừng đúng ô · Không thu phí đi ngang)',
     industrial_border: 'Công nghiệp & Cửa khẩu (Sinh lợi tức xuất khẩu mỗi vòng)',
-    mekong_orchard: 'Miệt vườn Sông nước (Nâng cấp -20%, cộng hưởng +20%/tỉnh, miễn bão)',
     extreme_point: 'Điểm Cực Tổ Quốc (Cột cờ Lồng kính ngay khi mua, đủ 4 Cực thắng ngay)'
   }
 };
@@ -652,7 +608,7 @@ function applySquare56Layout(list) {
 const nodes = applySquare56Layout(orderedNodes);
 
 const graphOutput = {
-  meta: META_CONFIG,
+  meta: applyYearCalendar(META_CONFIG),
   nodes
 };
 

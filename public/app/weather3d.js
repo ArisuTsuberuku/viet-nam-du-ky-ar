@@ -1,7 +1,7 @@
 /**
  * weather3d.js — Thời tiết và lễ hội trên bản đồ, theo vùng khí hậu và tháng của ván chơi.
  *
- * Chỉ để nhìn: không đổi luật, không đổi tiền. Lịch nằm ở assets/weather_calendar.json.
+ * Lịch nằm ở assets/weather_calendar.json. Phần tiền theo lịch do luật chơi tính (src/engine/YearCalendar.mjs).
  * Mỗi tỉnh là một "ô trời"; toàn bộ mây, mưa, sương, nắng, cánh hoa, đèn lồng, bông tuyết vẽ bằng
  * MỘT lệnh vẽ (tấm phẳng nhân bản, chuyển động tính trong GPU), trạng thái từng ô đọc từ một ảnh dữ liệu.
  * Cả bản đồ chỉ có MỘT mặt trời, treo trên vùng nắng nhất và rọi tia xuống các tỉnh đang nắng gắt;
@@ -9,6 +9,7 @@
  */
 import * as THREE from 'three';
 import { fetchBody } from './netRetry.js?v=1';
+import { landfallNode, zoneCondition } from '../engine/YearCalendar.mjs';
 
 const KIND = { cloud: 0, mist: 1, beam: 2, bit: 4, rain: 5 };
 const MAP = 48; // bản đồ thời tiết phủ sa bàn (ô), truyền cho mặt đất để đổi màu đất ướt, đất nắng
@@ -232,7 +233,7 @@ export class WeatherRig3D {
     this.group = new THREE.Group();
     this.group.name = 'WEATHER_RIG';
     scene.add(this.group);
-    this._ready = fetchBody('./assets/weather_calendar.json?v=60', 'json')
+    this._ready = fetchBody('./assets/weather_calendar.json?v=61', 'json')
       .then((c) => { this.calendar = c; this._index(); this._apply(); })
       .catch(() => null);
   }
@@ -348,22 +349,11 @@ export class WeatherRig3D {
   conditionOf(provinceId) {
     const z = this.zoneOf?.get(provinceId);
     if (!z) return null;
-    let key = z.z.months[this.month - 1];
-    if (this.engineWeather === 'storm') {
-      const land = this.landfall();
-      const lz = this.zoneOf.get(land)?.zid;
-      if (z.zid === lz) key = 'bao';
-      else if (key.startsWith('nang')) key = 'nhieu_may';
-    } else if (key === 'bao') key = 'mua_rao';
-    return key;
+    return zoneCondition(this.calendar, z.zid, this.month, this.engineWeather);
   }
 
   landfall() {
-    const map = this.calendar?.typhoon?.landfall || {};
-    if (map[this.month]) return map[this.month];
-    const ks = Object.keys(map).map(Number);
-    const k = ks.sort((a, b) => Math.abs(a - this.month) - Math.abs(b - this.month))[0];
-    return map[k];
+    return landfallNode(this.calendar, this.month);
   }
 
   _apply() {

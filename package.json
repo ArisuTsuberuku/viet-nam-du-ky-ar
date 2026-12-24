@@ -11,6 +11,7 @@
     "audit:licenses": "node scripts/audit_licenses.mjs",
     "test:engine": "node --test tests/gd2_graph_engine.test.mjs",
     "build:quiz": "node scripts/build_quiz_bank.mjs",
+    "build:calendar": "node scripts/build_year_calendar.mjs",
     "build:graph": "node scripts/generate_board_graph.mjs",
     "build:models": "powershell -ExecutionPolicy Bypass -Command \"& 'D:\\Blender\\blender.exe' -b -P scripts/blender/build_sample_landmarks.py\"",
     "audit:glb": "node scripts/audit_glb.mjs",

@@ -31,6 +31,7 @@ const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
   'QuizMode.mjs',
+  'YearCalendar.mjs',
   'LocalClientCore.mjs'
 ]);
 

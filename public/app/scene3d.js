@@ -26,7 +26,7 @@ import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC }
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=81';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
-import { WeatherRig3D } from './weather3d.js?v=79';
+import { WeatherRig3D } from './weather3d.js?v=80';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=71';
 import { createGlassCase } from './glassCase3d.js?v=67';
 import { BoardFaces } from './boardFaces3d.js?v=69';

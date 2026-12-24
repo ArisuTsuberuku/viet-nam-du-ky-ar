@@ -6,7 +6,7 @@
   "https://www.vietnamtourism.com/vi/vietnam-weather-by-month-the-best-time-to-visit-each-region",
   "https://daibieunhandan.vn/print/10139888.html"
  ],
- "note": "Lịch thời tiết và lễ hội để HIỂN THỊ (không ảnh hưởng luật chơi). Tháng dương của lễ hội âm lịch là gần đúng.",
+ "note": "Lịch thời tiết và lễ hội: phần hiển thị đọc tệp này, luật tiền đọc bản ghép trong data/board_graph.json (npm run build:calendar). Tháng dương của lễ hội âm lịch là gần đúng.",
  "conditions": {
   "nang": {
    "label": "nắng đẹp",
@@ -274,6 +274,11 @@
  "typhoon": {
   "note": "Mùa bão lùi dần từ Bắc vào Nam",
   "landfall": {
+   "1": "khanh_hoa",
+   "2": "khanh_hoa",
+   "3": "khanh_hoa",
+   "4": "khanh_hoa",
+   "5": "quang_ninh",
    "6": "quang_ninh",
    "7": "quang_ninh",
    "8": "hai_phong",
@@ -490,11 +495,11 @@
    "title": "Lễ hội Chử Đồng Tử",
    "nodeId": "hung_yen",
    "months": [
-    4
+    3
    ],
    "kind": "hoi",
-   "when": "10 đến 12 tháng 3 âm lịch",
-   "source": "https://en.wikipedia.org/wiki/List_of_traditional_festivals_in_Vietnam"
+   "when": "10 đến 12 tháng 2 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/den-chu-dong-tu-tien-dung-hung-yen-17962"
   },
   {
    "id": "thong_nhat",
@@ -578,11 +583,11 @@
    "title": "Lễ hội Nghinh Ông Sông Đốc",
    "nodeId": "ca_mau",
    "months": [
-    9
+    3
    ],
    "kind": "hoi",
-   "when": "14 đến 16 tháng 8 âm lịch",
-   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-viet-nam-22089"
+   "when": "14 đến 16 tháng 2 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-song-doc-nghi-thuc-cau-ngu-doc-dao-tai-ca-mau-9807"
   },
   {
    "id": "nghinh_ong_cg",
@@ -649,6 +654,138 @@
    "kind": "hoi",
    "when": "15 và 16 tháng 10 âm lịch",
    "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-viet-nam-22089"
+  },
+  {
+   "id": "dong_da_tay_son",
+   "title": "Lễ hội Đống Đa – Tây Sơn",
+   "nodeId": "gia_lai",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "mùng 4 và 5 tháng Giêng âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-dong-da-tay-son-net-dep-van-hoa-cua-xu-nau-binh-dinh-11818"
+  },
+  {
+   "id": "huong_tich",
+   "title": "Khai hội chùa Hương Tích",
+   "nodeId": "ha_tinh",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "mùng 6 tháng Giêng âm lịch",
+   "source": "https://baohatinh.vn/khai-hoi-chua-huong-tich-mo-dau-nam-du-lich-ha-tinh-2025-post282113.html"
+  },
+  {
+   "id": "chua_ong",
+   "title": "Lễ hội chùa Ông Biên Hòa",
+   "nodeId": "dong_nai",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "khoảng mùng 9 đến 13 tháng Giêng âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-chua-ong-dong-nai-20112"
+  },
+  {
+   "id": "long_tong_atk",
+   "title": "Lễ hội Lồng Tồng ATK Định Hóa",
+   "nodeId": "thai_nguyen",
+   "months": [
+    2
+   ],
+   "kind": "hoi",
+   "when": "mùng 10 tháng Giêng âm lịch",
+   "source": "https://nhandan.vn/post-859064.html"
+  },
+  {
+   "id": "ky_cung",
+   "title": "Lễ hội Kỳ Cùng – Tả Phủ",
+   "nodeId": "lang_son",
+   "months": [
+    3
+   ],
+   "kind": "hoi",
+   "when": "22 đến 27 tháng Giêng âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-ky-cung-ta-phu-20596"
+  },
+  {
+   "id": "hoa_ban",
+   "title": "Lễ hội Hoa Ban",
+   "nodeId": "dien_bien",
+   "months": [
+    3
+   ],
+   "kind": "hoi",
+   "when": "giữa tháng 3",
+   "source": "https://baovanhoa.vn/van-hoa/le-hoi-hoa-ban-nam-2026-se-dien-ra-tu-ngay-6-123-206834.html"
+  },
+  {
+   "id": "then_kin_pang",
+   "title": "Lễ hội Then Kin Pang",
+   "nodeId": "lai_chau",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "10 tháng 3 âm lịch",
+   "source": "https://baovanhoa.vn/dan-toc-ton-giao/then-kin-pang-net-van-hoa-doc-dao-cua-nguoi-thai-o-phong-tho-125719.html"
+  },
+  {
+   "id": "go_thap",
+   "title": "Vía Bà Chúa Xứ Gò Tháp",
+   "nodeId": "dong_thap",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "14 đến 16 tháng 3 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/kham-pha-le-hoi-go-thap-20588"
+  },
+  {
+   "id": "thong_nhat_non_song",
+   "title": "Lễ hội Thống nhất non sông",
+   "nodeId": "quang_tri",
+   "months": [
+    4
+   ],
+   "kind": "hoi",
+   "when": "30 tháng 4",
+   "source": "https://nhandan.vn/le-thuong-co-thong-nhat-non-song-tai-khu-di-tich-quoc-gia-dac-biet-doi-bo-hien-luong-ben-hai-post750549.html"
+  },
+  {
+   "id": "nghinh_ong_bd",
+   "title": "Lễ hội Nghinh Ông Bình Đại",
+   "nodeId": "vinh_long",
+   "months": [
+    7
+   ],
+   "kind": "hoi",
+   "when": "15 đến 17 tháng 6 âm lịch",
+   "source": "https://mia.vn/cam-nang-du-lich/le-hoi-nghinh-ong-nam-hai-ben-tre-tin-nguong-thieng-lieng-cua-nguoi-mien-bien-10938"
+  },
+  {
+   "id": "tet_doc_lap_mc",
+   "title": "Tết Độc lập ở Mộc Châu",
+   "nodeId": "son_la",
+   "months": [
+    9
+   ],
+   "kind": "hoi",
+   "when": "31 tháng 8 đến 2 tháng 9",
+   "source": "https://mia.vn/cam-nang-du-lich/thang-9-ru-nhau-du-tet-doc-lap-moc-chau-cung-dan-toc-mong-3875"
+  },
+  {
+   "id": "ban_gioc",
+   "title": "Lễ hội thác Bản Giốc",
+   "nodeId": "cao_bang",
+   "months": [
+    10
+   ],
+   "kind": "hoi",
+   "when": "trong tháng 10",
+   "source": "https://daibieunhandan.vn/le-hoi-thac-ban-gioc-se-dien-ra-trong-thang-10-10320365.html"
   },
   {
    "id": "hoa_da_lat",

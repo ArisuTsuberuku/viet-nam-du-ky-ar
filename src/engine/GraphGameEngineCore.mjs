@@ -1,4 +1,5 @@
 import { GraphBoardCore, migrateNodeId } from './GraphBoardCore.mjs';
+import { festivalsIn, landfallNode, passGoGift, signedPct, tollChange, visitGift, zoneIdOf } from './YearCalendar.mjs';
 
 function formatXu(amount) {
   return `${Math.round(Number(amount) || 0).toLocaleString('vi-VN')} Xu`;
@@ -846,15 +847,16 @@ export class GraphGameEngineCore {
       }
     }
     const extremeBonus = extremeOwned * (this.eco.extremePointPassGoBonus || 0);
-    const totalGain = (this.eco.passGoSalary || 200) + exportBonus + extremeBonus;
+    const holiday = passGoGift(this.meta.yearCalendar, this.month);
+    const totalGain = (this.eco.passGoSalary || 200) + exportBonus + extremeBonus + (holiday?.amount || 0);
     player.money += totalGain;
     player.pendingRemoteUpgrades += this.eco.remoteUpgradeAllowanceOnGo || 1;
     player.remoteUpgradeMaxStage = this.eco.remoteUpgradeMaxStageOnGo || 1;
 
     this._pushEvent(
-      `${player.name} qua Khởi Hành (+${formatXu(totalGain)} lương & lợi tức).`,
+      `${player.name} qua Khởi Hành (+${formatXu(totalGain)} lương & lợi tức${holiday ? `, có ${formatXu(holiday.amount)} mừng ${holiday.festival.title}` : ''}).`,
       'pass_go',
-      { playerId: player.id, nodeId: this.board.getStartNodeId(), totalGain, amount: totalGain }
+      { playerId: player.id, nodeId: this.board.getStartNodeId(), totalGain, amount: totalGain, ...(holiday ? { holidayGift: holiday.amount } : {}) }
     );
   }
 
@@ -948,24 +950,38 @@ export class GraphGameEngineCore {
       if (mekongOwned > 1) {
         toll = Math.round(toll * (1 + (mekongOwned - 1) * (this.eco.mekongChainBonusPerProvince || 0.2)));
       }
-    } else {
-      const seasonDef = this._getSeasonDefForMonth(this.month);
-      const traitMatches = !seasonDef.focusTrait || seasonDef.focusTrait === node.trait;
-      const regionMatches = !seasonDef.focusRegion || seasonDef.focusRegion === node.region;
-      if (seasonDef.bonusMult && seasonDef.bonusMult !== 1 && (traitMatches || regionMatches)) {
-        if (seasonDef.id === 'summer' || seasonDef.id === 'autumn') {
-          if (node.trait === 'coastal_heritage') {
-            toll = Math.round(toll * seasonDef.bonusMult);
-          }
-        } else if (seasonDef.id === 'spring' || seasonDef.id === 'winter') {
-          if (node.trait === 'highland_pass' || (seasonDef.focusRegion && node.region === seasonDef.focusRegion)) {
-            toll = Math.round(toll * seasonDef.bonusMult);
-          }
-        }
-      }
     }
 
+    // Lễ hội và thời tiết của vùng trong tháng
+    const { pct } = this.getTollChange(node);
+    if (pct) toll = Math.round(toll * (1 + pct / 100));
+
     return toll;
+  }
+
+  /** Tiền tham quan tháng này tăng giảm bao nhiêu phần trăm và vì sao (xem YearCalendar.mjs). */
+  getTollChange(node) {
+    return tollChange(this.meta.yearCalendar, node, this.month, this.weather);
+  }
+
+  /** Câu báo đầu tháng: nơi mở hội, vùng có bão, thưởng dịp Tết. */
+  _describeMonth() {
+    const cal = this.meta.yearCalendar;
+    if (!cal) return '';
+    const nameOf = (id) => this.board.getNode(id)?.name || '';
+    const out = [];
+    const hosts = [...new Set(festivalsIn(cal, this.month).filter((f) => f.nodeId).map((f) => nameOf(f.nodeId)))];
+    if (hosts.length) {
+      const more = hosts.length > 3 ? ` và ${hosts.length - 3} nơi khác` : '';
+      out.push(`${hosts.slice(0, 3).join(', ')}${more} mở hội, tiền tham quan ${signedPct(cal.rules.festivalTollPct)}`);
+    }
+    if (this.weather === 'storm') {
+      const zone = cal.zones[zoneIdOf(cal, landfallNode(cal, this.month))];
+      if (zone) out.push(`bão vào ${zone.name}, tiền tham quan ${signedPct(cal.rules.weather.bao.pct)}`);
+    }
+    const gift = passGoGift(cal, this.month);
+    if (gift) out.push(`${gift.festival.title}: qua Khởi Hành thêm ${formatXu(gift.amount)}`);
+    return out.join('. ');
   }
 
   _calculateUpgradeCost(node, nextStage, discountFactor = 1) {
@@ -1351,6 +1367,16 @@ export class GraphGameEngineCore {
       return;
     }
 
+    const gift = visitGift(this.meta.yearCalendar, node.id, this.month);
+    if (gift) {
+      player.money += gift.amount;
+      this._pushEvent(
+        `${player.name} đến ${node.name} đúng dịp ${gift.festival.title}, nhận quà +${formatXu(gift.amount)}.`,
+        'festival_gift',
+        { playerId: player.id, nodeId: node.id, festivalId: gift.festival.id, amount: gift.amount }
+      );
+    }
+
     // Nhóm ô Tài sản (province, extreme_point, airport)
     if (!st) {
       this.phase = GAME_PHASES.LAND_RESOLVE;
@@ -1395,7 +1421,8 @@ export class GraphGameEngineCore {
       } else if (node.type === 'airport') {
         formulaText = `Phí đỗ Sân bay${hasHalf ? ' × 50% (Quà biếu)' : ''}`;
       } else {
-        formulaText = `Bậc S${st.stage} · Phí tham quan${hasHalf ? ' × 50% (Quà biếu)' : ''}`;
+        const reasons = this.getTollChange(node).parts.filter((p) => p.pct).map((p) => `${p.icon} ${p.label} ${signedPct(p.pct)}`);
+        formulaText = [`Bậc S${st.stage} · Phí tham quan`, ...reasons].join(' · ') + (hasHalf ? ' × 50% (Quà biếu)' : '');
       }
       this.pendingPayment = {
         playerId: player.id,
@@ -1584,6 +1611,13 @@ export class GraphGameEngineCore {
         this._transitionAfterAction(player);
       }
       return;
+    }
+
+    const seasonal = card.season?.months.includes(this.month) ? card.season : null;
+    if (seasonal) {
+      card = { ...card, amount: card.amount + seasonal.bonus };
+      cardEvent.text += ` Tháng ${this.month} ${seasonal.why}: thêm ${formatXu(seasonal.bonus)}!`;
+      cardEvent.data.seasonBonus = seasonal.bonus;
     }
 
     if (card.action === 'money') {
@@ -2516,13 +2550,13 @@ export class GraphGameEngineCore {
       const sDef = this._getSeasonDefForMonth(this.month);
       this.season = sDef.id;
       this.weather = sDef.weather || 'sunny';
-      if (this.season !== prevSeason) {
-        this._pushEvent(
-          `Lịch năm sang Tháng ${this.month} — ${sDef.name}: ${sDef.desc}`,
-          'weather',
-          { month: this.month, season: this.season, weather: this.weather }
-        );
-      }
+      const seasonNote = this.season !== prevSeason ? ` — ${sDef.name}` : '';
+      const monthNote = this._describeMonth() || sDef.desc;
+      this._pushEvent(`Sang Tháng ${this.month}${seasonNote}: ${monthNote}`.replace(/\.?$/, '.'), 'weather', {
+        month: this.month,
+        season: this.season,
+        weather: this.weather
+      });
     }
 
     const nextPlayer = this.getCurrentPlayer();

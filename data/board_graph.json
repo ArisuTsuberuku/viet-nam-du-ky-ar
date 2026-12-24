@@ -70,9 +70,6 @@
         200
       ],
       "takeoverMultiplier": 1.75,
-      "weatherCycleRounds": 2,
-      "coastalSunMultiplier": 1.3,
-      "coastalStormMultiplier": 0.75,
       "highlandCardMaxHand": 4,
       "highlandOverflowBonus": 30,
       "itemShopOverflowBonus": 30,
@@ -110,10 +107,7 @@
           3
         ],
         "weather": "sunny",
-        "focusRegion": "bac",
-        "focusTrait": "highland_pass",
-        "bonusMult": 1.2,
-        "desc": "Lễ hội mùa Xuân: các tỉnh miền Bắc & Cao nguyên tăng +20% phí tham quan."
+        "desc": "Mùa trẩy hội: nơi nào mở hội thì tiền tham quan tăng."
       },
       {
         "id": "summer",
@@ -125,9 +119,7 @@
           7
         ],
         "weather": "sunny",
-        "focusTrait": "coastal_heritage",
-        "bonusMult": 1.3,
-        "desc": "Cao điểm du lịch hè: các tỉnh Biển & Di sản tăng +30% phí tham quan."
+        "desc": "Cao điểm du lịch biển, nhiều nơi khác nắng gắt hoặc mưa dông."
       },
       {
         "id": "autumn",
@@ -138,9 +130,7 @@
           10
         ],
         "weather": "storm",
-        "focusTrait": "coastal_heritage",
-        "bonusMult": 0.75,
-        "desc": "Mùa mưa bão: các tỉnh Biển & Di sản giảm -25% phí; Miệt vườn sông nước miễn ảnh hưởng."
+        "desc": "Bão đổ bộ lùi dần từ Bắc vào miền Trung, vùng có bão vắng khách."
       },
       {
         "id": "winter",
@@ -150,9 +140,7 @@
           12
         ],
         "weather": "sunny",
-        "focusTrait": "highland_pass",
-        "bonusMult": 1.25,
-        "desc": "Mùa săn mây cuối năm: các tỉnh Cao nguyên & Đỉnh đèo tăng +25% phí tham quan."
+        "desc": "Mùa săn mây ở vùng cao, miền Trung còn mưa lớn."
       }
     ],
     "layoutSpec": {
@@ -243,12 +231,742 @@
       }
     },
     "traits": {
-      "coastal_heritage": "Biển & Di sản (Hè +30% / Thu Bão -25%)",
-      "highland_pass": "Cao nguyên & Đỉnh đèo (Xuân/Đông +20–25%, nhận Thẻ khi xây Kỳ quan)",
+      "coastal_heritage": "Biển & Di sản (nắng gắt mùa hè là cao điểm: +30% tiền tham quan)",
+      "highland_pass": "Cao nguyên & Đỉnh đèo (mùa săn mây +25% tiền tham quan, nhận Thẻ khi xây Kỳ quan)",
       "metro_hub": "Đô thị Đầu tàu (Thu phí khi dừng đúng ô · Không thu phí đi ngang)",
       "industrial_border": "Công nghiệp & Cửa khẩu (Sinh lợi tức xuất khẩu mỗi vòng)",
-      "mekong_orchard": "Miệt vườn Sông nước (Nâng cấp -20%, cộng hưởng +20%/tỉnh, miễn bão)",
+      "mekong_orchard": "Miệt vườn Sông nước (Nâng cấp -20%, cộng hưởng +20%/tỉnh, mưa bão không giảm tiền)",
       "extreme_point": "Điểm Cực Tổ Quốc (Cột cờ Lồng kính ngay khi mua, đủ 4 Cực thắng ngay)"
+    },
+    "yearCalendar": {
+      "rules": {
+        "festivalTollPct": 50,
+        "festivalVisitGift": 30,
+        "passGoGifts": {
+          "tet": 50,
+          "trung_thu": 30
+        },
+        "weather": {
+          "nang": {
+            "pct": 10,
+            "why": "trời đẹp, đông khách"
+          },
+          "nang_gat": {
+            "pct": -10,
+            "why": "nắng nóng, ít người đi",
+            "byTrait": {
+              "coastal_heritage": {
+                "pct": 30,
+                "why": "cao điểm du lịch biển"
+              },
+              "mekong_orchard": {
+                "pct": -10,
+                "why": "mùa khô, nước mặn lấn sâu"
+              }
+            }
+          },
+          "nhieu_may": {
+            "pct": 0,
+            "why": ""
+          },
+          "suong": {
+            "pct": 0,
+            "why": "",
+            "byTrait": {
+              "highland_pass": {
+                "pct": 25,
+                "why": "mùa săn mây"
+              }
+            }
+          },
+          "ret": {
+            "pct": -10,
+            "why": "trời rét, vắng khách"
+          },
+          "mua_phun": {
+            "pct": 0,
+            "why": ""
+          },
+          "mua_rao": {
+            "pct": -10,
+            "why": "mưa nhiều",
+            "byTrait": {
+              "mekong_orchard": {
+                "pct": 0,
+                "why": "miệt vườn quen mùa mưa"
+              }
+            }
+          },
+          "dong": {
+            "pct": -10,
+            "why": "mưa dông",
+            "byTrait": {
+              "mekong_orchard": {
+                "pct": 0,
+                "why": "miệt vườn quen mùa mưa"
+              }
+            }
+          },
+          "mua_lon": {
+            "pct": -20,
+            "why": "mưa lớn, đi lại khó",
+            "byTrait": {
+              "mekong_orchard": {
+                "pct": 0,
+                "why": "mùa nước nổi, chợ vẫn đông"
+              }
+            }
+          },
+          "bao": {
+            "pct": -40,
+            "why": "bão đổ bộ, đóng cửa tham quan",
+            "byTrait": {
+              "mekong_orchard": {
+                "pct": 0,
+                "why": "miệt vườn ít bão"
+              }
+            }
+          }
+        }
+      },
+      "conditions": {
+        "nang": {
+          "label": "nắng đẹp",
+          "icon": "☀️"
+        },
+        "nang_gat": {
+          "label": "nắng gắt",
+          "icon": "🥵"
+        },
+        "nhieu_may": {
+          "label": "nhiều mây",
+          "icon": "⛅"
+        },
+        "suong": {
+          "label": "sương mù, săn mây",
+          "icon": "🌫️"
+        },
+        "ret": {
+          "label": "rét, trời u ám",
+          "icon": "🥶"
+        },
+        "mua_phun": {
+          "label": "mưa phùn",
+          "icon": "🌦️"
+        },
+        "mua_rao": {
+          "label": "mưa rào",
+          "icon": "🌦️"
+        },
+        "mua_lon": {
+          "label": "mưa lớn",
+          "icon": "🌧️"
+        },
+        "dong": {
+          "label": "mưa dông, sấm chớp",
+          "icon": "⛈️"
+        },
+        "bao": {
+          "label": "gió bão",
+          "icon": "🌀"
+        }
+      },
+      "zones": {
+        "tay_bac": {
+          "name": "Tây Bắc Bắc Bộ",
+          "provinces": [
+            "lao_cai",
+            "lai_chau",
+            "dien_bien",
+            "son_la"
+          ],
+          "months": [
+            "suong",
+            "suong",
+            "nang",
+            "nang_gat",
+            "dong",
+            "mua_lon",
+            "mua_lon",
+            "mua_lon",
+            "mua_rao",
+            "nang",
+            "suong",
+            "suong"
+          ]
+        },
+        "dong_bac": {
+          "name": "Đông Bắc Bắc Bộ",
+          "provinces": [
+            "tuyen_quang",
+            "cao_bang",
+            "thai_nguyen",
+            "lang_son",
+            "quang_ninh",
+            "phu_tho"
+          ],
+          "months": [
+            "ret",
+            "mua_phun",
+            "mua_phun",
+            "nhieu_may",
+            "dong",
+            "dong",
+            "mua_lon",
+            "mua_lon",
+            "mua_rao",
+            "nang",
+            "nang",
+            "ret"
+          ]
+        },
+        "dong_bang_bac_bo": {
+          "name": "Đồng bằng Bắc Bộ",
+          "provinces": [
+            "ha_noi",
+            "bac_ninh",
+            "hung_yen",
+            "hai_phong",
+            "ninh_binh"
+          ],
+          "months": [
+            "ret",
+            "mua_phun",
+            "mua_phun",
+            "nhieu_may",
+            "dong",
+            "nang_gat",
+            "dong",
+            "mua_lon",
+            "mua_rao",
+            "nang",
+            "nang",
+            "ret"
+          ]
+        },
+        "bac_trung_bo": {
+          "name": "Bắc Trung Bộ",
+          "provinces": [
+            "thanh_hoa",
+            "nghe_an",
+            "ha_tinh",
+            "quang_tri",
+            "hue"
+          ],
+          "months": [
+            "ret",
+            "mua_phun",
+            "nhieu_may",
+            "nang",
+            "nang_gat",
+            "nang_gat",
+            "nang_gat",
+            "mua_rao",
+            "mua_lon",
+            "mua_lon",
+            "mua_lon",
+            "nhieu_may"
+          ]
+        },
+        "nam_trung_bo": {
+          "name": "Duyên hải Nam Trung Bộ",
+          "provinces": [
+            "da_nang",
+            "quang_ngai",
+            "khanh_hoa"
+          ],
+          "months": [
+            "nhieu_may",
+            "nang",
+            "nang",
+            "nang",
+            "nang_gat",
+            "nang_gat",
+            "nang_gat",
+            "nang",
+            "mua_rao",
+            "mua_lon",
+            "mua_lon",
+            "mua_rao"
+          ]
+        },
+        "tay_nguyen": {
+          "name": "Tây Nguyên",
+          "provinces": [
+            "gia_lai",
+            "dak_lak",
+            "lam_dong"
+          ],
+          "months": [
+            "suong",
+            "nang",
+            "nang_gat",
+            "nang_gat",
+            "dong",
+            "mua_rao",
+            "mua_lon",
+            "mua_lon",
+            "mua_lon",
+            "mua_rao",
+            "nang",
+            "suong"
+          ]
+        },
+        "nam_bo": {
+          "name": "Nam Bộ",
+          "provinces": [
+            "tay_ninh",
+            "dong_nai",
+            "tp_hcm",
+            "dong_thap",
+            "vinh_long",
+            "can_tho",
+            "an_giang",
+            "ca_mau"
+          ],
+          "months": [
+            "nang",
+            "nang",
+            "nang_gat",
+            "nang_gat",
+            "dong",
+            "mua_rao",
+            "mua_rao",
+            "mua_rao",
+            "mua_lon",
+            "mua_lon",
+            "mua_rao",
+            "nang"
+          ]
+        }
+      },
+      "typhoon": {
+        "landfall": {
+          "1": "khanh_hoa",
+          "2": "khanh_hoa",
+          "3": "khanh_hoa",
+          "4": "khanh_hoa",
+          "5": "quang_ninh",
+          "6": "quang_ninh",
+          "7": "quang_ninh",
+          "8": "hai_phong",
+          "9": "ha_tinh",
+          "10": "da_nang",
+          "11": "khanh_hoa",
+          "12": "khanh_hoa"
+        }
+      },
+      "festivals": [
+        {
+          "id": "tet",
+          "title": "Tết Nguyên đán",
+          "months": [
+            1,
+            2
+          ],
+          "when": "cuối tháng 1 đến giữa tháng 2"
+        },
+        {
+          "id": "lim",
+          "title": "Hội Lim",
+          "nodeId": "bac_ninh",
+          "months": [
+            2
+          ],
+          "when": "13 tháng Giêng âm lịch"
+        },
+        {
+          "id": "chua_huong",
+          "title": "Lễ hội chùa Hương",
+          "nodeId": "ha_noi",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "when": "6 tháng Giêng đến hết tháng 3 âm lịch"
+        },
+        {
+          "id": "yen_tu",
+          "title": "Hội xuân Yên Tử",
+          "nodeId": "quang_ninh",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "when": "10 tháng Giêng đến hết tháng 3 âm lịch"
+        },
+        {
+          "id": "nui_ba_den",
+          "title": "Hội xuân Núi Bà Đen",
+          "nodeId": "tay_ninh",
+          "months": [
+            2
+          ],
+          "when": "từ mùng 4 tháng Giêng âm lịch"
+        },
+        {
+          "id": "long_tong",
+          "title": "Lễ hội Lồng Tồng",
+          "nodeId": "tuyen_quang",
+          "months": [
+            2
+          ],
+          "when": "mùng 8 tháng Giêng âm lịch"
+        },
+        {
+          "id": "den_tran",
+          "title": "Khai ấn đền Trần",
+          "nodeId": "ninh_binh",
+          "months": [
+            2
+          ],
+          "when": "11 đến 16 tháng Giêng âm lịch"
+        },
+        {
+          "id": "den_thuong",
+          "title": "Hội đền Thượng",
+          "nodeId": "lao_cai",
+          "months": [
+            2
+          ],
+          "when": "15 tháng Giêng âm lịch"
+        },
+        {
+          "id": "vat_sinh",
+          "title": "Hội vật làng Sình",
+          "nodeId": "hue",
+          "months": [
+            2
+          ],
+          "when": "10 tháng Giêng âm lịch"
+        },
+        {
+          "id": "ba_thien_hau",
+          "title": "Hội chùa Bà Thiên Hậu",
+          "nodeId": "tp_hcm",
+          "months": [
+            2
+          ],
+          "when": "rằm tháng Giêng âm lịch"
+        },
+        {
+          "id": "ca_phe",
+          "title": "Lễ hội Cà phê Buôn Ma Thuột",
+          "nodeId": "dak_lak",
+          "months": [
+            3
+          ],
+          "when": "đầu đến giữa tháng 3"
+        },
+        {
+          "id": "quan_the_am",
+          "title": "Lễ hội Quán Thế Âm Ngũ Hành Sơn",
+          "nodeId": "da_nang",
+          "months": [
+            3
+          ],
+          "when": "18 đến 20 tháng 2 âm lịch"
+        },
+        {
+          "id": "den_cuong",
+          "title": "Lễ hội đền Cuông",
+          "nodeId": "nghe_an",
+          "months": [
+            3
+          ],
+          "when": "14 đến 16 tháng 2 âm lịch"
+        },
+        {
+          "id": "gio_to",
+          "title": "Giỗ Tổ Hùng Vương",
+          "nodeId": "phu_tho",
+          "months": [
+            4
+          ],
+          "when": "10 tháng 3 âm lịch"
+        },
+        {
+          "id": "khao_le",
+          "title": "Khao lề thế lính Hoàng Sa",
+          "nodeId": "quang_ngai",
+          "months": [
+            4
+          ],
+          "when": "15 và 16 tháng 3 âm lịch"
+        },
+        {
+          "id": "ponagar",
+          "title": "Lễ hội Tháp Bà Ponagar",
+          "nodeId": "khanh_hoa",
+          "months": [
+            4
+          ],
+          "when": "20 đến 23 tháng 3 âm lịch"
+        },
+        {
+          "id": "hoa_lu",
+          "title": "Lễ hội Trường Yên, Hoa Lư",
+          "nodeId": "ninh_binh",
+          "months": [
+            4
+          ],
+          "when": "10 tháng 3 âm lịch"
+        },
+        {
+          "id": "chu_dong_tu",
+          "title": "Lễ hội Chử Đồng Tử",
+          "nodeId": "hung_yen",
+          "months": [
+            3
+          ],
+          "when": "10 đến 12 tháng 2 âm lịch"
+        },
+        {
+          "id": "thong_nhat",
+          "title": "Ngày Giải phóng miền Nam, thống nhất đất nước 30/4",
+          "nodeId": "tp_hcm",
+          "months": [
+            4
+          ],
+          "when": "30 tháng 4"
+        },
+        {
+          "id": "ba_chua_xu",
+          "title": "Vía Bà Chúa Xứ Núi Sam",
+          "nodeId": "an_giang",
+          "months": [
+            5
+          ],
+          "when": "22 đến 27 tháng 4 âm lịch"
+        },
+        {
+          "id": "giong",
+          "title": "Hội Gióng",
+          "nodeId": "ha_noi",
+          "months": [
+            5
+          ],
+          "when": "7 đến 9 tháng 4 âm lịch"
+        },
+        {
+          "id": "diff",
+          "title": "Lễ hội Pháo hoa Quốc tế Đà Nẵng",
+          "nodeId": "da_nang",
+          "months": [
+            6,
+            7
+          ],
+          "when": "tháng 6 đến tháng 7"
+        },
+        {
+          "id": "trung_thu",
+          "title": "Tết Trung thu",
+          "months": [
+            9
+          ],
+          "when": "rằm tháng 8 âm lịch"
+        },
+        {
+          "id": "quoc_khanh",
+          "title": "Quốc khánh 2/9",
+          "nodeId": "ha_noi",
+          "months": [
+            9
+          ],
+          "when": "2 tháng 9"
+        },
+        {
+          "id": "choi_trau",
+          "title": "Lễ hội chọi trâu Đồ Sơn",
+          "nodeId": "hai_phong",
+          "months": [
+            9
+          ],
+          "when": "9 tháng 8 âm lịch"
+        },
+        {
+          "id": "nghinh_ong_cm",
+          "title": "Lễ hội Nghinh Ông Sông Đốc",
+          "nodeId": "ca_mau",
+          "months": [
+            3
+          ],
+          "when": "14 đến 16 tháng 2 âm lịch"
+        },
+        {
+          "id": "nghinh_ong_cg",
+          "title": "Lễ hội Nghinh Ông Cần Giờ",
+          "nodeId": "tp_hcm",
+          "months": [
+            9
+          ],
+          "when": "15 đến 17 tháng 8 âm lịch"
+        },
+        {
+          "id": "lam_kinh",
+          "title": "Lễ hội Lam Kinh",
+          "nodeId": "thanh_hoa",
+          "months": [
+            9
+          ],
+          "when": "22 tháng 8 âm lịch"
+        },
+        {
+          "id": "kate",
+          "title": "Lễ hội Katê của người Chăm",
+          "nodeId": "khanh_hoa",
+          "months": [
+            10
+          ],
+          "when": "mùng 1 tháng 7 lịch Chăm, khoảng tháng 10"
+        },
+        {
+          "id": "chua_keo",
+          "title": "Hội chùa Keo",
+          "nodeId": "hung_yen",
+          "months": [
+            10
+          ],
+          "when": "13 đến 15 tháng 9 âm lịch"
+        },
+        {
+          "id": "ok_om_bok",
+          "title": "Lễ hội Ok Om Bok",
+          "nodeId": "can_tho",
+          "months": [
+            11
+          ],
+          "when": "ngày trăng tròn, khoảng tháng 11"
+        },
+        {
+          "id": "nghinh_ong_ls",
+          "title": "Lễ hội Nghinh Ông Lại Sơn",
+          "nodeId": "an_giang",
+          "months": [
+            11
+          ],
+          "when": "15 và 16 tháng 10 âm lịch"
+        },
+        {
+          "id": "dong_da_tay_son",
+          "title": "Lễ hội Đống Đa – Tây Sơn",
+          "nodeId": "gia_lai",
+          "months": [
+            2
+          ],
+          "when": "mùng 4 và 5 tháng Giêng âm lịch"
+        },
+        {
+          "id": "huong_tich",
+          "title": "Khai hội chùa Hương Tích",
+          "nodeId": "ha_tinh",
+          "months": [
+            2
+          ],
+          "when": "mùng 6 tháng Giêng âm lịch"
+        },
+        {
+          "id": "chua_ong",
+          "title": "Lễ hội chùa Ông Biên Hòa",
+          "nodeId": "dong_nai",
+          "months": [
+            2
+          ],
+          "when": "khoảng mùng 9 đến 13 tháng Giêng âm lịch"
+        },
+        {
+          "id": "long_tong_atk",
+          "title": "Lễ hội Lồng Tồng ATK Định Hóa",
+          "nodeId": "thai_nguyen",
+          "months": [
+            2
+          ],
+          "when": "mùng 10 tháng Giêng âm lịch"
+        },
+        {
+          "id": "ky_cung",
+          "title": "Lễ hội Kỳ Cùng – Tả Phủ",
+          "nodeId": "lang_son",
+          "months": [
+            3
+          ],
+          "when": "22 đến 27 tháng Giêng âm lịch"
+        },
+        {
+          "id": "hoa_ban",
+          "title": "Lễ hội Hoa Ban",
+          "nodeId": "dien_bien",
+          "months": [
+            3
+          ],
+          "when": "giữa tháng 3"
+        },
+        {
+          "id": "then_kin_pang",
+          "title": "Lễ hội Then Kin Pang",
+          "nodeId": "lai_chau",
+          "months": [
+            4
+          ],
+          "when": "10 tháng 3 âm lịch"
+        },
+        {
+          "id": "go_thap",
+          "title": "Vía Bà Chúa Xứ Gò Tháp",
+          "nodeId": "dong_thap",
+          "months": [
+            4
+          ],
+          "when": "14 đến 16 tháng 3 âm lịch"
+        },
+        {
+          "id": "thong_nhat_non_song",
+          "title": "Lễ hội Thống nhất non sông",
+          "nodeId": "quang_tri",
+          "months": [
+            4
+          ],
+          "when": "30 tháng 4"
+        },
+        {
+          "id": "nghinh_ong_bd",
+          "title": "Lễ hội Nghinh Ông Bình Đại",
+          "nodeId": "vinh_long",
+          "months": [
+            7
+          ],
+          "when": "15 đến 17 tháng 6 âm lịch"
+        },
+        {
+          "id": "tet_doc_lap_mc",
+          "title": "Tết Độc lập ở Mộc Châu",
+          "nodeId": "son_la",
+          "months": [
+            9
+          ],
+          "when": "31 tháng 8 đến 2 tháng 9"
+        },
+        {
+          "id": "ban_gioc",
+          "title": "Lễ hội thác Bản Giốc",
+          "nodeId": "cao_bang",
+          "months": [
+            10
+          ],
+          "when": "trong tháng 10"
+        },
+        {
+          "id": "hoa_da_lat",
+          "title": "Festival Hoa Đà Lạt",
+          "nodeId": "lam_dong",
+          "months": [
+            12
+          ],
+          "when": "tháng 12, hai năm một lần"
+        }
+      ]
     }
   },
   "nodes": [

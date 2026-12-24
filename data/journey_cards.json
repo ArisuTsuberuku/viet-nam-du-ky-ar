@@ -134,16 +134,33 @@
     {
       "id": "ch_13",
       "title": "Mùa Vải Thiều Lục Ngạn & Nhãn Lồng Hưng Yên",
-      "desc": "Xuất khẩu trái cây đặc sản Bắc Bộ thắng lớn đầu vụ. Nhận ngay +100 Xu.",
+      "desc": "Xuất khẩu trái cây đặc sản Bắc Bộ thắng lớn đầu vụ. Nhận ngay +100 Xu. Rút đúng mùa quả (tháng 6–8) được thêm 50 Xu.",
       "action": "money",
-      "amount": 100
+      "amount": 100,
+      "season": {
+        "months": [
+          6,
+          7,
+          8
+        ],
+        "bonus": 50,
+        "why": "đúng mùa vải, nhãn"
+      }
     },
     {
       "id": "ch_14",
       "title": "Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng",
-      "desc": "Đoàn khách du lịch kín phòng dịp pháo hoa sông Hàn. Thu lợi nhuận ròng +150 Xu.",
+      "desc": "Đoàn khách du lịch kín phòng dịp pháo hoa sông Hàn. Thu lợi nhuận ròng +150 Xu. Đúng dịp lễ hội (tháng 6–7) được thêm 50 Xu.",
       "action": "money",
-      "amount": 150
+      "amount": 150,
+      "season": {
+        "months": [
+          6,
+          7
+        ],
+        "bonus": 50,
+        "why": "đúng dịp pháo hoa Đà Nẵng"
+      }
     },
     {
       "id": "ch_15",
@@ -170,7 +187,7 @@
     {
       "id": "ch_18",
       "title": "Mùa Nắng Vàng Vịnh Hạ Long & Lý Sơn",
-      "desc": "Thời tiết chuyển NẮNG ĐẸP hút khách du lịch biển đảo. Nhận +50 Xu cổ tức du lịch.",
+      "desc": "Trời quang, bão tan trong tháng này, khách du lịch biển đảo trở lại. Nhận +50 Xu cổ tức du lịch.",
       "action": "weather_bonus",
       "weather": "sunny",
       "amount": 50
@@ -178,7 +195,7 @@
     {
       "id": "ch_19",
       "title": "Đón Gió Mùa & Áp Thấp Nhiệt Đới",
-      "desc": "Thời tiết chuyển MƯA BÃO; nhận gói hỗ trợ gia cố công trình ven biển +40 Xu.",
+      "desc": "Bão vào đất liền trong tháng này, nơi bão đổ bộ giảm 40% tiền tham quan. Nhận gói hỗ trợ gia cố công trình ven biển +40 Xu.",
       "action": "weather_bonus",
       "weather": "storm",
       "amount": 40
@@ -250,9 +267,18 @@
     {
       "id": "kv_09",
       "title": "Mùa Vàng Cà Phê Tây Nguyên Buôn Ma Thuột",
-      "desc": "Cà phê robusta được giá xuất khẩu. Thu cổ tức +80 Xu.",
+      "desc": "Cà phê robusta được giá xuất khẩu. Thu cổ tức +80 Xu. Đúng vụ thu hoạch (tháng 11 đến tháng 1) được thêm 40 Xu.",
       "action": "money",
-      "amount": 80
+      "amount": 80,
+      "season": {
+        "months": [
+          11,
+          12,
+          1
+        ],
+        "bonus": 40,
+        "why": "đúng vụ thu hoạch cà phê"
+      }
     },
     {
       "id": "kv_10",
@@ -278,9 +304,17 @@
     {
       "id": "kv_13",
       "title": "Mừng Tuổi Đầu Xuân & Hội Làng",
-      "desc": "Mỗi đối thủ còn trụ bàn lì xì & góp vui cùng bạn +30 Xu.",
+      "desc": "Mỗi đối thủ còn trụ bàn lì xì & góp vui cùng bạn +30 Xu. Rút đúng dịp Tết (tháng 1–2) thì mỗi người mừng thêm 20 Xu.",
       "action": "collect_from_each",
-      "amount": 30
+      "amount": 30,
+      "season": {
+        "months": [
+          1,
+          2
+        ],
+        "bonus": 20,
+        "why": "đúng dịp Tết"
+      }
     },
     {
       "id": "kv_14",

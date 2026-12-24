@@ -39,6 +39,7 @@ const RUNTIME_ENGINE_FILES = [
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
   'QuizMode.mjs',
+  'YearCalendar.mjs',
   'LocalClientCore.mjs'
 ];
 

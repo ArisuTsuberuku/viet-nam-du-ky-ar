@@ -17,6 +17,8 @@ const PICK_SECONDS = 60;
 
 /* Kinh tế riêng của chế độ học: đất không tốn Xu nên vốn ít hơn, xây địa danh đắt hơn. */
 const QUIZ_ECONOMY = { initialMoney: 400, passGoSalary: 50, upgradeCostMultiplier: 3 };
+/** Quà lễ hội nhỏ lại cho hợp vốn 400 Xu của chế độ học. */
+const QUIZ_CALENDAR_GIFTS = { festivalVisitGift: 10, passGoGifts: { tet: 15, trung_thu: 10 } };
 
 function formatXu(amount) {
   return `${Math.round(Number(amount) || 0).toLocaleString('vi-VN')} Xu`;
@@ -61,6 +63,7 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
     this.eco.initialMoney = QUIZ_ECONOMY.initialMoney;
     this.eco.passGoSalary = QUIZ_ECONOMY.passGoSalary;
     this.eco.maxRounds = this.quizSettings.quizRounds;
+    if (this.meta.yearCalendar) Object.assign(this.meta.yearCalendar.rules, structuredClone(QUIZ_CALENDAR_GIFTS));
     for (const node of this.board.getAllNodes()) {
       for (const stage of node.stages || []) stage.upgradeCost *= QUIZ_ECONOMY.upgradeCostMultiplier;
     }
