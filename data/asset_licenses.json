@@ -1226,12 +1226,12 @@
     {
       "file": "public/models/specials/cuc_bac.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_extreme_points_hd.py) + Sketchfab CC BY 4.0 (prop_rocks_pack)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; Studio Lab (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Bắc (Cột Cờ Quốc Gia Lũng Cú) (tham chiếu ảnh Wikimedia Commons) · Sub-asset: \"Rocks\" by Studio Lab (https://sketchfab.com/3d-models/rocks-3c14c9eb84a94cd1a353849607ea2550), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/diem_cuc.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Bắc (Cột Cờ Quốc Gia Lũng Cú)",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Cột Cờ Quốc Gia Lũng Cú (Đỉnh Núi Rồng, tường bát giác 8 phù điêu, 8 trống đồng, đài ngắm cảnh & đá núi Sketchfab CC BY), tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/landmarks/ha_noi_l1.glb",
@@ -1326,22 +1326,22 @@
     {
       "file": "public/models/specials/cuc_nam.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_extreme_points_hd.py) + Sketchfab CC BY 4.0 (prop_mangrove_tree)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; Nice2meetU2 (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Nam (Mũi Cà Mau) (tham chiếu ảnh Wikimedia Commons) · Sub-asset: \"Mangrove Tree\" by Nice2meetU2 (https://sketchfab.com/3d-models/mangrove-tree-5d4542431caa46f0b6f1feb089fc19dd), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/diem_cuc.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Nam (Mũi Cà Mau)",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Điểm Cực Nam (Mũi Cà Mau): Con Tàu Mũi Cà Mau đỏ-xanh + cánh buồm 4 gân + Mốc GPS 0001 đá đỏ + quảng trường giật cấp + Rừng Đước Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/specials/cuc_tay.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_extreme_points_hd.py) + Sketchfab CC BY 4.0 (prop_rocks_pack)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; Studio Lab (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Tây (Mốc Số 0 A Pa Chải — Đỉnh Khoan La San) (tham chiếu ảnh Wikimedia Commons) · Sub-asset: \"Rocks\" by Studio Lab (https://sketchfab.com/3d-models/rocks-3c14c9eb84a94cd1a353849607ea2550), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/diem_cuc.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Điểm Cực Tây (Mốc Số 0 A Pa Chải — Đỉnh Khoan La San)",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Điểm Cực Tây (A Pa Chải): cột mốc tam giác granite 3 mặt Quốc huy Việt/Lào/Trung 2005, bệ vát, sân gạch hồng bát giác đen mở + mỏm đá Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/landmarks/da_nang_l1.glb",
@@ -1386,42 +1386,42 @@
     {
       "file": "public/models/specials/sb_cam_ranh.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_batch1b_specials_and_core.py) + Sketchfab CC BY 4.0 (prop_atc_tower, prop_bamboo_787, prop_tropical_plants)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; abass20, prometheus, MozzarellaARC (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Cam Ranh (tham chiếu ảnh Wikimedia Commons) · Sub-assets: \"Air Traffic Control Tower\" by abass20 (https://sketchfab.com/3d-models/air-traffic-control-tower-84f215391662453680e646649d42b264), licensed under CC Attribution; \"Bamboo Airways 787-9 VNA-819\" by prometheus (https://sketchfab.com/3d-models/bamboo-airways-787-9-vna-819-72cdafb207cd4edaab28706eeb0b95fa), licensed under CC Attribution; \"Tropical Plants Pack M02P\" by MozzarellaARC (https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/san_bay.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Cam Ranh",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Sân Bay Cam Ranh (mái tổ yến uốn sóng, kè vịnh Cam Ranh) kết hợp đài không lưu, máy bay Bamboo 787-9 & dừa nhiệt đới Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/specials/sb_da_nang.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_batch1b_specials_and_core.py) + Sketchfab CC BY 4.0 (prop_atc_tower, prop_vna_a321, prop_tropical_plants)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; abass20, Dave Love SketchFab, MozzarellaARC (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Đà Nẵng (tham chiếu ảnh Wikimedia Commons) · Sub-assets: \"Air Traffic Control Tower\" by abass20 (https://sketchfab.com/3d-models/air-traffic-control-tower-84f215391662453680e646649d42b264), licensed under CC Attribution; \"Vietnam Airlines Airbus A321-200\" by Dave Love SketchFab (https://sketchfab.com/3d-models/vietnam-airlines-airbus-a321-200-3c78ea05609f4cb5b4d0ab2583021a7f), licensed under CC Attribution; \"Tropical Plants Pack M02P\" by MozzarellaARC (https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/san_bay.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Đà Nẵng",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Sân Bay Đà Nẵng (nhà ga mái vòm xanh lam & giằng X) kết hợp đài không lưu, VNA A321-200 & dừa nhiệt đới Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/specials/sb_noi_bai.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_batch1b_specials_and_core.py) + Sketchfab CC BY 4.0 (prop_atc_tower, prop_vna_a330, prop_tropical_plants)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; abass20, Dave Love SketchFab, MozzarellaARC (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Nội Bài (tham chiếu ảnh Wikimedia Commons) · Sub-assets: \"Air Traffic Control Tower\" by abass20 (https://sketchfab.com/3d-models/air-traffic-control-tower-84f215391662453680e646649d42b264), licensed under CC Attribution; \"Vietnam Airlines Airbus A330-200\" by Dave Love SketchFab (https://sketchfab.com/3d-models/vietnam-airlines-airbus-a330-200-32412796194a4b879ed3a8abbf71e43d), licensed under CC Attribution; \"Tropical Plants Pack M02P\" by MozzarellaARC (https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/san_bay.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Nội Bài",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Sân Bay Nội Bài T2 (mái lượn đồng đỏ đặc trưng) kết hợp đài không lưu, VNA A330-200 & dừa nhiệt đới Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/specials/sb_tan_son_nhat.glb",
       "type": "model",
-      "source": "Blender 5.1.2 High-Detail (scripts/blender/build_batch1b_specials_and_core.py) + Sketchfab CC BY 4.0 (prop_atc_tower, prop_vna_a330, prop_bamboo_787, prop_tropical_plants)",
-      "author": "Nhóm dự án Việt Nam Du Ký AR; abass20, Dave Love SketchFab, prometheus, MozzarellaARC (Sketchfab)",
-      "license": "CC BY 4.0 + Internal-Project (Blender 5.1.2)",
-      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Tân Sơn Nhất (tham chiếu ảnh Wikimedia Commons) · Sub-assets: \"Air Traffic Control Tower\" by abass20 (https://sketchfab.com/3d-models/air-traffic-control-tower-84f215391662453680e646649d42b264), licensed under CC Attribution; \"Vietnam Airlines Airbus A330-200\" by Dave Love SketchFab (https://sketchfab.com/3d-models/vietnam-airlines-airbus-a330-200-32412796194a4b879ed3a8abbf71e43d), licensed under CC Attribution; \"Bamboo Airways 787-9 VNA-819\" by prometheus (https://sketchfab.com/3d-models/bamboo-airways-787-9-vna-819-72cdafb207cd4edaab28706eeb0b95fa), licensed under CC Attribution; \"Tropical Plants Pack M02P\" by MozzarellaARC (https://sketchfab.com/3d-models/tropical-plants-pack-m02p-2f093afb792742438f0f7ba7eaab90f0), licensed under CC Attribution",
+      "source": "tu-ve (scripts/landmarks_v3/san_bay.py)",
+      "author": "Nhóm dự án Việt Nam Du Ký AR",
+      "license": "Internal-Project (Python, bpy)",
+      "attribution": "Nhóm dự án Việt Nam Du Ký AR · Sân Bay Quốc Tế Tân Sơn Nhất",
       "commercialOk": true,
-      "note": "Mô hình High-Detail Sân Bay Tân Sơn Nhất (nhà ga mái trắng cột chữ V) kết hợp đài không lưu, VNA A330-200, Bamboo 787-9 & dừa nhiệt đới Sketchfab CC BY, tách 2 nhóm CORE_MAIN / ENV_SURROUND."
+      "note": "Dựng lại 24/12/2026 (RV-056) bằng bộ landmarks_v3; hình khối và vân bề mặt sinh bằng mã, ảnh thật chỉ dùng để đối chiếu. Không còn dùng mô hình Sketchfab của bản cũ."
     },
     {
       "file": "public/models/landmarks/bac_ninh_l1.glb",

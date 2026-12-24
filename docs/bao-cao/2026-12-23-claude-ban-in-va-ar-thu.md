@@ -1,4 +1,4 @@
-# Bàn in A1, A3 và trang quét AR chạy thử (23/12/2026)
+# Bàn in A1 đến A4 và trang quét AR chạy thử (23/12/2026, thêm A2 và A4 ngày 24/12)
 
 **Người làm:** Claude. **Căn cứ:** gói 5 của kế hoạch nâng cấp, các mục `RV-025`, `RV-026`, `RV-031` và phần bản in của `RV-024`.
 
@@ -8,15 +8,17 @@
 
 | Phần | Tệp in | Nội dung |
 |---|---|---|
-| Bàn chơi | `vn34-ar-board-ban-choi-{A1,A3}-B1.pdf` | Bàn vuông 570 mm (A1) hoặc 285 mm (A3), 56 ô, bản đồ địa hình có Hoàng Sa, Trường Sa, vòng quay, 8 mốc quét; dải dưới có mã QR, cách chơi, thước 100 mm, ghi công |
-| Thẻ | `vn34-ar-board-the-{A1,A3}-B1.pdf` | 108 lá 63 × 88 mm, in hai mặt, lật theo cạnh ngắn: 42 thẻ sở hữu, 40 thẻ Hành Trình và Lễ Hội, 14 thẻ vật phẩm, 4 thẻ hướng dẫn, 8 thẻ trống để học sinh tự viết |
-| Xu | `vn34-ar-board-xu-{A1,A3}-B1.pdf` | 192 đồng xu đường kính 30 mm, đủ chia 1500 Xu cho mỗi người |
+| Bàn chơi | `vn34-ar-board-ban-choi-{A1,A2,A3,A4}-B1.pdf` | Bàn vuông 570 mm (A1), 399 mm (A2), 285 mm (A3) hoặc 199,5 mm (A4, kèm tờ hướng dẫn thứ hai), 56 ô, bản đồ địa hình có Hoàng Sa, Trường Sa, vòng quay, 8 mốc quét; dải dưới có mã QR, cách chơi, thước 100 mm, ghi công |
+| Thẻ | `vn34-ar-board-the-{A1,A2,A3,A4}-B1.pdf` | 108 lá 63 × 88 mm, in hai mặt, lật theo cạnh ngắn: 42 thẻ sở hữu, 40 thẻ Hành Trình và Lễ Hội, 14 thẻ vật phẩm, 4 thẻ hướng dẫn, 8 thẻ trống để học sinh tự viết |
+| Xu | `vn34-ar-board-xu-{A1,A2,A3,A4}-B1.pdf` | 192 đồng xu đường kính 30 mm, đủ chia 1500 Xu cho mỗi người |
 
 Lệnh xuất, chạy được trên máy có Chrome hoặc Edge, không cần cài thêm thư viện:
 
 ```powershell
 node tools/export_print_board.mjs --size A1
+node tools/export_print_board.mjs --size A2
 node tools/export_print_board.mjs --size A3 --png
+node tools/export_print_board.mjs --size A4
 ```
 
 Tệp ra ở `dist-print/` (không đưa lên git). Chữ, giá, màu và vị trí ô đọc thẳng từ `data/board_graph.json`, nên đổi giá trong game rồi chạy lại là bản in đổi theo. Ảnh khối ở `art/print/khoi/` thì phải chụp lại khi mô hình 3D thay đổi (`scripts/cards/chup_khoi.py`, rồi `tools/print/hero_images.py`).
@@ -66,3 +68,22 @@ Thêm `do=1` vào địa chỉ trang (`/ar/?b=B1&do=1`) để hiện bảng đo.
 2. Chữ "Bạn có biết?" trên thẻ sở hữu lấy từ dữ kiện đã soát nguồn (`data/landmark_facts_verified.json`), giáo viên Sử – Địa chưa duyệt.
 3. Mô hình sân bay có máy bay mang màu của Vietnam Airlines và Bamboo Airways. Mô hình được phép dùng, nhưng nhãn hiệu của hãng thì chưa xin phép; nên sơn lại trước khi bán.
 4. Trang `/ar` tính vào dung lượng gói web (khoảng 46 MB, ngưỡng 55 MB).
+
+## Bổ sung 24/12: khổ A4 và A2
+
+Thầy Linh yêu cầu có bản in từ A4 đến A2. Bốn khổ dùng chung một bản vẽ và chung mốc quét, nên phiên bản vẫn là B1.
+
+| Khổ | Cạnh bàn | Cự li quét ghi trên bàn | Ghi chú |
+|---|---|---|---|
+| A1 | 570 mm | 40 đến 70 cm | Đặt vừa hai xấp thẻ trên bàn |
+| A2 | 399 mm | 50 đến 90 cm | Xấp thẻ để cạnh bàn |
+| A3 | 285 mm | 40 đến 70 cm | Xấp thẻ để cạnh bàn |
+| A4 | 199,5 mm | 25 đến 45 cm | Hai tờ: tờ 1 có bàn, cách quét, thước; tờ 2 có chú giải cụm tỉnh, cách quay, ghi công |
+
+- Vạch cắt của mọi khổ cách mép giấy ít nhất 5 mm để máy in thường không mất nét (có kiểm thử).
+- Thẻ (63 × 88 mm) và xu (30 mm) giữ nguyên cỡ thật ở mọi khổ, chỉ khác số lá trên một tờ: A4 xếp được 8 thẻ hoặc 40 xu.
+- Nhận mốc khổ A4 trên khung hình dựng bằng máy tính, kể cả tối, loá, tay che 30%: đúng 18/18 khung ở 30 cm, 14/18 ở 45 cm, 11/18 ở 60 cm. Vì vậy bàn A4 ghi cự li 25 đến 45 cm. Chưa đo trên điện thoại và bản in thật.
+- Trên A4, ô chỉ rộng khoảng 11 mm, chữ nhỏ nhất trên ô khoảng 3 đến 4 điểm. Khổ này hợp để thử quét AR hoặc phát cho từng học sinh, chưa hợp để chơi cả nhóm.
+- Đã chụp lại 11 ảnh ô có khối 3D vừa sửa (4 sân bay, 3 điểm cực, Hà Nội, An Giang, Đồng Nai, Sơn La) và xuất lại cả bốn khổ, để bản in khớp với trò chơi.
+- Sửa chữ tên trên nóc 4 sân bay: khối cũ cắt mất dấu của chữ Ấ, Ẵ, còn ảnh chụp thì chồng cả chữ mặt sau. Đã dựng lại khối (`san_bay.py`, số tam giác giữ nguyên), sửa `chup_khoi.py`, ghép lại 4 thẻ và 4 hình ô trong trò chơi.
+- Ghi công trên bản in đã bỏ các mô hình máy bay của hãng thật, vì khối sân bay mới tự dựng bằng mã và máy bay chỉ mang tên địa danh. Dòng giấy phép của 4 sân bay và 3 điểm cực trong `data/asset_licenses.json` đã sửa theo.

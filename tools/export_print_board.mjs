@@ -3,6 +3,7 @@
  *
  *  node tools/export_print_board.mjs --size A1            bàn, thẻ, xu khổ A1
  *  node tools/export_print_board.mjs --size A3 --what board
+ *  Khổ giấy: A1, A2, A3, A4 (khai ở data/ar_board_spec.json)
  *  Tuỳ chọn: --what board|cards|coins|all, --out thư-mục (mặc định dist-print), --png (cần pdftoppm), --html (chỉ ghi HTML)
  *
  *  Không cài thêm thư viện: dùng Chrome hoặc Edge có sẵn trên máy ở chế độ không giao diện.
@@ -41,14 +42,14 @@ function printPdf(html, pdf) {
 }
 
 const size = String(arg('size', 'A1')).toUpperCase();
-if (!spec.sheets[size]) throw new Error(`Khổ giấy không hỗ trợ: ${size}. Chọn A1 hoặc A3.`);
+if (!spec.sheets[size]) throw new Error(`Khổ giấy không hỗ trợ: ${size}. Chọn ${Object.keys(spec.sheets).join(', ')}.`);
 const what = arg('what', 'all');
 const out = path.resolve(arg('out', repo('dist-print')));
 fs.mkdirSync(out, { recursive: true });
 
 const credits = collectCredits();
 const jobs = [];
-if (what === 'all' || what === 'board') { const b = boardSheet(size, credits.text); jobs.push({ key: 'ban-choi', title: 'Bàn chơi', pages: [b.svg], issues: b.issues, w: spec.sheets[size].widthMm, h: spec.sheets[size].heightMm }); }
+if (what === 'all' || what === 'board') { const b = boardSheet(size, credits.text); jobs.push({ key: 'ban-choi', title: 'Bàn chơi', pages: b.pages, issues: b.issues, w: spec.sheets[size].widthMm, h: spec.sheets[size].heightMm }); }
 if (what === 'all' || what === 'cards') { const c = cardSheets(size, credits.text); jobs.push({ key: 'the', title: 'Thẻ', ...c }); }
 if (what === 'all' || what === 'coins') { const c = coinSheets(size); jobs.push({ key: 'xu', title: 'Xu', ...c }); }
 

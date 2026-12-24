@@ -25,6 +25,9 @@ def nap(url):
         if not m.use_nodes or m.get('ok'): continue
         m['ok']=1; nt=m.node_tree; b=next((n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'),None)
         if not b: continue
+        if m.use_backface_culling and b.inputs['Alpha'].links:     # Cycles ve ca mat sau: chu ten san bay hai mat se chong len nhau
+            o_=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'); g_=nt.nodes.new('ShaderNodeNewGeometry'); t_=nt.nodes.new('ShaderNodeBsdfTransparent'); x_=nt.nodes.new('ShaderNodeMixShader')
+            nt.links.new(g_.outputs['Backfacing'],x_.inputs[0]); nt.links.new(o_.inputs['Surface'].links[0].from_socket,x_.inputs[1]); nt.links.new(t_.outputs[0],x_.inputs[2]); nt.links.new(x_.outputs[0],o_.inputs['Surface'])
         ob=next((o for o in bpy.data.objects if o.type=='MESH' and any(s.material==m for s in o.material_slots)),None)
         if not ob or not ob.data.color_attributes: continue
         s=b.inputs['Base Color']; v=nt.nodes.new('ShaderNodeVertexColor'); v.layer_name=ob.data.color_attributes[0].name
