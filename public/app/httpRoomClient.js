@@ -1,6 +1,18 @@
 const VERCEL_SESSION_KEY = 'monopoly_viet_3d_vercel_session_v1';
 
 /**
+ * Phòng bỏ quên: lâu không ai đi, không ai chạm máy thì hỏi máy chủ thưa dần rồi ngừng hẳn, để dành lượt gọi hàm.
+ * Chạm, gõ phím hoặc mở lại tab là hỏi ngay và chạy tiếp như thường.
+ */
+const QUIET_STEPS = [
+  { after: 60 * 60_000, every: 0 },
+  { after: 10 * 60_000, every: 30_000 },
+  { after: 2 * 60_000, every: 5_000 }
+];
+const GONE_AFTER = 3; // số lần liền máy chủ báo phòng không còn thì thôi hỏi
+const WAKE_EVENTS = ['pointerdown', 'keydown', 'focus'];
+
+/**
  * Client HTTP Authoritative kết nối tới Vercel Functions (/api/health, /api/room),
  * hỗ trợ tạo/vào phòng 4 ký tự qua Internet, đồng bộ delta mỗi ~900ms,
  * chống bước Bot trùng giữa các máy bằng expectedVersion và tự khôi phục khi F5.
@@ -27,6 +39,9 @@ export class OnlineApiMonopolyClient {
     this._botTimer = null;
     this._botInFlight = false;
     this._visHandler = null;
+    this._wakeHandler = null;
+    this._lastActiveAt = Date.now();
+    this._goneCount = 0;
   }
 
   on(event, fn) {
@@ -141,44 +156,79 @@ export class OnlineApiMonopolyClient {
       document.removeEventListener('visibilitychange', this._visHandler);
       this._visHandler = null;
     }
+    if (this._wakeHandler && typeof window !== 'undefined') {
+      for (const name of WAKE_EVENTS) window.removeEventListener(name, this._wakeHandler, true);
+      this._wakeHandler = null;
+    }
   }
 
+  /** Mili giây tới lần hỏi kế tiếp; 0 là ngừng hỏi tới khi có người chạm máy. */
   _getAdaptivePollDelayMs() {
-    if (this.lastPhase === 'GAME_OVER') return 0;
+    if (this.lastPhase === 'GAME_OVER' || this._goneCount >= GONE_AFTER) return 0;
     if (typeof document !== 'undefined' && document.hidden) return 6000;
-    if (this.explicitPollIntervalMs !== null) return this.explicitPollIntervalMs;
-    if (this.lastPhase === 'WAITING') return 2500;
-    return 1500;
+    const base = this.explicitPollIntervalMs ?? (this.lastPhase === 'WAITING' ? 2500 : 1500);
+    const quiet = Date.now() - this._lastActiveAt;
+    const step = QUIET_STEPS.find((q) => quiet >= q.after);
+    if (!step) return base;
+    return step.every && Math.max(base, step.every);
+  }
+
+  /** Có người chạm máy hoặc mở lại tab: nếu đang hỏi thưa hay đã ngừng thì hỏi ngay rồi về nhịp thường. */
+  _wake() {
+    const slowed = !this._pollTimer || Date.now() - this._lastActiveAt >= QUIET_STEPS.at(-1).after;
+    this._lastActiveAt = Date.now();
+    if (!slowed || this._pollInFlight || !this.roomCode || this.lastPhase === 'GAME_OVER') return;
+    this._goneCount = Math.min(this._goneCount, GONE_AFTER - 1); // phòng đã báo mất thì thử lại đúng một lần
+    clearTimeout(this._pollTimer);
+    this._pollTimer = null;
+    this._pollOnce().then(() => this._scheduleNextPoll());
+  }
+
+  _scheduleNextPoll() {
+    const delay = this._getAdaptivePollDelayMs();
+    if (!this.roomCode || delay <= 0) return;
+    clearTimeout(this._pollTimer);
+    this._pollTimer = setTimeout(async () => {
+      this._pollTimer = null;
+      if (this.lastPhase === 'GAME_OVER') return;
+      if (typeof document === 'undefined' || !document.hidden) await this._pollOnce();
+      this._scheduleNextPoll();
+    }, delay);
+  }
+
+  /** Máy chủ báo phòng không còn (hết hạn hoặc mã phiên không hợp lệ): thôi hỏi, thôi gọi bước Bot. */
+  _noteRoomGone(message) {
+    this._goneCount++;
+    if (this._goneCount < GONE_AFTER) return;
+    this.shouldBotAct = false;
+    this._clearBotTimer();
+    if (this._goneTold) return;
+    this._goneTold = true;
+    this._dispatch('action_error', { message: message || 'Phòng này đã hết hạn. Hãy tạo phòng mới.' });
   }
 
   _startPolling() {
     this._stopPolling();
     if (!this.roomCode || this.lastPhase === 'GAME_OVER') return;
 
-    const scheduleNext = (delay = this._getAdaptivePollDelayMs()) => {
-      if (!this.roomCode || delay <= 0) return;
-      this._pollTimer = setTimeout(async () => {
-        this._pollTimer = null;
-        if (this.lastPhase === 'GAME_OVER') return;
-        if (typeof document !== 'undefined' && document.hidden) {
-          scheduleNext(this._getAdaptivePollDelayMs());
-          return;
-        }
-        await this._pollOnce();
-        scheduleNext(this._getAdaptivePollDelayMs());
-      }, delay);
-    };
-
+    this._lastActiveAt = Date.now();
+    this._goneCount = 0;
+    this._goneTold = false;
     if (typeof document !== 'undefined') {
       this._visHandler = () => {
-        if (!document.hidden && this.roomCode && this.lastPhase !== 'GAME_OVER') {
-          this._pollOnce();
-        }
+        if (document.hidden || !this.roomCode || this.lastPhase === 'GAME_OVER') return;
+        clearTimeout(this._pollTimer);
+        this._pollTimer = null;
+        this._wake();
       };
       document.addEventListener('visibilitychange', this._visHandler);
     }
+    if (typeof window !== 'undefined') {
+      this._wakeHandler = () => this._wake();
+      for (const name of WAKE_EVENTS) window.addEventListener(name, this._wakeHandler, true);
+    }
 
-    scheduleNext(this._getAdaptivePollDelayMs());
+    this._scheduleNextPoll();
   }
 
   async _pollOnce() {
@@ -195,9 +245,14 @@ export class OnlineApiMonopolyClient {
         method: 'GET',
         cache: 'no-store'
       });
+      if (res.status === 400) {
+        this._noteRoomGone((await res.json().catch(() => null))?.error);
+        return;
+      }
       if (!res.ok) return;
       const data = await res.json();
       if (!data?.ok) return;
+      this._goneCount = 0;
 
       if (typeof data.shouldBotAct === 'boolean') {
         this.shouldBotAct = data.shouldBotAct;
@@ -220,6 +275,7 @@ export class OnlineApiMonopolyClient {
     if (incomingVer && incomingVer < this.version) {
       return;
     }
+    if (incomingVer > this.version) this._lastActiveAt = Date.now(); // ván có diễn biến mới
     if (incomingVer) {
       this.version = incomingVer;
     }
