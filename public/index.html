@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=76" />
-  <link rel="stylesheet" href="./app/ui.css?v=89" />
-  <link rel="stylesheet" href="./app/quiz.css?v=3" />
+  <link rel="stylesheet" href="./app/ui.css?v=90" />
+  <link rel="stylesheet" href="./app/quiz.css?v=4" />
   <link rel="stylesheet" href="./app/ar.css?v=3" />
   <script type="importmap">
   {
@@ -301,6 +301,12 @@
         </div>
 
         <button type="button" id="btn-ar-lobby" class="quiz-mode-btn" aria-pressed="false">📷 Chơi trên bàn in (AR)<small>Camera đặt đất, nhà, nhân vật, thẻ lên bàn giấy; tiền tự tính</small></button>
+        <div id="bot-count-row" class="bot-count-row" role="group" aria-labelledby="bot-count-label">
+          <span id="bot-count-label">🤖 Số bot</span>
+          <button type="button" class="bot-count-btn" data-bot-count="1" aria-pressed="false" aria-label="1 bot">1</button>
+          <button type="button" class="bot-count-btn" data-bot-count="2" aria-pressed="false" aria-label="2 bot">2</button>
+          <button type="button" class="bot-count-btn" data-bot-count="3" aria-pressed="true" aria-label="3 bot">3</button>
+        </div>
         <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
         <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
@@ -534,6 +540,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=98"></script>
+  <script type="module" src="./app/main.js?v=99"></script>
 </body>
 </html>

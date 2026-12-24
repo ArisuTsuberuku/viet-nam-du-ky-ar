@@ -762,6 +762,31 @@ let isLocalMode = false;
 let connectionMode = 'ws';
 let scene3d = null;
 
+/** Số bot của nút "Chơi ngay", chọn ở sảnh và nhớ trong máy. */
+const BOT_COUNT_KEY = 'vndk_bot_count';
+const BOT_COUNT_DEFAULT = 3;
+const toBotCount = (v) => ([1, 2, 3].includes(Number(v)) ? Number(v) : BOT_COUNT_DEFAULT);
+let botCount = BOT_COUNT_DEFAULT;
+try { botCount = toBotCount(localStorage.getItem(BOT_COUNT_KEY)); } catch { /* trình duyệt chặn lưu trữ */ }
+
+function renderBotCount() {
+  document.querySelectorAll('[data-bot-count]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.botCount) === botCount));
+  });
+  if (els.btnQuickPlay && !state.quickPlayBusy) els.btnQuickPlay.textContent = `⚡ Chơi ngay với ${botCount} bot`;
+  if (isLocalMode && els.lobbyModeBadge) els.lobbyModeBadge.textContent = `🎮 Chơi ngay trên máy này với ${botCount} bot`;
+}
+
+document.querySelectorAll('[data-bot-count]').forEach((btn) => {
+  btn.onclick = () => {
+    if (state.quickPlayBusy) return;
+    botCount = toBotCount(btn.dataset.botCount);
+    try { localStorage.setItem(BOT_COUNT_KEY, String(botCount)); } catch { /* trình duyệt chặn lưu trữ */ }
+    renderBotCount();
+  };
+});
+renderBotCount();
+
 function setConnectionModeUi(modeOrLocal) {
   const mode =
     modeOrLocal === true
@@ -774,7 +799,7 @@ function setConnectionModeUi(modeOrLocal) {
   if (els.lobbyModeBadge) {
     els.lobbyModeBadge.className = `mode-badge ${isLocalMode ? 'is-local' : ''}`;
     if (mode === 'local') {
-      els.lobbyModeBadge.textContent = '🎮 Chơi ngay trên máy này với 3 bot';
+      renderBotCount();
     } else if (mode === 'online') {
       els.lobbyModeBadge.textContent = '🌐 Chơi qua Internet: 2 đến 4 người, chung mã phòng';
     } else {
@@ -2943,7 +2968,6 @@ if (els.btnQuickPlay) {
   els.btnQuickPlay.onclick = async () => {
     if (state.quickPlayBusy) return;
     state.quickPlayBusy = true;
-    const origText = els.btnQuickPlay.textContent;
     els.btnQuickPlay.disabled = true;
     els.btnQuickPlay.classList.add('is-pending');
     els.btnQuickPlay.textContent = '⏳ Đang vào bàn cục bộ...';
@@ -2952,7 +2976,7 @@ if (els.btnQuickPlay) {
     scene3d?.soundFx?.unlock();
     scene3d?.soundFx?.playWoodTap?.();
     try {
-      // Chơi Ngay (1 Người + 3 Bot AI) luôn chạy cục bộ ngay trên trình duyệt để đạt 0ms độ trễ
+      // Chơi Ngay (1 người + 1 đến 3 bot) luôn chạy cục bộ ngay trên trình duyệt để đạt 0ms độ trễ
       if (!(netClient instanceof LocalMonopolyClient)) {
         netClient?.clearSession?.();
         netClient?.close?.();
@@ -2968,8 +2992,9 @@ if (els.btnQuickPlay) {
         return;
       }
       await applyFullSync(cRes);
-      for (let i = 0; i < 3; i++) {
-        await netClient.emit('room:add_bot');
+      for (let i = 0; i < botCount; i++) {
+        const bRes = await netClient.emit('room:add_bot');
+        if (!bRes?.ok) throw new Error(bRes?.error || 'Không thể thêm bot.');
       }
       const sRes = await netClient.emit('game:start');
       started = Boolean(sRes?.ok);
@@ -2983,7 +3008,7 @@ if (els.btnQuickPlay) {
       state.quickPlayBusy = false;
       els.btnQuickPlay.disabled = false;
       els.btnQuickPlay.classList.remove('is-pending');
-      els.btnQuickPlay.textContent = origText;
+      renderBotCount();
     }
   };
 }

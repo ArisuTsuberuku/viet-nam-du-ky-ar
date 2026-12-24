@@ -34,6 +34,33 @@
   background: var(--pill-on-bg);
 }
 
+/* Số bot khi chơi ngay trên máy */
+.bot-count-row {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, minmax(48px, 64px));
+  gap: 8px;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.bot-count-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--btn-ghost-border);
+  background: var(--btn-ghost-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.bot-count-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--pill-on-bg);
+}
+
 .quiz-lobby-options {
   display: none;
   grid-template-columns: 1fr 1fr;
@@ -231,11 +258,13 @@
 @media (hover: hover) {
   .quiz-star-btn:hover:not(:disabled),
   .quiz-mode-btn:hover,
+  .bot-count-btn:hover,
   .quiz-option:not(.is-static):hover:not(:disabled) { border-color: var(--gold); }
 }
 
 .quiz-star-btn:focus-visible,
 .quiz-mode-btn:focus-visible,
+.bot-count-btn:focus-visible,
 .quiz-option:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
