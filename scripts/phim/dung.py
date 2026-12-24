@@ -104,7 +104,7 @@ def canh(n,t):
     im=Image.open(C['n_'+n][k]).convert('RGB')
     # cảnh cuối: máy đã dừng, chỉ phóng vào rất chậm để hình không đứng im dưới thẻ tên
     if n=='ket' and t>6-1/F:
-        z=(t-6)*.006;im=im.resize((W,H),Image.BICUBIC,(W*z,H*z,W*(1-z),H*(1-z)))
+        z=max(0,t-6)*.006;im=im.resize((W,H),Image.BICUBIC,(W*z,H*z,W*(1-z),H*(1-z)))
     return im
 def khung(i):
     t=i/F
