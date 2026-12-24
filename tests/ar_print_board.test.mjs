@@ -120,4 +120,18 @@ describe('Bàn in và trang quét /ar', () => {
     assert.deepEqual(inPage, inCode);
     assert.equal(/src=["']https?:|from\s+["']https?:|importScripts\(["']https?:/.test(src), false);
   });
+
+  it('9. Chơi cả ván trên bàn in: có nút ở sảnh và Cài đặt, hình camera không rời máy, luật vẫn của ván online', () => {
+    const read = (f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    const page = read('index.html');
+    for (const id of ['btn-ar-lobby', 'btn-ar']) assert.ok(page.includes(`id="${id}"`), `Thiếu nút ${id}`);
+    const src = ['ar/tracker.js', 'app/arMode.js', 'app/arUi.js'].map(read).join('\n');
+    assert.equal(/sendBeacon|XMLHttpRequest|WebSocket|method:\s*['"]POST|MediaRecorder|toDataURL|toBlob|netClient|sendAction/.test(src), false);
+    // Mỗi công tắc phải thật sự điều khiển một thứ trong cảnh
+    const keys = [...src.match(/AR_SWITCHES = \[([\s\S]+?)\n\];/)[1].matchAll(/\['(\w+)'/g)].map((m) => m[1]);
+    assert.ok(keys.length >= 8);
+    for (const key of keys) assert.ok(src.includes(`!on.${key}`), `Công tắc ${key} chưa có tác dụng`);
+    // Trang quét dẫn tới ván đầy đủ và sảnh hiểu địa chỉ đó
+    assert.ok(read('ar/index.html').includes('index.html?ban-in=1') && src.includes("has('ban-in')"));
+  });
 });

@@ -9,6 +9,8 @@ import * as THREE from 'three';
 import { BoardTracker, CAMERA_ERROR } from '../ar/tracker.js';
 
 const SET_KEY = 'vndk-choi-ar';
+const HOUSE_GROW = 1.45; // vừa khít bề ngang ô
+const TOKEN_GROW = 1.7; // bàn in nhỏ hơn bàn 3D nhiều, nhân vật phải to hơn mới nhìn rõ qua điện thoại
 /** Tên các công tắc, đúng thứ tự hiện trong bảng tuỳ chọn. */
 export const AR_SWITCHES = [
   ['buildings', 'Nhà và công trình', true],
@@ -32,6 +34,7 @@ export class ArMode {
     this.setting = Object.fromEntries(AR_SWITCHES.map(([key, , value]) => [key, value]));
     try { Object.assign(this.setting, JSON.parse(localStorage.getItem(SET_KEY)) || {}); } catch { /* bị chặn bộ nhớ thì dùng mặc định */ }
     this._saved = new Map();
+    this._grown = new Set();
     this._m = new THREE.Matrix4();
     this._scale = new THREE.Vector3();
   }
@@ -133,6 +136,13 @@ export class ArMode {
     s.controls.enabled = true;
     for (const [o, seen] of this._saved) o.visible = seen;
     this._saved.clear();
+    for (const v of s.nodeVisuals.values()) v.houseAnchor.scale.setScalar(1);
+    for (const t of s.tokenVisuals.values()) {
+      if (!this._grown.has(t.mesh)) continue;
+      t.baseScale /= TOKEN_GROW;
+      t.mesh.scale.setScalar(t.baseScale);
+    }
+    this._grown.clear();
     s.scene.remove(this.paper);
     if (this._drumScale) { s.drumRoot.scale.setScalar(this._drumScale); this._drumScale = 0; }
     s._applyLayoutHeightsToLoadedModels();
@@ -171,11 +181,16 @@ export class ArMode {
     for (const o of [s.coinRig.full, s.coinRig.inner, ...[...s.coinRig.banks.values()].map((b) => b.group)]) this._hide(o, !on.coins);
     for (const v of s.nodeVisuals.values()) {
       this._hide(v.houseAnchor, !on.buildings);
+      v.houseAnchor.scale.setScalar(HOUSE_GROW);
       this._hide(v.ownerChip?.parent, !on.owners);
     }
     for (const t of s.tokenVisuals.values()) {
       this._hide(t.mesh, !on.tokens);
       this._hide(t.shadow, !on.tokens);
+      if (this._grown.has(t.mesh)) continue; // đổi nhân vật giữa ván thì có khối mới
+      this._grown.add(t.mesh);
+      t.baseScale *= TOKEN_GROW;
+      t.mesh.scale.setScalar(t.baseScale);
     }
     for (const d of s.provinceDiorama.values()) {
       const off = !on.map || !d.owned;

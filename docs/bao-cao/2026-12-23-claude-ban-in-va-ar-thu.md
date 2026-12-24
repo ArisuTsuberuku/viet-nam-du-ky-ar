@@ -97,3 +97,17 @@ Thầy Linh quét bằng điện thoại: trang nhận được bàn A4 in đen 
 - **Cài đặt:** bật tắt riêng mô hình, bàn quay, nhân vật, thông tin khi chạm ô. Tắt bàn quay thì người chơi quay bằng bút và ghim rồi bấm số bước.
 - Chưa làm trong AR: tiền, mua đất, luật chờ ở bến phà, nối phòng online.
 - Đã thử bằng camera giả lập trên Chromium. Bản mới chưa thử lại trên điện thoại thật.
+
+## Bổ sung 24/12, bản 4.12.0: chơi cả ván trên bàn in
+
+Thầy Linh yêu cầu (11:49): mua đất, xây công trình, rút thẻ ngay trên bàn in, bàn giấy thay cho bàn gỗ của bản online.
+
+- **Cách làm:** không viết luật riêng cho AR. Ván online chạy như cũ (luật, tiền, thẻ, phòng 2 đến 4 người, bot, Học mà chơi), chỉ đổi cách nhìn: hình camera làm nền, máy quay 3D đứng đúng chỗ camera điện thoại, phòng và bàn gỗ được cất đi. Nhân vật, nhà, biển chủ đất, xu, thẻ bay, bàn quay và mảnh tỉnh đã mua nằm trên giấy.
+- **Mở:** ở sảnh bật “Chơi trên bàn in (AR)” rồi vào ván như thường; hoặc giữa ván vào Cài đặt; hoặc từ trang `/ar` (mã QR trên bàn in) chọn “Chơi cả ván”. Địa chỉ `?ban-in=1` bật sẵn nút ở sảnh.
+- **Tuỳ chọn trong ván:** nhà và công trình, biển chủ đất, nhân vật, bàn quay, tỉnh đã mua nổi lên, xu và thẻ cạnh bàn, mưa nắng, bóng đổ. Máy nhớ lựa chọn.
+- **Mất dấu bàn quá 1,2 giây:** tự về bàn 3D để ván không bị ngắt, có khung camera nhỏ để ngắm lại; thấy bàn thì trở về bàn giấy.
+- **Nhiều người:** mỗi người mở cùng mã phòng trên điện thoại của mình và cùng nhìn một bàn giấy.
+- Nhóm chơi bằng xu, thẻ giấy vẫn dùng trang `/ar` như cũ.
+- Hình camera chỉ xử lí trên máy, không gửi, không lưu (`tests/ar_print_board.test.mjs` mục 9).
+- **Mã:** `public/ar/tracker.js` (camera, dò mốc), `public/app/arMode.js` (ghép vào cảnh 3D), `public/app/arUi.js` và `ar.css` (nút, bảng công tắc). `scene3d.js` chỉ thêm chỗ móc, tắt AR thì mọi thứ như trước. Khi bật AR, hậu kỳ quầng sáng được bỏ qua.
+- **Đã thử** bằng camera giả lập trên Chromium: nhiều vòng có người và bot, quay, đi, mua đất, đấu giá, rút thẻ; đặt sẵn nhà ba cấp ở nửa số tỉnh; mất dấu rồi thấy lại; tắt AR trở về đúng bàn 3D. **Chưa thử trên điện thoại thật**, nhất là độ mượt và độ nóng máy.

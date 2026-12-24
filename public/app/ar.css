@@ -3,14 +3,13 @@
 
 .ar-dock {
   position: fixed;
-  z-index: 34;
+  z-index: 28;
   top: calc(52px + env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
+  right: calc(12px + env(safe-area-inset-right));
   width: max-content;
   max-width: min(440px, calc(100vw - 24px));
   display: grid;
-  justify-items: center;
+  justify-items: end;
   gap: 6px;
   pointer-events: none;
 }
