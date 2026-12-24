@@ -102,6 +102,7 @@ export class ArMode {
     s.scene.fog.density = 0;
     s.controls.enabled = false;
     s.cam.release();
+    s.setWeatherAndRound(s._lastWeather, s._lastRound, s._lastMonth); // đổi sang ánh sáng ban ngày cho hợp với giấy
     const top = this.spec.sceneTransform.boardTopYUnits;
     // Bàn quay về đúng hình in, mọi thứ vốn nằm trong lòng tủ gỗ được nhấc lên mặt giấy
     const { spinner } = this.spec.court;
@@ -133,6 +134,7 @@ export class ArMode {
     this.live = false;
     s.scene.background = s.sky;
     s.scene.fog.density = 0.00042;
+    s.setWeatherAndRound(s._lastWeather, s._lastRound, s._lastMonth);
     s.controls.enabled = true;
     for (const [o, seen] of this._saved) o.visible = seen;
     this._saved.clear();

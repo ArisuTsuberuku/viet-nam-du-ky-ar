@@ -1,5 +1,5 @@
-import { MonopolyLivingScene } from './scene3d.js?v=91';
-import { ArUi } from './arUi.js?v=2';
+import { MonopolyLivingScene } from './scene3d.js?v=92';
+import { ArUi } from './arUi.js?v=3';
 import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';

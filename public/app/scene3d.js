@@ -1155,9 +1155,13 @@ export class MonopolyLivingScene {
     this._lastWeather = weather || 'sunny';
     this._lastRound = round || 1;
     this._lastMonth = month || this._lastMonth || ((this._lastRound - 1) % 12) + 1;
-    const isNight =
+    const nightRound =
       this.timeOverride === 'night' ||
       (this.timeOverride === 'auto' && this._lastRound % 4 === 0);
+    // Trên bàn in, tờ giấy luôn sáng theo đèn phòng thật: khối 3D giữ ánh sáng ban ngày để không bị đen so với giấy
+    const onPaper = Boolean(this.ar?.live);
+    const isNight = nightRound && !onPaper;
+    const isStorm = weather === 'storm' && !onPaper;
     const pal = this.preset.palette;
     const lights = this.preset.light || DEFAULT_PRESET.light;
 
@@ -1165,7 +1169,7 @@ export class MonopolyLivingScene {
     let skyHex = pal.sky_day;
     let fogHex = pal.fog_day;
 
-    if (this.timeOverride !== 'night' && weather === 'storm' && this.timeOverride !== 'day') {
+    if (this.timeOverride !== 'night' && isStorm && this.timeOverride !== 'day') {
       lCfg = lights.storm;
       skyHex = pal.sky_storm;
       fogHex = pal.fog_storm;
@@ -1194,15 +1198,15 @@ export class MonopolyLivingScene {
     this._baseHemi = this.hemiLight.intensity;
     this.stage?.setMood({
       night: isNight,
-      storm: weather === 'storm' && !isNight && this.timeOverride !== 'day',
+      storm: isStorm && !isNight && this.timeOverride !== 'day',
       heat: lCfg === lights.day ? Math.max(0, season) : 0
     });
     this.weatherRig?.setState({ month: this._lastMonth, weather, night: isNight });
-    this.soundFx?.bank.setMusic(isNight ? 'dem' : 'ngay');
+    this.soundFx?.bank.setMusic(nightRound ? 'dem' : 'ngay');
     if (this.particlePool?.uniforms) this.particlePool.uniforms.uLight.value = isNight ? 0.5 : 1;
     this.stage?.onEnv?.();
     if (this.fillLight) {
-      this.fillLight.intensity = isNight ? 0.08 : (weather === 'storm' ? 0.18 : 0.26);
+      this.fillLight.intensity = isNight ? 0.08 : (isStorm ? 0.18 : 0.26);
     }
     if (this.nightLights) {
       this.nightLights.forEach((pl) => {

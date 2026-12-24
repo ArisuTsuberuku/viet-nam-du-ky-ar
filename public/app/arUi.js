@@ -79,7 +79,7 @@ export class ArUi {
     this.starting = true;
     this.menuBtn.disabled = true;
     try {
-      const { ArMode, AR_SWITCHES } = await import('./arMode.js?v=2');
+      const { ArMode, AR_SWITCHES } = await import('./arMode.js?v=3');
       if (!this.mode) {
         this.mode = new ArMode(this.getScene(), { onStatus: (kind, video) => this._status(kind, video), onStop: (why) => why && this.toast(why) });
         this.options.replaceChildren(...AR_SWITCHES.map(([key, name]) => {
