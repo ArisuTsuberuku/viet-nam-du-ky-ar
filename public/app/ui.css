@@ -341,6 +341,45 @@ input:focus-visible {
   .sovereignty-inset { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
 
+/* Khung Biển Đông trên điện thoại dọc: thẻ nhỏ ghi tên hai quần đảo, chạm vào mới mở bản đồ */
+.sovereignty-inset-mini, .sovereignty-inset-collapse { display: none; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .sovereignty-inset:not(.is-open) { width: auto; padding: 0; border-width: 1px; border-radius: 10px; }
+  .sovereignty-inset:not(.is-open) > :not(.sovereignty-inset-mini) { display: none; }
+  .sovereignty-inset:not(.is-open) .sovereignty-inset-mini {
+    display: grid;
+    gap: 1px;
+    min-width: 78px;
+    min-height: 48px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #071e38, #13507d);
+    color: #fef3c7;
+    font: 700 10.5px/1.25 var(--font-ui);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sovereignty-inset-mini i { color: #facc15; font-style: normal; }
+  .sovereignty-inset-mini-head { display: flex; align-items: center; gap: 4px; }
+  .sovereignty-inset-mini:focus-visible, .sovereignty-inset-collapse:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .sovereignty-inset.is-open .sovereignty-inset-collapse {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 36px;
+    margin-left: -4px;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .sovereignty-inset-collapse svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sovereignty-inset.is-open { width: 200px; }
+  .sovereignty-inset.is-open .mini-btn { padding: 6px 9px; }
+}
+
 /* ---------- Điện thoại dọc ---------- */
 @media (max-width: 640px) {
   .hud-top { gap: 5px; }
