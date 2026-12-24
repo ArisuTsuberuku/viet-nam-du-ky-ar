@@ -240,7 +240,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.equal(engine.players[0].consecutiveDoubles, 0);
   });
 
-  it('11. [G2-Engine] Mua tỉnh mới (An Giang 70k) mở Stage 0 Đất nền, không tự xây nhà, phí thuê 8k', () => {
+  it('11. [G2-Engine] Mua tỉnh mới (An Giang 70k) mở Stage 0 Đất nền, không tự xây nhà, phí thuê 8k (tháng 1 nắng đẹp +10%)', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S3]) });
     engine.rollAndMove('p1');
     const buy = engine.buyCurrentNode('p1');
@@ -249,7 +249,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.equal(buy.stage, 0);
     assert.equal(engine.players[0].money, 1500 - 70);
     assert.equal(engine.ownership.an_giang.stage, 0);
-    assert.equal(engine.calculateToll(engine.board.getNode('an_giang')), 8);
+    assert.equal(engine.calculateToll(engine.board.getNode('an_giang')), 9);
   });
 
   it('12. [G2-Engine] Nâng cấp tỉnh qua đủ Stage 0 -> 1 -> 2 -> 3 khóa Kỳ quan Lồng kính', () => {
@@ -403,7 +403,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.equal(engine.calculateToll(qn), Math.round(s1Base * 1.5));
   });
 
-  it('22. [G2-Engine] Lịch Thời tiết 12 tháng tác động đúng nội tại vùng: Hè biển +30%, Thu bão -25%, Đông cao nguyên +25%', () => {
+  it('22. [G2-Engine] Lịch Thời tiết 12 tháng tác động đúng nội tại vùng: Hè biển +30%, bão đổ bộ -40%, săn mây +25%, mở hội +50%', () => {
     const engine = createTestEngine({});
     const daNang = engine.board.getNode('da_nang');
     const lamDong = engine.board.getNode('lam_dong');
@@ -419,15 +419,22 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
       engine.weather = sd.weather;
     };
 
-    setMonth(6); // summer -> coastal_heritage * 1.3
-    assert.equal(engine.calculateToll(daNang), Math.round(daNang.stages[0].toll * 1.3));
+    const base = (n) => n.stages[0].toll;
+    setMonth(5); // nắng gắt: biển là cao điểm
+    assert.equal(engine.calculateToll(daNang), Math.round(base(daNang) * 1.3));
 
-    setMonth(9); // autumn storm -> coastal_heritage * 0.75, mekong_orchard miễn ảnh hưởng
-    assert.equal(engine.calculateToll(daNang), Math.round(daNang.stages[0].toll * 0.75));
-    assert.equal(engine.calculateToll(caMau), caMau.stages[0].toll);
+    setMonth(6); // thêm Lễ hội Pháo hoa Đà Nẵng
+    assert.equal(engine.calculateToll(daNang), Math.round(base(daNang) * 1.8));
 
-    setMonth(12); // winter -> highland_pass * 1.25
-    assert.equal(engine.calculateToll(lamDong), Math.round(lamDong.stages[0].toll * 1.25));
+    setMonth(10); // bão đổ bộ Nam Trung Bộ; miệt vườn không giảm
+    assert.equal(engine.calculateToll(daNang), Math.round(base(daNang) * 0.6));
+    assert.equal(engine.calculateToll(caMau), base(caMau));
+
+    setMonth(1); // mùa săn mây Tây Nguyên
+    assert.equal(engine.calculateToll(lamDong), Math.round(base(lamDong) * 1.25));
+
+    setMonth(12); // săn mây và Festival Hoa Đà Lạt
+    assert.equal(engine.calculateToll(lamDong), Math.round(base(lamDong) * 1.75));
   });
 
   it('23. [G2-Engine] Đi qua Khởi Hành nhận +200k và thưởng +25k mỗi Điểm Cực đang sở hữu', () => {
@@ -435,6 +442,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     engine.ownership.cuc_bac = { ownerId: 'p1', stage: 1, mortgaged: false, invested: 150 };
     engine.ownership.cuc_dong = { ownerId: 'p1', stage: 1, mortgaged: false, invested: 150 };
     engine.players[0].nodeId = 'thue_di_san'; // 53 + 3 = 56 wraps to 0 (go_khoi_hanh)
+    engine.month = 5; // tháng không có quà Tết, Trung thu
     const before = engine.players[0].money;
 
     engine.rollAndMove('p1');
@@ -670,7 +678,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     const use = engine.useJourneyCard('p1', 'choose_destination', { targetNodeId: 'tp_hcm' }); // 13
     assert.equal(use.ok, true);
     assert.equal(engine.players[0].nodeId, 'tp_hcm');
-    assert.equal(engine.players[0].money, 1700);
+    assert.equal(engine.players[0].money, 1700 + 50); // tháng 1 có 50 Xu mừng Tết
     assert.equal(engine.players[0].cards.includes('choose_destination'), false);
     assert.equal(engine.phase, GAME_PHASES.LAND_RESOLVE);
   });

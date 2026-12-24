@@ -576,7 +576,7 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-2 / M1 (RoomManager & SocketSe
       s1.trigger('turn:roll', {});
       assert.equal(room.engine.phase, GAME_PHASES.PAYMENT_DUE);
       s1.trigger('turn:pay_fee', {});
-      assert.equal(room.engine.players[0].money, 1475);
+      assert.equal(room.engine.players[0].money, 1472); // 25 Xu, tháng 1 nắng đẹp +10%
 
       // Phá sản trên phòng 3 người -> mở đấu giá thanh lý ca_mau
       eng3.declareBankruptcy('p1');

@@ -677,12 +677,12 @@ describe('VN34 AR Board — Kiểm thử WebSocket RFC-6455 & Server Live (M1)',
     assert.equal(rollRes.ok, true);
     assert.equal(engine.phase, 'PAYMENT_DUE');
     assert.equal(engine.getPlayer('p1').money, moneyBeforeRoll, 'Chưa được trừ tiền trước khi người chơi xác nhận thanh toán');
-    assert.equal(engine.pendingPayment?.amount, 25);
+    assert.equal(engine.pendingPayment?.amount, 28);
 
     const payRes = engine.confirmPendingPayment('p1');
     assert.equal(payRes.ok, true);
-    assert.equal(engine.getPlayer('p1').money, moneyBeforeRoll - 25);
-    assert.equal(engine.getPlayer('p2').money, 1525);
+    assert.equal(engine.getPlayer('p1').money, moneyBeforeRoll - 28);
+    assert.equal(engine.getPlayer('p2').money, 1528);
 
     // Tuyên bố phá sản ngay ở LAND_RESOLVE -> mở Bảng Sale Đấu Giá ca_mau
     const bkRes = engine.declareBankruptcy('p1');

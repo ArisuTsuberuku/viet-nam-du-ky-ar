@@ -977,7 +977,7 @@ export class GraphGameEngineCore {
     }
     if (this.weather === 'storm') {
       const zone = cal.zones[zoneIdOf(cal, landfallNode(cal, this.month))];
-      if (zone) out.push(`bão vào ${zone.name}, tiền tham quan ${signedPct(cal.rules.weather.bao.pct)}`);
+      if (zone) out.push(`Bão vào ${zone.name}, tiền tham quan ${signedPct(cal.rules.weather.bao.pct)}`);
     }
     const gift = passGoGift(cal, this.month);
     if (gift) out.push(`${gift.festival.title}: qua Khởi Hành thêm ${formatXu(gift.amount)}`);

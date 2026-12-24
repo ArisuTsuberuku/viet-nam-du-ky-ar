@@ -249,6 +249,7 @@ describe('Chế độ Học mà chơi: giảm tiền tham quan và tiền thẻ'
       const value = { 1: 10, 2: 50, 3: 100 }[star];
       for (const isRight of [true, false]) {
         const engine = startQuizGame();
+        engine.month = 5; // tháng không có thẻ nào đúng mùa
         const player = engine.getCurrentPlayer();
         player.nodeId = 'ha_noi';
         engine._applyCardAction(player, card, deck);
