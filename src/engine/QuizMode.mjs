@@ -10,6 +10,10 @@ const PROPERTY_TYPES = ['province', 'extreme_point', 'airport'];
 const BOT_ACCURACY = { 1: 0.75, 2: 0.55, 3: 0.35 };
 const MAX_REVIEW_ITEMS = 12;
 const EXPIRE_GRACE_MS = 1500;
+/** Hoà ở mức sao cao nhất: tối đa ngần này câu phân định, sau đó xét ai trả lời đúng nhanh hơn. */
+export const QUIZ_MAX_TIE_ROUNDS = 3;
+/** Chơi qua mạng: thời gian đọc thẻ tư liệu và chọn mức sao. */
+const PICK_SECONDS = 45;
 
 /* Kinh tế riêng của chế độ học: đất không tốn Xu nên vốn ít hơn, xây địa danh đắt hơn. */
 const QUIZ_ECONOMY = { initialMoney: 400, passGoSalary: 50, upgradeCostMultiplier: 3 };
@@ -32,7 +36,8 @@ export function normalizeQuizSettings(options = {}) {
 
 /**
  * Chế độ "Học mà chơi": lớp phủ lên bộ máy luật gốc, ván thường không bị ảnh hưởng.
- * - Ô đất chưa có chủ: cả bàn cùng trả lời, đúng câu nhiều sao nhất thì được đất (không tốn Xu).
+ * - Ô đất chưa có chủ: cả bàn chọn mức sao (thấy lựa chọn của nhau, đổi được đến khi chốt) rồi cùng trả lời,
+ *   đúng câu nhiều sao nhất thì được đất (không tốn Xu). Hoà ở mức cao nhất thì trả lời thêm câu khó hơn 1 sao.
  * - Tiền tham quan và thuế: trả lời đúng thì được trừ theo số sao, chủ đất vẫn nhận đủ.
  * - Thẻ cộng hoặc trừ Xu: trả lời câu hỏi của thẻ trước khi thẻ có hiệu lực.
  * Đáp án chỉ rời khỏi bộ máy trong sự kiện "quiz_result", sau khi đã chốt câu trả lời.
@@ -107,9 +112,16 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
       questionIds,
       participants: participantIds,
       answers: {},
-      deadlineAt: this.quizSettings.quizSeconds ? Date.now() + this.quizSettings.quizSeconds * 1000 : 0,
       ...extra
     };
+    this._startQuizClock();
+  }
+
+  _startQuizClock() {
+    const { quizSeconds } = this.quizSettings;
+    const seconds = this.quiz.stage === 'pick' ? Math.min(PICK_SECONDS, quizSeconds) : quizSeconds;
+    this.quiz.openedAt = Date.now();
+    this.quiz.deadlineAt = seconds ? this.quiz.openedAt + seconds * 1000 : 0;
   }
 
   _pickThreeStars(nodeId, preferFactsForEasy) {
@@ -129,7 +141,7 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
       const st = this.ownership[node.id];
       if (!st) {
         const alive = this.players.filter((p) => !p.bankrupt).map((p) => p.id);
-        this._openQuiz('land', player, alive, this._pickThreeStars(node.id, true));
+        this._openQuiz('land', player, alive, this._pickThreeStars(node.id, true), { stage: 'pick', picks: {} });
         this.phase = GAME_PHASES.QUIZ;
         this._pushEvent(`Cả bàn trả lời câu hỏi để giành "${node.name}"!`, 'quiz_start', { playerId: player.id, nodeId: node.id });
       }
@@ -158,29 +170,81 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
   // TRẢ LỜI
   // ==========================================================================
 
-  /** star = 0 nghĩa là bỏ qua. Mỗi người chỉ trả lời một lần cho một lượt hỏi. */
-  submitQuizAnswer(playerId, star, answerIndex) {
+  /**
+   * Chọn mức sao trước khi vào câu hỏi giành đất. Cả bàn thấy lựa chọn của nhau.
+   * Chưa chốt thì đổi thoải mái; mọi người chốt xong thì câu hỏi mới mở. star = 0 kèm lock nghĩa là bỏ qua.
+   */
+  pickQuizStar(playerId, star, lock = false) {
+    const quiz = this.quiz;
+    if (quiz?.stage !== 'pick') return { ok: false, error: 'Hiện không phải lúc chọn mức sao.' };
+    if (!quiz.participants.includes(playerId)) return { ok: false, error: 'Lượt hỏi này không dành cho bạn.' };
+    if (quiz.picks[playerId]?.locked) return { ok: false, error: 'Bạn đã chốt mức sao rồi.' };
+    const chosenStar = Math.round(Number(star) || 0);
+    if (chosenStar !== 0 && !quiz.questionIds[chosenStar]) return { ok: false, error: 'Mức sao không hợp lệ.' };
+    quiz.picks[playerId] = { star: chosenStar, locked: Boolean(lock) };
+    this._openAnswersIfAllLocked();
+    return { ok: true, phase: this.phase };
+  }
+
+  _openAnswersIfAllLocked() {
+    const quiz = this.quiz;
+    if (!quiz.participants.every((id) => quiz.picks[id]?.locked)) return;
+    this.quizSeq += 1;
+    quiz.seq = this.quizSeq;
+    quiz.stage = 'answer';
+    for (const id of quiz.participants) {
+      if (!quiz.picks[id].star) quiz.answers[id] = { star: 0, answerIndex: null, correct: false };
+    }
+    this._startQuizClock();
+    this._settleIfAllAnswered();
+  }
+
+  _settleIfAllAnswered() {
+    const quiz = this.quiz;
+    if (quiz.participants.every((id) => quiz.answers[id])) this._settleQuiz();
+  }
+
+  /**
+   * star = 0 nghĩa là bỏ qua. Mỗi người chỉ trả lời một lần cho một lượt hỏi.
+   * elapsedMs do máy người chơi đo từ lúc thấy câu hỏi (mạng chậm không bị thiệt), chỉ dùng khi hoà đến câu cuối.
+   */
+  submitQuizAnswer(playerId, star, answerIndex, elapsedMs = null) {
     const quiz = this.quiz;
     if (!quiz) return { ok: false, error: 'Hiện không có câu hỏi nào đang mở.' };
     if (!quiz.participants.includes(playerId)) return { ok: false, error: 'Lượt hỏi này không dành cho bạn.' };
+    if (quiz.stage === 'pick') return { ok: false, error: 'Hãy chốt mức sao trước.' };
     if (quiz.answers[playerId]) return { ok: false, error: 'Bạn đã chốt câu trả lời rồi.' };
     const chosenStar = Math.round(Number(star) || 0);
     if (chosenStar !== 0) {
       const question = this.quizQuestionById.get(quiz.questionIds[chosenStar]);
       if (!question) return { ok: false, error: 'Mức sao không hợp lệ.' };
+      if (quiz.picks && quiz.picks[playerId]?.star !== chosenStar) return { ok: false, error: 'Bạn đã chốt mức sao khác.' };
       const index = Number(answerIndex);
       if (!Number.isInteger(index) || index < 0 || index >= question.options.length) {
         return { ok: false, error: 'Hãy chọn một phương án.' };
       }
-      quiz.answers[playerId] = { star: chosenStar, answerIndex: index, correct: index === question.answerIndex };
+      quiz.answers[playerId] = {
+        star: chosenStar,
+        answerIndex: index,
+        correct: index === question.answerIndex,
+        elapsedMs: this._answerTimeMs(quiz, playerId, elapsedMs)
+      };
     } else {
       quiz.answers[playerId] = { star: 0, answerIndex: null, correct: false };
     }
-    if (quiz.participants.every((id) => quiz.answers[id])) this._settleQuiz();
+    this._settleIfAllAnswered();
     return { ok: true, phase: this.phase };
   }
 
-  /** Hết giờ: ai chưa chốt thì tính là bỏ qua. Mọi máy đều có quyền báo hết giờ, bộ máy tự kiểm tra lại. */
+  _answerTimeMs(quiz, playerId, measuredMs) {
+    // Bot trả lời ngay khi tới lượt chạy nên dùng thời gian suy nghĩ giả định 6 đến 20 giây.
+    if (this.getPlayer(playerId)?.isBot) return 6000 + Math.floor(this.rng() * 14000);
+    const sinceOpen = Math.max(0, Date.now() - (quiz.openedAt || 0));
+    const measured = measuredMs === null ? NaN : Number(measuredMs);
+    return Math.round(Number.isFinite(measured) ? Math.min(sinceOpen, Math.max(0, measured)) : sinceOpen);
+  }
+
+  /** Hết giờ: ai chưa chốt thì tính là bỏ qua (đang chọn mức sao thì chốt luôn mức đang chọn). Mọi máy đều có quyền báo hết giờ, bộ máy tự kiểm tra lại. */
   expireQuiz(now = Date.now()) {
     const quiz = this.quiz;
     if (!quiz) return { ok: false, error: 'Hiện không có câu hỏi nào đang mở.' };
@@ -192,6 +256,11 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
   skipRemainingQuizAnswers() {
     const quiz = this.quiz;
     if (!quiz) return;
+    if (quiz.stage === 'pick') {
+      for (const id of quiz.participants) quiz.picks[id] = { star: quiz.picks[id]?.star || 0, locked: true };
+      this._openAnswersIfAllLocked();
+      return;
+    }
     for (const id of quiz.participants) {
       if (!quiz.answers[id]) quiz.answers[id] = { star: 0, answerIndex: null, correct: false };
     }
@@ -199,12 +268,23 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
   }
 
   hasPendingBotQuiz() {
-    return Boolean(this.quiz?.participants.some((id) => !this.quiz.answers[id] && this.getPlayer(id)?.isBot));
+    const quiz = this.quiz;
+    if (!quiz) return false;
+    const isDone = (id) => (quiz.stage === 'pick' ? quiz.picks[id]?.locked : quiz.answers[id]);
+    return quiz.participants.some((id) => !isDone(id) && this.getPlayer(id)?.isBot);
   }
 
   runBotQuizAnswers() {
     const quiz = this.quiz;
     if (!quiz) return;
+    if (quiz.stage === 'pick') {
+      for (const id of quiz.participants) {
+        if (!this.getPlayer(id)?.isBot || quiz.picks[id]?.locked) continue;
+        const roll = this.rng();
+        this.pickQuizStar(id, roll < 0.4 ? 1 : roll < 0.75 ? 2 : 3, true);
+      }
+      return;
+    }
     for (const id of quiz.participants) {
       if (this.quiz !== quiz) return;
       if (quiz.answers[id] || !this.getPlayer(id)?.isBot) continue;
@@ -213,9 +293,8 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
       if (quiz.kind === 'payment') {
         const amount = this.pendingPayment?.amount || 0;
         star = amount <= QUIZ_STAR_VALUES[1] ? 1 : amount <= QUIZ_STAR_VALUES[2] ? 2 : 3;
-      } else if (stars.length > 1) {
-        const roll = this.rng();
-        star = roll < 0.4 ? 1 : roll < 0.75 ? 2 : 3;
+      } else if (quiz.picks) {
+        star = quiz.picks[id].star;
       }
       const question = this.quizQuestionById.get(quiz.questionIds[star]);
       const wrong = question.options.map((_, i) => i).filter((i) => i !== question.answerIndex);
@@ -264,28 +343,43 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
 
   _settleLandQuiz(quiz, pickedStars) {
     const node = this.board.getNode(quiz.nodeId);
-    const correctIds = quiz.participants.filter((id) => quiz.answers[id].correct && !this.getPlayer(id)?.bankrupt);
+    const alive = quiz.participants.filter((id) => !this.getPlayer(id)?.bankrupt);
+    const correctIds = alive.filter((id) => quiz.answers[id].correct);
+    const topStar = Math.max(0, ...correctIds.map((id) => quiz.answers[id].star));
+    // Câu phân định mà không ai đúng thì cả nhóm đang hoà cùng đi tiếp.
+    const contenders = quiz.tie && !correctIds.length ? alive : correctIds.filter((id) => quiz.answers[id].star === topStar);
+    const bonusIds = quiz.tie?.bonusIds || correctIds;
+    const tieRound = quiz.tie?.round || 0;
+
+    if (contenders.length > 1 && tieRound < QUIZ_MAX_TIE_ROUNDS) {
+      this._startTieRound(quiz, pickedStars, contenders, bonusIds);
+      return;
+    }
+
     const ownedCount = (id) => Object.values(this.ownership).filter((st) => st.ownerId === id).length;
     const order = this.players.map((p) => p.id);
     const landerIdx = order.indexOf(quiz.playerId);
     const seat = (id) => (order.indexOf(id) - landerIdx + order.length) % order.length;
-    // Nhiều sao hơn thắng; bằng sao thì người đáp vào ô, rồi người ít đất hơn, rồi thứ tự lượt.
-    correctIds.sort((a, b) => quiz.answers[b].star - quiz.answers[a].star
+    // Vẫn hoà sau câu cuối: trả lời đúng nhanh hơn thắng; không ai đúng thì người đáp vào ô, rồi người ít đất hơn, rồi thứ tự lượt.
+    const speed = (id) => (quiz.answers[id].correct ? quiz.answers[id].elapsedMs || 0 : 0);
+    const isTied = contenders.length > 1;
+    const winBySpeed = isTied && correctIds.length > 0;
+    contenders.sort((a, b) => speed(a) - speed(b)
       || Number(b === quiz.playerId) - Number(a === quiz.playerId)
       || ownedCount(a) - ownedCount(b)
       || seat(a) - seat(b));
-    const winner = this.getPlayer(correctIds[0]);
-    const bonuses = correctIds.slice(1).map((id) => ({ playerId: id, amount: QUIZ_CONSOLATION }));
+    const winner = this.getPlayer(contenders[0]);
+    const bonuses = bonusIds
+      .filter((id) => id !== winner?.id && !this.getPlayer(id)?.bankrupt)
+      .map((id) => ({ playerId: id, amount: QUIZ_CONSOLATION }));
     for (const bonus of bonuses) this.getPlayer(bonus.playerId).money += bonus.amount;
 
-    this._pushQuizResult(
-      quiz,
-      pickedStars,
-      winner
-        ? `${winner.name} trả lời đúng câu ${quiz.answers[winner.id].star} sao và giành "${node.name}"!`
-        : `Chưa ai trả lời đúng, "${node.name}" vẫn chưa có chủ.`,
-      { winnerId: winner?.id || null, bonuses }
-    );
+    let text = `Chưa ai trả lời đúng, "${node.name}" vẫn chưa có chủ.`;
+    if (winBySpeed) text = `${winner.name} trả lời đúng nhanh nhất (${(speed(winner.id) / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} giây) và giành "${node.name}"!`;
+    else if (isTied) text = `Chưa ai đúng câu phân định cuối, ${winner.name} được ưu tiên và nhận "${node.name}".`;
+    else if (winner && !quiz.answers[winner.id]?.correct) text = `${winner.name} là người duy nhất còn lại và giành "${node.name}"!`;
+    else if (winner) text = `${winner.name} trả lời đúng câu ${topStar} sao${quiz.tie ? ' phân định' : ''} và giành "${node.name}"!`;
+    this._pushQuizResult(quiz, pickedStars, text, { winnerId: winner?.id || null, bonuses, ...(tieRound ? { tieRound } : {}) });
     if (winner) {
       const stage = node.type === 'province' ? 0 : 1;
       this.ownership[node.id] = { ownerId: winner.id, stage, mortgaged: false, invested: 0 };
@@ -296,6 +390,20 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
     // Rời pha QUIZ trước để luật gốc quyết định pha kế tiếp (sân bay, nâng cấp từ xa hoặc hết lượt).
     this.phase = GAME_PHASES.LAND_RESOLVE;
     this._transitionAfterAction(this.getCurrentPlayer());
+  }
+
+  /** Mở câu phân định cho nhóm đang hoà: khó hơn câu trước 1 sao, đã ở 3 sao thì hỏi câu 3 sao khác. */
+  _startTieRound(quiz, pickedStars, contenders, bonusIds) {
+    const node = this.board.getNode(quiz.nodeId);
+    const prevStar = quiz.tie?.star || Math.max(...contenders.map((id) => quiz.answers[id].star));
+    const star = Math.min(3, prevStar + 1);
+    const tie = { round: (quiz.tie?.round || 0) + 1, maxRounds: QUIZ_MAX_TIE_ROUNDS, star, bonusIds };
+    const names = contenders.map((id) => this.getPlayer(id).name).join(', ');
+    this._pushQuizResult(quiz, pickedStars, `${names} hoà nhau, trả lời thêm câu ${star} sao để giành "${node.name}"!`, {
+      winnerId: null,
+      nextTie: { round: tie.round, maxRounds: tie.maxRounds, star, playerIds: contenders }
+    });
+    this._openQuiz('land', this.getPlayer(quiz.playerId), contenders, { [star]: this._pickQuizQuestion(star, node.id).id }, { stage: 'answer', nodeId: node.id, tie });
   }
 
   _settlePaymentQuiz(quiz, pickedStars) {
@@ -400,7 +508,12 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
     }
     quiz.participants = quiz.participants.filter((id) => id !== player.id);
     delete quiz.answers[player.id];
-    if (quiz.participants.every((id) => quiz.answers[id])) this._settleQuiz();
+    if (quiz.stage === 'pick') {
+      delete quiz.picks[player.id];
+      this._openAnswersIfAllLocked();
+    } else {
+      this._settleIfAllAnswered();
+    }
   }
 
   _advanceTurnToNextPlayer() {
@@ -415,17 +528,27 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
   _publicQuiz() {
     const quiz = this.quiz;
     if (!quiz) return null;
+    const isPicking = quiz.stage === 'pick';
+    const pickedStars = quiz.picks && !isPicking ? new Set(Object.values(quiz.picks).map((pick) => pick.star)) : null;
     return {
       seq: quiz.seq,
       kind: quiz.kind,
+      stage: quiz.stage || 'answer',
       playerId: quiz.playerId,
       nodeId: quiz.nodeId,
       facts: this.quizBank.tiles[quiz.nodeId]?.facts || [],
-      questions: Object.entries(quiz.questionIds).map(([star, id]) => {
+      questions: Object.entries(quiz.questionIds).filter(([star]) => !pickedStars || pickedStars.has(Number(star))).map(([star, id]) => {
         const q = this.quizQuestionById.get(id);
-        return { star: Number(star), grade: q.grade, subject: q.subject || null, skill: q.skill || null, type: q.type, question: q.question, lines: q.lines || [], options: q.options };
+        const brief = { star: Number(star), grade: q.grade, subject: q.subject || null, skill: q.skill || null, type: q.type };
+        // Đang chọn mức sao thì chưa gửi nội dung câu hỏi, để không ai xem trước rồi mới chọn.
+        return isPicking ? brief : { ...brief, question: q.question, lines: q.lines || [], options: q.options };
       }),
-      participants: quiz.participants.map((id) => ({ id, done: Boolean(quiz.answers[id]) })),
+      participants: quiz.participants.map((id) => ({
+        id,
+        done: Boolean(isPicking ? quiz.picks[id]?.locked : quiz.answers[id]),
+        ...(quiz.picks ? { star: quiz.picks[id]?.star || 0 } : {})
+      })),
+      ...(quiz.tie ? { tie: { round: quiz.tie.round, maxRounds: quiz.tie.maxRounds, star: quiz.tie.star } } : {}),
       ...(quiz.card ? { card: quiz.card } : {}),
       ...(quiz.kind === 'payment' ? { amount: this.pendingPayment?.amount || 0 } : {}),
       ...(quiz.deadlineAt ? { secondsLeft: Math.max(0, Math.ceil((quiz.deadlineAt - Date.now()) / 1000)) } : {})
@@ -483,10 +606,15 @@ export function createGameEngine(Base, boardGraphData, cardsData, options = {}, 
   return new QuizEngine(boardGraphData, cardsData, { ...options, quizBank });
 }
 
-/** Hai cổng nhận lệnh chung cho mọi kiểu kết nối; ván thường trả lỗi thay vì dừng máy chủ. */
+/** Các cổng nhận lệnh chung cho mọi kiểu kết nối; ván thường trả lỗi thay vì dừng máy chủ. */
 export function answerQuiz(engine, playerId, payload = {}) {
   if (!engine.submitQuizAnswer) return { ok: false, error: 'Ván này không có câu hỏi.' };
-  return engine.submitQuizAnswer(playerId, payload.star, payload.answerIndex);
+  return engine.submitQuizAnswer(playerId, payload.star, payload.answerIndex, payload.elapsedMs ?? null);
+}
+
+export function pickQuizStar(engine, playerId, payload = {}) {
+  if (!engine.pickQuizStar) return { ok: false, error: 'Ván này không có câu hỏi.' };
+  return engine.pickQuizStar(playerId, payload.star, payload.lock);
 }
 
 export function expireQuiz(engine) {

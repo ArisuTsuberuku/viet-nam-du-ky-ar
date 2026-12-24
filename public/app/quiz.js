@@ -102,7 +102,7 @@ export function describeQuizSettings(quizMode) {
 export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
   const modal = document.getElementById('quiz-modal');
   const shell = document.getElementById('quiz-shell');
-  let current = { seq: 0, star: 0, answerIndex: null, submitting: false };
+  let current = { seq: 0, star: 0, answerIndex: null, submitting: false, shownAt: 0 };
   let countdownTimer = null;
   let tickCountdown = () => {};
   let renderedKey = '';
@@ -117,13 +117,19 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
     modal.classList.add('hidden');
   }
 
-  async function submit(star, answerIndex) {
+  const submit = (star, answerIndex) => sendOnce('quiz:answer', {
+    star,
+    answerIndex,
+    elapsedMs: current.shownAt ? Math.round(performance.now() - current.shownAt) : null
+  });
+
+  async function sendOnce(event, payload) {
     if (current.submitting) return;
     current.submitting = true;
     // Bot có thể trả lời xong ngay trong lệnh này nên lưu số thứ tự để không ghi nhầm sang câu sau.
     const seq = current.seq;
     shell.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-    const res = await send('quiz:answer', { star, answerIndex });
+    const res = await send(event, payload);
     if (current.seq === seq && res?.ok === false) {
       current.submitting = false;
       renderedKey = '';
@@ -173,20 +179,31 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       };
     }
     const lander = quiz.playerId === getState().playerId ? 'Bạn' : playerName(patch, quiz.playerId);
+    if (quiz.tie) {
+      const isLast = quiz.tie.round === quiz.tie.maxRounds;
+      return {
+        badge: `⚔️ Câu phân định ${quiz.tie.round}/${quiz.tie.maxRounds}`,
+        title: nodeName(quiz.nodeId),
+        lead: isLast
+          ? 'Câu cuối cùng. Nhiều người cùng đúng thì ai trả lời nhanh hơn được đất.'
+          : 'Các bạn đang hoà nhau. Ai là người duy nhất trả lời đúng thì được đất.'
+      };
+    }
     return {
       badge: '🏛️ Giành đất bằng kiến thức',
       title: nodeName(quiz.nodeId),
-      lead: `${lander} vừa dừng ở đây. Ai đúng câu nhiều sao nhất thì được đất, bằng sao thì ${lander === 'Bạn' ? 'bạn' : lander} được ưu tiên.`
+      lead: `${lander} vừa dừng ở đây. Ai đúng câu nhiều sao nhất thì được đất. Hoà nhau thì trả lời thêm câu khó hơn.`
     };
   }
 
   function starPickerHtml(quiz) {
     const values = starValues();
+    const isPicking = quiz.stage === 'pick';
     return `
-      <div class="quiz-section-title">Chọn độ khó (chọn rồi không đổi được)</div>
+      <div class="quiz-section-title">Chọn độ khó (${isPicking ? 'đổi được đến khi bạn chốt' : 'chọn rồi không đổi được'})</div>
       <div class="quiz-star-row">
         ${quiz.questions.map((q) => `
-          <button type="button" class="quiz-star-btn" data-quiz-star="${q.star}">
+          <button type="button" class="quiz-star-btn ${current.star === q.star ? 'is-picked' : ''}" data-quiz-star="${q.star}" ${isPicking ? `aria-pressed="${current.star === q.star}"` : ''}>
             <span class="quiz-stars">${starText(q.star)}</span>
             <strong>${['', 'Dễ', 'Vừa', 'Khó'][q.star]}</strong>
             <span class="quiz-star-note">${escapeHtml(SUBJECT_LABELS[q.subject] || 'Sử – Địa')} · Lớp ${q.grade}</span>
@@ -208,6 +225,34 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       </div>`;
   }
 
+  /** Dòng lựa chọn của từng người; đang chọn mức sao thì ai cũng thấy người khác chọn mức nào. */
+  function participantsHtml(quiz, patch) {
+    const myId = getState().playerId;
+    const isPicking = quiz.stage === 'pick';
+    const list = quiz.participants.filter((pt) => pt.id !== myId);
+    if (!list.length) return '';
+    return `
+      ${isPicking ? '<div class="quiz-section-title">Các bạn khác đang chọn</div>' : ''}
+      <div class="quiz-others" aria-live="polite">${list.map((pt) => {
+        const picked = pt.star ? `<span class="quiz-stars">${'★'.repeat(pt.star)}</span>` : '';
+        let status = '';
+        if (isPicking) status = pt.done ? (pt.star ? 'đã chốt' : 'bỏ qua') : pt.star ? 'đang cân nhắc' : 'chưa chọn';
+        return `<span class="quiz-chip ${isPicking && pt.done ? 'is-locked' : ''}">${pt.done ? '✅' : '💭'} ${escapeHtml(playerName(patch, pt.id))} ${picked} ${status}</span>`;
+      }).join('')}</div>`;
+  }
+
+  function actionsHtml(quiz, question) {
+    const isPicking = quiz.stage === 'pick';
+    const main = isPicking
+      ? `<button type="button" id="quiz-lock" class="btn btn-emerald" ${current.star ? '' : 'disabled'}>${current.star ? `Chốt câu ${current.star} sao` : 'Hãy chọn mức sao'}</button>`
+      : question ? `<button type="button" id="quiz-submit" class="btn btn-emerald" ${current.answerIndex === null ? 'disabled' : ''}>Chốt đáp án</button>` : '';
+    return `
+      <div class="quiz-actions">
+        <button type="button" id="quiz-skip" class="btn btn-ghost">${quiz.kind === 'payment' ? 'Không trả lời, nộp đủ' : 'Bỏ qua'}</button>
+        ${main}
+      </div>`;
+  }
+
   /** Vẽ hộp câu hỏi theo trạng thái ván; gọi lại nhiều lần vẫn giữ lựa chọn đang làm dở. */
   function render(patch) {
     const state = getState();
@@ -217,19 +262,24 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       hide();
       return;
     }
+    const isPicking = quiz.stage === 'pick';
     if (current.seq !== quiz.seq) {
-      current = { seq: quiz.seq, star: quiz.questions.length === 1 ? quiz.questions[0].star : 0, answerIndex: null, submitting: false };
+      const onlyStar = !isPicking && quiz.questions.length === 1 ? quiz.questions[0].star : 0;
+      current = { seq: quiz.seq, star: mine.star || onlyStar, answerIndex: null, submitting: false, shownAt: performance.now() };
     }
-    const doneKey = quiz.participants.map((pt) => Number(pt.done)).join('');
+    const doneKey = quiz.participants.map((pt) => `${Number(pt.done)}${pt.star ?? ''}`).join('.');
     const key = [quiz.seq, current.star, current.answerIndex, doneKey].join(':');
     if (key === renderedKey) return;
     const isNewQuiz = !renderedKey.startsWith(`${quiz.seq}:`);
     renderedKey = key;
 
     const head = headerHtml(quiz, patch);
-    const question = quiz.questions.find((q) => q.star === current.star);
-    const others = quiz.participants.filter((pt) => pt.id !== state.playerId);
+    const question = isPicking ? null : quiz.questions.find((q) => q.star === current.star);
     const waiting = mine.done;
+    const waitingText = isPicking
+      ? `✅ ${mine.star ? `Bạn đã chốt câu ${mine.star} sao` : 'Bạn đã bỏ qua'}. Câu hỏi mở ra khi mọi người chốt xong.`
+      : `✅ ${mine.star === 0 ? 'Bạn đã bỏ qua' : 'Đã chốt'}. Đang chờ các bạn khác trả lời...`;
+    const scrollTop = shell.scrollTop;
     const showFacts = quiz.kind === 'land' && quiz.facts.length > 0;
     shell.innerHTML = `
       <div class="quiz-head">
@@ -239,18 +289,19 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       <h2 class="quiz-title" id="quiz-title">${escapeHtml(head.title)}</h2>
       <p class="quiz-lead">${escapeHtml(head.lead)}</p>
       ${showFacts ? `<div class="quiz-facts"><div class="quiz-section-title">📖 Thẻ tư liệu</div><ul>${quiz.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>` : ''}
-      ${waiting ? '<p class="quiz-waiting">✅ Đã chốt. Đang chờ các bạn khác trả lời...</p>' : question ? questionHtml(question) : starPickerHtml(quiz)}
-      ${others.length ? `<div class="quiz-others">${others.map((pt) => `<span class="quiz-chip">${pt.done ? '✅' : '💭'} ${escapeHtml(playerName(patch, pt.id))}</span>`).join('')}</div>` : ''}
-      ${waiting ? '' : `
-      <div class="quiz-actions">
-        <button type="button" id="quiz-skip" class="btn btn-ghost">${quiz.kind === 'payment' ? 'Không trả lời, nộp đủ' : 'Bỏ qua'}</button>
-        ${question ? `<button type="button" id="quiz-submit" class="btn btn-emerald" ${current.answerIndex === null ? 'disabled' : ''}>Chốt đáp án</button>` : ''}
-      </div>`}`;
+      ${waiting ? `<p class="quiz-waiting">${waitingText}</p>` : question ? questionHtml(question) : starPickerHtml(quiz)}
+      ${participantsHtml(quiz, patch)}
+      ${waiting ? '' : actionsHtml(quiz, question)}`;
+    // Người khác đổi lựa chọn thì hộp vẽ lại, giữ nguyên chỗ đang đọc.
+    shell.scrollTop = scrollTop;
 
     shell.querySelectorAll('[data-quiz-star]').forEach((btn) => {
       btn.onclick = () => {
         current.star = Number(btn.dataset.quizStar);
+        // Gửi ngay để cả bàn thấy mình đang nghiêng về mức nào.
+        if (isPicking) send('quiz:pick', { star: current.star, lock: false }, { quiet: true });
         render(getState().patch);
+        shell.querySelector(`[data-quiz-star="${current.star}"]`)?.focus({ preventScroll: true });
       };
     });
     shell.querySelectorAll('[data-quiz-option]').forEach((btn) => {
@@ -262,7 +313,8 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
         shell.querySelector(`[data-quiz-option="${current.answerIndex}"]`)?.focus({ preventScroll: true });
       };
     });
-    document.getElementById('quiz-skip')?.addEventListener('click', () => submit(0, null));
+    document.getElementById('quiz-skip')?.addEventListener('click', () => (isPicking ? sendOnce('quiz:pick', { star: 0, lock: true }) : submit(0, null)));
+    document.getElementById('quiz-lock')?.addEventListener('click', () => sendOnce('quiz:pick', { star: current.star, lock: true }));
     document.getElementById('quiz-submit')?.addEventListener('click', () => submit(current.star, current.answerIndex));
     modal.classList.remove('hidden');
     if (isNewQuiz) {
@@ -301,12 +353,13 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
   }
 
   function showResult(ev, patch, { autoCloseMs = 0 } = {}) {
-    const { entries, reveals, winnerId, bonuses = [], discount } = ev.data;
+    const { entries, reveals, winnerId, bonuses = [], discount, nextTie } = ev.data;
     const state = getState();
     const mine = entries.find((e) => e.playerId === state.playerId);
     const myBonus = bonuses.find((b) => b.playerId === state.playerId);
     let title = 'Bạn đã bỏ qua câu này';
-    if (winnerId === state.playerId) title = `🎉 Bạn giành được ${nodeName(ev.data.nodeId)}!`;
+    if (nextTie) title = nextTie.playerIds.includes(state.playerId) ? '⚔️ Hoà nhau! Bạn vào câu phân định' : 'Hoà nhau, cần thêm câu phân định';
+    else if (winnerId === state.playerId) title = `🎉 Bạn giành được ${nodeName(ev.data.nodeId)}!`;
     else if (mine?.correct && myBonus) title = `👏 Đúng rồi! Thưởng ${fmtMoney(myBonus.amount)}`;
     else if (mine?.correct && discount) title = `👏 Đúng rồi! Giảm ${fmtMoney(discount)}`;
     else if (mine?.correct) title = '👏 Đúng rồi!';
@@ -326,7 +379,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
           ${e.star ? `<span class="quiz-stars">${'★'.repeat(e.star)}</span> ${e.correct ? 'đúng' : 'sai'}` : 'bỏ qua'}
         </span>`).join('')}</div>` : ''}
       ${sorted.map((r) => revealHtml(r, entries, patch, r.star === openStar)).join('')}
-      <div class="quiz-actions"><button type="button" id="quiz-continue" class="btn btn-emerald">Tiếp tục</button></div>`;
+      <div class="quiz-actions"><button type="button" id="quiz-continue" class="btn btn-emerald">${nextTie?.playerIds.includes(state.playerId) ? `Vào câu ${nextTie.star} sao` : 'Tiếp tục'}</button></div>`;
     shell.scrollTop = 0;
     modal.classList.remove('hidden');
 

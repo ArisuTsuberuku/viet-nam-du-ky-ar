@@ -2,7 +2,7 @@ import { describe, it, before, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { GAME_PHASES, GraphGameEngineCore } from '../src/engine/GraphGameEngineCore.mjs';
-import { QUIZ_CONSOLATION, answerQuiz, createGameEngine } from '../src/engine/QuizMode.mjs';
+import { QUIZ_CONSOLATION, QUIZ_MAX_TIE_ROUNDS, answerQuiz, createGameEngine, pickQuizStar } from '../src/engine/QuizMode.mjs';
 import { RoomManager } from '../src/server/RoomManager.mjs';
 import { executeOneBotStepOnEngine, handleAction } from '../src/server/OnlineRoomService.mjs';
 import { resetMemoryStoreForTests } from '../src/server/OnlineRoomStore.mjs';
@@ -26,6 +26,11 @@ function landOn(engine, nodeId) {
   player.nodeId = nodeId;
   engine._resolveLanding(player);
   return player;
+}
+
+/** Chốt mức sao cho từng người, ví dụ pickAll(engine, { p1: 2, p2: 0 }). */
+function pickAll(engine, stars) {
+  for (const [id, star] of Object.entries(stars)) assert.equal(engine.pickQuizStar(id, star, true).ok, true);
 }
 
 const rightIndex = (engine, star) => engine.quizQuestionById.get(engine.quiz.questionIds[star]).answerIndex;
@@ -57,6 +62,7 @@ describe('Chế độ Học mà chơi: giành đất bằng câu hỏi', () => {
 
   it('đúng câu nhiều sao nhất được đất miễn phí, người đúng còn lại được thưởng', () => {
     const [a, b] = others;
+    pickAll(engine, { [lander.id]: 1, [a.id]: 3, [b.id]: 2 });
     engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
     engine.submitQuizAnswer(a.id, 3, wrongIndex(engine, 3));
     engine.submitQuizAnswer(b.id, 2, rightIndex(engine, 2));
@@ -68,18 +74,106 @@ describe('Chế độ Học mà chơi: giành đất bằng câu hỏi', () => {
     assert.equal(lastEvent(engine, 'quiz_result').data.reveals.length, 3);
   });
 
-  it('bằng sao thì người đáp vào ô thắng dù trả lời sau cùng', () => {
-    for (const p of [...others, lander]) engine.submitQuizAnswer(p.id, 2, rightIndex(engine, 2));
+  it('cả bàn thấy lựa chọn của nhau, đổi được đến khi chốt, chưa thấy nội dung câu hỏi', () => {
+    engine.pickQuizStar(others[0].id, 3);
+    engine.pickQuizStar(others[0].id, 2);
+    engine.pickQuizStar(others[1].id, 1, true);
+    const quiz = engine.getStatePatch().quiz;
+    assert.equal(quiz.stage, 'pick');
+    assert.deepEqual(quiz.participants.find((p) => p.id === others[0].id), { id: others[0].id, done: false, star: 2 });
+    assert.deepEqual(quiz.participants.find((p) => p.id === others[1].id), { id: others[1].id, done: true, star: 1 });
+    assert.ok(quiz.questions.every((q) => q.question === undefined && q.options === undefined));
+    assert.equal(engine.pickQuizStar(others[1].id, 2, true).ok, false);
+    assert.equal(engine.submitQuizAnswer(others[1].id, 1, 0).ok, false);
+    pickAll(engine, { [others[0].id]: 2, [lander.id]: 2 });
+    const opened = engine.getStatePatch().quiz;
+    assert.equal(opened.stage, 'answer');
+    assert.deepEqual(opened.questions.map((q) => q.star), [1, 2]);
+    assert.ok(opened.questions.every((q) => q.question && q.options.length));
+    assert.equal(engine.submitQuizAnswer(lander.id, 1, 0).ok, false);
+  });
+
+  /** Mọi người cùng chọn một mức và trả lời đúng hết. */
+  function tieAt(star) {
+    pickAll(engine, Object.fromEntries(engine.players.map((p) => [p.id, star])));
+    const right = rightIndex(engine, star);
+    for (const p of engine.players) engine.submitQuizAnswer(p.id, star, right);
+  }
+
+  it('hoà ở mức cao nhất thì chỉ những người hoà trả lời thêm câu khó hơn 1 sao', () => {
+    const [a, b] = others;
+    pickAll(engine, { [lander.id]: 1, [a.id]: 2, [b.id]: 2 });
+    const right = rightIndex(engine, 2);
+    engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
+    engine.submitQuizAnswer(a.id, 2, right);
+    engine.submitQuizAnswer(b.id, 2, right);
+    assert.equal(engine.phase, GAME_PHASES.QUIZ);
+    assert.equal(engine.ownership.ha_noi, undefined);
+    assert.equal(lander.money, 400);
+    assert.deepEqual(engine.quiz.participants, [a.id, b.id]);
+    assert.deepEqual(engine.getStatePatch().quiz.tie, { round: 1, maxRounds: QUIZ_MAX_TIE_ROUNDS, star: 3 });
+    assert.equal(engine.submitQuizAnswer(lander.id, 3, 0).ok, false);
+    assert.doesNotMatch(JSON.stringify(engine.getStatePatch().quiz), /answerIndex|explanation/);
+
+    engine.submitQuizAnswer(a.id, 3, wrongIndex(engine, 3));
+    engine.submitQuizAnswer(b.id, 3, rightIndex(engine, 3));
+    assert.equal(engine.ownership.ha_noi.ownerId, b.id);
+    assert.deepEqual([lander.money, a.money, b.money], [430, 430, 400]);
+    assert.equal(engine.phase, GAME_PHASES.TURN_END);
+  });
+
+  it('hoà ở 3 sao thì hỏi câu 3 sao khác, hoà đến câu cuối thì ai đúng nhanh hơn thắng', () => {
+    tieAt(3);
+    const seen = new Set();
+    for (let round = 1; round <= QUIZ_MAX_TIE_ROUNDS; round++) {
+      assert.equal(engine.quiz.tie.round, round);
+      assert.deepEqual(Object.keys(engine.quiz.questionIds), ['3']);
+      seen.add(engine.quiz.questionIds[3]);
+      engine.quiz.openedAt -= 30000;
+      const right = rightIndex(engine, 3);
+      engine.submitQuizAnswer(lander.id, 3, right, 9000);
+      engine.submitQuizAnswer(others[0].id, 3, right, 12000);
+      engine.submitQuizAnswer(others[1].id, 3, right, 4500);
+    }
+    assert.equal(seen.size, QUIZ_MAX_TIE_ROUNDS);
+    assert.equal(engine.ownership.ha_noi.ownerId, others[1].id);
+    assert.match(lastEvent(engine, 'quiz_result').text, /nhanh nhất \(4,5 giây\)/);
+    assert.equal(engine.phase, GAME_PHASES.TURN_END);
+  });
+
+  it('câu phân định không ai đúng thì cả nhóm đi tiếp; sai hết câu cuối thì người đáp vào ô được đất', () => {
+    tieAt(1);
+    const stars = [];
+    while (engine.quiz) {
+      const { star } = engine.quiz.tie;
+      stars.push(star);
+      assert.equal(engine.quiz.participants.length, 3);
+      const wrong = wrongIndex(engine, star);
+      for (const p of [...others, lander]) engine.submitQuizAnswer(p.id, star, wrong);
+    }
+    assert.deepEqual(stars, [2, 3, 3]);
     assert.equal(engine.ownership.ha_noi.ownerId, lander.id);
+    assert.deepEqual(others.map((p) => p.money), [430, 430]);
+  });
+
+  it('máy người chơi không khai được thời gian âm hoặc dài hơn thực tế', () => {
+    pickAll(engine, Object.fromEntries(engine.players.map((p) => [p.id, 1])));
+    engine.submitQuizAnswer(lander.id, 1, 0, -500);
+    engine.submitQuizAnswer(others[0].id, 1, 0, 1e9);
+    assert.equal(engine.quiz.answers[lander.id].elapsedMs, 0);
+    assert.ok(engine.quiz.answers[others[0].id].elapsedMs < 5000);
   });
 
   it('không ai đúng thì ô vẫn chưa có chủ', () => {
-    for (const p of engine.players) engine.submitQuizAnswer(p.id, 0, null);
+    pickAll(engine, Object.fromEntries(engine.players.map((p) => [p.id, 0])));
     assert.equal(engine.ownership.ha_noi, undefined);
     assert.equal(engine.phase, GAME_PHASES.TURN_END);
   });
 
   it('chặn trả lời hai lần, sao sai và phương án không tồn tại', () => {
+    assert.equal(engine.pickQuizStar(lander.id, 9, true).ok, false);
+    assert.equal(engine.pickQuizStar('nguoi_la', 1, true).ok, false);
+    pickAll(engine, { [lander.id]: 1, [others[0].id]: 1, [others[1].id]: 1 });
     assert.equal(engine.submitQuizAnswer(lander.id, 9, 0).ok, false);
     assert.equal(engine.submitQuizAnswer(lander.id, 1, 99).ok, false);
     assert.equal(engine.submitQuizAnswer('nguoi_la', 1, 0).ok, false);
@@ -88,8 +182,21 @@ describe('Chế độ Học mà chơi: giành đất bằng câu hỏi', () => {
   });
 
   it('người phá sản giữa lúc hỏi không làm kẹt ván', () => {
+    pickAll(engine, { [lander.id]: 1, [others[0].id]: 0 });
+    assert.equal(engine.quiz.stage, 'pick');
+    engine._declareBankruptForPlayer(others[1], null);
+    assert.equal(engine.quiz.stage, 'answer');
     engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
-    engine.submitQuizAnswer(others[0].id, 0, null);
+    assert.equal(engine.quiz, null);
+    assert.equal(engine.ownership.ha_noi.ownerId, lander.id);
+  });
+
+  it('đối thủ phá sản giữa câu phân định thì người còn lại nhận đất', () => {
+    pickAll(engine, { [lander.id]: 3, [others[0].id]: 0, [others[1].id]: 3 });
+    const right = rightIndex(engine, 3);
+    engine.submitQuizAnswer(lander.id, 3, right);
+    engine.submitQuizAnswer(others[1].id, 3, right);
+    engine.submitQuizAnswer(lander.id, 3, wrongIndex(engine, 3));
     engine._declareBankruptForPlayer(others[1], null);
     assert.equal(engine.quiz, null);
     assert.equal(engine.ownership.ha_noi.ownerId, lander.id);
@@ -176,15 +283,18 @@ describe('Chế độ Học mà chơi: chọn câu hỏi, hết giờ, lưu phò
   it('hết giờ thì người chưa chốt tính là bỏ qua, chưa hết giờ thì từ chối', () => {
     const engine = startQuizGame({ quizSeconds: 60 });
     const lander = landOn(engine, 'ha_noi');
-    engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
+    engine.pickQuizStar(lander.id, 1);
     assert.equal(engine.expireQuiz().ok, false);
-    assert.equal(engine.expireQuiz(Date.now() + 70000).ok, true);
+    assert.equal(engine.expireQuiz(Date.now() + 50000).ok, true);
+    assert.equal(engine.quiz.stage, 'answer', 'hết giờ chọn thì lấy mức đang chọn');
+    engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
     assert.equal(engine.ownership.ha_noi.ownerId, lander.id);
   });
 
   it('khôi phục từ bản lưu giữ nguyên câu hỏi đang mở và không hỏi lại câu cũ', () => {
     const engine = startQuizGame({ quizSeconds: 90 });
     const lander = landOn(engine, 'ha_noi');
+    pickAll(engine, Object.fromEntries(engine.players.map((p) => [p.id, 1])));
     engine.submitQuizAnswer(lander.id, 1, 0);
     const snapshot = JSON.parse(JSON.stringify(engine.exportSnapshot()));
     const restored = createGameEngine(GraphGameEngineCore, board, cards, { ...snapshot.quizSettings, quizBank });
@@ -216,6 +326,7 @@ describe('Chế độ Học mà chơi: máy chủ và ván thường', () => {
     assert.equal(engine.addPlayer('p1', 'A').player.money, 1500);
     assert.equal('quiz' in engine.getStatePatch(), false);
     assert.equal(answerQuiz(engine, 'p1', { star: 1, answerIndex: 0 }).ok, false);
+    assert.equal(pickQuizStar(engine, 'p1', { star: 1 }).ok, false);
   });
 
   it('phòng WebSocket bỏ qua ngân hàng câu hỏi do máy khách gửi lên', () => {
@@ -235,6 +346,8 @@ describe('Chế độ Học mà chơi: máy chủ và ván thường', () => {
     await handleAction({ event: 'room:add_bot', payload: {}, ...auth });
     const started = await handleAction({ event: 'game:start', payload: {}, ...auth });
     assert.equal(started.ok, true);
+    const noPick = await handleAction({ event: 'quiz:pick', payload: { star: 1, lock: true }, ...auth });
+    assert.match(noPick.error, /không phải lúc chọn mức sao/);
     const noQuiz = await handleAction({ event: 'quiz:answer', payload: { star: 1, answerIndex: 0 }, ...auth });
     assert.match(noQuiz.error, /không có câu hỏi nào đang mở/);
   });

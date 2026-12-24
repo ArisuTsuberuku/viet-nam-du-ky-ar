@@ -9,7 +9,7 @@ import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
-import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=2';
+import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=3';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -2646,7 +2646,7 @@ function renderActionBar() {
     els.journeyTray.innerHTML = '';
     const answering = p.quiz.participants.filter((pt) => !pt.done).map((pt) => p.players.find((pl) => pl.id === pt.id)?.name);
     els.actionBar.innerHTML = '<span class="turn-banner"></span>';
-    els.actionBar.firstElementChild.textContent = `🧠 Đang trả lời câu hỏi: ${answering.join(', ')}`;
+    els.actionBar.firstElementChild.textContent = `🧠 ${p.quiz.stage === 'pick' ? 'Đang chọn mức sao' : p.quiz.tie ? 'Đang trả lời câu phân định' : 'Đang trả lời câu hỏi'}: ${answering.join(', ')}`;
     return;
   }
 

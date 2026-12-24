@@ -1,5 +1,5 @@
 import { GAME_PHASES, GraphGameEngineCore } from './GraphGameEngineCore.mjs';
-import { answerQuiz, createGameEngine } from './QuizMode.mjs';
+import { answerQuiz, createGameEngine, pickQuizStar } from './QuizMode.mjs';
 
 const LOCAL_SESSION_KEY = 'monopoly_viet_3d_local_session_v1';
 const BOT_NAMES = ['Bot Trạng Tí', 'Bot Cô Ba', 'Bot Lữ Khách', 'Bot Du Hành'];
@@ -404,6 +404,9 @@ export class LocalMonopolyClient {
     }
     if (event === 'turn:pay_fee') {
       return this._runEngineAction((engine, pid) => engine.confirmPendingPayment(pid));
+    }
+    if (event === 'quiz:pick') {
+      return this._runEngineAction((engine, pid) => pickQuizStar(engine, pid, payload));
     }
     if (event === 'quiz:answer') {
       return this._runEngineAction((engine, pid) => answerQuiz(engine, pid, payload));

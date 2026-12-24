@@ -1,5 +1,5 @@
 import { GAME_PHASES } from '../engine/GraphGameEngine.mjs';
-import { answerQuiz, expireQuiz } from '../engine/QuizMode.mjs';
+import { answerQuiz, expireQuiz, pickQuizStar } from '../engine/QuizMode.mjs';
 import { RoomManager } from './RoomManager.mjs';
 
 /**
@@ -384,6 +384,10 @@ export class SocketServer {
       this._handleRoomActionIntent(socket, ack, (engine, playerId) =>
         engine.confirmPendingPayment(playerId)
       );
+    });
+
+    socket.on('quiz:pick', (payload = {}, ack) => {
+      this._handleRoomActionIntent(socket, ack, (engine, playerId) => pickQuizStar(engine, playerId, payload));
     });
 
     socket.on('quiz:answer', (payload = {}, ack) => {

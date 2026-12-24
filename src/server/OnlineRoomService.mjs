@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GAME_PHASES, GraphGameEngineCore } from '../engine/GraphGameEngineCore.mjs';
-import { answerQuiz, createGameEngine, expireQuiz } from '../engine/QuizMode.mjs';
+import { answerQuiz, createGameEngine, expireQuiz, pickQuizStar } from '../engine/QuizMode.mjs';
 import { getRoomStore, withRoomLock } from './OnlineRoomStore.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -469,6 +469,9 @@ export async function handleAction({
         break;
       case 'turn:pay_fee':
         actionRes = engine.confirmPendingPayment(playerId);
+        break;
+      case 'quiz:pick':
+        actionRes = pickQuizStar(engine, playerId, payload);
         break;
       case 'quiz:answer':
         actionRes = answerQuiz(engine, playerId, payload);
