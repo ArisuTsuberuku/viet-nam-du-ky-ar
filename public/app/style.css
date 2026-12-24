@@ -270,9 +270,9 @@ textarea {
 .event-card-3d::after {
   content: '';
   position: absolute;
-  inset: -40% -80%;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 250, 220, 0.24) 50%, transparent 60%);
-  transform: translateX(-100%);
+  /* Lớp này phải nằm gọn trong thẻ: thẻ cuộn được nên phần tràn ra ngoài sẽ thành khoảng trống để kéo xuống */
+  inset: 0;
+  background: linear-gradient(115deg, transparent 43%, rgba(255, 250, 220, 0.24) 50%, transparent 57%) 100% 0 / 400% 100% no-repeat;
   animation: cardSheen 1.15s ease-out 0.18s forwards;
   pointer-events: none;
 }
@@ -304,7 +304,7 @@ textarea {
 
 @keyframes cardSheen {
   to {
-    transform: translateX(100%);
+    background-position: 0 0;
   }
 }
 
