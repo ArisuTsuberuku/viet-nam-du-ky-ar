@@ -4587,7 +4587,8 @@ export class MonopolyLivingScene {
     const viewH = this.container.clientHeight || window.innerHeight;
     const viewW = this.container.clientWidth || window.innerWidth;
     const minTop = 54;
-    const maxBottom = Math.max(minTop + 40, viewH - 130);
+    // Điện thoại ngang không có thanh nút ở giữa, kẹp cao quá thì tên ô trôi vào giữa bản đồ
+    const maxBottom = Math.max(minTop + 40, viewH - (viewH < 540 ? 16 : 130));
     for (const vis of this.nodeVisuals.values()) {
       const div = vis.labelDiv;
       if (!div || div.style.visibility === 'hidden') continue;

@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=84';
+import { MonopolyLivingScene } from './scene3d.js?v=85';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
@@ -1600,7 +1600,7 @@ function renderPlayersDock(p) {
         <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
           ${playerFaceHtml(pl, PLAYER_COLORS[i % 4])}
           <div class="player-meta">
-            <span class="player-name">${pl.name}${pl.id === state.playerId ? ' (Bạn)' : ''}</span>
+            <span class="player-name">${pl.id === state.playerId ? `<span class="ten-day-du">${escapeHtml(pl.name)} (Bạn)</span><span class="ten-gon">Bạn</span>` : escapeHtml(pl.name)}</span>
             <span class="player-sub" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
               <span>${owned} ô${heldCount > 0 ? ` · 🎴${heldCount}` : ''}${pl.quiz ? ` · 🧠${pl.quiz.correct}/${pl.quiz.answered}` : ''}</span>
               ${dotHtml ? `<span class="cluster-dots">${dotHtml}</span>` : ''}
