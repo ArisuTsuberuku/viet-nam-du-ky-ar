@@ -273,6 +273,7 @@ function strip(sheet, credits) {
   const H1 = { size: 7.4, weight: 800, fill: LACQUER };
   const P1 = { size: 5, weight: 500, fill: INK };
   s += text(brand.arName, x0, y0 + 13, { size: 15, weight: 800, fill: LACQUER }) + text(`Bản in thử ${spec.printVersion} · khổ ${sheet.name}`, x0 + W, y0 + 13, { size: 5.6, weight: 600, fill: MUTED, anchor: 'end' });
+  s += text(brand.ideaCredit, x0 + W / 2, y0 + 13, { size: 7, weight: 700, fill: INK, anchor: 'middle' });
   s += line(x0, y0 + 19, x0 + W, y0 + 19, GOLD, 0.8);
   // Cột 1: QR + ba bước
   s += qr(siteUrl, x0, y0 + 27, 58);
@@ -333,6 +334,7 @@ function stripA4(sheet) {
   const H1 = { size: 3.7, weight: 800, fill: LACQUER };
   const P1 = { size: 2.8, weight: 500, fill: INK };
   let s = text(brand.arName, x0, 218, { size: 5.6, weight: 800, fill: LACQUER }) + text(`Bản in thử ${spec.printVersion} · khổ ${sheet.name} · tờ 1/2`, x1, 218, { size: 2.6, weight: 600, fill: MUTED, anchor: 'end' });
+  s += text(brand.ideaCredit, (x0 + x1) / 2, 218, { size: 3, weight: 700, fill: INK, anchor: 'middle' });
   s += line(x0, 220.6, x1, 220.6, GOLD, 0.4) + qr(siteUrl, x0, 224, 32);
   s += text('Quét bàn cờ bằng điện thoại', 42, 227.4, H1);
   let y = 233;

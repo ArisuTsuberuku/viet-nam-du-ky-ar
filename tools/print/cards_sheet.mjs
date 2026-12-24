@@ -189,7 +189,7 @@ function refFront() {
 }
 function refBack(credits) {
   return bg(PAPER) + rect(2, 2, W - 4, H - 4, { r: 2.4, stroke: GOLD, sw: 0.6 }) + qr(siteUrl, W / 2 - 13, 6, 26, INK) + text(brand.arName, W / 2, 37, { size: pt(8), weight: 800, anchor: 'middle', fill: LACQUER })
-    + flow([{ t: credits }], M + 0.5, 39, W - 2 * M - 1, H - 43.5, { max: pt(5), min: pt(3.6), lead: 1.25 }).svg;
+    + flow([{ t: `${brand.ideaCredit}. ${credits}` }], M + 0.5, 39, W - 2 * M - 1, H - 43.5, { max: pt(5), min: pt(3.6), lead: 1.25 }).svg;
 }
 function blankFront(kind) {
   const d = DECK[kind];
