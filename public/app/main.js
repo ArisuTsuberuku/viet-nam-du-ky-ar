@@ -531,9 +531,8 @@ function showDiceBanner(dice) {
 function showTxBanner(msg, kind = 'is-special', durationMs = 2300) {
   if (!els.txBanner || !msg) return;
   const diceVisible = els.diceBanner && !els.diceBanner.classList.contains('hidden');
-  els.txBanner.style.top = diceVisible ? '122px' : '50px';
   els.txBanner.textContent = msg;
-  els.txBanner.className = `tx-banner ${kind}`;
+  els.txBanner.className = `tx-banner ${kind}${diceVisible ? ' under-dice' : ''}`;
   clearTimeout(showTxBanner._t);
   showTxBanner._t = setTimeout(() => {
     els.txBanner.classList.add('hidden');

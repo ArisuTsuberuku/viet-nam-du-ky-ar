@@ -65,6 +65,9 @@
 /* Màn hình dọc: bảng người chơi nằm ngay dưới thanh trên, đẩy thanh AR xuống dưới bảng đó */
 @media (orientation: portrait) {
   .ar-dock { top: calc(var(--ar-top, 108px) + env(safe-area-inset-top)); }
+  /* Chừa hàng nút AR ở trên */
+  body.ar-on .dice-banner, body.ar-on .tx-banner { top: calc(var(--ar-top, 108px) + 64px + env(safe-area-inset-top)); }
+  body.ar-on .tx-banner.under-dice { top: calc(var(--ar-top, 108px) + 114px + env(safe-area-inset-top)); }
 }
 /* Đang nhìn bàn giấy thì giao diện nhẹ bớt để không che bàn */
 body.ar-live .ticker-dock { display: none; }
