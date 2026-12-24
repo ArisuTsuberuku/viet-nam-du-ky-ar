@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=85';
+import { MonopolyLivingScene } from './scene3d.js?v=86';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
@@ -1129,8 +1129,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(fromId), {
         playerId: move.playerId,
         mode: 'tile',
-        speedMult: getSpeed(),
-        maxWaitMs: 340
+        speedMult: getSpeed()
       });
       await scene3d.playAirportFlight(move.playerId, fromId, landedNodeId, getSpeed());
 
@@ -1160,8 +1159,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
         playerId: move.playerId,
         mode: 'tile',
-        speedMult: getSpeed(),
-        maxWaitMs: 340
+        speedMult: getSpeed()
       });
       await scene3d.playTokenWalk(move.playerId, path, {
         speedMult: getSpeed(),

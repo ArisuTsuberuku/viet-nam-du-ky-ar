@@ -17,12 +17,12 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=82';
+} from './animPresets.js?v=83';
 import { Terrain3D } from './terrain3d.js?v=70';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
-import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=62';
+import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=63';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=80';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
@@ -592,16 +592,13 @@ export class MonopolyLivingScene {
     this._desiredStaticCam = false;
     this._staticCamTarget = new THREE.Vector3(0, 1.0, 0);
     this._staticCamPos = new THREE.Vector3(42, 42, 42);
-    this._lookFlat = new THREE.Vector3();
-    this._povForwardDir = new THREE.Vector3(-1, 0, 0);
-    this._provinceFocusTarget = new THREE.Vector3();
-    this._provinceFocusUntil = 0;
+    // Cảnh máy quay đang bám: { kind: 'nguoi'|'o'|'vung'|'the'|'trong'|'maybay', pid?, pos?, until? }
+    this._shot = null;
+    this._liveKey = '';
+    this._userView = false; // người chơi đã tự xoay, giữ góc của họ tới khi có chuyện mới
     this._drumCamTarget = new THREE.Vector3(DRUM_CENTER.x, 1.42, DRUM_CENTER.z);
     this._drumCamPos = new THREE.Vector3(DRUM_CENTER.x, 19.42, DRUM_CENTER.z + 0.9);
     this.autoZoomDrum = true;
-    this._wasDrumZooming = false;
-    this._drumZoomReturnAt = 0;
-    this._savedCamBeforeDrum = null;
     this._playmatGroup = new THREE.Group();
     this.scene.add(this._playmatGroup);
     this._playmatInteractiveTargets = [];
@@ -610,12 +607,7 @@ export class MonopolyLivingScene {
     this._playmatStateSignature = '';
     this._playmatPulseAnims = [];
     this._userCameraHoldUntil = 0;
-    this._actionHoldUntil = 0;
     this._preFocusState = null;
-    this._preFocusHoldUntil = 0;
-    this._preFocusTarget = new THREE.Vector3();
-    this._preFocusCamPos = new THREE.Vector3();
-    this.followTargetPos = new THREE.Vector3(0, 2.0, 21.1);
     this._shakeTime = 0;
 
     this.quality = 'medium';
@@ -668,6 +660,7 @@ export class MonopolyLivingScene {
     this._clock = new THREE.Clock();
     this._projVec = new THREE.Vector3();
     this._desiredCam = new THREE.Vector3();
+    this._desiredLook = new THREE.Vector3();
     this._animate = this._animate.bind(this);
     this._animate();
   }
@@ -802,6 +795,7 @@ export class MonopolyLivingScene {
    */
   _adaptResolution(rawDt) {
     if (rawDt <= 0 || rawDt > 0.25 || document.hidden) return;
+    if (this.cam.progress < 1) return; // đổi độ phân giải tốn một khung hình, đợi máy quay dừng
     this._frameAvg = THREE.MathUtils.lerp(this._frameAvg ?? 1 / 60, rawDt, 0.04);
     this._adaptT = (this._adaptT || 0) + rawDt;
     if (this._adaptT < 2.2) return;
@@ -919,21 +913,13 @@ export class MonopolyLivingScene {
     }
   }
 
-  _getFocusTokenForPov(movingPlayerId = null) {
-    if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
-      return this.tokenVisuals.get(this.pinnedPlayerId);
-    }
-    if (movingPlayerId && this.tokenVisuals.has(movingPlayerId)) {
-      return this.tokenVisuals.get(movingPlayerId);
-    }
-    if (this._activePlayerId && this.tokenVisuals.has(this._activePlayerId)) {
-      return this.tokenVisuals.get(this._activePlayerId);
-    }
+  /** Người mà góc POV đang đi cùng: người được ghim → người tới lượt → chính mình. */
+  _povPlayerId() {
+    const has = (id) => id && this.tokenVisuals.has(id);
+    if (has(this.pinnedPlayerId)) return this.pinnedPlayerId;
+    if (has(this._activePlayerId) && this._shouldFollowPlayer(this._activePlayerId)) return this._activePlayerId;
     const localId = this.callbacks.getLocalPlayerId?.();
-    if (localId && this.tokenVisuals.has(localId)) {
-      return this.tokenVisuals.get(localId);
-    }
-    return this.tokenVisuals.values().next().value || null;
+    return has(localId) ? localId : this.tokenVisuals.keys().next().value || null;
   }
 
   _computeBoardForwardDir(nodeId) {
@@ -1009,38 +995,22 @@ export class MonopolyLivingScene {
     if (isUserClick) {
       this._userCameraMode = mode;
       this._userCameraHoldUntil = 0;
-      this._wasDrumZooming = false;
-      this._savedCamBeforeDrum = null;
-      this._drumZoomReturnAt = 0;
-      this._preFocusState = null;
-      this._preFocusHoldUntil = 0;
+      this._userView = false;
+      this._endPreFocus();
     }
     if (mode === 'topdown') {
       const td = this._computeTopDownCamera();
       this._desiredStaticCam = true;
-      this._provinceFocusUntil = 0;
-      this._smoothFocusUntil = 0;
-      this._actionHoldUntil = 0;
       this._staticCamTarget.set(...td.target);
       this._staticCamPos.set(...td.pos);
     } else if (mode === 'overview') {
       const ov = this._computeOverviewCamera();
       this._desiredStaticCam = true;
-      this._provinceFocusUntil = 0;
-      this._smoothFocusUntil = 0;
-      this._actionHoldUntil = 0;
       this._staticCamTarget.set(...ov.target);
       this._staticCamPos.set(...ov.pos);
     } else {
       this._desiredStaticCam = false;
-      if (mode === 'pov') {
-        const focusTv = this._getFocusTokenForPov();
-        if (focusTv) {
-          this._povForwardDir.copy(this._computeBoardForwardDir(focusTv.nodeId));
-        }
-      } else {
-        this.focusPlayerSmooth(this._activePlayerId || this.callbacks.getLocalPlayerId?.());
-      }
+      this.focusPlayerSmooth(this.pinnedPlayerId || this._activePlayerId || this.callbacks.getLocalPlayerId?.());
     }
   }
 
@@ -1064,12 +1034,7 @@ export class MonopolyLivingScene {
     this.cameraMode = view === 'topdown' ? 'topdown' : 'overview';
     this._userCameraMode = this.cameraMode;
     this._desiredStaticCam = false;
-    this._wasDrumZooming = false;
-    this._savedCamBeforeDrum = null;
-    this._drumZoomReturnAt = 0;
-    this._actionHoldUntil = 0;
-    this._provinceFocusUntil = 0;
-    this._preFocusState = null;
+    this._endPreFocus();
     this._userCameraHoldUntil = performance.now() + 60000;
     this.camera.position.set(...v.pos);
     this.controls.target.set(...v.target);
@@ -1093,23 +1058,8 @@ export class MonopolyLivingScene {
       this._userCameraMode = this.cameraMode;
       this._desiredStaticCam = false;
       this._userCameraHoldUntil = 0;
-      const tv = this.tokenVisuals.get(this.pinnedPlayerId);
-      if (tv) {
-        this.followTargetPos.copy(tv.mesh.position);
-        if (keepPov) this._povForwardDir.copy(this._computeBoardForwardDir(tv.nodeId));
-      }
-    }
-  }
-
-  focusNode(nodeId) {
-    const d = this.provinceDiorama.get(nodeId);
-    const vis = this.nodeVisuals.get(nodeId);
-    if (d && d.owned) {
-      this._provinceFocusTarget.copy(d.mesh.position).setY(d.currentY + 0.3);
-      this._provinceFocusUntil = performance.now() + 1200;
-    } else if (vis) {
-      this._provinceFocusTarget.set(vis.node.coords.x, 2.2, vis.node.coords.z);
-      this._provinceFocusUntil = performance.now() + 1200;
+      this._userView = false;
+      this._shot = { kind: 'nguoi', pid: this.pinnedPlayerId };
     }
   }
 
@@ -1123,8 +1073,8 @@ export class MonopolyLivingScene {
       this._staticCamPos.set(t.x + 3.5, t.y + 11.5, t.z + 12.5 * this._portraitK());
       this._desiredStaticCam = true;
     } else {
-      this._provinceFocusTarget.copy(t);
-      this._provinceFocusUntil = performance.now() + 3200;
+      this._userView = false;
+      this._shot = { kind: 'vung', pos: t, until: performance.now() + 4200 };
     }
   }
 
@@ -2689,7 +2639,7 @@ export class MonopolyLivingScene {
     this._lastMoveSeq = statePatch.lastMove?.seq || 0;
     const active = players.find((p) => p.id === statePatch.currentPlayerId);
     if (active) {
-      this.followTargetPos.copy(this._getTokenWorldPos(active.nodeId, players.indexOf(active), active));
+      this._shot = { kind: 'nguoi', pid: active.id };
     }
     this.syncPlaymatProps(statePatch);
   }
@@ -2926,9 +2876,8 @@ export class MonopolyLivingScene {
           );
           const followPid = focusPlayerId || players[pIdx]?.id;
           const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
-          if (!isStaticCam && this._shouldFollowPlayer(followPid)) {
-            this._provinceFocusTarget.copy(provWorld);
-            this._provinceFocusUntil = performance.now() + (own.s >= 1 ? 2000 : 1150);
+          if (!isStaticCam && this.cameraMode !== 'pov' && this._shouldFollowPlayer(followPid)) {
+            this._shot = { kind: 'vung', pos: provWorld, until: performance.now() + (own.s >= 1 ? 2000 : 1150) };
           }
         }
       }
@@ -3029,13 +2978,7 @@ export class MonopolyLivingScene {
     if (!playerId) return;
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return;
-    this.followTargetPos.copy(tv.mesh.position);
-    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
-    if (!isStaticCam && performance.now() > this._userCameraHoldUntil) {
-      this._desiredStaticCam = false;
-      this._provinceFocusUntil = 0;
-      this._smoothFocusUntil = performance.now() + 1100;
-    }
+    if (!this._isStaticCam() && performance.now() > this._userCameraHoldUntil) this._shot = { kind: 'nguoi', pid: playerId };
   }
 
   getDrumWorldPos() {
@@ -3084,70 +3027,40 @@ export class MonopolyLivingScene {
     return new THREE.Vector3(p.x - (p.x / len) * 1.7, top, p.z - (p.z / len) * 1.7);
   }
 
-  panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 360 } = {}) {
-    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+  /** Đưa máy tới nơi sắp có chuyện; Promise xong khi máy đã gần tới để hoạt cảnh bắt đầu đúng lúc. */
+  panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 1300 } = {}) {
     if (
       !worldTarget ||
-      isStaticCam ||
+      this._isStaticCam() ||
       performance.now() <= this._userCameraHoldUntil ||
       (playerId && !this._shouldFollowPlayer(playerId))
     ) {
       return Promise.resolve();
     }
+    this._endPreFocus();
+    this.setSpeedMultiplier(speedMult);
 
-    if (this._preFocusState?.resolve) {
-      this._preFocusState.resolve();
-      this._preFocusState = null;
+    const until = performance.now() + 3200 / Math.max(0.5, speedMult);
+    if (mode === 'drum') this._shot = { kind: 'trong' };
+    else if (mode === 'deck') this._shot = { kind: 'the', pos: worldTarget.clone() };
+    else if (mode === 'province') this._shot = { kind: 'vung', pos: worldTarget.clone(), until };
+    else {
+      // Quân cờ đang đứng ngay ô đó thì vẫn là cảnh bám người chơi, máy không phải đi đâu
+      const p = this.tokenVisuals.get(playerId)?.mesh.position;
+      this._shot = p && Math.hypot(p.x - worldTarget.x, p.z - worldTarget.z) < 5
+        ? { kind: 'nguoi', pid: playerId }
+        : { kind: 'o', pos: worldTarget.clone(), until };
     }
-
-    this._desiredStaticCam = false;
-    this._provinceFocusUntil = 0;
-
-    if (mode === 'drum') {
-      this._preFocusTarget.copy(this._drumCamTarget);
-      this._preFocusCamPos.copy(this._drumCamPos);
-    } else if (mode === 'deck') {
-      this._preFocusTarget.set(worldTarget.x, worldTarget.y + 0.6, worldTarget.z);
-      this._preFocusCamPos.set(worldTarget.x + 8.5, 16.5, worldTarget.z + 9.5);
-    } else if (mode === 'province') {
-      this._preFocusTarget.copy(worldTarget);
-      this._preFocusCamPos.set(worldTarget.x - 1.5, Math.max(15.2, worldTarget.y + 10.2), worldTarget.z + 14.5);
-    } else {
-      this.followTargetPos.copy(worldTarget);
-      this._preFocusTarget.copy(worldTarget);
-      const outDir = new THREE.Vector3(worldTarget.x, 0, worldTarget.z);
-      if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
-      else outDir.normalize();
-      if (this.cameraMode === 'pov') {
-        const fwd = this._povForwardDir.clone().setY(0);
-        if (fwd.lengthSq() < 0.01) fwd.set(-1, 0, 0);
-        else fwd.normalize();
-        this._preFocusCamPos.copy(worldTarget).addScaledVector(fwd, -7.2).addScaledVector(outDir, 2.2);
-        this._preFocusCamPos.y = Math.max(6.2, worldTarget.y + 4.2);
-      } else {
-        this._preFocusCamPos.set(
-          worldTarget.x + outDir.x * 11.2,
-          Math.max(12.2, worldTarget.y + 11.0),
-          worldTarget.z + outDir.z * 11.2 + 4.2
-        );
-      }
-    }
-
-    if (
-      this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
-      this.camera.position.distanceTo(this._preFocusCamPos) < 3.5
-    ) {
-      this._preFocusHoldUntil = performance.now() + 160;
-      return Promise.resolve();
-    }
-
+    if (this._shotKey(this._shot) === this._liveKey && (this._userView || this.cam.progress >= 0.72)) return Promise.resolve();
     return new Promise((resolve) => {
-      this._preFocusState = {
-        t: 0,
-        maxSec: Math.max(0.14, maxWaitMs / 1000 / Math.max(0.5, speedMult)),
-        resolve
-      };
+      this._preFocusState = { t: 0, maxSec: Math.max(0.14, maxWaitMs / 1000 / Math.max(0.5, speedMult)), resolve };
     });
+  }
+
+  _endPreFocus() {
+    const st = this._preFocusState;
+    this._preFocusState = null;
+    st?.resolve();
   }
 
   playPurchasePaymentFx(playerId, nodeId, amount = 0, speedMult = 1.0) {
@@ -3191,8 +3104,6 @@ export class MonopolyLivingScene {
     this.setSpeedMultiplier(speedMult);
     if (!dice || dice.byCard) return Promise.resolve();
 
-    const rollerTv = this.tokenVisuals.get(playerId);
-    if (rollerTv) this.followTargetPos.copy(rollerTv.mesh.position);
     this._rollingPlayerId = playerId;
 
     return new Promise((resolve) => {
@@ -3230,7 +3141,6 @@ export class MonopolyLivingScene {
     tv.shadow.visible = tv.mesh.visible;
     tv.shadow.position.set(o.pos.x, (foot ? o.pos.y : tv.trip.route.p[0].y) + 0.025, o.pos.z);
     tv.shadow.scale.setScalar(foot ? 1 : 1.7);
-    if (this._shouldFollowPlayer(pid)) this.followTargetPos.copy(o.pos);
     if (!o.done) return;
     tv.trip = null;
     if (tv.ring) tv.ring.visible = true;
@@ -3286,7 +3196,6 @@ export class MonopolyLivingScene {
     }
     this._prefetchLandmarkAt(path[path.length - 1]);
 
-    this.followTargetPos.copy(tv.mesh.position);
     if (tv.onWalkDone) {
       const prevResolve = tv.onWalkDone;
       tv.onWalkDone = null;
@@ -3310,10 +3219,6 @@ export class MonopolyLivingScene {
           return onStepLand?.(path[i], i);
         }
       });
-      if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
-        this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
-        this._actionHoldUntil = performance.now() + (tv.trip.route.len / tv.trip.M.speed) * 1000 / speedMult + 1700 / speedMult;
-      }
     });
   }
 
@@ -3327,11 +3232,6 @@ export class MonopolyLivingScene {
     const fromVis = fromNodeId ? this.nodeVisuals.get(fromNodeId) : null;
     if (fromVis) {
       this._spawnRipple(new THREE.Vector3(fromVis.node.coords.x, 2.5, fromVis.node.coords.z), 0xef4444);
-    }
-    this.followTargetPos.copy(tv.mesh.position);
-    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
-      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
-      this._actionHoldUntil = performance.now() + 950 / speedMult;
     }
 
     return new Promise((resolve) => {
@@ -3376,10 +3276,6 @@ export class MonopolyLivingScene {
     tv.mesh.visible = false;
     tv.shadow.visible = false;
 
-    if (performance.now() > this._userCameraHoldUntil && !['overview', 'topdown'].includes(this._userCameraMode)) {
-      this.cameraMode = this._userCameraMode === 'pov' ? 'pov' : 'cinematic';
-      this._actionHoldUntil = performance.now() + 1800 / speedMult;
-    }
 
     return new Promise((resolve) => {
       this.airplaneRig.fly(fromPos, toPos, {
@@ -3391,7 +3287,6 @@ export class MonopolyLivingScene {
           tv.nodeId = toNodeId;
           tv.mesh.visible = true;
           tv.shadow.visible = true;
-          this.followTargetPos.copy(toPos);
           this._spawnRipple(new THREE.Vector3(toPos.x, toPos.y + 0.02, toPos.z), this.playerHex[tv.idx % 4]);
           this.soundFx.playHop(4);
           resolve();
@@ -3999,10 +3894,31 @@ export class MonopolyLivingScene {
     let maxMove = 0;
     let lastHoverTs = 0;
 
-    this.controls.addEventListener('start', () => {
+    // Chỉ coi là "tự xoay máy" khi thật sự kéo hoặc lăn chuột; bấm chọn ô thì máy quay vẫn chạy tiếp
+    const grab = new Map();
+    let taken = false;
+    const takeCamera = (holdMs) => {
       this._desiredStaticCam = false;
-      this._userCameraHoldUntil = performance.now() + 3000;
+      this._userView = true;
+      this._userCameraHoldUntil = performance.now() + holdMs;
+      this.cam.release();
+    };
+    dom.addEventListener('pointerdown', (e) => grab.set(e.pointerId, [e.clientX, e.clientY]));
+    dom.addEventListener('pointermove', (e) => {
+      const g = grab.get(e.pointerId);
+      if (!g || taken || Math.hypot(e.clientX - g[0], e.clientY - g[1]) < 6) return;
+      taken = true;
+      takeCamera(600000); // giữ tới khi buông tay
     });
+    for (const type of ['pointerup', 'pointercancel']) {
+      dom.addEventListener(type, (e) => {
+        grab.delete(e.pointerId);
+        if (grab.size || !taken) return;
+        taken = false;
+        takeCamera(2500);
+      });
+    }
+    dom.addEventListener('wheel', () => { if (!taken) takeCamera(2500); }, { passive: true });
 
     dom.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -4212,6 +4128,136 @@ export class MonopolyLivingScene {
     }
   }
 
+  _isStaticCam() {
+    return ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
+  }
+
+  _shotKey(s) {
+    if (!s) return '';
+    const at = s.pos && s.kind !== 'the' ? `${s.pos.x.toFixed(1)},${s.pos.z.toFixed(1)}` : '';
+    return `${this.cameraMode}:${s.kind}:${s.pid || at}`;
+  }
+
+  /** Chọn cảnh cần quay lúc này: bàn quay → máy bay → nơi sắp có chuyện → quân đang đi → cảnh vừa rồi. */
+  _pickShot(now, movingPlayerId) {
+    if (this.autoZoomDrum && this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) return (this._shot = { kind: 'trong' });
+    if (this.airplaneRig.isFlying() && this._shouldFollowPlayer(this._flyingPlayerId)) {
+      this._shot = { kind: 'nguoi', pid: this._flyingPlayerId };
+      return { kind: 'maybay' };
+    }
+    if (this._preFocusState) return this._shot;
+    if (movingPlayerId && this._shouldFollowPlayer(movingPlayerId)) return (this._shot = { kind: 'nguoi', pid: movingPlayerId });
+    const s = this._shot;
+    if (s?.until > now || (s?.kind === 'the' && this.cardDrawRig.isPlaying())) return s;
+    if (this.cameraMode === 'pov') {
+      const pid = this._povPlayerId();
+      return pid ? (this._shot = { kind: 'nguoi', pid }) : null;
+    }
+    if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) return (this._shot = { kind: 'nguoi', pid: this.pinnedPlayerId });
+    return s;
+  }
+
+  /** Tâm xoay khi bám một người chơi: chính là thân quân cờ. */
+  _playerPivot(pid, out) {
+    const tv = this.tokenVisuals.get(pid);
+    if (!tv) return null;
+    out.copy(tv.mesh.position);
+    out.y = this.cameraMode === 'pov' ? out.y + 0.95 : 2.6;
+    return out;
+  }
+
+  /** Góc máy cho từng loại cảnh, ghi vào _desiredCam và _desiredLook. Trả về tuỳ chọn cho máy quay, null nếu không dựng được. */
+  _frameShot(s) {
+    const cam = this._desiredCam;
+    const look = this._desiredLook;
+    const pk = this._portraitK();
+    if (s.kind === 'trong') {
+      // Giữ hướng đứng đang có: máy chỉ nâng lên nhìn xuống, không xoay ngang cả bàn
+      look.copy(this._drumCamTarget);
+      // Màn hình dọc hẹp: lùi thêm cho bàn quay nằm trọn bề ngang
+      const fit = Math.max(1, 16 / this._viewFrame().aspect / look.distanceTo(this._drumCamPos));
+      cam.copy(this._drumCamPos).sub(look).multiplyScalar(fit).add(look);
+      return { keepYaw: true };
+    }
+    if (s.kind === 'vung') {
+      look.copy(s.pos);
+      cam.set(s.pos.x, Math.max(13.8, s.pos.y + 9.4), s.pos.z + 13.5 * pk);
+      return { keepYaw: true };
+    }
+    if (s.kind === 'the') {
+      look.copy(s.pos).setY(s.pos.y + 0.6);
+      cam.set(s.pos.x, 16.5, s.pos.z + 12.7 * pk);
+      return { keepYaw: true };
+    }
+    if (s.kind === 'maybay') {
+      const g = this.airplaneRig.group;
+      look.copy(this.airplaneRig.getFocusPosition());
+      if (this.cameraMode === 'pov') {
+        cam.set(0, 0, 1).applyQuaternion(g.quaternion).setY(0).normalize().multiplyScalar(-9.6).add(look);
+        cam.y = look.y + 3.6;
+        return { smooth: 0.16, turn: 0.6 };
+      }
+      cam.set(look.x, Math.max(11.5, look.y + 6.4), look.z + 14.5 * pk);
+      return { smooth: 0.24, turn: 0.6, keepYaw: true };
+    }
+    // Người chơi hoặc một ô đất
+    const tv = s.kind === 'nguoi' ? this.tokenVisuals.get(s.pid) : null;
+    if (s.kind === 'nguoi') {
+      if (!this._playerPivot(s.pid, look)) return null;
+    } else look.copy(s.pos).setY(this.cameraMode === 'pov' ? s.pos.y + 0.95 : 2.6);
+    const outDir = new THREE.Vector3(look.x, 0, look.z);
+    if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
+    else outDir.normalize();
+    if (this.cameraMode === 'pov') {
+      let fwd = null;
+      if (tv?.trip?.out) fwd = new THREE.Vector3(Math.sin(tv.trip.out.yaw), 0, Math.cos(tv.trip.out.yaw));
+      else if (tv?.activeHop) fwd = tv.activeHop.toPos.clone().sub(tv.activeHop.fromPos).setY(0).normalize();
+      if (!fwd || fwd.lengthSq() < 0.01) fwd = this._computeBoardForwardDir(tv?.nodeId);
+      cam.copy(look).addScaledVector(fwd, -7.4 * pk).addScaledVector(outDir, 1.5);
+      cam.y = look.y + 3.7 * pk;
+      return { smooth: 0.1, turn: 0.85, keepYaw: !tv };
+    }
+    cam.set(look.x + outDir.x * 10.6 * pk, 3.2 + 9.8 * pk, look.z + outDir.z * 10.6 * pk + 4.1);
+    return { smooth: 0.2 };
+  }
+
+  _updateCamera(now, dt, movingPlayerId) {
+    const speed = this._speedMultiplier || 1;
+    if (this._isStaticCam()) {
+      this._endPreFocus();
+      if (!this._desiredStaticCam) return;
+      this.cam.follow(this._staticCamPos, this._staticCamTarget, dt, { shot: `tinh:${this.cameraMode}`, turn: 0.3 });
+      this._liveKey = '';
+      if (this.camera.position.distanceTo(this._staticCamPos) < 0.05 && this.controls.target.distanceTo(this._staticCamTarget) < 0.05) this._desiredStaticCam = false;
+      return;
+    }
+    const livePid = this._liveKey.startsWith(`${this.cameraMode}:nguoi:`) ? this._liveKey.split(':')[2] : null;
+    const orbitPlayer = () => {
+      if (livePid && this._playerPivot(livePid, this._desiredLook)) this.cam.carry(this._desiredLook, dt);
+    };
+    if (now <= this._userCameraHoldUntil) {
+      // Người chơi đang cầm máy: họ xoay quanh nhân vật, nhân vật đi đâu tâm xoay theo tới đó
+      this._endPreFocus();
+      orbitPlayer();
+      return;
+    }
+    const shot = this._pickShot(now, movingPlayerId);
+    const key = this._shotKey(shot);
+    if (!key) return;
+    if (this._userView && key === this._liveKey && !movingPlayerId) {
+      this._endPreFocus();
+      orbitPlayer();
+      return;
+    }
+    const opts = this._frameShot(shot);
+    if (!opts) { this._endPreFocus(); return; }
+    this._userView = false;
+    this._liveKey = key;
+    this.cam.follow(this._desiredCam, this._desiredLook, dt, { ...opts, shot: key, speed });
+    const st = this._preFocusState;
+    if (st && ((st.t += dt) >= st.maxSec || this.cam.progress >= 0.72)) this._endPreFocus();
+  }
+
   _animate() {
     this._rafId = requestAnimationFrame(this._animate);
     const rawDt = this._clock.getDelta();
@@ -4336,9 +4382,6 @@ export class MonopolyLivingScene {
         tv.shadow.position.set(tv.mesh.position.x, groundY + 0.025, tv.mesh.position.z);
         tv.shadow.scale.setScalar(Math.max(0.45, 1 + arc * 0.10));
         tv.shadow.material.opacity = Math.max(0.25, 1 - arc * 0.42);
-        if (this._shouldFollowPlayer(pid)) {
-          this.followTargetPos.copy(tv.mesh.position);
-        }
 
         if (p >= 1) {
           tv.mesh.position.copy(hop.toPos);
@@ -4399,159 +4442,8 @@ export class MonopolyLivingScene {
       }
     }
 
-    // 5. Camera Tự Zoom Vòng Quay + 4 Chế Độ: Đỉnh / Chéo / POV / Theo dõi
-    const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
-
-    if (this._preFocusState && (isStaticCam || now <= this._userCameraHoldUntil)) {
-      const resolvePre = this._preFocusState.resolve;
-      this._preFocusState = null;
-      resolvePre?.();
-    }
-
-    const wantDrumZoom =
-      !isStaticCam &&
-      this.autoZoomDrum &&
-      this.drumRig.isSpinning() &&
-      now > this._userCameraHoldUntil &&
-      this._shouldFollowPlayer(this._rollingPlayerId);
-
-    if (wantDrumZoom) {
-      if (!this._wasDrumZooming) {
-        this._savedCamBeforeDrum = null;
-        this._wasDrumZooming = true;
-        this._drumZoomReturnAt = 0;
-        this._desiredStaticCam = false;
-      }
-      this.cam.follow(this._drumCamPos, this._drumCamTarget, 4.6, dt);
-    } else if (this._wasDrumZooming) {
-      this._wasDrumZooming = false;
-      this._drumZoomReturnAt = 0;
-      this._savedCamBeforeDrum = null;
-    }
-
-    if (isStaticCam) {
-      if (this._desiredStaticCam) {
-        this.cam.follow(this._staticCamPos, this._staticCamTarget, 3.8, dt);
-        if (this.camera.position.distanceTo(this._staticCamPos) < 0.05 && this.controls.target.distanceTo(this._staticCamTarget) < 0.05) {
-          this._desiredStaticCam = false;
-        }
-      }
-    } else if (!wantDrumZoom && (this._preFocusState || now < this._preFocusHoldUntil) && now > this._userCameraHoldUntil) {
-      this.cam.follow(this._preFocusCamPos, this._preFocusTarget, 9, dt);
-      if (this._preFocusState) {
-        this._preFocusState.t += dt;
-        const arrived =
-          this.controls.target.distanceTo(this._preFocusTarget) < 2.0 &&
-          this.camera.position.distanceTo(this._preFocusCamPos) < 3.6;
-        if (arrived || this._preFocusState.t >= this._preFocusState.maxSec) {
-          const resolvePre = this._preFocusState.resolve;
-          this._preFocusState = null;
-          this._preFocusHoldUntil = now + 160;
-          resolvePre?.();
-        }
-      }
-    } else if (this.cameraMode === 'pov' && now > this._userCameraHoldUntil) {
-      const focusTv = this._getFocusTokenForPov(movingPlayerId);
-      if (this.airplaneRig.isFlying() && this._shouldFollowPlayer(this._flyingPlayerId)) {
-        const planePos = this.airplaneRig.getFocusPosition();
-        const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(this.airplaneRig.group.quaternion).setY(0);
-        if (dir.lengthSq() < 0.01) dir.set(0, 0, 1);
-        else dir.normalize();
-        const targetPos = planePos.clone().addScaledVector(dir, 5.5);
-        this._desiredCam.copy(planePos).addScaledVector(dir, -6.2);
-        this._desiredCam.y = planePos.y + 2.4;
-        this.cam.follow(this._desiredCam, targetPos, 5.2, dt, { crane: 0 });
-      } else if (this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) {
-        this.cam.follow(this._drumCamPos, this._drumCamTarget, 4.6, dt);
-      } else if (focusTv) {
-        const tokenPos = focusTv.mesh.position;
-        let stepDir;
-        if (focusTv.trip?.out) {
-          stepDir = new THREE.Vector3(Math.sin(focusTv.trip.out.yaw), 0, Math.cos(focusTv.trip.out.yaw));
-        } else if (focusTv.activeHop) {
-          stepDir = new THREE.Vector3(
-            focusTv.activeHop.toPos.x - focusTv.activeHop.fromPos.x,
-            0,
-            focusTv.activeHop.toPos.z - focusTv.activeHop.fromPos.z
-          );
-        } else {
-          stepDir = this._computeBoardForwardDir(focusTv.nodeId);
-        }
-        if (stepDir.lengthSq() > 0.01) {
-          stepDir.normalize();
-          this._povForwardDir.lerp(stepDir, dampFactor(6.0, dt)).normalize();
-        }
-        const outDir = new THREE.Vector3(tokenPos.x, 0, tokenPos.z);
-        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
-        else outDir.normalize();
-
-        const lookTarget = tokenPos.clone().addScaledVector(this._povForwardDir, 6.5);
-        lookTarget.y = tokenPos.y + 0.85;
-
-        this._desiredCam
-          .copy(tokenPos)
-          .addScaledVector(this._povForwardDir, -5.6)
-          .addScaledVector(outDir, 1.25);
-        this._desiredCam.y = Math.max(4.8, tokenPos.y + 3.0);
-        this.cam.follow(this._desiredCam, lookTarget, 5, dt, { targetRate: 6.5 });
-      }
-    } else if (!['overview', 'topdown'].includes(this.cameraMode) && now > this._userCameraHoldUntil) {
-      if (this.drumRig.isSpinning() && this._shouldFollowPlayer(this._rollingPlayerId)) {
-        this.cam.follow(this._drumCamPos, this._drumCamTarget, 4.6, dt);
-      } else if (this.airplaneRig.isFlying() && this._shouldFollowPlayer(this._flyingPlayerId)) {
-        const planePos = this.airplaneRig.getFocusPosition();
-        this._desiredCam.set(planePos.x * 0.72, Math.max(11.5, planePos.y + 6.4), planePos.z * 0.8 + 14.5 * this._portraitK());
-        this.cam.follow(this._desiredCam, planePos, 3.6, dt, { targetRate: 5.6 });
-      } else if (anyTokenMoving && this._shouldFollowPlayer(movingPlayerId)) {
-        const outDir = new THREE.Vector3(this.followTargetPos.x, 0, this.followTargetPos.z);
-        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
-        else outDir.normalize();
-        const pk = this._portraitK();
-        this._desiredCam.set(
-          this.followTargetPos.x + outDir.x * 10.2 * pk,
-          Math.max(11.4, this.followTargetPos.y + 10.6 * pk),
-          this.followTargetPos.z + outDir.z * 10.2 * pk + 4.0
-        );
-        // Nhìn dưới chân quân cờ, không nhấp nhô theo từng bước nhảy
-        this._lookFlat.copy(this.followTargetPos);
-        this._lookFlat.y = 2.6;
-        this.cam.follow(this._desiredCam, this._lookFlat, 4, dt, { targetRate: 6 });
-      } else if (now < this._provinceFocusUntil) {
-        this._desiredCam.set(
-          this._provinceFocusTarget.x - 1.5,
-          13.8,
-          this._provinceFocusTarget.z + 13.5
-        );
-        this.cam.follow(this._desiredCam, this._provinceFocusTarget, 3.8, dt);
-      } else if (now < (this._smoothFocusUntil || 0)) {
-        const aspect = (this.container?.clientWidth || window.innerWidth || 1280) / Math.max(1, this.container?.clientHeight || window.innerHeight || 720);
-        const camBack = aspect < 1.1 ? 14.5 : 11.2;
-        const outDir = new THREE.Vector3(this.followTargetPos.x, 0, this.followTargetPos.z);
-        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
-        else outDir.normalize();
-        const seaAwareSmooth = this.followTargetPos.clone().lerp(new THREE.Vector3(9, 1.2, -5), 0.28);
-        this._desiredCam.set(
-          this.followTargetPos.x + outDir.x * camBack,
-          Math.max(13.8, this.followTargetPos.y + camBack * 1.12),
-          this.followTargetPos.z + outDir.z * camBack + 4.2
-        );
-        this.cam.follow(this._desiredCam, seaAwareSmooth, 4.2, dt);
-      } else if (this.pinnedPlayerId && this.tokenVisuals.has(this.pinnedPlayerId)) {
-        const pinPos = this.tokenVisuals.get(this.pinnedPlayerId).mesh.position;
-        const outDir = new THREE.Vector3(pinPos.x, 0, pinPos.z);
-        if (outDir.lengthSq() < 0.04) outDir.set(0, 0, 1);
-        else outDir.normalize();
-        const aspect = (this.container?.clientWidth || window.innerWidth || 1280) / Math.max(1, this.container?.clientHeight || window.innerHeight || 720);
-        const camBack = aspect < 1.1 ? 14.2 : 11.0;
-        const seaAwareTarget = pinPos.clone().lerp(new THREE.Vector3(9, 1.2, -5), 0.30);
-        this._desiredCam.set(
-          pinPos.x + outDir.x * camBack,
-          Math.max(13.8, pinPos.y + camBack * 1.12),
-          pinPos.z + outDir.z * camBack + 4.4
-        );
-        this.cam.follow(this._desiredCam, seaAwareTarget, 3.2, dt);
-      }
-    }
+    // 5. Máy quay: Đỉnh / Chéo đứng yên, Theo dõi / POV bám theo diễn biến
+    this._updateCamera(now, dt, movingPlayerId);
 
     if (this.opening.active) this.opening.update(Math.min(0.2, rawDt));
     else this.controls.update();
