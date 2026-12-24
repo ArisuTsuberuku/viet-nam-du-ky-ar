@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=76" />
-  <link rel="stylesheet" href="./app/ui.css?v=90" />
+  <link rel="stylesheet" href="./app/ui.css?v=91" />
   <link rel="stylesheet" href="./app/quiz.css?v=4" />
   <link rel="stylesheet" href="./app/ar.css?v=3" />
   <script type="importmap">
@@ -86,6 +86,7 @@
       <button id="btn-weather" class="btn btn-ghost settings-item is-on">🌦️ Thời tiết trên bản đồ: BẬT</button>
       <button id="btn-ar" class="btn btn-ghost settings-item">📷 Chơi trên bàn in (AR): TẮT</button>
       <button id="btn-quality" class="btn btn-ghost settings-item">⚙️ Đồ hoạ: Vừa</button>
+      <button id="btn-open-guide" class="btn btn-ghost settings-item">📖 Cách chơi và luật chơi</button>
       <button id="btn-open-log-settings" class="btn btn-ghost settings-item">📜 Nhật ký ván đấu</button>
       <button id="btn-open-credits" class="btn btn-ghost settings-item">📜 Ghi công & Giấy phép</button>
       <button id="btn-lobby-reopen" class="btn btn-ghost settings-item">🚪 Đổi phòng</button>
@@ -260,6 +261,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
         <div id="lobby-mode-badge" class="mode-badge" style="flex:1">🌐 Đang kiểm tra chế độ kết nối...</div>
+        <button id="btn-open-guide-lobby" type="button" class="btn btn-ghost guide-open-btn" aria-haspopup="dialog">📖 Cách chơi và luật chơi</button>
         <button id="btn-theme-lobby" type="button" class="pill pill-btn" title="Chuyển giao diện Sáng / Tối">🌙 Giao diện: Tối</button>
       </div>
 
@@ -540,6 +542,89 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=100"></script>
+  <!-- Cách chơi và luật chơi: mở từ sảnh hoặc Cài đặt. Số trong bài phải khớp luật, có tests/huong_dan_choi.test.mjs canh. -->
+  <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card guide-card">
+      <div class="guide-head">
+        <h2 id="guide-title" class="modal-title">📖 Cách chơi</h2>
+        <button id="btn-close-guide" type="button" class="guide-close" aria-label="Đóng phần cách chơi">✕</button>
+      </div>
+
+      <div id="guide-body" class="guide-body" tabindex="-1">
+        <ol class="guide-steps">
+          <li><b>🎡 Quay và đi</b>Đến lượt, bấm Quay Vòng Quay Di Sản rồi đi 3 đến 12 bước. Trúng ô có ⭐ thì được thêm một lượt.</li>
+          <li><b>🏛️ Mua đất</b>Dừng ở ô chưa có chủ thì mua, đưa ra đấu giá hoặc bỏ qua.</li>
+          <li><b>⬆️ Xây địa danh</b>Dừng lại ở tỉnh của mình thì được xây thêm một bậc. Mỗi tỉnh có 3 bậc, bậc 3 là kỳ quan.</li>
+          <li><b>💰 Thu tiền tham quan</b>Người khác dừng ở đất của bạn thì trả tiền cho bạn. Xây càng cao, thu càng nhiều.</li>
+        </ol>
+
+        <section class="guide-win">
+          <h3>🏆 Thắng ngay khi làm được một trong bốn việc</h3>
+          <ul>
+            <li>Có trọn 2 cụm màu</li>
+            <li>Có 5 kỳ quan, đủ cả ba miền Bắc, Trung, Nam</li>
+            <li>Có đủ 4 điểm cực của Tổ quốc</li>
+            <li>Là người duy nhất chưa phá sản</li>
+          </ul>
+          <p>Hết 24 vòng mà chưa ai thắng thì ai nhiều điểm nhất sẽ thắng. Điểm gồm tiền, giá trị đất và công trình, cộng 250 cho mỗi kỳ quan và 180 cho mỗi điểm cực.</p>
+        </section>
+
+        <div class="guide-more">
+          <details>
+            <summary>🗺️ Các ô đặc biệt</summary>
+            <ul>
+              <li><b>Khởi Hành:</b> mỗi lần đi qua nhận 200 Xu và được xây bậc 1 từ xa cho một tỉnh của mình.</li>
+              <li><b>Thẻ Hành Trình, Thẻ Lễ Hội:</b> rút một thẻ rồi làm theo. Có thẻ được giữ lại để dùng trước khi quay.</li>
+              <li><b>Sân bay:</b> sân bay đã có chủ thì mua vé bay được sang sân bay khác. Chủ có 1, 2, 3, 4 sân bay thu 25, 50, 100, 200 Xu.</li>
+              <li><b>Điểm cực:</b> khách trả 10 Xu nhân số vừa quay, nhân số điểm cực mà chủ đang có.</li>
+              <li><b>Ô thuế:</b> nộp 100 hoặc 75 Xu vào Quỹ. Ai dừng ở Trạm Dừng Nghỉ Cao Tốc thì nhận hết Quỹ.</li>
+              <li><b>Bến Phà Chờ Gió:</b> dừng ở ô Lỡ Chuyến Phà hoặc trúng ⭐ 3 lần liền thì phải ra đây chờ. Muốn đi tiếp thì quay trúng 12⭐, trả 50 Xu hoặc dùng Vé Ưu Tiên. Chờ đến lượt thứ 3 thì trả 50 Xu rồi đi.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>💵 Tiền, cụm màu và khi thiếu tiền</summary>
+            <ul>
+              <li>Mỗi người bắt đầu với 1.500 Xu.</li>
+              <li><b>Trọn cụm màu:</b> đất chưa xây thu gấp 2 lần, đất đã xây thu gấp 1,5 lần.</li>
+              <li><b>Mua đứt:</b> dừng ở tỉnh của người khác, trả tiền tham quan xong thì có thể mua lại với giá 1,75 lần số tiền chủ đã bỏ ra. Kỳ quan bậc 3 không mua được.</li>
+              <li><b>Thiếu tiền:</b> bán bớt công trình hoặc thế chấp đất, mỗi cách nhận lại một nửa giá. Đất đang thế chấp không thu được tiền, chuộc lại thì trả thêm 10%.</li>
+              <li>Không còn gì để bán thì phá sản, đất được đem đấu giá.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>🗓️ Lễ hội và thời tiết</summary>
+            <ul>
+              <li>Mỗi vòng là một tháng, bắt đầu từ tháng 1.</li>
+              <li><b>Nơi đang mở hội:</b> tiền tham quan tăng 50%, ai dừng ở đó được tặng 30 Xu.</li>
+              <li><b>Qua Khởi Hành:</b> dịp Tết (tháng 1, 2) thêm 50 Xu, dịp Trung thu (tháng 9) thêm 30 Xu.</li>
+              <li><b>Thời tiết từng vùng:</b> trời đẹp thì đông khách, mưa rét thì vắng. Nơi có bão giảm 40%, biển mùa nắng gắt tăng 30%.</li>
+              <li>Bấm nút 🗓️ ở góc trên bàn cờ để xem tháng này nơi nào tăng, nơi nào giảm.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>🧠 Học mà chơi</summary>
+            <ul>
+              <li><b>Giành đất bằng câu hỏi:</b> dừng ở ô chưa có chủ thì cả bàn cùng chọn câu 1, 2 hoặc 3 sao. Ai đúng câu nhiều sao nhất được đất, không tốn Xu.</li>
+              <li><b>Hoà nhau:</b> những người hoà trả lời thêm câu khó hơn, tối đa 3 câu. Vẫn hoà thì ai đúng nhanh hơn sẽ thắng.</li>
+              <li><b>Đúng mà không được đất:</b> thưởng 30 Xu.</li>
+              <li><b>Tiền tham quan và thuế:</b> đúng câu 1, 2, 3 sao thì được giảm 10, 50, 100 Xu. Sai thì trả đủ, không bị phạt thêm.</li>
+              <li><b>Khác ván thường:</b> vốn 400 Xu, qua Khởi Hành nhận 50 Xu, giá xây gấp 3 lần, quà lễ hội nhỏ hơn, không có mua đứt và đấu giá.</li>
+              <li>Ván 8 vòng vừa một tiết học, hoặc chọn ván đủ 24 vòng.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>👥 Chơi với bot, với bạn, trên bàn in</summary>
+            <ul>
+              <li><b>Với bot:</b> chọn 1, 2 hoặc 3 bot rồi bấm Chơi ngay.</li>
+              <li><b>Với bạn, mỗi người một máy:</b> một người bấm Tạo phòng mới rồi gửi mã 4 ký tự, bạn bè nhập mã để vào. Phòng có 2 đến 4 người, thiếu người thì thêm bot.</li>
+              <li><b>Trên bàn in (AR):</b> bật Chơi trên bàn in, hướng camera vào tờ bàn cờ giấy. Đất, công trình và nhân vật hiện lên trên giấy, tiền tự tính.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app/main.js?v=101"></script>
 </body>
 </html>

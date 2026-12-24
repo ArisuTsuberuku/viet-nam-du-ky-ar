@@ -3224,8 +3224,40 @@ els.creditsModal?.addEventListener('click', (e) => {
   if (e.target === els.creditsModal) els.creditsModal.classList.add('hidden');
 });
 
+/* Cách chơi và luật chơi: chỉ hiện khi bấm, mở được từ sảnh và giữa ván */
+const guideModal = document.getElementById('guide-modal');
+let guideOpener = null;
+
+function openGuide(opener) {
+  guideOpener = opener;
+  guideModal.classList.remove('hidden');
+  const body = document.getElementById('guide-body');
+  body.scrollTop = 0;
+  body.focus({ preventScroll: true });
+}
+
+function closeGuide() {
+  guideModal.classList.add('hidden');
+  guideOpener?.focus({ preventScroll: true });
+}
+
+document.getElementById('btn-open-guide-lobby')?.addEventListener('click', (e) => openGuide(e.currentTarget));
+document.getElementById('btn-open-guide')?.addEventListener('click', () => {
+  state.settingsOpen = false;
+  els.settingsPopover?.classList.add('hidden');
+  openGuide(els.btnSettings);
+});
+document.getElementById('btn-close-guide')?.addEventListener('click', closeGuide);
+guideModal?.addEventListener('click', (e) => {
+  if (e.target === guideModal) closeGuide();
+});
+
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (guideModal && !guideModal.classList.contains('hidden')) {
+    closeGuide();
+    return;
+  }
   if (els.cardLightbox && !els.cardLightbox.classList.contains('hidden')) {
     els.cardLightbox.classList.add('hidden');
     return;
