@@ -104,6 +104,8 @@ const els = {
   toast: document.getElementById('toast'),
   sovereigntyInset: document.getElementById('sovereignty-inset'),
   btnSovereigntyLearn: document.getElementById('btn-sovereignty-learn'),
+  btnSovereigntyExpand: document.getElementById('btn-sovereignty-expand'),
+  btnSovereigntyCollapse: document.getElementById('btn-sovereignty-collapse'),
   winnerTitle: document.getElementById('winner-title'),
   winnerDesc: document.getElementById('winner-desc'),
   btnPlayAgain: document.getElementById('btn-play-again'),
@@ -3211,6 +3213,15 @@ window.addEventListener('orientationchange', () => setTimeout(syncViewportRespon
 els.btnSovereigntyLearn?.addEventListener('click', () => {
   openDeedModalForNode('da_nang', 'learn', 'hoang_sa');
 });
+/** Điện thoại dọc: mở hoặc thu khung Biển Đông (màn khác luôn hiện đủ, xem ui.css). */
+function toggleSovereigntyInset(open) {
+  els.sovereigntyInset?.classList.toggle('is-open', open);
+  els.btnSovereigntyExpand?.setAttribute('aria-expanded', String(open));
+  (open ? els.btnSovereigntyCollapse : els.btnSovereigntyExpand)?.focus({ preventScroll: true });
+}
+els.btnSovereigntyExpand?.addEventListener('click', () => toggleSovereigntyInset(true));
+els.btnSovereigntyCollapse?.addEventListener('click', () => toggleSovereigntyInset(false));
+els.sovereigntyInset?.querySelector('.sovereignty-inset-map svg')?.addEventListener('click', () => toggleSovereigntyInset(false));
 els.sovereigntyInset?.querySelectorAll('[data-inset-arch]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const archId = btn.dataset.insetArch;
