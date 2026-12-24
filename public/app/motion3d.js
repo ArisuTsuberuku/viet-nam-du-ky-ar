@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { makeDeckCardTexture } from './deckCard.js?v=60';
+import { OrbitRig, fromOrbit } from './cameraRig.js?v=1';
 
 const clamp = THREE.MathUtils.clamp;
 const smooth = (x) => { const t = clamp(x, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
@@ -20,51 +21,63 @@ export const spring01 = (x, zeta = 0.42, w = 15) => {
 // MÁY QUAY
 // ============================================================================
 
-/**
- * Máy quay lò xo tới hạn: có vận tốc riêng nên đổi cảnh giữa chừng vẫn trôi mượt,
- * đi xa thì nhấc lên cao như cần cẩu rồi mới hạ xuống.
- */
+/** Nối phần tính toán (cameraRig.js) với máy quay Three.js và OrbitControls. */
 export class CameraDirector {
   constructor(camera, controls) {
     this.camera = camera;
     this.controls = controls;
-    this.vp = new THREE.Vector3();
-    this.vt = new THREE.Vector3();
+    this.rig = new OrbitRig();
     this._lastP = new THREE.Vector3(NaN, 0, 0);
     this._lastT = new THREE.Vector3(NaN, 0, 0);
-    this._goal = new THREE.Vector3();
+    this._carryV = new THREE.Vector3();
     this._shake = new THREE.Vector3();
     this.reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    this.rig.reduced = this.reduced;
   }
 
-  _damp(cur, goal, vel, T, dt) {
-    const w = 2 / Math.max(0.04, T);
+  /** Người chơi vừa cầm máy: lần bám kế tiếp xuất phát từ góc họ để lại. */
+  release() {
+    this._lastP.x = NaN;
+    this._carryV.set(0, 0, 0);
+  }
+
+  /** Góc máy đã bị đổi từ bên ngoài thì lấy góc đang có làm điểm xuất phát. Lệch dưới 1 đơn vị là do bấm rung tay, bỏ qua. */
+  _sync() {
+    const p = this.camera.position;
+    const t = this.controls.target;
+    if (!(this._lastP.distanceToSquared(p) < 1 && this._lastT.distanceToSquared(t) < 1)) this.rig.reset(p, t, this._carryV);
+    this._carryV.set(0, 0, 0);
+  }
+
+  /** pos/target: góc mong muốn; opts.shot: tên cảnh, đổi tên là máy trôi sang cảnh mới. */
+  follow(pos, target, dt, opts) {
+    this._sync();
+    this.rig.step(pos, target, dt, opts);
+    fromOrbit(this.rig.out, this.camera.position, this.controls.target);
+    this._lastP.copy(this.camera.position);
+    this._lastT.copy(this.controls.target);
+  }
+
+  /** Người chơi đang tự xoay: giữ nguyên góc họ chọn, chỉ dời tâm xoay theo nhân vật. */
+  carry(pivot, dt) {
+    const t = this.controls.target;
+    // Còn xa thì trôi lại từ từ, đã ở gần thì bám sát để nhân vật luôn giữa khung
+    const w = 2 / (0.09 + 0.2 * clamp((t.distanceTo(pivot) - 1.5) / 6, 0, 1));
     const x = w * dt;
     const e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
     for (const k of ['x', 'y', 'z']) {
-      const c = cur[k] - goal[k];
-      const tmp = (vel[k] + w * c) * dt;
-      vel[k] = (vel[k] - w * tmp) * e;
-      cur[k] = goal[k] + (c + tmp) * e;
+      const c = t[k] - pivot[k];
+      const tmp = (this._carryV[k] + w * c) * dt;
+      this._carryV[k] = (this._carryV[k] - w * tmp) * e;
+      const next = pivot[k] + (c + tmp) * e;
+      this.camera.position[k] += next - t[k];
+      t[k] = next;
     }
   }
 
-  /** pos/target: đích; rate: độ gấp (lớn = nhanh); crane: hệ số nhấc máy khi đi xa. */
-  follow(pos, target, rate, dt, { crane = 0.24, targetRate = rate } = {}) {
-    const p = this.camera.position;
-    const t = this.controls.target;
-    // Người chơi vừa tự xoay hoặc cảnh vừa bị đặt lại: bỏ quán tính cũ
-    if (!(this._lastP.distanceToSquared(p) < 0.0025 && this._lastT.distanceToSquared(t) < 0.0025)) {
-      this.vp.set(0, 0, 0);
-      this.vt.set(0, 0, 0);
-    }
-    const far = Math.hypot(pos.x - p.x, pos.z - p.z);
-    this._goal.copy(pos);
-    if (!this.reduced && far > 8) this._goal.y += Math.min(16, (far - 8) * crane);
-    this._damp(p, this._goal, this.vp, 1.9 / rate, dt);
-    this._damp(t, target, this.vt, 1.75 / targetRate, dt);
-    this._lastP.copy(p);
-    this._lastT.copy(t);
+  /** Phần đường đã đi của cú đổi cảnh, 1 là đã tới nơi. */
+  get progress() {
+    return this.rig.progress;
   }
 
   /** Rung máy: cộng độ lệch lúc vẽ rồi trả lại, máy quay không bị trôi. */
@@ -631,9 +644,24 @@ export class CardDrawRig3D {
     this._spin = new THREE.Quaternion();
     this._axisY = new THREE.Vector3(0, 1, 0);
     this._axisZ = new THREE.Vector3(0, 0, 1);
+    this._boardMid = new THREE.Vector3(0, 1.5, 0);
+    this._faceCam = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
   }
 
+  isPlaying() { return Boolean(this._state); }
+
   setSpeedMultiplier(mult = 1.0) { if (this._state) this._state.speedMult = Math.max(0.5, mult); }
+
+  /** Chỗ thẻ dừng: chính giữa khung hình của máy quay lúc này. Trả về cỡ thẻ. */
+  _aim(camera, target, endQ) {
+    camera.getWorldDirection(this._camDir);
+    const dist = clamp(camera.position.distanceTo(this._boardMid) * 0.25, 11.5, 24);
+    target.copy(camera.position).addScaledVector(this._camDir, dist);
+    endQ.copy(camera.quaternion).multiply(this._faceCam);
+    // cao khoảng 46% khung hình, hẹp quá thì theo bề ngang
+    const vh = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    return Math.min((vh * 0.46) / CARD_H, (vh * camera.aspect * 0.62) / CARD_W);
+  }
 
   play(deck = 'chance', camera = null, { speedMult = 1.0, onDone = null } = {}) {
     const isChance = deck !== 'chest';
@@ -643,15 +671,7 @@ export class CardDrawRig3D {
     const target = start.clone().add(new THREE.Vector3(0, 8.4, 0));
     const endQ = startQ.clone();
     let endScale = 1.5;
-    if (camera) {
-      camera.getWorldDirection(this._camDir);
-      const dist = clamp(camera.position.distanceTo(new THREE.Vector3(0, 1.5, 0)) * 0.25, 11.5, 24);
-      target.copy(camera.position).addScaledVector(this._camDir, dist);
-      endQ.copy(camera.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)));
-      // cao khoảng 46% khung hình, hẹp quá thì theo bề ngang
-      const vh = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      endScale = Math.min((vh * 0.46) / CARD_H, (vh * camera.aspect * 0.62) / CARD_W);
-    }
+    if (camera) endScale = this._aim(camera, target, endQ);
     // Trượt ngang khỏi xấp trước, rồi mới vút lên
     const slide = start.clone().add(new THREE.Vector3(0.95, 0.16, 0.95).multiplyScalar(isChance ? 1 : -1).setY(0.16));
     const c1 = slide.clone().add(new THREE.Vector3(0, 3.2, 0)).addScaledVector(this._tmp.copy(slide).sub(start).setY(0), 1.2);
@@ -663,8 +683,8 @@ export class CardDrawRig3D {
     this._prev.copy(start);
     this.soundFx?.playCardFlip();
     this._state = {
-      t: 0, duration: 1.3, speedMult: Math.max(0.5, speedMult), isChance, start, slide, target, startQ, endQ, endScale,
-      curve: new THREE.CubicBezierCurve3(slide, c1, c2, target), spark: 0, burst: false, bend: 0, bendV: 0, onDone
+      t: 0, duration: 1.3, speedMult: Math.max(0.5, speedMult), isChance, start, slide, target, startQ, endQ, endScale, camera,
+      curve: new THREE.CubicBezierCurve3(slide, c1, c2, target), // target dùng chung nên đường bay tự bám máy quay spark: 0, burst: false, bend: 0, bendV: 0, onDone
     };
   }
 
@@ -675,6 +695,7 @@ export class CardDrawRig3D {
     st.t += h;
     const p = Math.min(1, st.t / st.duration);
     const m = this.cardMesh;
+    if (st.camera) st.endScale = this._aim(st.camera, st.target, st.endQ);
     if (p < 0.2) {
       const k = smooth(p / 0.2);
       m.position.lerpVectors(st.start, st.slide, k);
