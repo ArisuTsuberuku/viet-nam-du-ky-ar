@@ -8,6 +8,8 @@
 
 | Ngày chốt | Hạng mục | Quyết định chính thức |
 |---|---|---|
+| **24/12/2026 (Bản 4.13.0 · Claude)** | **Tiền tham quan, tiền thưởng thay đổi theo lễ hội trong năm và thời tiết từng vùng** | Theo yêu cầu của Thầy Linh 16:12. ĐỔI LUẬT CHƠI, con số do Claude chọn, chờ Thầy xác nhận: nơi mở hội +50% và tặng khách 30 Xu, Tết qua Khởi Hành thêm 50 Xu, thời tiết từ −40% (bão) đến +30% (biển mùa hè). Đủ 34 tỉnh có lễ hội, sửa hai lễ hội ghi sai tháng. Mô phỏng 1.500 ván mỗi luật: tổng tiền tham quan 1.575 so với 1.568 Xu. Đã chơi thử ván thường, Học mà chơi, phòng online trên máy giả lập, chưa thử điện thoại thật. Chi tiết: [`báo cáo 4.13.0`](docs/bao-cao/2026-12-24-claude-ban-4-13-0-lich-nam.md). |
+| **24/12/2026 (Bản 4.12.5 · Claude)** | **Ghi công người lên ý tưởng dự án: cô Vũ Thị Hương Giang, ở sảnh, đầu bảng Ghi công, tờ bàn in và thẻ tóm tắt** | Theo yêu cầu của Thầy Linh 16:13. Không đổi luật chơi. Chữ lấy từ `ideaCredit` trong `data/brand.json`. `npm test` 182/182; đã xem ở 1366×768, 390×844, 844×390 và bản in bốn khổ. |
 | **24/12/2026 (Bản 4.12.4 · Claude)** | **Thẻ Hành Trình và thẻ Lễ Hội hết thanh cuộn thừa, kéo xuống không còn khoảng trống** | Thầy Linh báo 16:05. Nguyên nhân: vệt sáng lướt qua mặt thẻ là lớp vô hình cao hơn thẻ 40% ở phía dưới (thừa 200 px), khung thẻ cho cuộn nên trình duyệt tính cả phần đó. Nay vệt sáng chạy gọn trong thẻ (`cardSheen` trong `style.css`); các khung khác đã đo, không thừa. Màn quá thấp vẫn cuộn được. Không đổi luật chơi. Máy tự chơi ván thường tới khi máy và người chơi đều rút thẻ, ván chạy tiếp bình thường. |
 | **24/12/2026 (Bản 4.12.3 · Claude)** | **Học mà chơi: hoà ở mức sao cao nhất thì trả lời thêm câu khó hơn 1 sao; cả bàn thấy mức sao của nhau trước khi chốt rồi câu hỏi mới mở** | Theo yêu cầu của Thầy Linh 12:14. Claude tự chọn, chờ Thầy xác nhận: đã 3 sao thì hỏi câu 3 sao khác, tối đa 3 câu phân định, sau đó ai đúng nhanh hơn thắng, không ai đúng thì ưu tiên người dừng ở ô; 60 giây chọn mức sao khi chơi qua mạng. Ván thường không đổi. `npm test` 182/182, đã chơi thử hai người trên trình duyệt giả lập, chưa thử điện thoại thật. Chi tiết: `docs/10-che-do-hoc-ma-choi.md`. |
 | **24/12/2026 (Bản 4.12.1 · Claude)** | **Điện thoại dọc: khung Biển Đông thu thành thẻ nhỏ ghi "Việt Nam, Hoàng Sa, Trường Sa", chạm để mở bản đồ, chạm lại để thu** | Theo yêu cầu của Thầy Linh 12:16. Không đổi luật chơi. Thẻ thu gọn 86 x 53 px, bản đồ mở ra 200 x 165 px. Chỉ áp dụng khi màn dọc và rộng tối đa 640 px; máy tính bảng, xoay ngang, máy tính giữ như cũ. Đã chạm thử trên khung 390x844 và 360x640 giả lập, `npm test` 177/177, chưa đo trên điện thoại thật. Mã: `toggleSovereigntyInset` trong `main.js`, `.sovereignty-inset-mini` trong `ui.css`. |
@@ -134,6 +136,12 @@
 ---
 
 ## 3. Nhật Ký Phiên Làm Việc (Mới nhất ở trên)
+
+### Ngày 24/12/2026 (Claude, PR #4) — Soát Bảo Mật Phòng Online
+
+- **Đã sửa:** đọc trạng thái phòng phải có mã phiên (trước đây chỉ cần mã phòng 4 ký tự là xem được tên người chơi và cả ván); `room:create` chỉ nhận lựa chọn của sảnh (trước đây gửi `maxPlayers` lớn là thêm được bot không giới hạn); mã phòng phải đúng `[A-Z0-9]{4}`; lỗi máy chủ không gửi chi tiết nội bộ về trình duyệt; thêm tiêu đề `nosniff` và `Referrer-Policy`.
+- **Đã soát, không thấy lỗi:** không có khoá bí mật trong toàn bộ lịch sử git; tên người chơi đã lọc ký tự HTML; mã phiên không gửi cho người khác; camera AR xử lý ngay trên máy.
+- **Kiểm chứng:** `npm test` `183 / 183 PASS`; hai trình duyệt cùng phòng, một máy tải lại giữa ván vẫn nhận lượt mới, người ngoài đọc bị từ chối.
 
 ### Ngày 23/12/2026 (Hoàn tất `RV-046` · `MSI`) — Sửa `12` Khối Kiến Trúc Mục 2 & `12` Thư Mục Ảnh Mục 3 *(Giữ Nguyên `da_nang_l2` Của Claude)*
 - **Bảo toàn phần Claude tạc:** Khôi phục sạch `scripts/blender/statue_sculpt/` về `dn_ba` của Claude, giữ nguyên `public/models/landmarks/da_nang_l2.glb` (`11.608 tris · 343,4 KB`) và `art/previews/landmarks/da_nang_l2.png`.

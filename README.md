@@ -3,6 +3,8 @@
 > **Việt Nam Du Ký AR – Bàn cờ thực tế tăng cường giúp học sinh học Lịch sử, Địa lí qua hành trình 34 tỉnh thành Việt Nam.**
 > *"Mỗi ô một trang sử, mỗi tỉnh một trang địa."*
 >
+> **Ý tưởng dự án:** cô Vũ Thị Hương Giang
+>
 > Trò chơi giáo dục sa bàn 3D bản sắc Việt Nam (lấy cảm hứng từ thể loại cờ kinh doanh và mô hình cơ khí lắp ráp), tích hợp 34 tỉnh thành sau sắp xếp đơn vị hành chính 2025, 4 Điểm Cực Tổ Quốc, 4 Sân bay Quốc tế, Vòng Quay Di Sản Trống Đồng 14 ô và 102 địa danh 3 cấp.
 
 ---

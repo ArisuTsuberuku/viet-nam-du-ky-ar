@@ -16,6 +16,7 @@ Bật ở sảnh, chọn mức lớp và độ dài ván. Ván thường không 
 | Mua đứt, đấu giá phá sản | Có | Không có. Đất của người phá sản trở lại bàn cờ |
 
 Vốn 400 Xu, qua Khởi Hành 50 Xu, giá xây gấp 3 lần. Ván 8 vòng cho một tiết học, hoặc 24 vòng.
+Tiền tham quan cũng thay đổi theo lễ hội, thời tiết như ván thường, quà nhỏ hơn: dừng nơi mở hội 10 Xu, Tết qua Khởi Hành thêm 15 Xu, Trung thu 10 Xu.
 Chơi qua mạng có 60 giây để chọn mức sao và 90 giây cho mỗi câu. Hết giờ chọn thì lấy mức đang chọn. Tốc độ chỉ dùng để phân định câu cuối cùng, đo trên máy người chơi từ lúc thấy câu hỏi nên mạng chậm không bị thiệt.
 
 Đáp án chỉ rời máy chủ sau khi mọi người đã chốt. Chơi một mình trên máy thì tệp câu hỏi nằm trong trình duyệt, người biết kĩ thuật có thể mở xem.
