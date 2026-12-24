@@ -48,7 +48,7 @@ export function tollChange(cal, node, month, weather) {
   if (!cal || node?.type !== 'province') return { pct: 0, parts };
   const fests = festivalsAt(cal, node.id, month);
   if (fests.length) {
-    parts.push({ kind: 'festival', icon: '🎏', label: fests[0].title, why: 'mở hội, đông khách', pct: cal.rules.festivalTollPct });
+    parts.push({ kind: 'festival', icon: '🏮', label: fests[0].title, why: 'mở hội, đông khách', pct: cal.rules.festivalTollPct });
   }
   const key = zoneCondition(cal, zoneIdOf(cal, node.id), month, weather);
   if (key) {

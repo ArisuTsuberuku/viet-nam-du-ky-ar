@@ -256,8 +256,10 @@ input:focus-visible {
   font-size: 11px;
   white-space: nowrap;
 }
-.toll-chip.is-up, .deed-month-note.is-up b { color: var(--emerald); }
-.toll-chip.is-down, .deed-month-note.is-down b { color: var(--accent-red); }
+.toll-chip.is-up, .deed-month-note.is-up b { color: #7ed3a0; }
+.toll-chip.is-down, .deed-month-note.is-down b { color: #ff9d8a; }
+:root[data-theme="light"] :is(.toll-chip.is-up, .deed-month-note.is-up b) { color: #1d6b41; }
+:root[data-theme="light"] :is(.toll-chip.is-down, .deed-month-note.is-down b) { color: #a3151d; }
 .almanac-zone span:last-child { text-align: right; }
 .deed-month-note {
   display: grid;

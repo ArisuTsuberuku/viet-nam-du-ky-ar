@@ -1490,7 +1490,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (ev.type === 'festival_gift') {
       scene3d.playPassGoFx(ev.data?.playerId, ev.data?.amount || 0);
       stepCreditMoney(ev.data?.playerId, ev.data?.amount || 0);
-      showTxBanner(`🎏 ${ev.text}`, 'is-gain');
+      showTxBanner(`🏮 ${ev.text}`, 'is-gain');
       appendLogEntry(ev);
       await waitPresentationMs(Math.round(780 / getSpeed()));
     } else if (ev.type === 'weather') {
