@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=86';
+import { MonopolyLivingScene } from './scene3d.js?v=87';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';

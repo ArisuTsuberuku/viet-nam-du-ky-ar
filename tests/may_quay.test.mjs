@@ -80,3 +80,27 @@ describe('Máy quay Theo dõi và POV', () => {
     assert.ok(blendSeconds(40, 2, 0.5, 2) < blendSeconds(40, 2, 0.5) * 0.51);
   });
 });
+
+describe('Rút thẻ', () => {
+  it('Diễn xong phải báo xong, nếu không cả ván đứng lại ở lượt rút thẻ', async () => {
+    const { readFileSync } = await import('node:fs');
+    const THREE = await import('../public/vendor/three/three.core.js');
+    const src = readFileSync(new URL('../public/app/motion3d.js', import.meta.url), 'utf8');
+    const head = src.match(/const clamp = [\s\S]*?const smooth = .*\n/)[0];
+    const size = src.match(/const CARD_W = .*\n(?:const CARD_H = .*\n)?/)[0];
+    const cls = src.match(/export class CardDrawRig3D \{[\s\S]*?\n\}\n/)[0].replace('export ', 'return ');
+    const Rig = new Function('THREE', 'makeDeckCardTexture', `${head}${size}${cls}`)(THREE, () => null);
+    for (const camera of [null, new THREE.PerspectiveCamera(45, 1.6, 0.1, 500)]) {
+      camera?.position.set(0, 40, 40);
+      camera?.lookAt(0, 0, 0);
+      const rig = new Rig(new THREE.Scene());
+      let done = 0;
+      rig.play('chance', camera, { speedMult: 1, onDone: () => done++ });
+      for (let i = 0; i < 180; i++) {
+        rig.update(1 / 60);
+        assert.ok(Number.isFinite(rig.uBend.value), 'độ cong của thẻ phải là số');
+      }
+      assert.equal(done, 1);
+    }
+  });
+});
