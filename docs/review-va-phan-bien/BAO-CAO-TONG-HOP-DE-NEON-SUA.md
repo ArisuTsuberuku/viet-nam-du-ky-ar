@@ -36,7 +36,7 @@
 | `RV-023` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hồ sơ nguồn gốc & giấy phép tài nguyên (`asset_licenses.json` + audit) — `397/397` đạt sau khi vẽ lại thẻ từ khối của dự án (23/12) | `DA_SUA` |
 | `RV-024` | `REVIEW` | `P0-Chan-Gate` | `KN-AR` | Hoàng Sa, Trường Sa hiện ở mọi góc nhìn 3D và bản in | `DANG_SUA` |
 | `RV-025` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | Chế độ AR bàn cờ thật — spike MindAR vs ArUco trước | `DANG_SUA` |
-| `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1/A3 | `DA_SUA` |
+| `RV-026` | `HUONG-DAN` | `P1-Quan-Trong` | `KN-AR` | `ar_board_spec.json` + script xuất bản in A1 đến A4 | `DA_SUA` |
 | `RV-027` | `PHAN-BIEN` | `P2-Cai-Thien` | `KN-AR` | Gỡ tham chiếu ROKR/Monopoly khỏi nội dung công khai + khai báo AI | `DA_SUA` |
 | `RV-028` | `HUONG-DAN` | `P3-Goi-Y` | `KN-AR` | Chế độ lớp học (sau 20/02/2027) | `MO` |
 | `RV-029` | `PHAN-BIEN` | `P0-Chan-Gate` | `KN-AR` | Dấu hiệu thương hiệu còn sót (tiền giấy "MONOPOLY VIỆT"/"VNĐ", "Cờ Tỷ Phú", "ROKR" trong lore) + gom tên vào `data/brand.json` | `DA_SUA` |
@@ -604,6 +604,7 @@
 - **Phan-hoi-cua-Neon:**
   - **Trang-thai:** `DA_SUA`
   - **Da-xu-ly:** (Claude, 23/12/2026) `data/ar_board_spec.json`, `tools/export_print_board.mjs` xuất PDF (và PNG với `--png`) bàn, thẻ, xu khổ A1 và A3. Toạ độ 56 ô suy từ `board_graph.json`. Bàn 570 và 285 mm vì cần lề in.
+  - **Bo-sung 24/12:** thêm khổ A2 và A4 theo yêu cầu của Thầy; A4 có tờ hướng dẫn riêng.
   - **Bang-chung-kiem-lai:** `tests/ar_print_board.test.mjs` 8/8; cỡ trang và 300 dpi kiểm bằng `pdfinfo`, `pdfimages`; lệch ô trên bản in thật chờ đo ở `RV-025`; [`báo cáo`](../bao-cao/2026-12-23-claude-ban-in-va-ar-thu.md).
 
 ---

@@ -78,11 +78,15 @@ describe('Bàn in và trang quét /ar', () => {
 
   it('5. Tờ bàn có Hoàng Sa, Trường Sa, thước 100 mm, mã bản in và không tràn chữ', () => {
     const credits = collectCredits();
-    for (const size of ['A1', 'A3']) {
+    assert.deepEqual(Object.keys(spec.sheets), ['A1', 'A2', 'A3', 'A4']);
+    for (const size of Object.keys(spec.sheets)) {
       const sheet = boardSheet(size, credits);
       const text = JSON.stringify(sheet).replace(/<[^>]+>/g, ' ');
       for (const word of ['HOÀNG SA', 'TRƯỜNG SA', '100 mm', spec.printVersion]) assert.ok(text.toUpperCase().includes(word.toUpperCase()), `Khổ ${size} thiếu "${word}"`);
       assert.deepEqual(sheet.issues ?? [], []);
+      const { widthMm, heightMm, mmPerUnit, boardMm, boardCenterMm: [cx, cy] } = spec.sheets[size];
+      assert.ok(Math.abs(boardMm / mmPerUnit - 570 / 11) < 1e-6, `Khổ ${size}: cỡ bàn không khớp tỉ lệ`);
+      for (const edge of [cx, cy, widthMm - cx, heightMm - cy]) assert.ok(edge - boardMm / 2 >= 5, `Khổ ${size}: vạch cắt cách mép giấy dưới 5 mm, máy in thường sẽ mất nét`);
     }
     assert.match(siteUrl, /^https:\/\/.+\/ar\?b=B\d+$/);
   });

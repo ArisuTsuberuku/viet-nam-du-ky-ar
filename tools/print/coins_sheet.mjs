@@ -61,7 +61,8 @@ export function coinSheets(size) {
         s += coin(all[p * per + i], x0 + c * pitch, y0 + Math.floor(i / cols) * pitch, back);
       }
       s += text(back ? `${brand.arName} · Xu ${spec.printVersion} · khổ ${size} · tờ ${p + 1}, mặt sau (in hai mặt, lật theo cạnh ngắn)` : `${brand.arName} · Xu ${spec.printVersion} · khổ ${size} · tờ ${p + 1}, mặt trước. Cắt tròn ${D} mm. Mỗi người bắt đầu với ${board.meta.economy.initialMoney} Xu: ${start}.`, 12, 11, { size: 3.4, weight: 600 });
-      s += line(w - 112, 14, w - 12, 14, '#000', 0.2) + line(w - 112, 12.5, w - 112, 15.5, '#000', 0.2) + line(w - 12, 12.5, w - 12, 15.5, '#000', 0.2) + text('100 mm', w - 62, 12.8, { size: 3, weight: 600, anchor: 'middle' });
+      const ry = w < 400 ? h - 10 : 14; // khổ A4 hẹp: đưa thước xuống mép dưới để khỏi đè dòng ghi chú
+      s += line(w - 112, ry, w - 12, ry, '#000', 0.2) + line(w - 112, ry - 1.5, w - 112, ry + 1.5, '#000', 0.2) + line(w - 12, ry - 1.5, w - 12, ry + 1.5, '#000', 0.2) + text('100 mm', w - 62, ry - 1.2, { size: 3, weight: 600, anchor: 'middle' });
       pages.push(s);
     }
   }

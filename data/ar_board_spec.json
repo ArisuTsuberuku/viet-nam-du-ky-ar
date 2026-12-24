@@ -5,8 +5,10 @@
   "dpi": 300,
   "bleedMm": 3,
   "sheets": {
-    "A1": { "widthMm": 594, "heightMm": 841, "mmPerUnit": 11, "boardCenterMm": [297, 297], "boardMm": 570 },
-    "A3": { "widthMm": 297, "heightMm": 420, "mmPerUnit": 5.5, "boardCenterMm": [148.5, 148.5], "boardMm": 285 }
+    "A1": { "widthMm": 594, "heightMm": 841, "mmPerUnit": 11, "boardCenterMm": [297, 297], "boardMm": 570, "scanCm": "40 đến 70 cm" },
+    "A2": { "widthMm": 420, "heightMm": 594, "mmPerUnit": 7.7, "boardCenterMm": [210, 210], "boardMm": 399, "scanCm": "50 đến 90 cm" },
+    "A3": { "widthMm": 297, "heightMm": 420, "mmPerUnit": 5.5, "boardCenterMm": [148.5, 148.5], "boardMm": 285, "scanCm": "40 đến 70 cm" },
+    "A4": { "widthMm": 210, "heightMm": 297, "mmPerUnit": 3.85, "boardCenterMm": [105, 105], "boardMm": 199.5, "scanCm": "25 đến 45 cm" }
   },
   "tile": { "insetUnits": 0.091, "minGapMmA1": 2 },
   "sceneTransform": { "scale": 1, "originUnits": [0, 0], "boardTopYUnits": 2.45 },

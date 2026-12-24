@@ -1,7 +1,7 @@
 """Tạo khung hình camera giả lập từ bàn in để so cách nhận mốc AR (RV-025).
-Mỗi khung: chụp bàn khổ A3 từ khoảng cách, góc nghiêng, ánh sáng khác nhau, có hoặc không che khoảng 30% bàn.
+Mỗi khung: chụp bàn (mặc định khổ A3) từ khoảng cách, góc nghiêng, ánh sáng khác nhau, có hoặc không che khoảng 30% bàn.
 Lưu ý: đây là phép thử trong máy, không thay cho phép thử bằng điện thoại thật.
-python tools/ar/make_bench_frames.py --board bàn.png --out thư-mục [--width 1280 --height 720]"""
+python tools/ar/make_bench_frames.py --board bàn.png --out thư-mục [--size A4] [--width 1280 --height 720]"""
 import json, os, sys
 import cv2
 import numpy as np
@@ -11,9 +11,11 @@ SRC, OUT = arg('--board'), arg('--out')
 W, H = int(arg('--width', 1280)), int(arg('--height', 720))
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(2026)
-board = cv2.imread(SRC)                      # nguyên tờ A3 297 x 420 mm
-ppm = board.shape[1] / 297.0
-UNIT = 5.5                                   # mm trên một đơn vị bàn ở khổ A3
+sheet = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'ar_board_spec.json'), encoding='utf-8'))['sheets'][arg('--size', 'A3')]
+board = cv2.imread(SRC)                      # nguyên tờ giấy có bàn
+ppm = board.shape[1] / sheet['widthMm']
+UNIT = sheet['mmPerUnit']                    # mm trên một đơn vị bàn
+CX, CY = sheet['boardCenterMm']
 F = 0.85 * W
 tex = cv2.resize(rng.normal(0, 1, (5, 8)).astype('float32'), (W, H), interpolation=cv2.INTER_CUBIC)
 frames = []
@@ -39,7 +41,7 @@ for dist in (30, 45, 60, 80, 100):
                 T = -R @ cam
                 K = np.array([[F, 0, W / 2], [0, F, H / 2], [0, 0, 1]])
                 HM = K @ np.stack([R[:, 0], R[:, 1], T], 1)
-                A = np.array([[1 / (UNIT * ppm), 0, -148.5 / UNIT], [0, 1 / (UNIT * ppm), -148.5 / UNIT], [0, 0, 1]])
+                A = np.array([[1 / (UNIT * ppm), 0, -CX / UNIT], [0, 1 / (UNIT * ppm), -CY / UNIT], [0, 0, 1]])
                 SS = 2
                 S = np.diag([SS, SS, 1.0])
                 M = S @ HM @ A

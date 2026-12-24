@@ -1,5 +1,6 @@
 /** Dựng tờ bàn chơi: khung 56 ô, bản đồ địa hình ở giữa, mốc AR và dải hướng dẫn phía dưới.
- *  Vẽ theo cỡ thiết kế A1 (1 đơn vị bàn = 11 mm), khổ A3 dùng lại đúng bản vẽ thu còn một nửa. */
+ *  Vẽ theo cỡ thiết kế A1 (1 đơn vị bàn = 11 mm), các khổ A2, A3, A4 dùng lại đúng bản vẽ thu nhỏ.
+ *  Khổ A4 thu dải hướng dẫn thì chữ quá nhỏ, nên tờ 1 chỉ có hướng dẫn quét, phần còn lại nằm ở tờ 2. */
 import fs from 'node:fs';
 import qrcode from './vendor/qrcode.mjs';
 import {
@@ -261,6 +262,8 @@ export function spinner(cx, cy, R) {
 }
 const star = (x, y, r, fill) => poly(Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5; const q = i % 2 ? r * 0.45 : r; return [x + q * Math.sin(a), y - q * Math.cos(a)]; }), fill);
 
+const mm = (v) => String(v).replace('.', ',');
+
 function strip(sheet, credits) {
   // Khung dải dưới tính theo cỡ thiết kế A1: x 12..582, y 594..829
   const x0 = 12;
@@ -276,7 +279,7 @@ function strip(sheet, credits) {
   s += lines(['Trang quét AR đang chạy thử.', 'Mở bằng Chrome hoặc Safari.'], x0, y0 + 91.5, 6.2, { size: 4.4, weight: 500, fill: MUTED });
   const c2 = x0 + 70;
   s += text('Quét bàn cờ bằng điện thoại', c2, y0 + 33, H1);
-  const steps = ['Quét mã bằng camera. Nếu mã mở trong Zalo hoặc Facebook, chọn “Mở bằng trình duyệt”.', 'Cho phép dùng camera. Hình chỉ xử lí trên máy của bạn, không gửi đi đâu.', 'Đưa điện thoại cách bàn khoảng 40 đến 70 cm sao cho thấy ít nhất hai ô vuông đen trắng.'];
+  const steps = ['Quét mã bằng camera. Nếu mã mở trong Zalo hoặc Facebook, chọn “Mở bằng trình duyệt”.', 'Cho phép dùng camera. Hình chỉ xử lí trên máy của bạn, không gửi đi đâu.', `Đưa điện thoại cách bàn khoảng ${sheet.scanCm} sao cho thấy ít nhất hai ô vuông đen trắng.`];
   let y = y0 + 43;
   steps.forEach((t, i) => {
     const ls = wrap(t, P1.size, 500, 122);
@@ -291,7 +294,7 @@ function strip(sheet, credits) {
   // Cột 3: kiểm tra tỉ lệ in
   const c4 = x0 + 388;
   s += text('Kiểm tra tỉ lệ sau khi in', c4, y0 + 33, H1);
-  s += lines(wrapBalanced(`Thước phải dài đúng 100 mm. Đo bàn theo vạch cắt, hai cạnh đều phải bằng ${sheet.boardMm} mm. In sai cỡ một chút vẫn quét AR được, nhưng hai cạnh lệch nhau thì mô hình sẽ lệch ô.`, 5, 500, 180), c4, y0 + 43, 6.6, P1);
+  s += lines(wrapBalanced(`Thước phải dài đúng 100 mm. Đo bàn theo vạch cắt, hai cạnh đều phải bằng ${mm(sheet.boardMm)} mm. In sai cỡ một chút vẫn quét AR được, nhưng hai cạnh lệch nhau thì mô hình sẽ lệch ô.`, 5, 500, 180), c4, y0 + 43, 6.6, P1);
   // Chú giải cụm màu
   const ly = y0 + 122;
   s += text('Mười một cụm tỉnh', x0, ly, H1);
@@ -312,17 +315,42 @@ function strip(sheet, credits) {
   return s;
 }
 
-/** Thước 100 mm và ô vuông vẽ theo mm thật của tờ giấy, không theo cỡ thiết kế. Khổ A3 cột cuối hẹp nên thước nằm bên trái ô vuông. */
-function rulers(sheet) {
-  const big = sheet.mmPerUnit === K;
-  const [x, y, qx, qy, sq, h] = big ? [400, 670, 512, 668, 50, 6] : [91, 346, 200, 336.5, 20, 4.2];
+/** Thước 100 mm và ô vuông vẽ theo mm thật của tờ giấy, không theo cỡ thiết kế: [x, y, x ô vuông, y ô vuông, cạnh ô vuông, bề cao thước].
+ *  Khổ A3 cột cuối hẹp nên thước nằm bên trái ô vuông. */
+const RULER_AT = { A1: [400, 670, 512, 668, 50, 6], A2: [282, 474, 387, 470, 20, 5], A3: [91, 346, 200, 336.5, 20, 4.2], A4: [5.25, 268, 112, 262, 20, 4.6] };
+function rulers(name) {
+  const big = name === 'A1';
+  const [x, y, qx, qy, sq, h] = RULER_AT[name];
   let s = rect(x, y, 100, h, { fill: '#fff', stroke: '#000', sw: 0.2 });
   for (let i = 0; i <= 100; i++) s += line(x + i, y, x + i, y + h * (i % 10 === 0 ? 0.68 : i % 5 === 0 ? 0.48 : 0.28), '#000', 0.18);
   s += text('Thước 100 mm', x, y + h + (big ? 4.4 : 3), { size: pt(big ? 10 : 6.5), weight: 700 });
   return s + rect(qx, qy, sq, sq, { stroke: '#000', sw: 0.25 }) + text(`${sq} × ${sq} mm`, qx + sq / 2, qy + sq / 2 + 1, { size: pt(big ? 10 : 6), weight: 700, anchor: 'middle' });
 }
 
-/** Tờ bàn chơi hoàn chỉnh. sheetName: 'A1' | 'A3'. Trả về { svg, issues }. */
+/** Dải dưới của tờ A4, vẽ thẳng bằng mm: chữ từ 7 điểm trở lên để in máy ở nhà vẫn đọc được. */
+function stripA4(sheet) {
+  const [x0, x1] = [5.25, 204.75];
+  const H1 = { size: 3.7, weight: 800, fill: LACQUER };
+  const P1 = { size: 2.8, weight: 500, fill: INK };
+  let s = text(brand.arName, x0, 218, { size: 5.6, weight: 800, fill: LACQUER }) + text(`Bản in thử ${spec.printVersion} · khổ ${sheet.name} · tờ 1/2`, x1, 218, { size: 2.6, weight: 600, fill: MUTED, anchor: 'end' });
+  s += line(x0, 220.6, x1, 220.6, GOLD, 0.4) + qr(siteUrl, x0, 224, 32);
+  s += text('Quét bàn cờ bằng điện thoại', 42, 227.4, H1);
+  let y = 233;
+  [`Quét mã bằng camera, mở bằng Chrome hoặc Safari.`, 'Cho phép dùng camera. Hình chỉ xử lí trên máy của bạn, không gửi đi đâu.', `Đưa điện thoại cách bàn khoảng ${sheet.scanCm}, thấy ít nhất hai ô vuông đen trắng.`].forEach((t, i) => {
+    const ls = wrap(t, P1.size, 500, 74);
+    s += circle(44, y - 1, 2.1, { fill: LACQUER }) + text(String(i + 1), 44, y + 0.1, { size: 3, weight: 800, fill: GOLD_LIGHT, anchor: 'middle' }) + lines(ls, 48, y, 3.8, P1);
+    y += ls.length * 3.8 + 1.8;
+  });
+  s += text('Chơi trên khổ A4', 134, 227.4, H1);
+  s += lines(wrap('Ô trên bàn rộng khoảng 11 mm, hãy dùng quân nhỏ như cúc áo hoặc hạt đậu. Để thẻ và xu cạnh bàn. Muốn chơi thoải mái hơn, hãy in khổ A3 trở lên.', P1.size, 500, 70), 134, 233, 3.8, P1);
+  s += lines(wrap(`Thước phải dài đúng 100 mm, hai cạnh bàn đều phải bằng ${mm(sheet.boardMm)} mm. Khi in, chọn cỡ thật (100%), đừng chọn vừa trang.`, P1.size, 500, 66), 138, 265.4, 3.8, P1);
+  return s + text('Mười một cụm tỉnh, cách quay không cần điện thoại và phần ghi công nằm ở tờ 2.', x0, 287, { size: 2.6, weight: 500, fill: MUTED });
+}
+
+/** Tờ 2 của khổ A4: nguyên dải hướng dẫn cỡ A3, đặt nằm ngang trên tờ giấy dọc. */
+const guideA4 = (sheet, credits) => `<g transform="translate(${sheet.widthMm} 0) rotate(90) translate(0 -256)"><g transform="scale(0.5)">${strip(sheet, credits)}</g>${rulers('A3')}</g>`;
+
+/** Tờ bàn chơi hoàn chỉnh. sheetName là một khổ trong spec.sheets. Trả về { svg, pages, issues }; svg là tờ có bàn, pages có thêm tờ hướng dẫn ở khổ A4. */
 export function boardSheet(sheetName, credits) {
   const sheet = { name: sheetName, ...spec.sheets[sheetName] };
   const k = sheet.mmPerUnit / K;
@@ -334,7 +362,7 @@ export function boardSheet(sheetName, credits) {
   const rim = (half / k) - 2.4;
   const svg = rect(bx - half - spec.bleedMm, by - half - spec.bleedMm, sheet.boardMm + 2 * spec.bleedMm, sheet.boardMm + 2 * spec.bleedMm, { fill: LACQUER })
     + `<g transform="translate(${bx} ${by}) scale(${k})">${rect(-rim, -rim, rim * 2, rim * 2, { stroke: GOLD, sw: 0.8, r: 3 })}${centerMap()}${g}${court(issues, sheetName)}</g>`
-    + `<g transform="scale(${k})">${strip(sheet, credits)}</g>` + rulers(sheet)
+    + (sheetName === 'A4' ? stripA4(sheet) : `<g transform="translate(${n(bx - 297 * k)} ${n(by - 297 * k)}) scale(${k})">${strip(sheet, credits)}</g>`) + rulers(sheetName)
     + cropMarks(bx - half, by - half, sheet.boardMm, sheet.boardMm, { gap: spec.bleedMm + 0.6, len: Math.min(5, bx - half - spec.bleedMm - 1) });
-  return { svg, issues };
+  return { svg, pages: sheetName === 'A4' ? [svg, guideA4(sheet, credits)] : [svg], issues };
 }
