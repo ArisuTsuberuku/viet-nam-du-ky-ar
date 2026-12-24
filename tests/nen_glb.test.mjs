@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { compressGlb, listImages, parseGlb, readyEncoders } from '../tools/nen_glb.mjs';
-import { prefersLiteModels } from '../public/app/deviceTier.js';
+import { prefersLiteModels, textureLimits } from '../public/app/deviceTier.js';
 
 const MODELS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/models');
 const read = (rel) => fs.readFileSync(path.join(MODELS, rel));
@@ -80,4 +80,13 @@ test('chọn bản nhẹ: điện thoại Android ít RAM, mạng chậm hoặc 
   assert.equal(prefersLiteModels({ userAgent: pc, connection: { saveData: true } }, ''), true);
   assert.equal(prefersLiteModels({ userAgent: android, deviceMemory: 2 }, '?ban=day'), false);
   assert.equal(prefersLiteModels({ userAgent: pc }, '?ban=nhe'), true);
+});
+
+test('ảnh vân: máy cảm ứng dùng ảnh thu nhỏ, điện thoại dùng ảnh mặt ô 2048, máy tính giữ nguyên', () => {
+  const env = (coarse, width, height) => ({ matchMedia: () => ({ matches: coarse }), screen: { width, height } });
+  assert.deepEqual(textureLimits(env(false, 1920, 1080), ''), { phone: false, max: Infinity });
+  assert.deepEqual(textureLimits(env(true, 390, 844), ''), { phone: true, max: 1024 });
+  assert.deepEqual(textureLimits(env(true, 844, 390), ''), { phone: true, max: 1024 });
+  assert.deepEqual(textureLimits(env(true, 1280, 800), ''), { phone: false, max: 1024 });
+  assert.deepEqual(textureLimits(env(true, 390, 844), '?ban=day'), { phone: false, max: Infinity });
 });

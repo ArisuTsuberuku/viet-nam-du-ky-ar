@@ -6,7 +6,7 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-export { prefersLiteModels } from './deviceTier.js?v=63';
+export { prefersLiteModels, textureLimits } from './deviceTier.js?v=64';
 
 /** Số nhỏ tải trước. Ô chức năng cộng thêm khoảng cách tới quân cờ gần nhất chia 100. */
 export const LOAD_PRIORITY = { board: 0, landmark: 1, prefetch: 2, special: 3, room: 3.08 };

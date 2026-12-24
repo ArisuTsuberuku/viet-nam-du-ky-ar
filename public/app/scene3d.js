@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createGltfLoader, prefersLiteModels, LOAD_PRIORITY } from './modelLoader.js?v=63';
+import { createGltfLoader, prefersLiteModels, textureLimits, LOAD_PRIORITY } from './modelLoader.js?v=64';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -17,13 +17,13 @@ import {
   dampFactor,
   drawDeckEmblemVector
 } from './animPresets.js?v=81';
-import { Terrain3D } from './terrain3d.js?v=68';
+import { Terrain3D } from './terrain3d.js?v=69';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
 import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=62';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=78';
+import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=79';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
 import { WeatherRig3D } from './weather3d.js?v=78';
 import { CharacterRig, makeFootRing } from './characters3d.js?v=71';
@@ -469,6 +469,9 @@ function createOwnerChipTexture({ name, stars, hex, mortgaged }) {
   });
 }
 
+
+const _sovA = new THREE.Vector3();
+const _sovB = new THREE.Vector3();
 
 /**
  * Cảnh 3D Bàn Cờ 56 Ô Thủ Công Mỹ Nghệ + Sa Bàn Việt Nam 34 Tỉnh Lơ Lửng + Trống Đồng 14 Ô.
@@ -1722,6 +1725,28 @@ export class MonopolyLivingScene {
     });
   }
 
+  /** Màn hẹp: nhãn hai quần đảo sát nhau thì tách lên, xuống, không để nhãn này che nhãn kia. */
+  _spreadSovereigntyLabels() {
+    const [a, b] = this.sovereigntyLabels;
+    if (!a?.div || !b?.div) return;
+    const W = this.renderer.domElement.clientWidth;
+    const H = this.renderer.domElement.clientHeight;
+    if (this._sovSizeW !== W || !this._sovSize?.h) {
+      this._sovSizeW = W;
+      this._sovSize = { w: Math.max(a.div.offsetWidth, b.div.offsetWidth), h: Math.max(a.div.offsetHeight, b.div.offsetHeight) };
+    }
+    const { w, h } = this._sovSize;
+    if (!h) return;
+    const pa = _sovA.copy(a.anchor.position).project(this.camera);
+    const pb = _sovB.copy(b.anchor.position).project(this.camera);
+    const dx = Math.abs(pa.x - pb.x) * 0.5 * W;
+    const dy = (pa.y - pb.y) * 0.5 * H; // dương: nhãn a ở trên
+    const need = dx < w + 4 ? Math.max(0, h + 4 - Math.abs(dy)) / 2 / h : 0;
+    const dir = dy >= 0 ? 1 : -1;
+    a.anchor.center.y += (0.5 + dir * need - a.anchor.center.y) * 0.25;
+    b.anchor.center.y += (0.5 - dir * need - b.anchor.center.y) * 0.25;
+  }
+
   _updateSovereigntyOverlay() {
     if (!this.sovereigntyLabels.length) return;
     const status = this.getSovereigntyMarkersStatus();
@@ -2454,7 +2479,7 @@ export class MonopolyLivingScene {
     this.faces = new BoardFaces({
       nodes: this.boardNodes,
       heights: hSpec,
-      lite: this.liteModels,
+      lite: this.liteModels || textureLimits().phone,
       anisotropy: Math.min(16, this.renderer.capabilities.getMaxAnisotropy?.() || 4)
     });
     this.scene.add(this.faces.group);
@@ -4545,6 +4570,7 @@ export class MonopolyLivingScene {
       this.renderer.render(this.diceScene, this.diceCamera);
       this.renderer.autoClear = prevAutoClear;
     }
+    this._spreadSovereigntyLabels();
     this.labelRenderer.render(this.scene, this.camera);
     this.cam.endShake();
 

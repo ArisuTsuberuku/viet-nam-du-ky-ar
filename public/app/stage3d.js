@@ -4,6 +4,7 @@
  * vân gỗ, gạch bông, nỉ, đồng sinh bằng mã ở scripts/textures/ rồi nướng thành ảnh tĩnh.
  */
 import * as THREE from 'three';
+import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
 
 const MAT_DIR = './assets/materials/';
 const VER = 'v=60';
@@ -44,6 +45,7 @@ export class Stage3D {
     this.scene = scene;
     this.renderer = renderer;
     this.loader = new THREE.TextureLoader();
+    this.texMax = textureLimits().max;
     this.aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy?.() || 1);
     this._tex = new Map();
     this.room = null;
@@ -105,7 +107,7 @@ export class Stage3D {
   tex(name, { srgb = false, repeat = 1, flipY = true, channel = 0, ver = VER } = {}) {
     const key = `${name}|${repeat}|${flipY}|${channel}`;
     if (this._tex.has(key)) return this._tex.get(key);
-    const t = this.loader.load(`${MAT_DIR}${name}.webp?${ver}`);
+    const t = this.loader.load(`${MAT_DIR}${name}.webp?${ver}`, (x) => shrinkTexture(x, this.texMax));
     t.wrapS = THREE.RepeatWrapping;
     t.wrapT = THREE.RepeatWrapping;
     t.repeat.setScalar(repeat);
@@ -223,7 +225,7 @@ export class Stage3D {
       fetch(`${MAT_DIR}phong_lightmap.json?${ROOM_VER}`).then((r) => r.json())
     ]);
     const lm = (k) => {
-      const t = this.loader.load(`${MAT_DIR}phong_lm_${k}.webp?${ROOM_VER}`);
+      const t = this.loader.load(`${MAT_DIR}phong_lm_${k}.webp?${ROOM_VER}`, (x) => shrinkTexture(x, this.texMax));
       t.channel = 1;
       t.flipY = false;
       t.colorSpace = THREE.SRGBColorSpace;

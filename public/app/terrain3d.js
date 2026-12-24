@@ -5,6 +5,7 @@
  * Dải 1/32 cuối ảnh là vân lớp đất đá cho vách tỉnh, nên mọi UV bản đồ đều co theo trục đứng 31/32.
  */
 import * as THREE from 'three';
+import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
 
 const VER = 'v=61';
 const MAP_V = 31 / 32;
@@ -24,8 +25,10 @@ export class Terrain3D {
     if (this._tex) return this._tex;
     const loader = new THREE.TextureLoader();
     const aniso = Math.min(8, this.renderer?.capabilities?.getMaxAnisotropy?.() || 4);
+    const { max } = textureLimits();
     const load = (file, srgb = false) => {
-      const t = loader.load(`./assets/${file}?${VER}`);
+      // Màu bản đồ giữ nguyên cỡ để chữ và đường biên rõ; ảnh pháp tuyến thu nhỏ trên máy cảm ứng
+      const t = loader.load(`./assets/${file}?${VER}`, srgb ? undefined : (x) => shrinkTexture(x, max));
       t.flipY = false;
       t.wrapS = THREE.RepeatWrapping;
       t.repeat.set(1, MAP_V);
