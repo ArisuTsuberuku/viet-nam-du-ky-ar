@@ -5,7 +5,7 @@
  */
 import * as THREE from 'three';
 import { FACE_LAYOUT } from './boardFacesLayout.js';
-import { RetryTextureLoader } from './textureRetry.js?v=1';
+import { RetryTextureLoader } from './textureRetry.js?v=2';
 
 const MAX = 56;
 const { edge: EDGE, corner: CORNER } = FACE_LAYOUT;

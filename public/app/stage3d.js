@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
 import { fetchBody } from './netRetry.js?v=1';
-import { RetryTextureLoader } from './textureRetry.js?v=1';
+import { RetryTextureLoader } from './textureRetry.js?v=2';
 
 const MAT_DIR = './assets/materials/';
 const VER = 'v=60';

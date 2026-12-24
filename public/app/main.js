@@ -1,4 +1,5 @@
-import { MonopolyLivingScene } from './scene3d.js?v=88';
+import { MonopolyLivingScene } from './scene3d.js?v=89';
+import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
@@ -890,6 +891,7 @@ async function applyFullSync(res) {
       scene3d?.setInspectedNode(activePlayer.nodeId);
     }
     scene3d?.syncStateImmediate(patch);
+    if (patch.phase !== 'WAITING') await enterStage(); // vào lại ván đang dở cũng đợi đủ cảnh
     renderAll();
     if (patch.phase !== 'WAITING') {
       maybeNotifyIdle();
@@ -930,10 +932,18 @@ function enqueueStatePatch(patch) {
   drainPatchQueue();
 }
 
+/** Màn chờ trước ván đầu tiên: chỉ vén khi phòng, đồ bàn, quân cờ, các ô đã đủ. Gọi lại nhiều lần vẫn là một lượt. */
+const curtain = new StageCurtain(() => state.brand?.name);
+function enterStage() {
+  if (!scene3d || state.qaPilotMode) return Promise.resolve();
+  return (state.stagePromise ||= curtain.wait(scene3d));
+}
+
 async function drainPatchQueue() {
   if (state.isPresenting) return;
   state.isPresenting = true;
   try {
+    if (state.patchQueue[0]?.phase !== 'WAITING') await enterStage();
     while (state.patchQueue.length > 0) {
       const nextPatch = state.patchQueue.shift();
       const prevPatch = state.patch;
@@ -2890,6 +2900,8 @@ if (els.btnQuickPlay) {
     els.btnQuickPlay.disabled = true;
     els.btnQuickPlay.classList.add('is-pending');
     els.btnQuickPlay.textContent = '⏳ Đang vào bàn cục bộ...';
+    if (!state.stagePromise) curtain.open(scene3d);
+    let started = false;
     scene3d?.soundFx?.unlock();
     scene3d?.soundFx?.playWoodTap?.();
     try {
@@ -2913,12 +2925,14 @@ if (els.btnQuickPlay) {
         await netClient.emit('room:add_bot');
       }
       const sRes = await netClient.emit('game:start');
+      started = Boolean(sRes?.ok);
       if (!sRes?.ok) {
         showToast(sRes?.error || 'Không thể bắt đầu ván nhanh.');
       }
     } catch (err) {
       showToast(err?.message || 'Lỗi khi khởi tạo ván chơi nhanh.');
     } finally {
+      if (!started && !state.stagePromise) curtain.close(); // không vào được ván thì trả lại sảnh
       state.quickPlayBusy = false;
       els.btnQuickPlay.disabled = false;
       els.btnQuickPlay.classList.remove('is-pending');

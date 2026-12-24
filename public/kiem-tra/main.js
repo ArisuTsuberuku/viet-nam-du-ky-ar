@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createGltfLoader } from '../app/modelLoader.js?v=65';
-import { mergeByMaterial, flattenPlainMaterials, addShadowProxy } from '../app/stage3d.js?v=80';
+import { mergeByMaterial, flattenPlainMaterials, addShadowProxy } from '../app/stage3d.js?v=81';
 
 const $ = (id) => document.getElementById(id);
 const json = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });

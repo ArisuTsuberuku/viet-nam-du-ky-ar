@@ -557,3 +557,13 @@ input:focus-visible {
 .mo-man-ten span { display: block; margin-top: 8px; font-size: clamp(14px, 1.7vw, 22px); font-weight: 500; }
 .mo-man-bo { position: absolute; right: max(18px, env(safe-area-inset-right)); top: max(16px, env(safe-area-inset-top)); min-height: 48px; padding: 0 22px; }
 @keyframes mo-man-ten { 0% { opacity: 0; transform: translateY(14px); } 18%, 72% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Màn chờ trước khi vào ván: che kín tới khi cảnh 3D đủ */
+.man-cho { position: fixed; inset: 0; z-index: 75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; color: #fff4da; background: radial-gradient(120% 90% at 50% 40%, #5a2617, #2a120b 70%); transition: opacity .4s ease; }
+.man-cho.xong { opacity: 0; pointer-events: none; }
+.man-cho b { font-size: clamp(28px, 5vw, 56px); line-height: 1.15; font-weight: 800; }
+.man-cho span { min-height: 1.5em; font-size: 16px; font-weight: 500; }
+.man-cho-thanh { width: min(320px, 70vw); height: 6px; border-radius: 3px; overflow: hidden; background: #ffffff24; }
+.man-cho-thanh i { display: block; height: 100%; background: #e9b44c; transform-origin: 0 50%; transform: scaleX(.04); transition: transform .5s ease; }
+.man-cho .btn { min-height: 48px; padding: 0 22px; color: #fff4da; border-color: #fff4da66; }
+.man-cho .btn[hidden] { display: block; visibility: hidden; }

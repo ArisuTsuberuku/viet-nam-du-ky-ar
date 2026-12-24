@@ -6,7 +6,7 @@
  */
 import * as THREE from 'three';
 import { shrinkTexture, textureLimits } from './deviceTier.js?v=64';
-import { RetryTextureLoader } from './textureRetry.js?v=1';
+import { RetryTextureLoader } from './textureRetry.js?v=2';
 
 const VER = 'v=61';
 const MAP_V = 31 / 32;
