@@ -63,9 +63,9 @@ def ve_kinh(k1='#2f6f86',k2='#8cc3cf',khung='#eef2f3'):
     return f
 def ve_chu(t,c='#c8202a',c2='#ffffff'):
     def f(d,W,H):
-        sz=int(H*.92)
+        sz=int(H*.72)                      # chừa chỗ cho dấu chồng (Ấ, Ẵ), nếu không dấu bị cắt mất
         while d.textlength(t,font=font(sz,True))>W*.96: sz=int(sz*.95)
-        d.text((W/2,H*.52),t,font=font(sz,True),fill=c,anchor='mm',stroke_width=max(1,int(H*.045)),stroke_fill=c2)
+        d.text((W/2,H*.60),t,font=font(sz,True),fill=c,anchor='mm',stroke_width=max(1,int(H*.045)),stroke_fill=c2)
     return f
 def nhaga(s,x0,x1,f,mau_mai,sof,cot,tranh,kieu='chu_y',z0=-52.,z1=-7.,nu=36,nv=10,th=1.1,mep='#f4f6f6',colf=None,ne=0,trong=(),zv=None,cn=16):
     """f(x,z) = mat tren mai; tranh = cac x phai chua loi cho ong long; tra ve ham mat duoi mai"""

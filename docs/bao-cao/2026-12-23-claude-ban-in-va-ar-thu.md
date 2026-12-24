@@ -85,3 +85,5 @@ Thầy Linh yêu cầu có bản in từ A4 đến A2. Bốn khổ dùng chung m
 - Nhận mốc khổ A4 trên khung hình dựng bằng máy tính, kể cả tối, loá, tay che 30%: đúng 18/18 khung ở 30 cm, 14/18 ở 45 cm, 11/18 ở 60 cm. Vì vậy bàn A4 ghi cự li 25 đến 45 cm. Chưa đo trên điện thoại và bản in thật.
 - Trên A4, ô chỉ rộng khoảng 11 mm, chữ nhỏ nhất trên ô khoảng 3 đến 4 điểm. Khổ này hợp để thử quét AR hoặc phát cho từng học sinh, chưa hợp để chơi cả nhóm.
 - Đã chụp lại 11 ảnh ô có khối 3D vừa sửa (4 sân bay, 3 điểm cực, Hà Nội, An Giang, Đồng Nai, Sơn La) và xuất lại cả bốn khổ, để bản in khớp với trò chơi.
+- Sửa chữ tên trên nóc 4 sân bay: khối cũ cắt mất dấu của chữ Ấ, Ẵ, còn ảnh chụp thì chồng cả chữ mặt sau. Đã dựng lại khối (`san_bay.py`, số tam giác giữ nguyên), sửa `chup_khoi.py`, ghép lại 4 thẻ và 4 hình ô trong trò chơi.
+- Ghi công trên bản in đã bỏ các mô hình máy bay của hãng thật, vì khối sân bay mới tự dựng bằng mã và máy bay chỉ mang tên địa danh. Dòng giấy phép của 4 sân bay và 3 điểm cực trong `data/asset_licenses.json` đã sửa theo.
