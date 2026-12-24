@@ -4422,6 +4422,46 @@
       "attribution": "Nhóm dự án Việt Nam Du Ký AR",
       "commercialOk": true,
       "note": "36 tiếng động: đàn tranh, đàn nguyệt, sáo, trống, đồng xu, gỗ, giấy, tổng hợp bằng mã. Không dùng bản thu của người khác."
+    },
+    {
+      "file": "public/icons/apple-touch-icon.png",
+      "type": "texture",
+      "source": "https://www.openstreetmap.org/relation/49915",
+      "author": "OpenStreetMap contributors + Natural Earth (Public Domain) + Nhóm dự án",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)",
+      "commercialOk": true,
+      "note": "Icon trang web, vẽ bằng tools/build_site_icon.py từ data/vn_provinces_34_simplified.json, kèm Hoàng Sa, Trường Sa."
+    },
+    {
+      "file": "public/icons/icon-192.png",
+      "type": "texture",
+      "source": "https://www.openstreetmap.org/relation/49915",
+      "author": "OpenStreetMap contributors + Natural Earth (Public Domain) + Nhóm dự án",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)",
+      "commercialOk": true,
+      "note": "Icon trang web, vẽ bằng tools/build_site_icon.py từ data/vn_provinces_34_simplified.json, kèm Hoàng Sa, Trường Sa."
+    },
+    {
+      "file": "public/icons/icon-512.png",
+      "type": "texture",
+      "source": "https://www.openstreetmap.org/relation/49915",
+      "author": "OpenStreetMap contributors + Natural Earth (Public Domain) + Nhóm dự án",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)",
+      "commercialOk": true,
+      "note": "Icon trang web, vẽ bằng tools/build_site_icon.py từ data/vn_provinces_34_simplified.json, kèm Hoàng Sa, Trường Sa."
+    },
+    {
+      "file": "public/icons/icon.svg",
+      "type": "texture",
+      "source": "https://www.openstreetmap.org/relation/49915",
+      "author": "OpenStreetMap contributors + Natural Earth (Public Domain) + Nhóm dự án",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors (ODbL 1.0); Natural Earth 1:10m Land (Public Domain)",
+      "commercialOk": true,
+      "note": "Icon trang web, vẽ bằng tools/build_site_icon.py từ data/vn_provinces_34_simplified.json, kèm Hoàng Sa, Trường Sa."
     }
   ]
 }

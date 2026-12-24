@@ -21,7 +21,14 @@ export function buildWebManifest(brand = loadBrand()) {
     background_color: '#111827',
     theme_color: '#f5b82e',
     orientation: 'any',
-    lang: 'vi'
+    lang: 'vi',
+    // Icon vẽ bằng tools/build_site_icon.py; bản đồ nằm trong vùng an toàn nên dùng được cả khi máy cắt tròn
+    icons: [192, 512].flatMap((size) => ['any', 'maskable'].map((purpose) => ({
+      src: `./icons/icon-${size}.png`,
+      sizes: `${size}x${size}`,
+      type: 'image/png',
+      purpose
+    })))
   };
 }
 

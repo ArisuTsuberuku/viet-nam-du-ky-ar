@@ -264,6 +264,8 @@ async function main() {
     path.join(REPO_ROOT, 'public/assets/card_manifest.json'),
     path.join(outDir, 'assets/card_manifest.json')
   );
+  copyDirRecursive(path.join(REPO_ROOT, 'public/icons'), path.join(outDir, 'icons'));
+  copyFileEnsureDir(path.join(REPO_ROOT, 'public/favicon.ico'), path.join(outDir, 'favicon.ico'));
   copyDirRecursive(path.join(REPO_ROOT, 'public/vendor'), path.join(outDir, 'vendor'));
   copyDirRecursive(path.join(REPO_ROOT, 'public/proto'), path.join(outDir, 'proto'));
 

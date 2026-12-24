@@ -88,7 +88,13 @@ export function createMonopolyWebServer(options = {}) {
         background_color: '#111827',
         theme_color: '#f5b82e',
         orientation: 'any',
-        lang: 'vi'
+        lang: 'vi',
+        icons: [192, 512].flatMap((size) => ['any', 'maskable'].map((purpose) => ({
+          src: `./icons/icon-${size}.png`,
+          sizes: `${size}x${size}`,
+          type: 'image/png',
+          purpose
+        })))
       };
       res.writeHead(200, {
         'Content-Type': 'application/manifest+json; charset=utf-8',
