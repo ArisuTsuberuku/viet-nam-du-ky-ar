@@ -302,6 +302,10 @@ describe('KN-AR Gates — Kiểm định thương hiệu, chủ quyền biển �
       /vis\.node\.type === 'province' \? own\.s >= 1 : true/.test(sceneJs),
       'scene3d.js cần bật vis.glassDome từ own.s >= 1 cho ô tỉnh'
     );
+    assert.ok(
+      /specialSlot\.visible = false;/.test(sceneJs) && /if \(vis\.ownedSlot && !vis\.ownedSlot\.visible\)/.test(sceneJs),
+      'Khối sân bay, điểm cực chỉ được hiện khi đã có người mua (Thầy Linh yêu cầu 23/12 và 24/12/2026)'
+    );
 
     const glbPaths = [
       ...fs.readdirSync(path.join(ROOT, 'public/models/specials'))

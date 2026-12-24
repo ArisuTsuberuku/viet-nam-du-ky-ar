@@ -2505,6 +2505,7 @@ export class MonopolyLivingScene {
 
       const stageMeshes = [null, null, null];
       let glassDome = null;
+      let ownedSlot = null;
 
       if (node.type === 'province') {
         const stageTileScales = [0.84, 0.92, 1.00];
@@ -2553,6 +2554,8 @@ export class MonopolyLivingScene {
           glassDome = createGlassCase(1.88, 1.54, 1.66, node.id);
           glassDome.visible = false; // chỉ hiện khi đã có người mua
           houseAnchor.add(glassDome);
+          specialSlot.visible = false; // khối sân bay, điểm cực cũng đợi có người mua mới hiện
+          ownedSlot = specialSlot;
         }
       } else {
         // Ô thuế và ba ô góc còn lại: chỉ đặt mẫu 3D khi manifest có khai
@@ -2585,6 +2588,7 @@ export class MonopolyLivingScene {
         ownerChipSideMat,
         chipKey: '',
         glassDome,
+        ownedSlot,
         labelDiv,
         labelObj,
         houseAnchor,
@@ -2756,7 +2760,12 @@ export class MonopolyLivingScene {
         }
         if (vis.glassDome) {
           vis.glassDome.visible = false;
+          vis.domeT = undefined; // đất bị trả lại giữa lúc tủ đang chụp xuống thì dừng hẳn
           vis.glassDome.userData.rimMat?.color.setHex(0xd8a23a);
+        }
+        if (vis.ownedSlot) {
+          vis.ownedSlot.visible = false;
+          this.popAnimations = this.popAnimations.filter((a) => a.obj !== vis.ownedSlot);
         }
         if (d && d.owned) {
           d.owned = false;
@@ -2803,6 +2812,17 @@ export class MonopolyLivingScene {
             vis.glassDome.userData.rimMat.emissive.setHex(!own.m && own.s >= 3 ? 0xd97706 : 0x000000);
             vis.glassDome.userData.rimMat.emissiveIntensity = !own.m && own.s >= 3 ? 0.45 : 0.0;
           }
+        }
+      }
+
+      // Sân bay, điểm cực: vừa mua thì khối mọc lên trước, tủ kính chụp xuống sau
+      if (vis.ownedSlot && !vis.ownedSlot.visible) {
+        vis.ownedSlot.visible = true;
+        vis.ownedSlot.scale.setScalar(1);
+        if (animateNew && this._hasInitialSynced) {
+          vis.ownedSlot.scale.setScalar(0.02);
+          vis.domeT = -0.9 / 0.75;
+          this.popAnimations.push({ obj: vis.ownedSlot, targetScale: 1, t: 0, duration: 1.1, scaffold: false, colorHex, onStart: () => this.soundFx.playPopup(1) });
         }
       }
 
