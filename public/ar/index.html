@@ -20,13 +20,14 @@
     <div class="start-inner">
       <p class="trial">Đang chạy thử</p>
       <h1 id="brand"></h1>
-      <p class="lead">Hướng điện thoại vào bàn in để thấy công trình của 34 tỉnh, thành nổi lên trên từng ô.</p>
+      <p class="lead">Hướng điện thoại vào bàn in để thấy công trình của 34 tỉnh, thành nổi lên trên từng ô. Quay trống, nhân vật sẽ tự đi.</p>
       <div id="inapp" class="note" hidden>
         <strong>Trang đang mở trong ứng dụng khác</strong>
         <p>Ứng dụng này thường chặn camera. Bấm nút ba chấm ở góc màn hình, chọn “Mở bằng trình duyệt”, hoặc chép địa chỉ rồi dán vào Chrome, Safari.</p>
         <button type="button" id="copy-link" class="btn quiet">Chép địa chỉ</button>
       </div>
       <p id="version-note" class="note" hidden></p>
+      <div class="count" role="group" aria-labelledby="count-label"><span id="count-label">Số người chơi</span><div class="tabs player-count"></div></div>
       <div class="start-actions">
         <button type="button" id="open-camera" class="btn">Mở camera</button>
         <button type="button" id="open-3d" class="btn quiet">Xem bàn 3D, không cần camera</button>
@@ -41,7 +42,7 @@
     <div class="tools">
       <button type="button" id="spin" class="btn small">Quay trống</button>
       <button type="button" id="switch" class="btn small quiet">Bàn 3D</button>
-      <a class="btn small quiet" href="../index.html">Trang chủ</a>
+      <button type="button" id="open-settings" class="btn small quiet" aria-expanded="false" aria-controls="settings">Cài đặt</button>
     </div>
     <div id="spin-result" class="spin-result" hidden></div>
   </div>
@@ -55,6 +56,26 @@
     <p id="panel-text"></p>
     <p id="panel-fact" class="fact"></p>
     <p id="panel-price" class="price"></p>
+    <button type="button" id="panel-put" class="btn small quiet"></button>
+  </aside>
+
+  <aside id="steps" class="panel" hidden>
+    <button type="button" id="steps-close" class="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <h2 id="steps-title"></h2>
+    <p>Bấm số vừa quay được trên bàn quay thật.</p>
+    <div id="steps-list" class="tabs wrap"></div>
+  </aside>
+
+  <aside id="settings" class="panel" aria-labelledby="settings-title" hidden>
+    <button type="button" id="settings-close" class="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+    <h2 id="settings-title">Cài đặt</h2>
+    <p>Tắt những gì nhóm bạn đã có đồ thật trên bàn, hoặc khi máy chạy chậm.</p>
+    <label class="switch"><span><b>Mô hình trên các ô</b><small>Công trình của 34 tỉnh, thành, sân bay, điểm cực</small></span><input type="checkbox" role="switch" data-set="models" /></label>
+    <label class="switch"><span><b>Bàn quay</b><small>Tắt khi quay bằng bút và ghim, rồi nhập số bước</small></span><input type="checkbox" role="switch" data-set="drum" /></label>
+    <label class="switch"><span><b>Nhân vật</b><small>Tắt khi dùng quân cờ thật</small></span><input type="checkbox" role="switch" data-set="players" /></label>
+    <label class="switch"><span><b>Thông tin khi chạm ô</b><small>Giá, tiền thu, bài giới thiệu địa danh</small></span><input type="checkbox" role="switch" data-set="info" /></label>
+    <div id="settings-count" class="count"><span>Số người chơi (đổi số thì về Khởi Hành)</span><div class="tabs player-count"></div></div>
+    <a class="home" href="../index.html">Về trang chủ</a>
   </aside>
 
   <div id="measure" class="measure" hidden>

@@ -1,14 +1,58 @@
 /** boardScene.js — Cảnh 3D của bàn in: khối công trình trên từng ô, trống ở giữa, và bàn ảo khi không dùng camera. */
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createGltfLoader, textureLimits } from '../app/modelLoader.js?v=65';
+import { shrinkTexture } from '../app/deviceTier.js?v=64';
 import { loadDrum } from './drum.js';
+import { Players } from './players.js';
 
 const BASE = new URL('../', import.meta.url);
 const SIDE_YAW = { 2: 0, 3: -Math.PI / 2, 0: Math.PI, 1: Math.PI / 2 };
 const CORNER_YAW = { go: 0, jail: -Math.PI / 2, parking: Math.PI, go_to_jail: Math.PI / 2 };
-const MAX_LOADED = 14;
 const FOOTPRINT = 2.75;
+const CORNER_FOOTPRINT = 4.6;
+const CORNER_SHIFT = 0.75; // Ô góc lùi khối vào trong, chừa mép ngoài cho nhân vật đứng
+const TEXTURE_MAX = 512; // Đủ 56 khối cùng lúc trên điện thoại; khối trên bàn in nhỏ nên không cần ảnh vân lớn hơn
+
+/** Gộp các mảng chỉ có màu (không ảnh vân) của một khối thành một lưới, để điện thoại vẽ đủ 56 khối vẫn mượt. */
+function mergePlain(scene) {
+  scene.updateMatrixWorld(true);
+  const plain = [];
+  scene.traverse((o) => { const m = o.material; if (o.isMesh && !m.map && !m.transparent && !m.alphaTest && !m.emissiveMap && m.emissive.getHex() === 0) plain.push(o); });
+  if (plain.length < 2) return;
+  const total = plain.reduce((sum, o) => sum + o.geometry.attributes.position.count, 0);
+  const [pos, nor, col] = [0, 1, 2].map(() => new Float32Array(total * 3));
+  const index = [];
+  const v = new THREE.Vector3();
+  let at = 0;
+  for (const o of plain) {
+    const { position, normal, color } = o.geometry.attributes;
+    const turn = new THREE.Matrix3().getNormalMatrix(o.matrixWorld);
+    const c = o.material.color;
+    for (let i = 0; i < position.count; i++) {
+      const k = (at + i) * 3;
+      v.fromBufferAttribute(position, i).applyMatrix4(o.matrixWorld).toArray(pos, k);
+      v.fromBufferAttribute(normal, i).applyMatrix3(turn).normalize().toArray(nor, k);
+      col[k] = c.r * (color ? color.getX(i) : 1);
+      col[k + 1] = c.g * (color ? color.getY(i) : 1);
+      col[k + 2] = c.b * (color ? color.getZ(i) : 1);
+    }
+    const ix = o.geometry.index;
+    for (let i = 0; i < (ix ? ix.count : position.count); i++) index.push(at + (ix ? ix.getX(i) : i));
+    at += position.count;
+    o.removeFromParent();
+    o.geometry.dispose();
+    o.material.dispose();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(index);
+  const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 }));
+  mesh.applyMatrix4(scene.matrixWorld.clone().invert());
+  scene.add(mesh);
+}
 
 export class BoardScene {
   constructor(canvas, { board, spec, manifest }) {
@@ -17,10 +61,9 @@ export class BoardScene {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
-    this.camera.position.set(0, 46, 44);
     this.controls = new OrbitControls(this.camera, canvas);
     Object.assign(this.controls, { enableDamping: true, maxPolarAngle: 1.35, minDistance: 8, maxDistance: 95 });
-    this.controls.target.set(0, 0, 1);
+    this._frameBoard();
     this.scene.add(new THREE.HemisphereLight('#fff6e6', '#8a6f52', 1.5));
     const sun = new THREE.DirectionalLight('#ffe9c8', 2.6);
     sun.position.set(-18, 34, 14);
@@ -29,21 +72,25 @@ export class BoardScene {
     this.scene.add(this.root);
     this.table = new THREE.Group();
     this.root.add(this.table);
-    this.loader = new GLTFLoader();
-    // Gói web đã nén khối 3D (manifest có bản nhẹ `lite`) thì cần thêm bộ giải nén; chạy từ tệp gốc thì không
-    const packed = Object.values(manifest.landmarks).some((e) => e.lite);
-    this.loaderReady = packed
-      ? import('three/addons/libs/meshopt_decoder.module.js').then(({ MeshoptDecoder }) => { this.loader.setMeshoptDecoder(MeshoptDecoder); })
-      : Promise.resolve();
-    this.slots = new Map(); // mã ô -> { holder, key, usedAt, scale }
+    this.loader = createGltfLoader(); // Bộ nạp chung với trò chơi: đọc được tệp nén, ảnh vân giống nhau chỉ lên GPU một lần
+    this.textureMax = Number.isFinite(textureLimits().max) ? TEXTURE_MAX : 1024;
+    this.slots = new Map(); // mã ô -> { holder, key, scale }
     this.cache = new Map();
     this.pending = 0;
     this.focusId = null;
+    this.shown = { models: true, drum: true };
     this.mode = '3d';
     this.shadowTex = this._shadowTexture();
     this._buildTable();
     this._loadDrum();
     this.resize();
+  }
+
+  /** Đặt máy quay thấy trọn bàn; màn hình dọc hẹp ngang nên phải lùi xa hơn. */
+  _frameBoard() {
+    const far = window.innerWidth < window.innerHeight ? 1.42 : 1;
+    this.camera.position.set(0, 46 * far, 44 * far);
+    this.controls.target.set(0, 0, 1);
   }
 
   _shadowTexture() {
@@ -74,11 +121,12 @@ export class BoardScene {
   async _loadDrum() {
     const c = this.spec.court.spinner;
     try {
-      await this.loaderReady;
       const { group, rig } = await loadDrum({ loader: this.loader, renderer: this.renderer, base: BASE, dice: this.board.meta.dice, radius: c.r, shadowTex: this.shadowTex });
       group.position.set(c.x, 0, c.z);
       this.root.add(group);
       this.drum = rig;
+      this.drumGroup = group;
+      group.visible = this.shown.drum;
     } catch (e) { console.warn('Chưa tải được bàn quay', e); }
   }
 
@@ -86,6 +134,20 @@ export class BoardScene {
   spinDrum(index, bonus) {
     if (!this.drum) return Promise.resolve();
     return new Promise((done) => { this.drum.spinTo(index, index, bonus, done); });
+  }
+
+  /** Bày nhân vật lên bàn. characters: data/characters.json; colors: màu bốn người chơi trong trò chơi. */
+  addPlayers(characters, colors) {
+    this.players = new Players({ root: this.root, board: this.board, characters, colors, loader: this.loader, base: BASE, shadowTex: this.shadowTex, yawOf: (n) => this.yawOf(n) });
+    return this.players;
+  }
+
+  /** Bật tắt từng phần theo bảng cài đặt. */
+  setVisible({ models, drum, players }) {
+    Object.assign(this.shown, { models, drum });
+    for (const s of this.slots.values()) s.holder.visible = models;
+    if (this.drumGroup) this.drumGroup.visible = drum;
+    this.players?.setVisible(players);
   }
 
   yawOf(node) { return node.layout.isCorner ? CORNER_YAW[node.type] : SIDE_YAW[node.layout.side]; }
@@ -101,7 +163,9 @@ export class BoardScene {
     if (!m) return null;
     if (!this.cache.has(m.key)) {
       this.pending++;
-      this.cache.set(m.key, this.loaderReady.then(() => this.loader.loadAsync(new URL(m.url, BASE).href)).then(({ scene }) => {
+      this.cache.set(m.key, this.loader.loadAsync(new URL(m.url, BASE).href).then(({ scene }) => {
+        scene.traverse((o) => { if (o.isMesh) for (const v of Object.values(o.material)) if (v?.isTexture) shrinkTexture(v, this.textureMax); });
+        mergePlain(scene);
         const box = new THREE.Box3().setFromObject(scene);
         const s = 1 / Math.max(box.max.x - box.min.x, box.max.z - box.min.z);
         const g = new THREE.Group();
@@ -120,39 +184,38 @@ export class BoardScene {
     if (!slot) {
       const holder = new THREE.Group();
       const yaw = this.yawOf(node);
-      const depth = node.layout.isCorner ? 0 : 1.05; // Lùi về phía giữa bàn, đúng chỗ tranh in trên ô
-      holder.position.set(node.coords.x - Math.sin(yaw) * depth, 0.02, node.coords.z - Math.cos(yaw) * depth);
+      const { x, z } = node.coords;
+      // Lùi về phía giữa bàn, đúng chỗ tranh in trên ô
+      if (node.layout.isCorner) holder.position.set(x - Math.sign(x) * CORNER_SHIFT, 0.02, z - Math.sign(z) * CORNER_SHIFT);
+      else holder.position.set(x - Math.sin(yaw) * 1.05, 0.02, z - Math.cos(yaw) * 1.05);
       holder.rotation.y = yaw;
       const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: this.shadowTex, transparent: true, depthWrite: false }));
       shadow.rotation.x = -Math.PI / 2;
       shadow.position.y = 0.01;
       holder.add(shadow);
       holder.scale.setScalar(0.01);
+      holder.visible = this.shown.models;
       this.root.add(holder);
-      slot = { node, holder, stage: 0, scale: 0.01, usedAt: 0 };
+      slot = { node, holder, stage: 0, scale: 0.01 };
       this.slots.set(node.id, slot);
     }
-    slot.usedAt = performance.now();
     if (slot.stage === stage) return;
     slot.stage = stage;
     const model = await this._load(node, stage);
     if (slot.stage !== stage) return;
     if (!model) { slot.stage = 0; return; }
-    if (slot.model) slot.holder.remove(slot.model);
+    if (slot.model) this._drop(slot);
     slot.model = model;
+    slot.key = this.modelOf(node, stage).key;
     slot.holder.add(model);
     slot.scale = 0.2;
-    this._trim();
   }
 
-  _trim() {
-    const extra = [...this.slots.values()].filter((s) => s.node.id !== this.focusId).sort((a, b) => a.usedAt - b.usedAt).slice(0, Math.max(0, this.slots.size - MAX_LOADED));
-    for (const s of extra) {
-      this.root.remove(s.holder);
-      this.slots.delete(s.node.id);
-      this.cache.delete(`${s.node.id}:${s.node.type === 'province' ? s.stage : 0}`);
-      s.model?.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); } } });
-    }
+  /** Gỡ khối của bậc cũ khỏi ô và trả bộ nhớ, để mỗi ô chỉ giữ một khối. */
+  _drop(slot) {
+    slot.holder.remove(slot.model);
+    this.cache.delete(slot.key);
+    slot.model.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); for (const v of Object.values(o.material)) if (v?.isTexture) v.dispose(); o.material.dispose(); } });
   }
 
   /** Các ô gần điểm (x, z) nhất, để tải dần công trình quanh chỗ người chơi đang nhìn. */
@@ -179,7 +242,7 @@ export class BoardScene {
     ray.applyMatrix4(inv);
     // Chạm vào công trình trước, rồi mới tới mặt bàn
     let best = null;
-    for (const s of this.slots.values()) {
+    for (const s of this.shown.models ? this.slots.values() : []) {
       const k = s.scale;
       const hit = ray.intersectBox(new THREE.Box3(new THREE.Vector3(s.holder.position.x - k * 0.45, 0, s.holder.position.z - k * 0.45), new THREE.Vector3(s.holder.position.x + k * 0.45, k * 0.7, s.holder.position.z + k * 0.45)), new THREE.Vector3());
       if (hit) { const d = hit.distanceTo(ray.origin); if (!best || d < best.d) best = { d, node: s.node }; }
@@ -190,7 +253,7 @@ export class BoardScene {
   }
 
   setMode(mode) {
-    if (mode === '3d' && this.mode === 'ar') { this.camera.position.set(0, 46, 44); this.controls.target.set(0, 0, 1); }
+    if (mode === '3d' && this.mode === 'ar') this._frameBoard();
     this.mode = mode;
     this.table.visible = mode === '3d';
     this.controls.enabled = mode === '3d';
@@ -249,12 +312,14 @@ export class BoardScene {
 
   render(now) {
     for (const s of this.slots.values()) {
-      const base = s.node.layout.isCorner ? 5.6 : FOOTPRINT;
+      const base = s.node.layout.isCorner ? CORNER_FOOTPRINT : FOOTPRINT;
       const target = s.model ? (s.node.id === this.focusId ? Math.max(5.4, base) : base) : 0.01;
       s.scale += (target - s.scale) * 0.16;
       s.holder.scale.setScalar(s.scale);
     }
-    this.drum?.update(Math.min(0.1, (now - (this.lastFrame ?? now)) / 1000));
+    const dt = Math.min(0.1, (now - (this.lastFrame ?? now)) / 1000);
+    this.drum?.update(dt);
+    this.players?.update(dt, now);
     this.lastFrame = now;
     if (this.mode === '3d') this.controls.update();
     this.renderer.render(this.scene, this.camera);

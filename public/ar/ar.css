@@ -40,6 +40,24 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; text
 .tabs:empty { display: none; }
 .tabs button { flex: 1; min-height: 48px; border: 0; border-radius: 8px; background: #eadfc9; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--lacquer-2); color: var(--gold); }
+.count .tabs { width: 100%; }
+.tabs.wrap { flex-wrap: wrap; }
+.tabs.wrap button { flex: 1 0 21%; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 0; border-top: 1px solid #e3d6bd; cursor: pointer; }
+.switch b, .switch small { display: block; }
+.switch small { font-size: 14px; color: var(--muted); }
+.switch input { appearance: none; flex: none; width: 52px; height: 30px; margin: 0; border-radius: 15px; background: #a89a86; position: relative; cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked { background: #2f7d4f; }
+.switch input:checked::after { transform: translateX(22px); }
+.switch input:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 2px; }
+#settings { max-height: 68vh; }
+#settings .count { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid #e3d6bd; }
+#settings .home { display: block; color: var(--ink); text-align: center; }
+.count { display: grid; gap: 6px; margin: 0 0 18px; font-weight: 600; }
+#spin { flex: 0 1 auto; min-width: 0; }
+.tools .quiet { white-space: nowrap; }
+@media (max-width: 420px) { .tools { gap: 8px; } .tools .btn { padding: 8px 12px; } }
 .measure { position: fixed; top: calc(58px + env(safe-area-inset-top)); left: 12px; width: 230px; padding: 10px 12px; border-radius: 10px; background: rgb(38 12 11 / .9); font-size: 14px; display: grid; gap: 8px; }
 .measure select { min-height: 36px; font: inherit; }
 .measure label { display: flex; justify-content: space-between; align-items: center; }

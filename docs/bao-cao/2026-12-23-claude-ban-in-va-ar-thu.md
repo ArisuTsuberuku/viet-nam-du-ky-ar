@@ -87,3 +87,13 @@ Thầy Linh yêu cầu có bản in từ A4 đến A2. Bốn khổ dùng chung m
 - Đã chụp lại 11 ảnh ô có khối 3D vừa sửa (4 sân bay, 3 điểm cực, Hà Nội, An Giang, Đồng Nai, Sơn La) và xuất lại cả bốn khổ, để bản in khớp với trò chơi.
 - Sửa chữ tên trên nóc 4 sân bay: khối cũ cắt mất dấu của chữ Ấ, Ẵ, còn ảnh chụp thì chồng cả chữ mặt sau. Đã dựng lại khối (`san_bay.py`, số tam giác giữ nguyên), sửa `chup_khoi.py`, ghép lại 4 thẻ và 4 hình ô trong trò chơi.
 - Ghi công trên bản in đã bỏ các mô hình máy bay của hãng thật, vì khối sân bay mới tự dựng bằng mã và máy bay chỉ mang tên địa danh. Dòng giấy phép của 4 sân bay và 3 điểm cực trong `data/asset_licenses.json` đã sửa theo.
+
+## Bổ sung 24/12: thử thật trên điện thoại Android, bản in A4 đen trắng
+
+Thầy Linh quét bằng điện thoại: trang nhận được bàn A4 in đen trắng, khối nằm đúng ô kể cả khi nhìn xéo từ cạnh bên. Thiếu hai thứ: chỉ thấy khoảng 14 khối, và quay xong không có nhân vật để đi.
+
+- **Đủ 56 ô.** Trang cũ chỉ giữ 14 khối quanh giữa khung hình để nhẹ máy. Nay dùng bộ nạp chung với trò chơi (ảnh vân giống nhau chỉ lên GPU một lần), thu ảnh vân về 512, gộp các mảng chỉ có màu. Cả bàn tải khoảng 6 MB, 56 khối còn khoảng 750 lệnh vẽ thay vì hơn 1.000. Máy vẽ dưới 22 hình/giây ba giây liền thì trang tự hạ độ nét hình 3D.
+- **Nhân vật** (`public/ar/players.js`): 1 đến 4 người, quay xong nhân vật đi từng ô đúng số bước; múi có sao thì giữ lượt; ô Lỡ Chuyến Phà đưa về Bến Phà Chờ Gió. Chạm một ô rồi bấm “Đặt … vào ô này” để chuyển quân khi thẻ yêu cầu. Tải lại trang vẫn nhớ chỗ đứng.
+- **Cài đặt:** bật tắt riêng mô hình, bàn quay, nhân vật, thông tin khi chạm ô. Tắt bàn quay thì người chơi quay bằng bút và ghim rồi bấm số bước.
+- Chưa làm trong AR: tiền, mua đất, luật chờ ở bến phà, nối phòng online.
+- Đã thử bằng camera giả lập trên Chromium. Bản mới chưa thử lại trên điện thoại thật.

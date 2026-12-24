@@ -105,15 +105,19 @@ describe('Bàn in và trang quét /ar', () => {
       execFileSync(process.execPath, ['tools/build_gh_pages.mjs', '--out', tmp], { cwd: ROOT, stdio: 'pipe' });
       const href = /id="link-ar"[^>]*href="([^"]+)"/.exec(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8'))?.[1];
       assert.ok(href && fs.existsSync(path.join(tmp, href)), 'Trang chủ thiếu lối vào trang quét');
-      for (const f of ['data/ar_board_spec.json', 'app/wheelRig3d.js', ...fs.readdirSync(path.join(ROOT, 'public/ar'), { recursive: true }).map((x) => path.join('ar', x))]) {
+      for (const f of ['data/ar_board_spec.json', 'data/characters.json', 'art/preset.json', 'app/wheelRig3d.js', 'app/characters3d.js', 'app/modelLoader.js', 'app/deviceTier.js', 'app/netRetry.js', ...fs.readdirSync(path.join(ROOT, 'public/ar'), { recursive: true }).map((x) => path.join('ar', x))]) {
         assert.ok(fs.existsSync(path.join(tmp, f)), `Gói web thiếu ${f}`);
       }
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   });
 
   it('8. Trang /ar xử lí hình camera ngay trên máy, không gửi đi đâu', () => {
-    const src = ['main.js', 'boardScene.js', 'markerWorker.js', 'boardPose.js', 'drum.js', 'index.html'].map((f) => fs.readFileSync(path.join(ROOT, 'public/ar', f), 'utf8')).join('\n');
+    const src = ['main.js', 'boardScene.js', 'markerWorker.js', 'boardPose.js', 'drum.js', 'players.js', 'index.html'].map((f) => fs.readFileSync(path.join(ROOT, 'public/ar', f), 'utf8')).join('\n');
     assert.equal(/sendBeacon|XMLHttpRequest|WebSocket|method:\s*['"]POST|MediaRecorder|toDataURL|toBlob/.test(src), false);
+    // Mỗi công tắc trong bảng Cài đặt phải có mặc định trong mã, và ngược lại
+    const inPage = [...src.matchAll(/data-set="(\w+)"/g)].map((m) => m[1]).sort();
+    const inCode = [...src.match(/const setting = \{([^}]+)\}/)[1].matchAll(/(\w+):/g)].map((m) => m[1]).sort();
+    assert.deepEqual(inPage, inCode);
     assert.equal(/src=["']https?:|from\s+["']https?:|importScripts\(["']https?:/.test(src), false);
   });
 });

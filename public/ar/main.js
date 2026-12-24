@@ -8,15 +8,62 @@ const $ = (id) => document.getElementById(id);
 const getJson = async (p) => (await fetch(new URL(p, BASE))).json();
 const params = new URLSearchParams(location.search);
 
-const [brand, board, spec, manifest, lore] = await Promise.all(['data/brand.json', 'data/board_graph.json', 'data/ar_board_spec.json', 'data/landmark_models_manifest.json', 'data/landmarks_lore.json'].map(getJson));
+const [brand, board, spec, manifest, lore, characters, preset] = await Promise.all(['data/brand.json', 'data/board_graph.json', 'data/ar_board_spec.json', 'data/landmark_models_manifest.json', 'data/landmarks_lore.json', 'data/characters.json', 'art/preset.json'].map(getJson));
 document.title = `${brand.arName} · quét bàn cờ`;
 $('brand').textContent = brand.arName;
 
 const view = new BoardScene($('view'), { board, spec, manifest });
+const players = view.addPlayers(characters, preset.palette.players);
 const video = $('camera');
 const filter = new PoseFilter();
 const LOST_MS = 1000;
-const state = { mode: 'start', pose: null, seenAt: 0, busy: false, focal: null, detectMs: 0, markers: 0, frames: 0, fps: 0, startedAt: 0, firstSeen: null, wide: 960, paused: false };
+const state = { moving: false, mode: 'start', pose: null, seenAt: 0, busy: false, focal: null, detectMs: 0, markers: 0, frames: 0, fps: 0, startedAt: 0, firstSeen: null, wide: 960, paused: false };
+
+/* ---------- Cài đặt: bật tắt từng phần cho hợp với bàn chơi thật ---------- */
+const SET_KEY = 'vndk-ar-cai-dat';
+const setting = { models: true, drum: true, players: true, info: true };
+try { Object.assign(setting, JSON.parse(localStorage.getItem(SET_KEY)) || {}); } catch { /* Trình duyệt chặn bộ nhớ thì dùng mặc định */ }
+for (const input of document.querySelectorAll('[data-set]')) {
+  input.checked = setting[input.dataset.set];
+  input.onchange = () => {
+    setting[input.dataset.set] = input.checked;
+    try { localStorage.setItem(SET_KEY, JSON.stringify(setting)); } catch { /* không lưu được cũng không sao */ }
+    applySettings();
+  };
+}
+function applySettings() {
+  view.setVisible(setting);
+  $('settings-count').hidden = !setting.players;
+  $('panel-put').hidden = !setting.players;
+  if (!setting.info) $('panel').hidden = true;
+  showTurn();
+}
+function openOnly(id) { for (const p of ['panel', 'steps', 'settings']) $(p).hidden = p !== id; $('open-settings').setAttribute('aria-expanded', String(id === 'settings')); if (id !== 'panel') view.focusId = null; }
+$('open-settings').onclick = () => openOnly($('settings').hidden ? 'settings' : null);
+$('settings-close').onclick = $('steps-close').onclick = () => openOnly(null);
+
+/* ---------- Người chơi ---------- */
+function choosePlayers(count, from) {
+  players.setCount(count, from);
+  for (const box of document.querySelectorAll('.player-count')) box.replaceChildren(...[1, 2, 3, 4].map((n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = n;
+    b.setAttribute('aria-pressed', String(n === count));
+    b.setAttribute('aria-label', `${n} người chơi`);
+    b.onclick = () => { if (!state.moving) choosePlayers(n); };
+    return b;
+  }));
+  showTurn();
+}
+function showTurn() {
+  const who = players.current?.name;
+  $('spin').hidden = !setting.drum && !setting.players;
+  $('spin').textContent = !setting.players ? 'Quay trống' : setting.drum ? `${who} quay` : `${who} đi`;
+}
+const saved = players.constructor.saved();
+choosePlayers(saved?.at?.length || 2, saved);
+applySettings();
 
 /* ---------- Mở đầu ---------- */
 const inApp = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|musical_ly/i.test(navigator.userAgent);
@@ -82,7 +129,9 @@ function setFallback(on) {
   if (on) view.resize();
 }
 let said = '';
-function say(t) { if (t !== said) { said = t; $('status').textContent = t; } }
+let holdUntil = 0; // Lời báo kết quả được giữ một lúc, không bị câu nhắc camera đè mất
+function announce(t, ms = 5000) { holdUntil = 0; say(t); holdUntil = performance.now() + ms; setTimeout(() => said === t && say(''), ms); }
+function say(t) { if (performance.now() < holdUntil) return; if (t !== said) { said = t; $('status').textContent = t; } }
 
 /* ---------- Nhận mốc ở luồng riêng ---------- */
 let worker = null;
@@ -161,19 +210,26 @@ function loop(now) {
       say(state.firstSeen == null ? 'Đưa bàn in vào khung hình, thấy ít nhất hai ô vuông đen trắng' : 'Mất dấu bàn in. Đưa hai ô vuông đen trắng vào khung hình');
     }
   }
-  if (now - around > 450 && state.mode !== 'start') { around = now; loadAround(); }
+  if (now - around > 120 && state.mode !== 'start') { around = now; loadAround(); }
   view.render(now);
   state.frames++;
-  if (now - fpsAt > 1000) { state.fps = Math.round((state.frames * 1000) / (now - fpsAt)); state.frames = 0; fpsAt = now; liveMeasure(); }
+  if (now - fpsAt > 1000) { state.fps = Math.round((state.frames * 1000) / (now - fpsAt)); state.frames = 0; fpsAt = now; liveMeasure(); easeLoad(); }
 }
 
-/** Tải dần công trình ở các ô gần tâm màn hình, tối đa hai tệp cùng lúc. */
+/** Máy vẽ chậm nhiều giây liền thì hạ độ nét hình 3D một nấc, giữ camera và nhân vật mượt. */
+let slowFor = 0;
+function easeLoad() {
+  if (state.mode === 'start' || view.pending) return;
+  slowFor = state.fps < 22 ? slowFor + 1 : 0;
+  const now = view.renderer.getPixelRatio();
+  if (slowFor >= 3 && now > 1) { view.renderer.setPixelRatio(Math.max(1, now - 0.5)); view.resize(); slowFor = 0; }
+}
+
+/** Tải dần công trình cho đủ mọi ô, ô gần tâm màn hình trước, tối đa bốn tệp cùng lúc. */
 function loadAround() {
-  if (view.pending >= 2) return;
+  if (!setting.models || view.pending >= 4 || view.slots.size >= board.nodes.length) return;
   const c = centerOnBoard();
-  const near = view.nearest(c.x, c.z, 10);
-  const next = near.find((q) => !view.slots.has(q.id));
-  for (const q of near) { const s = view.slots.get(q.id); if (s) s.usedAt = performance.now(); }
+  const next = view.nearest(c.x, c.z, board.nodes.length).find((q) => !view.slots.has(q.id));
   if (next) view.show(next, 3);
 }
 function centerOnBoard() {
@@ -195,15 +251,16 @@ $('view').addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]
 $('view').addEventListener('pointerup', (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return;
   const node = view.pick(e.clientX, e.clientY);
-  if (node) openPanel(node);
+  if (node && setting.info) openPanel(node);
 });
 const KIND = { airport: 'Sân bay', extreme_point: 'Điểm cực của Tổ quốc', chance: 'Rút thẻ Hành Trình', chest: 'Rút thẻ Lễ Hội', tax: 'Ô thuế', go: 'Ô xuất phát', jail: 'Ô góc', parking: 'Ô góc', go_to_jail: 'Ô góc' };
 function openPanel(node, stage = 3) {
   const isP = node.type === 'province';
   const c = isP && board.meta.clusters[node.cluster];
   view.focusId = node.id;
-  view.show(node, isP ? stage : 3);
-  $('panel').hidden = false;
+  if (setting.models) view.show(node, isP ? stage : 3);
+  openOnly('panel');
+  $('panel-put').textContent = `Đặt ${players.current.name} vào ô này`;
   $('panel-kind').textContent = isP ? c.name : KIND[node.type];
   $('panel-name').textContent = node.name;
   $('panel-tabs').replaceChildren(...(isP ? [1, 2, 3].map((i) => {
@@ -223,22 +280,59 @@ function openPanel(node, stage = 3) {
   $('panel-fact').textContent = l?.fact || '';
   $('panel-price').textContent = isP ? `Giá đất ${node.price} ${unit}. Xây bậc này ${s.upgradeCost} ${unit}, thu ${s.toll} ${unit}.` : node.price ? `Giá mua ${node.price} ${unit}` : '';
 }
-$('panel-close').onclick = () => { $('panel').hidden = true; view.focusId = null; };
+$('panel-put').onclick = async () => {
+  const node = board.nodes.find((n) => n.id === view.focusId);
+  openOnly(null);
+  if (!node || state.moving) return;
+  busy(true);
+  await players.put(players.current, node.boardIndex);
+  busy(false);
+};
+$('panel-close').onclick = () => openOnly(null);
 
-/* ---------- Trống quay số bước ---------- */
+/* ---------- Trống quay số bước, rồi nhân vật đi ---------- */
+const { segments, doubleSlots } = board.meta.dice;
+function busy(on) { state.moving = on; $('spin').disabled = on; }
 $('spin').onclick = async () => {
-  const { segments, doubleSlots } = board.meta.dice;
+  if (!setting.drum) { askSteps(); return; }
+  openOnly(null);
   const pickOne = crypto.getRandomValues(new Uint32Array(1))[0] % segments.length;
-  $('spin').disabled = true;
+  const again = doubleSlots.includes(pickOne);
+  busy(true);
   $('spin-result').hidden = true;
-  await view.spinDrum(pickOne, doubleSlots.includes(pickOne));
+  await view.spinDrum(pickOne, again);
   const strong = document.createElement('b');
   strong.textContent = segments[pickOne];
-  $('spin-result').replaceChildren(strong, doubleSlots.includes(pickOne) ? 'bước, được quay thêm' : 'bước');
+  $('spin-result').replaceChildren(strong, again ? 'bước, được quay thêm' : 'bước');
   $('spin-result').hidden = false;
-  $('spin').disabled = false;
-  setTimeout(() => { $('spin-result').hidden = true; }, 3200);
+  setTimeout(() => { $('spin-result').hidden = true; }, setting.players ? 1800 : 3200);
+  if (setting.players) await move(segments[pickOne], again);
+  busy(false);
 };
+
+/** Bàn quay tắt: người chơi quay ngoài đời rồi bấm số. Hai múi có sao được quay thêm nên tách thành nút riêng. */
+function askSteps() {
+  $('steps-title').textContent = `${players.current.name} đi mấy bước?`;
+  const plain = [...new Set(segments.filter((_, i) => !doubleSlots.includes(i)))].map((v) => [v, false]);
+  const star = doubleSlots.map((i) => [segments[i], true]);
+  $('steps-list').replaceChildren(...[...plain, ...star].sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([v, again]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = again ? `${v} có sao` : v;
+    b.onclick = async () => { openOnly(null); if (state.moving) return; busy(true); await move(v, again); busy(false); };
+    return b;
+  }));
+  openOnly('steps');
+}
+
+async function move(steps, again) {
+  const who = players.current;
+  announce(`${who.name} đi ${steps} bước`, 60000);
+  const node = await players.walk(who, steps);
+  if (!again) players.next();
+  announce(`${who.name} tới ${node.name}${again ? ', được quay thêm' : ''}`);
+  showTurn();
+}
 
 /* ---------- Đo kiểm cho học sinh: thêm ?do=1 vào địa chỉ ---------- */
 const measuring = params.get('do') === '1';
