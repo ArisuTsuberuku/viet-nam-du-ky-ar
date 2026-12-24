@@ -495,7 +495,8 @@ export class MonopolyLivingScene {
     const camCfg = this.preset.camera || DEFAULT_PRESET.camera;
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(this.preset.palette.sky_day);
+    this.sky = this.scene.background = new THREE.Color(this.preset.palette.sky_day);
+    this.ar = null; // chơi trên bàn in, xem arMode.js
     this.scene.fog = new THREE.FogExp2(this.preset.palette.fog_day, 0.00042);
 
     this.camera = new THREE.PerspectiveCamera(camCfg.fov || 35, w / h, 0.5, 900);
@@ -925,7 +926,7 @@ export class MonopolyLivingScene {
     this._drumCamPos.set(DRUM_CENTER.x, h.drumCenterY + 18.8, DRUM_CENTER.z + 0.9);
 
     if (this.drumRoot) {
-      this.drumRoot.position.y = h.drumCenterY;
+      this.drumRoot.position.set(DRUM_CENTER.x, h.drumCenterY, DRUM_CENTER.z);
       this.drumRig?.attach(this.drumRoot, { ...DRUM_CENTER, y: h.drumCenterY });
     }
 
@@ -1174,7 +1175,7 @@ export class MonopolyLivingScene {
       fogHex = pal.fog_night;
     }
 
-    this.scene.background.set(skyHex);
+    this.sky.set(skyHex);
     this.scene.fog.color.set(fogHex);
     this.dirLight.color.set(lCfg.sunColor);
     this.dirLight.intensity = lCfg.sunIntensity;
@@ -1724,12 +1725,13 @@ export class MonopolyLivingScene {
     const status = this.getSovereigntyMarkersStatus();
     const bothIn3d = status.length >= 2 && status.every((s) => s.in3dView);
     const forceInset = ['cinematic', 'pov'].includes(this.cameraMode);
-    const showInset = forceInset || !bothIn3d;
+    const onPaper = Boolean(this.ar?.live); // bản đồ in đã có đủ hai quần đảo
+    const showInset = !onPaper && (forceInset || !bothIn3d);
 
     for (const sl of this.sovereigntyLabels) {
       if (!sl.div) continue;
-      sl.div.style.visibility = showInset ? 'hidden' : 'visible';
-      sl.div.style.opacity = showInset ? '0' : '1';
+      sl.div.style.visibility = showInset || onPaper ? 'hidden' : 'visible';
+      sl.div.style.opacity = showInset || onPaper ? '0' : '1';
       sl.div.style.marginTop = '0px';
     }
 
@@ -1820,6 +1822,7 @@ export class MonopolyLivingScene {
           }
         }
       });
+      this.boardTable = gltf.scene;
       this.scene.add(gltf.scene);
       this._attachSovereigntyLabels(archipelagoMeshes);
       this._loadGlb('./models/sa_ban_nen.glb?v=61').then((nen) => {
@@ -3064,6 +3067,7 @@ export class MonopolyLivingScene {
   panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 1300 } = {}) {
     if (
       !worldTarget ||
+      this.ar?.live ||
       this._isStaticCam() ||
       performance.now() <= this._userCameraHoldUntil ||
       (playerId && !this._shouldFollowPlayer(playerId))
@@ -4476,11 +4480,14 @@ export class MonopolyLivingScene {
     }
 
     // 5. Máy quay: Đỉnh / Chéo đứng yên, Theo dõi / POV bám theo diễn biến
-    this._updateCamera(now, dt, movingPlayerId);
+    this.ar?.step(now);
+    if (this.ar?.live) this._endPreFocus();
+    else this._updateCamera(now, dt, movingPlayerId);
 
-    if (this.opening.active) this.opening.update(Math.min(0.2, rawDt));
+    if (this.ar?.live) { /* máy quay đi theo camera điện thoại */ }
+    else if (this.opening.active) this.opening.update(Math.min(0.2, rawDt));
     else this.controls.update();
-    if (this._shakeTime > 0) {
+    if (this._shakeTime > 0 && !this.ar?.live) {
       this._shakeTime = Math.max(0, this._shakeTime - dt);
       this.cam.beginShake(this._shakeTime, 0.22, elapsed);
     }
@@ -4493,7 +4500,7 @@ export class MonopolyLivingScene {
       this.renderer.shadowMap.needsUpdate = true;
     }
 
-    if (this.useComposer && this.composer) {
+    if (this.useComposer && this.composer && !this.ar) {
       this.composer.render();
       if (this._screenWatch.step(rawDt, () => this.renderer.render(this.scene, this.camera))) this._dropPost();
     } else {

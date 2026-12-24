@@ -1,4 +1,5 @@
-import { MonopolyLivingScene } from './scene3d.js?v=89';
+import { MonopolyLivingScene } from './scene3d.js?v=90';
+import { ArUi } from './arUi.js?v=1';
 import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
@@ -371,6 +372,7 @@ function syncUiInsets() {
   const portrait = window.innerWidth < h;
   const topEl = portrait ? els.playersDock : document.querySelector('.hud-top');
   const top = topEl?.getBoundingClientRect().bottom || 0;
+  document.documentElement.style.setProperty('--ar-top', `${Math.round(top + 8)}px`);
   const bar = els.actionBar?.getBoundingClientRect();
   const bottom = bar && bar.height > 4 ? h - bar.top : 0;
   const next = { top: Math.min(0.3, (top + 6) / h), bottom: Math.min(0.32, (portrait ? bottom + 40 : h <= 540 ? 0 : bottom * 0.45) / h) };
@@ -933,10 +935,12 @@ function enqueueStatePatch(patch) {
 }
 
 /** Màn chờ trước ván đầu tiên: chỉ vén khi phòng, đồ bàn, quân cờ, các ô đã đủ. Gọi lại nhiều lần vẫn là một lượt. */
+const arUi = new ArUi({ getScene: () => scene3d, toast: showToast });
 const curtain = new StageCurtain(() => state.brand?.name);
 function enterStage() {
   if (!scene3d || state.qaPilotMode) return Promise.resolve();
-  return (state.stagePromise ||= curtain.wait(scene3d));
+  // Đợi trả lời quyền camera, nhưng không để hộp hỏi bị bỏ quên làm đứng ván
+  return (state.stagePromise ||= curtain.wait(scene3d).then(() => Promise.race([arUi.startIfWanted(), new Promise((r) => { setTimeout(r, 20000); })])));
 }
 
 async function drainPatchQueue() {
@@ -1546,7 +1550,7 @@ function renderTurnOrderModal(p) {
   }
   state.turnOrderShownForGame = true;
   // Ván vừa bắt đầu thì chạy cảnh mở màn trước, vào lại ván đang dở thì thôi
-  if (scene3d?.opening.canPlay() && !state.qaPilotMode && !p.lastDice?.seq) {
+  if (!scene3d?.ar && scene3d?.opening.canPlay() && !state.qaPilotMode && !p.lastDice?.seq) {
     scene3d.opening.play().then(() => {
       if (state.patch?.phase !== 'WAITING') showTurnOrder(p);
       else maybeNotifyIdle();

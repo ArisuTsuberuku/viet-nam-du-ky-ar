@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./app/style.css?v=74" />
   <link rel="stylesheet" href="./app/ui.css?v=86" />
   <link rel="stylesheet" href="./app/quiz.css?v=2" />
+  <link rel="stylesheet" href="./app/ar.css?v=1" />
   <script type="importmap">
   {
     "imports": {
@@ -83,6 +84,7 @@
       <button id="btn-theme" class="btn btn-ghost settings-item">🌙 Giao diện: Tối</button>
       <button id="btn-time" class="btn btn-ghost settings-item">🌓 Ánh sáng: Tự động</button>
       <button id="btn-weather" class="btn btn-ghost settings-item is-on">🌦️ Thời tiết trên bản đồ: BẬT</button>
+      <button id="btn-ar" class="btn btn-ghost settings-item">📷 Chơi trên bàn in (AR): TẮT</button>
       <button id="btn-quality" class="btn btn-ghost settings-item">⚙️ Đồ hoạ: Vừa</button>
       <button id="btn-open-log-settings" class="btn btn-ghost settings-item">📜 Nhật ký ván đấu</button>
       <button id="btn-open-credits" class="btn btn-ghost settings-item">📜 Ghi công & Giấy phép</button>
@@ -282,6 +284,7 @@
           </div>
         </div>
 
+        <button type="button" id="btn-ar-lobby" class="quiz-mode-btn" aria-pressed="false">📷 Chơi trên bàn in (AR)<small>Camera đặt đất, nhà, nhân vật, thẻ lên bàn giấy; tiền tự tính</small></button>
         <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
         <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
@@ -301,10 +304,10 @@
         <div id="lobby-ar-section" class="lobby-col">
           <div class="divider-row">
             <div class="divider-line"></div>
-            <span>Chơi với bàn cờ in trên giấy</span>
+            <span>Đã có tiền và thẻ bằng giấy?</span>
             <div class="divider-line"></div>
           </div>
-          <a id="link-ar" class="btn btn-ghost" href="./ar/index.html" style="width:100%;text-decoration:none">📷 Quét bàn in bằng camera (AR)</a>
+          <a id="link-ar" class="btn btn-ghost" href="./ar/index.html" style="width:100%;text-decoration:none">📷 Chỉ quét bàn in, tự giữ tiền và thẻ</a>
         </div>
 
         <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:2px">
@@ -514,6 +517,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=90"></script>
+  <script type="module" src="./app/main.js?v=91"></script>
 </body>
 </html>
