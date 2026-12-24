@@ -136,11 +136,11 @@
 
 ## 3. Nhật Ký Phiên Làm Việc (Mới nhất ở trên)
 
-### Ngày 24/12/2026 (Claude, nhánh `claude/bao-mat-phong-online`, chờ thầy duyệt) — Soát Bảo Mật Phòng Online
+### Ngày 24/12/2026 (Claude, PR #4) — Soát Bảo Mật Phòng Online
 
 - **Đã sửa:** đọc trạng thái phòng phải có mã phiên (trước đây chỉ cần mã phòng 4 ký tự là xem được tên người chơi và cả ván); `room:create` chỉ nhận lựa chọn của sảnh (trước đây gửi `maxPlayers` lớn là thêm được bot không giới hạn); mã phòng phải đúng `[A-Z0-9]{4}`; lỗi máy chủ không gửi chi tiết nội bộ về trình duyệt; thêm tiêu đề `nosniff` và `Referrer-Policy`.
 - **Đã soát, không thấy lỗi:** không có khoá bí mật trong toàn bộ lịch sử git; tên người chơi đã lọc ký tự HTML; mã phiên không gửi cho người khác; camera AR xử lý ngay trên máy.
-- **Kiểm chứng:** `npm test` `183 / 183 PASS`.
+- **Kiểm chứng:** `npm test` `183 / 183 PASS`; hai trình duyệt cùng phòng, một máy tải lại giữa ván vẫn nhận lượt mới, người ngoài đọc bị từ chối.
 
 ### Ngày 23/12/2026 (Hoàn tất `RV-046` · `MSI`) — Sửa `12` Khối Kiến Trúc Mục 2 & `12` Thư Mục Ảnh Mục 3 *(Giữ Nguyên `da_nang_l2` Của Claude)*
 - **Bảo toàn phần Claude tạc:** Khôi phục sạch `scripts/blender/statue_sculpt/` về `dn_ba` của Claude, giữ nguyên `public/models/landmarks/da_nang_l2.glb` (`11.608 tris · 343,4 KB`) và `art/previews/landmarks/da_nang_l2.png`.
