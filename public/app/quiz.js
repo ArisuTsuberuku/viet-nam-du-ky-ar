@@ -237,6 +237,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
         const picked = pt.star ? `<span class="quiz-stars">${'★'.repeat(pt.star)}</span>` : '';
         let status = '';
         if (isPicking) status = pt.done ? (pt.star ? 'đã chốt' : 'bỏ qua') : pt.star ? 'đang cân nhắc' : 'chưa chọn';
+        else if (pt.star === 0) status = 'bỏ qua';
         return `<span class="quiz-chip ${isPicking && pt.done ? 'is-locked' : ''}">${pt.done ? '✅' : '💭'} ${escapeHtml(playerName(patch, pt.id))} ${picked} ${status}</span>`;
       }).join('')}</div>`;
   }

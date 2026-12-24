@@ -285,7 +285,7 @@ describe('Chế độ Học mà chơi: chọn câu hỏi, hết giờ, lưu phò
     const lander = landOn(engine, 'ha_noi');
     engine.pickQuizStar(lander.id, 1);
     assert.equal(engine.expireQuiz().ok, false);
-    assert.equal(engine.expireQuiz(Date.now() + 50000).ok, true);
+    assert.equal(engine.expireQuiz(Date.now() + 62000).ok, true);
     assert.equal(engine.quiz.stage, 'answer', 'hết giờ chọn thì lấy mức đang chọn');
     engine.submitQuizAnswer(lander.id, 1, rightIndex(engine, 1));
     assert.equal(engine.ownership.ha_noi.ownerId, lander.id);

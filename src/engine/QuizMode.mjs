@@ -13,7 +13,7 @@ const EXPIRE_GRACE_MS = 1500;
 /** Hoà ở mức sao cao nhất: tối đa ngần này câu phân định, sau đó xét ai trả lời đúng nhanh hơn. */
 export const QUIZ_MAX_TIE_ROUNDS = 3;
 /** Chơi qua mạng: thời gian đọc thẻ tư liệu và chọn mức sao. */
-const PICK_SECONDS = 45;
+const PICK_SECONDS = 60;
 
 /* Kinh tế riêng của chế độ học: đất không tốn Xu nên vốn ít hơn, xây địa danh đắt hơn. */
 const QUIZ_ECONOMY = { initialMoney: 400, passGoSalary: 50, upgradeCostMultiplier: 3 };
