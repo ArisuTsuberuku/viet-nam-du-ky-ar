@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=87';
+import { MonopolyLivingScene } from './scene3d.js?v=88';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
@@ -3245,7 +3245,7 @@ async function bootstrap() {
     const [presetData, brand, licenses, objectives] = await Promise.all([
       read('./art/preset.json?v=60'),
       read('./data/brand.json?v=56'),
-      read('./data/asset_licenses.json?v=62'),
+      read('./data/asset_licenses.json?v=63'),
       read('./data/learning_objectives.json?v=62')
     ]);
     if (presetData) {

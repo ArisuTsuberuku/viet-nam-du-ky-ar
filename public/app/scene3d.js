@@ -1191,11 +1191,11 @@ export class MonopolyLivingScene {
   async _loadCardManifest() {
     if (Object.keys(this.cardManifest).length > 0) return;
     try {
-      const raw = await fetchBody('./assets/card_manifest.json?v=63', 'json');
+      const raw = await fetchBody('./assets/card_manifest.json?v=64', 'json');
       const norm = (u) => {
         if (typeof u !== 'string' || !u) return u;
         const rel = u.startsWith('/') ? `.${u}` : u;
-        return rel.includes('?') ? rel : `${rel}?v=63`;
+        return rel.includes('?') ? rel : `${rel}?v=64`;
       };
       const normalized = {};
       for (const [k, v] of Object.entries(raw || {})) {
@@ -1218,7 +1218,7 @@ export class MonopolyLivingScene {
 
   async _loadLandmarkManifest() {
     try {
-      const data = await fetchBody('./data/landmark_models_manifest.json?v=63', 'json');
+      const data = await fetchBody('./data/landmark_models_manifest.json?v=64', 'json');
       this.landmarkManifest = {
         landmarks: data?.landmarks || {},
         specials: data?.specials || {}

@@ -642,25 +642,25 @@
     },
     "sb_cam_ranh": {
       "url": "./models/specials/sb_cam_ranh.glb",
-      "version": 4,
+      "version": 5,
       "tris": 11910,
       "sizeKB": 399.6
     },
     "sb_da_nang": {
       "url": "./models/specials/sb_da_nang.glb",
-      "version": 4,
+      "version": 5,
       "tris": 11290,
       "sizeKB": 398.2
     },
     "sb_noi_bai": {
       "url": "./models/specials/sb_noi_bai.glb",
-      "version": 4,
+      "version": 5,
       "tris": 11892,
       "sizeKB": 404.3
     },
     "sb_tan_son_nhat": {
       "url": "./models/specials/sb_tan_son_nhat.glb",
-      "version": 4,
+      "version": 5,
       "tris": 10686,
       "sizeKB": 397.8
     },
