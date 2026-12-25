@@ -1,5 +1,6 @@
-import { MonopolyLivingScene } from './scene3d.js?v=92';
+import { MonopolyLivingScene } from './scene3d.js?v=93';
 import { ArUi } from './arUi.js?v=3';
+import { isFarWalk, planCardTrip } from './cardTravel.js?v=1';
 import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
@@ -721,7 +722,7 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
   } else if (card.action === 'free_upgrade_one') {
     effText = '⬆️ Nâng cấp miễn phí 1 tỉnh +1 Stage';
   } else if (card.action === 'jump_to_go_with_card' || card.action === 'jump_to_node' || card.action === 'jump_to_with_bonus') {
-    effText = '🚀 Dịch chuyển nhanh tới điểm mốc';
+    effText = `🧭 Đi thẳng tới ${state.nodeById.get(card.targetNodeId)?.name || 'điểm mốc'}`;
   }
   els.eventCardEffect.textContent = effText;
   if (els.btnEventCardOk) {
@@ -1132,6 +1133,68 @@ async function presentPatchTransition(prevPatch, nextPatch) {
 
   const handledIds = new Set();
 
+  /** Đi ngang một ô: diễn tiền qua Khởi Hành, phí đường của chủ đô thị. Trả true nếu có chuyện để dừng lại xem. */
+  const settlePassedNode = (pid, stepNodeId) => {
+    let paused = false;
+    if (stepNodeId === 'go_khoi_hanh') {
+      const pg = newEvents.find((e) => e.type === 'pass_go' && (e.data?.playerId ?? pid) === pid && !handledIds.has(e.id));
+      if (pg) {
+        handledIds.add(pg.id);
+        const gain = pg.data?.totalGain || pg.data?.amount || 0;
+        scene3d.playPassGoFx(pid, gain);
+        stepCreditMoney(pid, gain);
+        appendLogEntry(pg);
+        showTxBanner(`🎉 ${pg.text}`, 'is-gain');
+        paused = true;
+      }
+    }
+    const ht = newEvents.find(
+      (e) => e.type === 'hub_transit' && e.data?.nodeId === stepNodeId && !handledIds.has(e.id)
+    );
+    if (ht) {
+      handledIds.add(ht.id);
+      const fee = Math.abs(ht.data?.fee || ht.data?.amount || 0);
+      scene3d.playMoneyTransfer({
+        fromPlayerId: pid,
+        toPlayerId: ht.data?.ownerId,
+        amount: fee,
+        anchorNodeId: stepNodeId,
+        colorHex: 0x38bdf8
+      });
+      stepCreditMoney(pid, -fee);
+      if (ht.data?.ownerId) stepCreditMoney(ht.data.ownerId, fee);
+      appendLogEntry(ht);
+      showTxBanner(`🚆 ${ht.text}`, 'is-loss');
+      paused = true;
+    }
+    return paused;
+  };
+
+  /** Diễn một chuyến đi trên bàn: đi bộ, tàu, thuyền, ô tô theo từng ô; fly thì bay thẳng rồi mới tính tiền dọc đường. */
+  const presentTrip = async (pid, fromId, path, { fly = false, toJail = false, lead = '' } = {}) => {
+    const who = `${lead}${(nextPatch.players || []).find((p) => p.id === pid)?.name || actorName}`;
+    const endId = path[path.length - 1];
+    const endName = state.nodeById.get(endId)?.name || '';
+    const trip = scene3d.describeTravel(pid, path);
+    setAnimStatus(fly
+      ? `✈️ ${who} bay tới ${endName}...`
+      : `${trip.icon} ${who} ${trip.label} ${path.length} ô${endName ? ` tới ${endName}` : ''}...`);
+    await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(fromId || path[0]), {
+      playerId: pid,
+      mode: 'tile',
+      speedMult: getSpeed()
+    });
+    const settle = async (id) => {
+      if (settlePassedNode(pid, id)) await waitPresentationMs(Math.round(560 / getSpeed()));
+    };
+    if (fly) {
+      await scene3d.playAirportFlight(pid, fromId, endId, getSpeed(), { toJail });
+      for (const id of path) await settle(id);
+    } else {
+      await scene3d.playTokenWalk(pid, path, { speedMult: getSpeed(), onStepLand: settle, toJail });
+    }
+  };
+
   if (hasNewDice || hasNewMove) scene3d?.opening.finish();
 
   // NHỊP 0: Khoá thanh hành động & ẩn modal khi đang diễn hoạt ảnh (giữ nguyên modal đấu giá khi chỉ có bid/pass)
@@ -1228,53 +1291,10 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     } else if (move.mode === 'jail') {
       // Để NHỊP 4 diễn hoạt ảnh bay vòng cung tới Bến Phà Chờ Gió
     } else {
-      const trip = scene3d.describeTravel(move.playerId, path);
-      const tripEnd = state.nodeById.get(landedNodeId)?.name || '';
-      setAnimStatus(`${trip.icon} ${actorName} ${trip.label} ${path.length} ô${tripEnd ? ` tới ${tripEnd}` : ''}...`);
-      await scene3d.panCameraBeforeAction(scene3d.getTileWorldPos(prevActorNodeId || path[0]), {
-        playerId: move.playerId,
-        mode: 'tile',
-        speedMult: getSpeed()
-      });
-      await scene3d.playTokenWalk(move.playerId, path, {
-        speedMult: getSpeed(),
-        onStepLand: async (stepNodeId) => {
-          let paused = false;
-          if (stepNodeId === 'go_khoi_hanh') {
-            const pg = newEvents.find((e) => e.type === 'pass_go' && !handledIds.has(e.id));
-            if (pg) {
-              handledIds.add(pg.id);
-              const gain = pg.data?.totalGain || pg.data?.amount || 0;
-              scene3d.playPassGoFx(move.playerId, gain);
-              stepCreditMoney(move.playerId, gain);
-              appendLogEntry(pg);
-              showTxBanner(`🎉 ${pg.text}`, 'is-gain');
-              paused = true;
-            }
-          }
-          const ht = newEvents.find(
-            (e) => e.type === 'hub_transit' && e.data?.nodeId === stepNodeId && !handledIds.has(e.id)
-          );
-          if (ht) {
-            handledIds.add(ht.id);
-            const fee = Math.abs(ht.data?.fee || ht.data?.amount || 0);
-            scene3d.playMoneyTransfer({
-              fromPlayerId: move.playerId,
-              toPlayerId: ht.data?.ownerId,
-              amount: fee,
-              anchorNodeId: stepNodeId,
-              colorHex: 0x38bdf8
-            });
-            stepCreditMoney(move.playerId, -fee);
-            if (ht.data?.ownerId) stepCreditMoney(ht.data.ownerId, fee);
-            appendLogEntry(ht);
-            showTxBanner(`🚆 ${ht.text}`, 'is-loss');
-            paused = true;
-          }
-          if (paused) {
-            await waitPresentationMs(Math.round(560 / getSpeed()));
-          }
-        }
+      // Thẻ Chọn Đích Đến có thể đưa đi gần hết vòng bàn: xa hơn một lượt quay thì bay
+      const byCard = Boolean(nextPatch.lastDice?.byCard);
+      await presentTrip(move.playerId, scene3d.getTokenNodeId(move.playerId) || prevActorNodeId, path, {
+        fly: byCard && isFarWalk(path)
       });
     }
 
@@ -1310,8 +1330,18 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       await scene3d.playCardDraw(deck, getSpeed());
       await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor);
 
+      // Ô đang đứng lấy theo quân cờ trên bàn: gói tin có thể gộp nhiều việc, ô cuối trong gói không chắc là ô rút thẻ
+      const cardFromId = scene3d.getTokenNodeId(ev.data?.playerId) || landedNodeId || prevActorNodeId;
+      const cardTrip = planCardTrip(cardDef, cardFromId, state.boardGraph?.nodes, getJailNodeIdFromBoard());
+      const cardPassGo = cardTrip
+        ? newEvents.find((e) => e.type === 'pass_go' && e.id > ev.id && e.data?.playerId === ev.data?.playerId && !handledIds.has(e.id))
+        : null;
+
       let cardHadMoneyTx = false;
-      if (cardDef?.action === 'collect_from_each' && cardDef.amount) {
+      if (cardPassGo) {
+        // delta của thẻ chính là lương qua Khởi Hành; cộng lúc đi ngang ô đó để khỏi hiện hai lần
+        cardHadMoneyTx = true;
+      } else if (cardDef?.action === 'collect_from_each' && cardDef.amount) {
         let totalCollected = 0;
         for (const op of workingPatch.players || []) {
           if (op.id !== ev.data.playerId && !op.bankrupt) {
@@ -1349,35 +1379,24 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         stepCreditMoney(ev.data.playerId, ev.data.delta);
       }
 
-      if (cardDef?.action === 'go_to_jail') {
-        const jailNodeId = getJailNodeIdFromBoard();
-        await scene3d.playGoToJail(ev.data.playerId, landedNodeId || prevActorNodeId, jailNodeId, getSpeed());
-        state.inspectedNodeId = jailNodeId;
-        scene3d?.setInspectedNode(jailNodeId);
-        const jailEv = newEvents.find((e) => e.type === 'go_to_jail' && !handledIds.has(e.id));
+      if (cardTrip) {
+        const isJailCard = cardDef.action === 'go_to_jail';
+        if (isJailCard) scene3d.playJailAlarm(cardFromId);
+        await presentTrip(ev.data.playerId, cardFromId, cardTrip.path, {
+          fly: cardTrip.fly,
+          toJail: isJailCard,
+          lead: 'Thẻ đưa '
+        });
+        state.inspectedNodeId = cardTrip.toId;
+        scene3d?.setInspectedNode(cardTrip.toId);
+        const jailEv = isJailCard && newEvents.find((e) => e.type === 'go_to_jail' && !handledIds.has(e.id));
         if (jailEv) {
           handledIds.add(jailEv.id);
           showTxBanner(`⛵ ${jailEv.text}`, 'is-loss');
           appendLogEntry(jailEv);
         }
-      } else if (nextPatch.lastMove?.cardJump) {
-        const cj = nextPatch.lastMove.cardJump;
-        const destName = state.nodeById.get(cj.to)?.name || cj.to;
-        setAnimStatus(`✨ Thẻ đưa ${actorName} tới ${destName}...`);
-        await scene3d.playCardJump(ev.data.playerId, cj.from, cj.to, getSpeed());
-        state.inspectedNodeId = cj.to;
-        scene3d?.setInspectedNode(cj.to);
-
-        const pgAfterJump = newEvents.find((e) => e.type === 'pass_go' && !handledIds.has(e.id));
-        if (pgAfterJump) {
-          handledIds.add(pgAfterJump.id);
-          const gain = pgAfterJump.data?.totalGain || pgAfterJump.data?.amount || 0;
-          scene3d.playPassGoFx(ev.data.playerId, gain);
-          stepCreditMoney(ev.data.playerId, gain);
-          appendLogEntry(pgAfterJump);
-          showTxBanner(`🎉 ${pgAfterJump.text}`, 'is-gain');
-          cardHadMoneyTx = true;
-        }
+        // Đi vòng không ngang ô Khởi Hành trên hình (bay) thì tiền lương vẫn phải hiện
+        if (cardPassGo && !handledIds.has(cardPassGo.id)) settlePassedNode(ev.data.playerId, 'go_khoi_hanh');
       }
       appendLogEntry(ev);
       await waitPresentationMs(Math.round((cardHadMoneyTx ? 960 : 320) / getSpeed()));

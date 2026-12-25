@@ -3229,7 +3229,12 @@ export class MonopolyLivingScene {
     return { mode, ...MODES[mode] };
   }
 
-  playTokenWalk(playerId, path, { speedMult = 1.0, onStepLand = null } = {}) {
+  /** Ô mà quân cờ đang đứng trên hình (khác với ô trong dữ liệu khi hoạt cảnh chưa diễn tới). */
+  getTokenNodeId(playerId) {
+    return this.tokenVisuals.get(playerId)?.nodeId || null;
+  }
+
+  playTokenWalk(playerId, path, { speedMult = 1.0, onStepLand = null, toJail = false } = {}) {
     this.setSpeedMultiplier(speedMult);
     const tv = this.tokenVisuals.get(playerId);
     if (!tv || !Array.isArray(path) || path.length === 0) {
@@ -3245,7 +3250,7 @@ export class MonopolyLivingScene {
     this._stopToken(tv);
     const mode = chooseMode(tv.nodeId, path);
     const last = path.length - 1;
-    const points = [tv.mesh.position.clone(), ...path.map((id, i) => (i === last ? this._getTokenWorldPos(id, tv.idx) : this._lanePos(id)))];
+    const points = [tv.mesh.position.clone(), ...path.map((id, i) => (i === last ? this._getTokenWorldPos(id, tv.idx, { inJail: toJail }) : this._lanePos(id)))];
     return new Promise((resolve) => {
       tv.onWalkDone = resolve;
       tv.trip = this.travel.start(points, mode, {
@@ -3255,6 +3260,7 @@ export class MonopolyLivingScene {
           tv.nodeId = path[i];
           const vis = this.nodeVisuals.get(path[i]);
           if (vis) vis.bounceTimer = 0.22;
+          if (i === last && toJail) tv.inJail = true;
           if (i === last) this._spawnRipple(points[i + 1].clone().setY(points[i + 1].y + 0.02), this.playerHex[tv.idx % 4]);
           this.soundFx.playHop(i);
           return onStepLand?.(path[i], i);
@@ -3263,17 +3269,21 @@ export class MonopolyLivingScene {
     });
   }
 
-  playGoToJail(playerId, fromNodeId, jailNodeId = 'ben_pha_cho_gio', speedMult = 1.0) {
-    this.setSpeedMultiplier(speedMult);
-    const tv = this.tokenVisuals.get(playerId);
-    if (!tv) return Promise.resolve();
-
+  /** Báo hiệu lỡ chuyến phà: chuông, rung nhẹ, vòng sóng đỏ tại ô đang đứng. */
+  playJailAlarm(fromNodeId) {
     this.soundFx.playAlert();
     this._shakeTime = 0.16;
     const fromVis = fromNodeId ? this.nodeVisuals.get(fromNodeId) : null;
     if (fromVis) {
       this._spawnRipple(new THREE.Vector3(fromVis.node.coords.x, 2.5, fromVis.node.coords.z), 0xef4444);
     }
+  }
+
+  playGoToJail(playerId, fromNodeId, jailNodeId = 'ben_pha_cho_gio', speedMult = 1.0) {
+    this.setSpeedMultiplier(speedMult);
+    const tv = this.tokenVisuals.get(playerId);
+    if (!tv) return Promise.resolve();
+    this.playJailAlarm(fromNodeId);
 
     return new Promise((resolve) => {
       this._stopToken(tv);
@@ -3305,14 +3315,14 @@ export class MonopolyLivingScene {
     tv.shadow.visible = false;
   }
 
-  playAirportFlight(playerId, fromNodeId, toNodeId, speedMult = 1.0) {
+  playAirportFlight(playerId, fromNodeId, toNodeId, speedMult = 1.0, { toJail = false } = {}) {
     this.setSpeedMultiplier(speedMult);
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return Promise.resolve();
     this._prefetchLandmarkAt(toNodeId);
 
     const fromPos = this._getTokenWorldPos(fromNodeId, tv.idx);
-    const toPos = this._getTokenWorldPos(toNodeId, tv.idx);
+    const toPos = this._getTokenWorldPos(toNodeId, tv.idx, { inJail: toJail });
     this._flyingPlayerId = playerId;
     tv.mesh.visible = false;
     tv.shadow.visible = false;
@@ -3326,6 +3336,7 @@ export class MonopolyLivingScene {
           tv.mesh.position.copy(toPos);
           tv.shadow.position.set(toPos.x, toPos.y + 0.025, toPos.z);
           tv.nodeId = toNodeId;
+          if (toJail) tv.inJail = true;
           tv.mesh.visible = true;
           tv.shadow.visible = true;
           this._spawnRipple(new THREE.Vector3(toPos.x, toPos.y + 0.02, toPos.z), this.playerHex[tv.idx % 4]);
@@ -3340,24 +3351,6 @@ export class MonopolyLivingScene {
     this.setSpeedMultiplier(speedMult);
     return new Promise((resolve) => {
       this.cardDrawRig.play(deck, this.camera, { speedMult, onDone: resolve });
-    });
-  }
-
-  playCardJump(playerId, fromNodeId, toNodeId, speedMult = 1.0) {
-    this.setSpeedMultiplier(speedMult);
-    const tv = this.tokenVisuals.get(playerId);
-    if (!tv || !toNodeId || fromNodeId === toNodeId) return Promise.resolve();
-
-    return new Promise((resolve) => {
-      tv.onStepLand = null;
-      tv.onWalkDone = resolve;
-      tv.hopQueue.push({
-        targetNodeId: toNodeId,
-        stepIdx: 0,
-        duration: 0.56,
-        arcHeight: 3.6,
-        isFly: true
-      });
     });
   }
 
@@ -4370,7 +4363,7 @@ export class MonopolyLivingScene {
       }
     }
 
-    // 3. Quân cờ: đi bộ, đi tàu xe, hoặc nhảy bổng (thẻ đưa đi, vào Bến Phà Chờ Gió)
+    // 3. Quân cờ: đi bộ, đi tàu xe, hoặc nhảy bổng (dừng ô Lỡ Chuyến Phà, bị đưa về Bến Phà Chờ Gió)
     let anyTokenMoving = false;
     let movingPlayerId = null;
     const tdt = dt * (this._speedMultiplier || 1.0);
