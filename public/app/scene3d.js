@@ -16,6 +16,7 @@ import {
   ParticlePool,
   SoundFX,
   dampFactor,
+  dialColors,
   drawDeckEmblemVector
 } from './animPresets.js?v=85';
 import { Terrain3D } from './terrain3d.js?v=71';
@@ -222,9 +223,10 @@ function createSeaWellTexture() {
   });
 }
 
-/** Mặt số bàn quay: sơn son và sơn then xen kẽ, ô đặc biệt thếp vàng; hốc bi cùng màu ô. */
+/** Mặt số vòng quay: màu từng ô lấy từ dialColors (không dùng cặp đỏ đen), hốc bi cùng màu ô. */
 function createDrumDialTexture(segments = DRUM_SEGMENTS_FALLBACK, doubleSlots = [0, 3]) {
   const doubleSet = new Set(Array.isArray(doubleSlots) ? doubleSlots : [0, 3]);
+  const colors = dialColors(segments, [...doubleSet]);
   const size = 1536;
   return makeGlbCanvasTexture(size, size, (ctx) => {
     const c = size / 2;
@@ -237,21 +239,20 @@ function createDrumDialTexture(segments = DRUM_SEGMENTS_FALLBACK, doubleSlots = 
       ctx.arc(0, 0, r0 * u, a1, a0, true);
       ctx.closePath();
     };
-    segments.forEach((raw, i) => {
-      const special = raw === 'BONUS' || doubleSet.has(i);
+    segments.forEach((_, i) => {
+      const { hi, lo, deep } = colors[i];
       const a0 = i * step - Math.PI / 2 - step / 2;
       const g = ctx.createRadialGradient(0, 0, 2.84 * u, 0, 0, 3.55 * u);
-      const [k0, k1] = special ? ['#F6CF62', '#C98B1E'] : i % 2 ? ['#A3231C', '#7C1410'] : ['#26211D', '#14100E'];
-      g.addColorStop(0, k0);
-      g.addColorStop(1, k1);
+      g.addColorStop(0, hi);
+      g.addColorStop(1, lo);
       ring(2.84, 3.56, a0, a0 + step);
       ctx.fillStyle = g;
       ctx.fill();
       // hốc bi: cùng màu, tối dần về đáy cho rõ độ sâu
       const p = ctx.createRadialGradient(0, 0, 2.1 * u, 0, 0, 2.86 * u);
-      p.addColorStop(0, special ? '#8E5D10' : i % 2 ? '#4E0D0A' : '#0D0A09');
-      p.addColorStop(0.55, special ? '#D9A036' : i % 2 ? '#8C1B15' : '#231D19');
-      p.addColorStop(1, special ? '#8E5D10' : i % 2 ? '#4E0D0A' : '#0D0A09');
+      p.addColorStop(0, deep);
+      p.addColorStop(0.55, lo);
+      p.addColorStop(1, deep);
       ring(2.05, 2.86, a0, a0 + step);
       ctx.fillStyle = p;
       ctx.fill();
@@ -279,7 +280,7 @@ function createDrumDialTexture(segments = DRUM_SEGMENTS_FALLBACK, doubleSlots = 
       ctx.translate(0, -(special ? 3.24 : 3.2) * u);
       // Xoay 180° để ô nằm ở mép trước (6 giờ) đọc xuôi chiều
       ctx.rotate(Math.PI);
-      ctx.fillStyle = special ? '#5E0F0C' : '#FFF1CF';
+      ctx.fillStyle = colors[i].ink;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = `800 ${Math.round((special ? 0.4 : 0.47) * u)}px ${FONT_STACK}`;
