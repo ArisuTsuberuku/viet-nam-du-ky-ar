@@ -1,7 +1,7 @@
 /** drum.js — Bàn quay trống đồng của trang quét: vật liệu gỗ, đồng, sơn mài như game chính, bi lăn thật và dừng đúng ô. */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { BronzeDrumRig3D } from '../app/wheelRig3d.js?v=60';
+import { BronzeDrumRig3D, dialColors } from '../app/wheelRig3d.js?v=61';
 
 const FONT = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
 
@@ -29,8 +29,9 @@ const star = (g, x, y, r) => {
   g.fill();
 };
 
-/** Mặt số: sơn son, sơn then xen kẽ, ô được quay thêm thếp vàng. Chữ to hơn game vì trên điện thoại bàn quay chỉ rộng vài trăm điểm ảnh. */
+/** Mặt số: màu từng ô dùng chung với trò chơi (dialColors, không dùng cặp đỏ đen). Chữ to hơn game vì trên điện thoại bàn quay chỉ rộng vài trăm điểm ảnh. */
 function dialTexture(segments, doubleSlots) {
+  const colors = dialColors(segments, doubleSlots);
   return canvasTexture(1536, (g, half) => {
     const u = half / 3.55; // một đơn vị mô hình
     const step = (Math.PI * 2) / segments.length;
@@ -46,7 +47,7 @@ function dialTexture(segments, doubleSlots) {
     };
     segments.forEach((_, i) => {
       const a = (i - 0.5) * step - Math.PI / 2;
-      const [hi, lo, deep] = doubleSlots.includes(i) ? ['#FFD970', '#D99A24', '#8E5D10'] : i % 2 ? ['#C22A20', '#8E1812', '#4E0D0A'] : ['#2B2420', '#171210', '#0D0A09'];
+      const { hi, lo, deep } = colors[i];
       ring(2.84, 3.56, a, [hi, lo]);
       ring(2.05, 2.86, a, [deep, lo, deep]);
     });
@@ -71,7 +72,7 @@ function dialTexture(segments, doubleSlots) {
       g.save();
       g.rotate(i * step + Math.PI); // số ở mép gần người xem đọc xuôi
       g.translate(0, 3.2 * u);
-      g.fillStyle = dbl ? '#5E0F0C' : '#FFF4D8';
+      g.fillStyle = colors[i].ink;
       g.font = `800 ${Math.round((dbl ? 0.5 : 0.6) * u)}px ${FONT}`;
       g.fillText(String(v), 0, (dbl ? 0.12 : 0.215) * u);
       if (v === 6 || v === 9) g.fillRect(-0.15 * u, (dbl ? 0.165 : 0.25) * u, 0.3 * u, 0.034 * u);

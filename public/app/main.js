@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=93';
+import { MonopolyLivingScene } from './scene3d.js?v=94';
 import { ArUi } from './arUi.js?v=3';
 import { isFarWalk, planCardTrip } from './cardTravel.js?v=1';
 import { StageCurtain } from './stageReady.js?v=1';
