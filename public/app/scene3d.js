@@ -18,7 +18,7 @@ import {
   dampFactor,
   dialColors,
   drawDeckEmblemVector
-} from './animPresets.js?v=85';
+} from './animPresets.js?v=86';
 import { Terrain3D } from './terrain3d.js?v=71';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
