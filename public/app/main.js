@@ -477,6 +477,9 @@ function applyBrandDataUi(brand) {
   if (BRAND_INFO.ideaCredit) {
     for (const el of document.querySelectorAll('[data-idea-credit]')) el.textContent = BRAND_INFO.ideaCredit;
   }
+  if (BRAND_INFO.mediaPartnerCredit) {
+    for (const el of document.querySelectorAll('[data-media-partner-credit]')) el.textContent = BRAND_INFO.mediaPartnerCredit;
+  }
   if (els.lobbyBrandSubtitle && BRAND_INFO.currencyName) {
     els.lobbyBrandSubtitle.textContent = `Quay Vòng Quay Di Sản đi khắp 34 tỉnh thành, mua địa danh, dựng kỳ quan và mở câu chuyện sử, địa của từng vùng đất.`;
   }
@@ -3373,7 +3376,7 @@ async function bootstrap() {
     const read = (url) => fetchBody(url, 'json').catch(() => null);
     const [presetData, brand, licenses, objectives] = await Promise.all([
       read('./art/preset.json?v=60'),
-      read('./data/brand.json?v=57'),
+      read('./data/brand.json?v=58'),
       read('./data/asset_licenses.json?v=63'),
       read('./data/learning_objectives.json?v=62')
     ]);

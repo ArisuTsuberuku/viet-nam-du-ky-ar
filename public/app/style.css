@@ -2562,8 +2562,11 @@ button.deed-stage-pill.is-viewing {
   flex-wrap: wrap;
 }
 
-/* Người lên ý tưởng dự án: ở sảnh và đầu bảng Ghi công */
+/* Người lên ý tưởng, đối tác truyền thông: ở sảnh; đầu bảng Ghi công chỉ có người lên ý tưởng */
 .idea-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.4;
