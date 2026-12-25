@@ -180,22 +180,6 @@ void main(){
     return { u: (b[0] + b[2]) / 2, v: (b[1] + b[3]) / 2 };
   }
 
-  /** Độ cao mặt đất lớn nhất trong vòng tròn (để đặt công trình không bị lún vào núi). */
-  static groundY(geometry, x, z, r) {
-    const p = geometry.attributes.position;
-    const uv = geometry.attributes.uv;
-    let hi = -Infinity;
-    let near = 0.19;
-    let nd = Infinity;
-    for (let i = 0; i < p.count; i++) {
-      if (uv.getY(i) > 1) continue;
-      const d = Math.hypot(p.getX(i) - x, p.getZ(i) - z);
-      if (d < r && p.getY(i) > hi) hi = p.getY(i);
-      if (d < nd) { nd = d; near = p.getY(i); }
-    }
-    return Math.max(hi, near);
-  }
-
   /** Bản đồ thời tiết trống, dùng khi chưa có hoặc đã tắt thời tiết. */
   _blank() {
     if (!this._blankTex) {

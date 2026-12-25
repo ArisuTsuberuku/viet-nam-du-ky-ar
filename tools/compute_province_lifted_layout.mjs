@@ -938,6 +938,8 @@ function main() {
     provinces: {}
   };
 
+  // Bố cục theo số công trình do scripts/sa_ban/xep_cong_trinh.py tính: giữ lại, tính lại sau nếu mảnh tỉnh đổi hình
+  const prev = fs.existsSync(OUT_JSON) ? JSON.parse(fs.readFileSync(OUT_JSON, 'utf8')).provinces : {};
   for (const p of provs) {
     out.provinces[p.id] = {
       baseX: p.baseX,
@@ -949,6 +951,7 @@ function main() {
       localCenterZ: p.localCenterZ,
       area: p.area,
       landmarkSlots: computeLandmarkSlotsForProvince(p),
+      landmarkLayouts: prev?.[p.id]?.landmarkLayouts,
     };
   }
 
