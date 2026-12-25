@@ -30,6 +30,7 @@ const ALLOWED_DATA_FILES = new Set([
 const ALLOWED_ENGINE_FILES = new Set([
   'GraphBoardCore.mjs',
   'GraphGameEngineCore.mjs',
+  'HeldCards.mjs',
   'QuizMode.mjs',
   'YearCalendar.mjs',
   'LocalClientCore.mjs'

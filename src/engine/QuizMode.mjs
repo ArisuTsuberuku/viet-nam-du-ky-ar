@@ -461,6 +461,15 @@ export const withQuizMode = (Base) => class QuizGameEngine extends Base {
   // CÁC LUẬT GỐC ĐỔI KHÁC TRONG CHẾ ĐỘ HỌC
   // ==========================================================================
 
+  /** Phiếu tiền phải trả lời câu hỏi trước rồi mới dùng thẻ giảm hoặc miễn. */
+  useJourneyCard(playerId, cardId, params = {}) {
+    if (this.quiz?.kind === 'payment') {
+      if (!this.getPlayer(playerId)?.isBot) return { ok: false, error: 'Hãy trả lời câu hỏi trước rồi dùng thẻ.' };
+      this.runBotQuizAnswers();
+    }
+    return super.useJourneyCard(playerId, cardId, params);
+  }
+
   confirmPendingPayment(playerId) {
     const guard = this._requireActivePlayer(playerId, [GAME_PHASES.PAYMENT_DUE]);
     if (!guard.ok) return guard;

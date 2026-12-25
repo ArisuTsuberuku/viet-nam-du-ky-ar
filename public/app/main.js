@@ -11,6 +11,8 @@ import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
 import { passGoGift, signedPct, tollChange, weatherEffect } from '../engine/YearCalendar.mjs';
+import { HELD_CARD_WHEN, upgradeCostOf } from '../engine/HeldCards.mjs';
+import { createHandBag } from './handBag.js?v=1';
 import { createQuizUi, describeRoom, getRoomOptions, initQuizLobby } from './quiz.js?v=5';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
@@ -101,7 +103,6 @@ const els = {
   eventLog: document.getElementById('event-log'),
 
   phaseGuide: document.getElementById('phase-guide'),
-  journeyTray: document.getElementById('journey-tray'),
   actionBar: document.getElementById('action-bar'),
   toast: document.getElementById('toast'),
   sovereigntyInset: document.getElementById('sovereignty-inset'),
@@ -256,6 +257,7 @@ const seatBlocked = () => isShared() && state.patch?.phase !== 'WAITING'
 
 const isQuizMode = () => Boolean(state.boardGraph?.meta?.quizMode);
 
+const handBag = createHandBag({ state, sendAction, fmtMoney, escapeHtml, isQuizMode, isShared });
 const quizUi = createQuizUi({
   getState: () => state,
   send: (event, payload, opts) => (opts?.quiet && !seatBlocked() ? netClient.emit(event, payload).catch(() => null) : sendAction(event, payload)),
@@ -683,7 +685,7 @@ function setAnimStatus(text) {
   renderActionBar();
 }
 
-function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorName = '', isHumanActor = false) {
+function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorName = '', isHumanActor = false, handFull = false) {
   if (!els.eventCardModal) return Promise.resolve();
   const list = deck === 'chest' ? (state.cardsCatalog.chest || []) : (state.cardsCatalog.chance || []);
   const card = list.find((c) => c.id === cardId) || {
@@ -728,7 +730,9 @@ function showEventCardModal(cardId, deck = 'chance', getSpeed = () => 1, actorNa
     effText = '⛵ Di chuyển thẳng tới Bến Phà Chờ Gió';
   } else if (card.action === 'grant_held_card') {
     const heldDef = (state.cardsCatalog.journeyItems || []).find((c) => c.id === card.heldCardId);
-    effText = `🎴 Nhận thẻ đặc biệt: ${heldDef?.name || 'Thẻ Đặc Quyền'}`;
+    effText = handFull
+      ? '🎴 Túi thẻ đã đầy, thẻ này đổi thành Xu'
+      : `🎴 Vào túi thẻ: ${heldDef?.name || 'Thẻ Đặc Quyền'}. ${HELD_CARD_WHEN[card.heldCardId] || ''}`;
   } else if (card.action === 'move_relative') {
     effText = card.steps < 0 ? `👣 Lùi ${Math.abs(card.steps)} ô` : `👣 Tiến ${card.steps} ô`;
   } else if (card.action === 'free_upgrade_one') {
@@ -1131,6 +1135,7 @@ function passDevice(patch) {
   if (!isShared() || !patch.seatId || patch.seatId === state.playerId) return;
   if (state.drawerPlayerId === state.playerId) state.drawerPlayerId = null;
   state.playerId = patch.seatId;
+  handBag.close();
   state.seatSince = performance.now();
   // Hộp đấu giá và hộp câu hỏi đã ghi tên người được mời.
   if (['AUCTION', 'QUIZ', 'GAME_OVER'].includes(patch.phase)) return;
@@ -1392,7 +1397,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
         speedMult: getSpeed()
       });
       await scene3d.playCardDraw(deck, getSpeed());
-      await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor);
+      await showEventCardModal(ev.data?.cardId, deck, getSpeed, actorName, isHumanActor, ev.data?.handFull);
 
       // Ô đang đứng lấy theo quân cờ trên bàn: gói tin có thể gộp nhiều việc, ô cuối trong gói không chắc là ô rút thẻ
       const cardFromId = scene3d.getTokenNodeId(ev.data?.playerId) || landedNodeId || prevActorNodeId;
@@ -1838,10 +1843,14 @@ function renderLeftAssetDrawer(p) {
     ? `<div style="display:flex;gap:5px;flex-wrap:wrap;font-size:11px">${cards
         .map((cid) => {
           const def = (state.cardsCatalog.journeyItems || []).find((c) => c.id === cid);
-          return `<span class="badge-chip" style="border-color:var(--gold)">🎴 ${def?.name || cid}</span>`;
+          return `<button type="button" class="mini-btn hand-chip" data-hand-owner="${target.id}" title="Xem chức năng thẻ">${handBag.iconOf(cid)} ${def?.name || cid}</button>`;
         })
         .join('')}</div>`
     : `<div style="font-size:11px;color:var(--muted)">Chưa có thẻ giữ tay nào.</div>`;
+
+  els.drawerHeldCards.querySelectorAll('[data-hand-owner]').forEach((b) => {
+    b.onclick = () => handBag.open(b.dataset.handOwner);
+  });
 
   const canManage = Boolean(target.id === state.playerId && target.id === p.currentPlayerId && state.animStage === 'idle');
   const clusters = state.boardGraph.meta?.clusters || {};
@@ -2531,6 +2540,7 @@ function renderLandingDeedModal(p) {
   if (isPaymentDueMe) {
     const pay = p.pendingPayment;
     actions = `
+      ${handBag.payCardButton(p)}
       <button id="btn-deed-pay" class="btn btn-primary">${payButtonLabel(pay)}</button>
       <button id="btn-deed-manage" class="btn btn-cyan">🏦 Quản Lý Tài Sản</button>
       <button id="btn-deed-bankrupt" class="btn btn-danger">🏳️ Phá Sản</button>`;
@@ -2543,7 +2553,7 @@ function renderLandingDeedModal(p) {
     } else if (own && own.o === me.id && !own.m && node.type === 'province' && own.s < 3) {
       const nextSt = node.stages[own.s];
       actions = `
-        <button id="btn-deed-upg" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(nextSt.upgradeCost)})</button>
+        <button id="btn-deed-upg" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(myUpgradeCost(me, node, own.s + 1))})</button>
         <button id="btn-deed-pass" class="btn btn-ghost">⏭️ Xong Lượt</button>`;
     }
   }
@@ -2552,6 +2562,7 @@ function renderLandingDeedModal(p) {
   document.getElementById('btn-deed-pay')?.addEventListener('click', (e) => {
     sendAction('turn:pay_fee', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
+  document.getElementById('btn-deed-use-card')?.addEventListener('click', (e) => handBag.useCard(e.currentTarget.dataset.card, {}, e.currentTarget));
   document.getElementById('btn-deed-manage')?.addEventListener('click', () => {
     scene3d?.soundFx?.playWoodTap?.();
     state.deedModalManual = false;
@@ -2678,10 +2689,11 @@ function estimateAirportFareUi(player, fromNode, targetNode) {
   const minFare = eco.airportMinFare || 40;
   const baseFare = Math.max(minFare, Math.round((dist * perTile) / 10) * 10);
 
-  if (player?.hasFreeFlight) {
+  const targetSt = ownership[targetNode.id];
+  const isOwnRoute = fromSt?.o === player?.id && targetSt?.o === player?.id && !targetSt?.m;
+  if (player?.fx?.includes('free_flight_voucher') && !isOwnRoute) {
     return { canFly: true, dist, ticketFee: 0, label: 'Vé Bay 0đ', reason: '' };
   }
-  const targetSt = ownership[targetNode.id];
   if (fromSt && fromSt.o === player?.id) {
     if (targetSt && targetSt.o === player.id && !targetSt.m) {
       return { canFly: true, dist, ticketFee: 0, label: 'Miễn phí nội mạng', reason: '' };
@@ -2691,6 +2703,12 @@ function estimateAirportFareUi(player, fromNode, targetNode) {
     return { canFly: true, dist, ticketFee: discounted, label: `Ưu đãi 50%: ${fmtMoney(discounted)}`, reason: '' };
   }
   return { canFly: true, dist, ticketFee: baseFare, label: fmtMoney(baseFare), reason: '' };
+}
+
+/** Giá xây thật sự phải trả, đã tính ưu đãi miệt vườn và phiếu trợ giá đang bật. */
+function myUpgradeCost(player, node, stage) {
+  const factor = player?.fx?.includes('build_discount_50') ? 0.5 : 1;
+  return upgradeCostOf(node, stage, state.boardGraph?.meta?.economy, factor);
 }
 
 async function handlePickCardSlot(slotIndex = 0) {
@@ -2788,8 +2806,9 @@ function splitBranchLabel(label) {
 
 function renderActionBar() {
   const p = state.patch;
+  handBag.renderTray(p);
+  handBag.refresh(p);
   if (!p || p.phase === 'WAITING' || p.phase === 'GAME_OVER') {
-    els.journeyTray.innerHTML = '';
     els.actionBar.innerHTML = '';
     els.phaseGuide?.classList.add('hidden');
     renderCardPickModal(null, false);
@@ -2802,7 +2821,6 @@ function renderActionBar() {
       // Thanh hành động bên dưới đã ghi trạng thái này rồi
       els.phaseGuide.classList.add('hidden');
     }
-    els.journeyTray.innerHTML = '';
     els.actionBar.innerHTML = `
       <span class="anim-status-pill">⏳ ${state.animStatusText || 'Đang diễn hoạt ảnh...'}</span>
       <button id="btn-skip-anim" class="btn btn-ghost btn-skip-anim">⏩ Tua nhanh</button>`;
@@ -2818,7 +2836,6 @@ function renderActionBar() {
   if (p.phase === 'QUIZ' && p.quiz) {
     renderCardPickModal(null, false);
     els.phaseGuide?.classList.add('hidden');
-    els.journeyTray.innerHTML = '';
     const answering = p.quiz.participants.filter((pt) => !pt.done).map((pt) => p.players.find((pl) => pl.id === pt.id)?.name);
     els.actionBar.innerHTML = '<span class="turn-banner"></span>';
     els.actionBar.firstElementChild.textContent = `🧠 ${p.quiz.stage === 'pick' ? 'Đang chọn mức sao' : p.quiz.tie ? 'Đang trả lời câu phân định' : 'Đang trả lời câu hỏi'}: ${answering.join(', ')}`;
@@ -2838,7 +2855,6 @@ function renderActionBar() {
       els.phaseGuide.classList.remove('hidden');
       els.phaseGuide.textContent = `🔨 Đấu Giá "${aucNode?.name || p.auction.nodeId}" — Giá hiện tại: ${fmtMoney(p.auction.currentBid)}`;
     }
-    els.journeyTray.innerHTML = '';
     if (isMyBid) {
       els.actionBar.innerHTML = `
         <button id="act-bid" class="btn btn-emerald">🔨 Trả giá ${fmtMoney(nextBid)}</button>
@@ -2883,8 +2899,6 @@ function renderActionBar() {
       els.phaseGuide.prepend(chip);
     }
   }
-
-  els.journeyTray.innerHTML = '';
 
   if (!isMyTurn) {
     renderCardPickModal(p, false);
@@ -2931,7 +2945,7 @@ function renderActionBar() {
       html += `<button id="act-decline-buy" class="btn btn-cyan">🔨 Đấu Giá</button>`;
     } else if (own && own.o === me.id && !own.m && curNode?.type === 'province' && own.s < 3) {
       const nextSt = curNode.stages[own.s];
-      html += `<button id="act-upgrade" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(nextSt.upgradeCost)})</button>`;
+      html += `<button id="act-upgrade" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(myUpgradeCost(me, curNode, own.s + 1))})</button>`;
     } else if (own && own.o !== me.id && !own.m && curNode?.type === 'province' && own.s < 3) {
       const tkPrice = Math.round(((curNode.price || 100) * (state.boardGraph.meta.economy.takeoverMultiplier || 1.75)) / 5) * 5;
       html += `<button id="act-takeover" class="btn btn-danger">⚡ Mua Đứt (${fmtMoney(tkPrice)})</button>`;
@@ -2959,7 +2973,7 @@ function renderActionBar() {
       `<span class="turn-banner">🏗️ Qua Khởi Hành (Lên Bậc 1):</span>` +
       myProvinces
         .slice(0, 3)
-        .map((n) => `<button class="btn btn-primary" data-remote="${n.id}">⬆️ ${n.name} (${fmtMoney(n.stages?.[0]?.upgradeCost || 0)})</button>`)
+        .map((n) => `<button class="btn btn-primary" data-remote="${n.id}">⬆️ ${n.name} (${fmtMoney(myUpgradeCost(me, n, 1))})</button>`)
         .join('') +
       `<button id="act-end" class="btn btn-ghost">⏭️ Bỏ Qua (Skip)</button>`;
   } else if (p.phase === 'DEBT_RESOLVE') {

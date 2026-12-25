@@ -32,7 +32,7 @@
       "id": "free_flight_voucher",
       "name": "Vé Máy Bay Khứ Hồi Miễn Phí",
       "category": "mobility",
-      "desc": "Dùng trước khi quay để bay thẳng 0 Xu tới 1 trong 4 Sân bay Quốc tế, hoặc giữ lại miễn phí vé 50 Xu khi đáp vào Sân bay."
+      "desc": "Bay thẳng 0 Xu tới 1 trong 4 Sân bay Quốc tế. Dùng ngay khi vừa rút được hoặc giữ lại cho lượt sau."
     },
     {
       "id": "build_discount_50",
