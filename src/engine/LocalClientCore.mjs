@@ -257,6 +257,11 @@ export class LocalMonopolyClient {
 
     const bot = engine.getCurrentPlayer();
     if (!bot || !bot.isBot) return;
+    if (engine.useBotHeldCard(bot.id)) {
+      this._emitStatePatch();
+      this._scheduleBotTurnIfNeeded();
+      return;
+    }
 
     if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
       engine.confirmPendingPayment(bot.id);

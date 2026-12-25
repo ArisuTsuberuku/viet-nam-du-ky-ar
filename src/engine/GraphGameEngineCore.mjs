@@ -1,4 +1,5 @@
 import { GraphBoardCore, migrateNodeId } from './GraphBoardCore.mjs';
+import { heldCardBlockReason, upgradeCostOf } from './HeldCards.mjs';
 import { festivalsIn, landfallNode, passGoGift, signedPct, tollChange, visitGift, zoneIdOf } from './YearCalendar.mjs';
 
 function formatXu(amount) {
@@ -39,6 +40,16 @@ export const GAME_PHASES = Object.freeze({
   TURN_END: 'TURN_END',
   GAME_OVER: 'GAME_OVER'
 });
+
+/** Các pha mà người đang tới lượt có thể dùng ít nhất một loại thẻ giữ tay. */
+const HELD_CARD_TURN_PHASES = [
+  GAME_PHASES.PRE_ROLL,
+  GAME_PHASES.LAND_RESOLVE,
+  GAME_PHASES.PAYMENT_DUE,
+  GAME_PHASES.AIRPORT_CHOICE,
+  GAME_PHASES.REMOTE_UPGRADE,
+  GAME_PHASES.TURN_END
+];
 
 /**
  * Bộ máy xử lý luật chơi Authoritative chuẩn Sa bàn 56 Ô & 34 Tỉnh Thành (thuần ES Module, chạy được cả trình duyệt & Node.js):
@@ -403,7 +414,7 @@ export class GraphGameEngineCore {
   }
 
   useJailFreeCard(playerId) {
-    const guard = this._requireActivePlayer(playerId, [GAME_PHASES.PRE_ROLL]);
+    const guard = this._requireActivePlayer(playerId, [GAME_PHASES.PRE_ROLL, GAME_PHASES.TURN_END]);
     if (!guard.ok) return guard;
     const player = guard.player;
     if (!player.inJail) {
@@ -428,22 +439,24 @@ export class GraphGameEngineCore {
   // THẺ CHIẾN THUẬT TÍCH HỢP (RỜI BẾN PHÀ / CHỌN ĐÍCH / NÂNG CẤP TỪ XA TRẢ TIỀN)
   // ============================================================================
 
+  /** Thẻ đã bật và còn hiệu lực, chưa dùng tới. */
+  _activeCardEffects(player) {
+    return [
+      player.hasHalfToll && 'toll_shield_half',
+      player.hasTaxShield && 'tax_amnesty_shield',
+      player.hasFreeFlight && 'free_flight_voucher',
+      player.upgradeDiscount < 1 && 'build_discount_50'
+    ].filter(Boolean);
+  }
+
   useJourneyCard(playerId, cardId, params = {}) {
-    const guard = this._requireActivePlayer(playerId, [GAME_PHASES.PRE_ROLL]);
+    const guard = this._requireActivePlayer(playerId, HELD_CARD_TURN_PHASES);
     if (!guard.ok) return guard;
     const player = guard.player;
 
     if (cardId === 'get_out_of_jail_free') {
       return this.useJailFreeCard(playerId);
     }
-
-    if (player.inJail) {
-      return { ok: false, error: 'Đang chờ phà tại Bến Phà Chờ Gió — cần lên phà trước khi dùng thẻ này.' };
-    }
-    if (this.cardUsedThisTurn) {
-      return { ok: false, error: 'Mỗi lượt chỉ được sử dụng tối đa 1 thẻ chiến thuật trước khi quay.' };
-    }
-
     const cardIdx = player.cards.indexOf(cardId);
     if (cardIdx === -1) {
       return { ok: false, error: 'Bạn không sở hữu thẻ này trên tay.' };
@@ -452,6 +465,14 @@ export class GraphGameEngineCore {
     if (!cardDef) {
       return { ok: false, error: 'Loại thẻ không tồn tại.' };
     }
+    const blocked = heldCardBlockReason(cardId, {
+      phase: this.phase,
+      inJail: player.inJail,
+      cardUsed: this.cardUsedThisTurn,
+      active: this._activeCardEffects(player),
+      payment: this.pendingPayment
+    });
+    if (blocked) return { ok: false, error: blocked };
 
     if (cardId === 'choose_destination') {
       const targetId = params.targetNodeId;
@@ -529,6 +550,13 @@ export class GraphGameEngineCore {
     if (cardId === 'toll_shield_half') {
       player.cards.splice(cardIdx, 1);
       player.hasHalfToll = true;
+      const pay = this.pendingPayment;
+      if (this.phase === GAME_PHASES.PAYMENT_DUE && pay) {
+        // Phiếu đã hiện: giảm thẳng số tiền đang chờ trả
+        pay.amount = Math.round(pay.amount * 0.5);
+        pay.consumeHalfToll = true;
+        pay.formulaText = `${pay.formulaText} × 50% (Quà biếu)`;
+      }
       this._pushEvent(
         `${player.name} mang "Đặc Sản Quà Biếu Miền Quê" — Giảm 50% tiền thuê đất đối thủ khi ghé thăm!`,
         'journey_card',
@@ -561,6 +589,10 @@ export class GraphGameEngineCore {
         'journey_card',
         { playerId, cardId, stormRelief, ...(stormRelief ? { amount: stormRelief } : {}) }
       );
+      if (this.phase === GAME_PHASES.PAYMENT_DUE) {
+        this.pendingPayment = null;
+        this._exemptTax(player);
+      }
       return { ok: true, card: cardDef, stormRelief };
     }
 
@@ -570,6 +602,9 @@ export class GraphGameEngineCore {
         const targetNode = this.board.getNode(targetAirportId);
         if (!targetNode || targetNode.type !== 'airport') {
           return { ok: false, error: 'Điểm đến của Vé Bay Miễn Phí phải là 1 trong 4 Sân bay Quốc tế.' };
+        }
+        if (targetAirportId === player.nodeId) {
+          return { ok: false, error: 'Bạn đang đứng ở sân bay này rồi, hãy chọn sân bay khác.' };
         }
         const all = this.board.getAllNodes();
         const fromId = player.nodeId;
@@ -603,6 +638,53 @@ export class GraphGameEngineCore {
     }
 
     return { ok: false, error: 'Thẻ này chưa hỗ trợ kích hoạt ở pha hiện tại.' };
+  }
+
+  /**
+   * Bot dùng thẻ đang giữ khi thẻ có lợi rõ ràng. Mỗi nhịp tối đa một thẻ.
+   * @returns {boolean} true nếu vừa dùng một thẻ
+   */
+  useBotHeldCard(botId) {
+    const bot = this.getPlayer(botId);
+    if (!bot?.isBot || bot.inJail || !bot.cards.length) return false;
+    const has = (id) => bot.cards.includes(id);
+    const play = (id, params) => this.useJourneyCard(botId, id, params).ok;
+
+    if (this.phase === GAME_PHASES.PAYMENT_DUE) {
+      const isToll = this.pendingPayment?.kind === 'toll';
+      const cardId = isToll ? 'toll_shield_half' : 'tax_amnesty_shield';
+      return has(cardId) && (!isToll || this.pendingPayment.amount >= 40) && play(cardId);
+    }
+    if (this.phase === GAME_PHASES.LAND_RESOLVE) {
+      const node = this.board.getNode(bot.nodeId);
+      const st = this.ownership[node.id];
+      if (!has('build_discount_50') || node.type !== 'province' || st?.ownerId !== botId || st.mortgaged || st.stage >= 3) return false;
+      return bot.money >= this._calculateUpgradeCost(node, st.stage + 1, 0.5) && play('build_discount_50');
+    }
+    if (this.phase !== GAME_PHASES.PRE_ROLL || this.cardUsedThisTurn) return false;
+
+    if (has('remote_upgrade_stage2')) {
+      const target = this.board
+        .getNodesByType('province')
+        .find((n) => {
+          const st = this.ownership[n.id];
+          return st?.ownerId === botId && st.stage === 1 && !st.mortgaged
+            && bot.money >= this._calculateUpgradeCost(n, 2, bot.upgradeDiscount) + 200;
+        });
+      if (target) return play('remote_upgrade_stage2', { nodeId: target.id });
+    }
+    const canBuy = (n) => !this.ownership[n.id] && bot.money >= (n.price || 0) + 200;
+    if (has('choose_destination')) {
+      // Đi tới tỉnh trống cùng cụm màu với tỉnh mình đã có
+      const mine = new Set(this.board.getNodesByType('province').filter((n) => this.ownership[n.id]?.ownerId === botId).map((n) => n.cluster));
+      const target = this.board.getNodesByType('province').find((n) => mine.has(n.cluster) && canBuy(n));
+      if (target) return play('choose_destination', { targetNodeId: target.id });
+    }
+    if (has('free_flight_voucher')) {
+      const target = this.board.getNodesByType('airport').find((n) => n.id !== bot.nodeId && canBuy(n));
+      if (target) return play('free_flight_voucher', { targetAirportId: target.id });
+    }
+    return false;
   }
 
   // ============================================================================
@@ -987,12 +1069,7 @@ export class GraphGameEngineCore {
   }
 
   _calculateUpgradeCost(node, nextStage, discountFactor = 1) {
-    const stageDef = node.stages[nextStage - 1];
-    let cost = stageDef.upgradeCost;
-    if (node.trait === 'mekong_orchard') {
-      cost = Math.round((cost * (1 - (this.eco.mekongUpgradeDiscount || 0.2))) / 5) * 5;
-    }
-    return Math.max(5, Math.round((cost * discountFactor) / 5) * 5);
+    return upgradeCostOf(node, nextStage, this.eco, discountFactor);
   }
 
   _canRaiseFunds(playerId) {
@@ -1275,6 +1352,17 @@ export class GraphGameEngineCore {
   // ĐÁP Ô ĐẤT (LANDING RESOLUTION) & THẺ HÀNH TRÌNH / THẺ LỄ HỘI
   // ============================================================================
 
+  _exemptTax(player) {
+    const node = this.board.getNode(player.nodeId);
+    player.hasTaxShield = false;
+    this._pushEvent(
+      `${player.name} xuất trình "Chứng Nhận Bảo Tồn Di Sản" — Miễn 100% ${node.name}!`,
+      'tax_exempt',
+      { playerId: player.id, nodeId: node.id, taxAmt: 0 }
+    );
+    this._transitionAfterAction(player);
+  }
+
   _resolveLanding(player, cardDepth = 0) {
     const node = this.board.getNode(player.nodeId);
     const st = this.ownership[node.id];
@@ -1305,13 +1393,7 @@ export class GraphGameEngineCore {
 
     if (node.type === 'tax') {
       if (player.hasTaxShield) {
-        player.hasTaxShield = false;
-        this._pushEvent(
-          `${player.name} xuất trình "Chứng Nhận Bảo Tồn Di Sản" — Miễn 100% ${node.name}!`,
-          'tax_exempt',
-          { playerId: player.id, nodeId: node.id, taxAmt: 0 }
-        );
-        this._transitionAfterAction(player);
+        this._exemptTax(player);
         return;
       }
       const taxAmt = node.taxAmount ?? 100;
@@ -1575,7 +1657,11 @@ export class GraphGameEngineCore {
     }
 
     if (card.action === 'grant_held_card') {
-      this._grantHeldCard(player, card.heldCardId);
+      const granted = this._grantHeldCard(player, card.heldCardId);
+      if (granted.overflowBonus) {
+        cardEvent.text += ` Túi thẻ đã đầy nên đổi thành +${formatXu(granted.overflowBonus)}.`;
+        cardEvent.data.handFull = true;
+      }
       cardEvent.data.delta = player.money - moneyBefore;
       this._transitionAfterAction(player);
       return;
@@ -1982,15 +2068,19 @@ export class GraphGameEngineCore {
     st.stage = nextStage;
     st.invested += cost;
 
-    if (node.trait === 'highland_pass' && nextStage === 3) {
-      this._grantHeldCard(player);
-    }
+    const gift = node.trait === 'highland_pass' && nextStage === 3 ? this._grantHeldCard(player) : null;
 
     this._pushEvent(
       `${player.name} xây dựng "${node.stages[nextStage - 1].title}" (Bậc ${nextStage}) tại ${node.name} (-${formatXu(cost)})!`,
       'upgrade',
       { playerId, nodeId: node.id, stage: nextStage, cost, amount: -cost }
     );
+    if (gift?.card) {
+      this._pushEvent(`${player.name} được tặng thẻ "${gift.card.name}" nhờ hoàn thành kỳ quan vùng cao!`, 'card_gift', {
+        playerId,
+        cardId: gift.card.id
+      });
+    }
 
     this._checkWinnerAndSet();
     if (this.phase !== GAME_PHASES.GAME_OVER) {
@@ -2331,11 +2421,12 @@ export class GraphGameEngineCore {
     const minFare = this.eco.airportMinFare || 40;
     const baseFare = Math.max(minFare, Math.round((dist * perTile) / 10) * 10);
 
-    if (player?.hasFreeFlight) {
+    const targetSt = this.ownership[targetNode.id];
+    const isOwnRoute = fromSt?.ownerId === playerId && targetSt?.ownerId === playerId && !targetSt.mortgaged;
+    if (player?.hasFreeFlight && !isOwnRoute) {
       return { ok: true, dist, baseFare, ticketFee: 0, recipientId: null, tier: 'voucher' };
     }
 
-    const targetSt = this.ownership[targetNode.id];
     if (fromSt && fromSt.ownerId === playerId) {
       if (targetSt && targetSt.ownerId === playerId && !targetSt.mortgaged) {
         return { ok: true, dist, baseFare, ticketFee: 0, recipientId: null, tier: 'owner_free' };
@@ -2678,6 +2769,7 @@ export class GraphGameEngineCore {
       weather: this.weather,
       festivalPot: this.festivalPot,
       currentPlayerId: this.getCurrentPlayer()?.id || null,
+      ...(this.cardUsedThisTurn ? { cardUsed: true } : {}),
       remainingSteps: this.remainingSteps,
       pendingBranches: this.pendingBranches,
       lastRollSteps: this.lastRollSteps,
@@ -2705,6 +2797,7 @@ export class GraphGameEngineCore {
         nodeId: p.nodeId,
         money: p.money,
         cards: p.cards,
+        ...(this._activeCardEffects(p).length ? { fx: this._activeCardEffects(p) } : {}), // thẻ đã bật, còn hiệu lực
         laps: p.laps,
         bankrupt: p.bankrupt,
         connected: p.connected,

@@ -170,6 +170,11 @@ export class SocketServer {
 
     const bot = engine.getCurrentPlayer();
     if (!bot || !bot.isBot) return;
+    if (engine.useBotHeldCard(bot.id)) {
+      this._broadcastRoomPatch(room, prevEventSeq);
+      this._scheduleBotTurnIfNeeded(room);
+      return;
+    }
 
     if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
       engine.confirmPendingPayment(bot.id);

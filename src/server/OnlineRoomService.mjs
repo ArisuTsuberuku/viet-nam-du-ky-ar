@@ -124,6 +124,9 @@ export function executeOneBotStepOnEngine(engine) {
 
   const bot = engine.getCurrentPlayer();
   if (!bot || !bot.isBot) return false;
+  if (engine.useBotHeldCard(bot.id)) {
+    return true;
+  }
 
   if (engine.phase === GAME_PHASES.PAYMENT_DUE) {
     engine.confirmPendingPayment(bot.id);

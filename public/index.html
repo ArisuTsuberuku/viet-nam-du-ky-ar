@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=77" />
-  <link rel="stylesheet" href="./app/ui.css?v=92" />
+  <link rel="stylesheet" href="./app/ui.css?v=93" />
   <link rel="stylesheet" href="./app/quiz.css?v=6" />
   <link rel="stylesheet" href="./app/ar.css?v=3" />
   <script type="importmap">
@@ -447,6 +447,19 @@
     </div>
   </div>
 
+  <!-- Túi thẻ: xem lại chức năng thẻ đang giữ, chọn đích rồi dùng -->
+  <div id="hand-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hand-title">
+    <div class="modal-card hand-card">
+      <div class="hand-head">
+        <button id="btn-hand-back" type="button" class="guide-close hidden" aria-label="Về danh sách thẻ">‹</button>
+        <h3 id="hand-title" class="modal-title">Túi thẻ của bạn</h3>
+        <button id="btn-hand-close" type="button" class="guide-close" aria-label="Đóng">✕</button>
+      </div>
+      <div id="hand-body" class="hand-body"></div>
+      <div id="hand-foot" class="hand-foot"></div>
+    </div>
+  </div>
+
   <!-- Modal Lật Thẻ Hành Trình / Thẻ Lễ Hội 3D -->
   <div id="event-card-modal" class="modal-backdrop hidden">
     <div id="event-card-shell" class="event-card-3d is-chance">
@@ -603,7 +616,7 @@
             <summary>🗺️ Các ô đặc biệt</summary>
             <ul>
               <li><b>Khởi Hành:</b> mỗi lần đi qua nhận 200 Xu và được xây bậc 1 từ xa cho một tỉnh của mình.</li>
-              <li><b>Thẻ Hành Trình, Thẻ Lễ Hội:</b> rút một thẻ rồi làm theo. Có thẻ được giữ lại để dùng trước khi quay.</li>
+              <li><b>Thẻ Hành Trình, Thẻ Lễ Hội:</b> rút một thẻ rồi làm theo. Có thẻ được giữ trong Túi thẻ, bấm vào túi để xem lại công dụng và dùng trong lượt của mình.</li>
               <li><b>Sân bay:</b> sân bay đã có chủ thì mua vé bay được sang sân bay khác. Chủ có 1, 2, 3, 4 sân bay thu 25, 50, 100, 200 Xu.</li>
               <li><b>Điểm cực:</b> khách trả 10 Xu nhân số vừa quay, nhân số điểm cực mà chủ đang có.</li>
               <li><b>Ô thuế:</b> nộp 100 hoặc 75 Xu vào Quỹ. Ai dừng ở Trạm Dừng Nghỉ Cao Tốc thì nhận hết Quỹ.</li>
@@ -655,6 +668,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=105"></script>
+  <script type="module" src="./app/main.js?v=106"></script>
 </body>
 </html>
