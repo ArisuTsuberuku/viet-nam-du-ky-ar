@@ -255,11 +255,11 @@ export class BambooScaffold {
 export function stepBuild(a, dt, { particlePool, soundFx, getWorld } = {}) {
   const key = a.sizeKey?.();
   if (key === null && (a.waited = (a.waited || 0) + dt) < 0.7) return false;
-  if (!a.started) {
+  a.t += dt;
+  if (!a.started && a.t > (a.delay || 0)) {
     a.started = true;
     a.onStart?.();
   }
-  a.t += dt;
   const p = clamp((a.t - (a.delay || 0)) / (a.duration || BUILD_SEC), 0, 1);
   const s = a.targetScale || 0.96;
   const y0 = a.baseY ?? 0;

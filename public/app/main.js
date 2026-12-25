@@ -1,4 +1,4 @@
-import { MonopolyLivingScene } from './scene3d.js?v=93';
+import { MonopolyLivingScene } from './scene3d.js?v=94';
 import { ArUi } from './arUi.js?v=3';
 import { isFarWalk, planCardTrip } from './cardTravel.js?v=1';
 import { StageCurtain } from './stageReady.js?v=1';
@@ -583,6 +583,41 @@ function waitPresentationMs(ms) {
   });
 }
 
+/**
+ * Sau khi máy phóng vào sa bàn xem mảnh tỉnh: xem đủ rồi đưa máy về ô đất gốc.
+ * Ô có công trình thì đợi lồng kính chụp xuống và dừng thêm một nhịp để xem. Trả false nếu máy không ghé sa bàn.
+ */
+async function returnToHomeTile(getSpeed) {
+  const visit = scene3d.takeMapVisit();
+  if (!visit) return false;
+  await waitPresentationMs((visit.sec * 1000) / getSpeed());
+  const arrived = scene3d.panCameraBeforeAction(visit.built ? scene3d.getCaseWorldPos(visit.nodeId) : scene3d.getTileWorldPos(visit.nodeId), {
+    playerId: visit.playerId,
+    mode: visit.built ? 'case' : 'tile',
+    speedMult: getSpeed()
+  });
+  await arrived;
+  if (!visit.built) return true;
+  // Có trần thời gian để không bao giờ đứng ván
+  for (let i = 0; i < 40 && !state.skipRequested && !scene3d.isCaseSettled(visit.nodeId); i++) await waitPresentationMs(80);
+  await waitPresentationMs(800 / getSpeed());
+  return true;
+}
+
+/** Sang lượt người khác (cả bot): máy về nhân vật của họ, dừng một nhịp, rồi mới tới vòng quay. */
+async function greetNextPlayer(playerId, getSpeed) {
+  if (!playerId || state.greetedPlayerId === playerId) return;
+  state.greetedPlayerId = playerId;
+  if (!scene3d.isCameraFollowing(playerId)) return;
+  const name = state.patch?.players?.find((p) => p.id === playerId)?.name;
+  if (name) setAnimStatus(`🎯 Tới lượt ${name}`);
+  const t0 = performance.now();
+  await scene3d.panCameraBeforeAction(scene3d.getPlayerWorldPos(playerId), { playerId, mode: 'player', speedMult: getSpeed() });
+  // Người thật bấm quay khi máy đã đứng sẵn ở nhân vật của mình thì không bắt đợi nữa
+  const wasThere = performance.now() - t0 < 50;
+  if (!wasThere || playerId !== state.playerId) await waitPresentationMs(700 / getSpeed());
+}
+
 /** Đợi đồng xu cuối cùng chạm đích rồi mới giao hàng; bấm Tua nhanh thì xu tới ngay; có trần thời gian phòng khi thẻ trình duyệt bị ẩn. */
 function waitCoinsLanded(landed, speed = 1) {
   return new Promise((resolve) => {
@@ -1031,6 +1066,7 @@ function enqueueStatePatch(patch) {
     state.presentedMoveSeq = patch.lastMove?.seq || 0;
     if (patch.phase === 'WAITING') {
       state.turnOrderShownForGame = false;
+      state.greetedPlayerId = null;
       state.deedModalManual = false;
       state.drawerPlayerId = null;
     }
@@ -1294,6 +1330,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
   // NHỊP 1: Quay Vòng Quay Di Sản -> chỉ hiện kết quả & log SAU KHI bi dừng
   if (hasNewDice) {
     state.presentedDiceSeq = nextPatch.lastDice.seq;
+    await greetNextPlayer(actorId, getSpeed);
     scene3d?.focusPlayerSmooth(actorId);
     setAnimStatus(`🎡 ${actorName} đang quay Vòng Quay Di Sản...`);
     if (scene3d?.autoZoomDrum) {
@@ -1378,7 +1415,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     if (curPl) {
       state.inspectedNodeId = curPl.nodeId;
       scene3d?.setInspectedNode(curPl.nodeId);
-      scene3d?.focusPlayerSmooth(curPl.id);
+      scene3d?.focusPlayerSmooth(curPl.id, { follow: true });
     }
   }
 
@@ -1552,7 +1589,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       appendLogEntry(ev);
       const builtLevel = nextPatch.ownership?.[ev.data?.nodeId]?.s || 0;
       const holdMs = targetNode?.type === 'province' ? (builtLevel >= 1 ? 1650 : 820) : 640;
-      await waitPresentationMs(Math.round(holdMs / getSpeed()));
+      if (!(await returnToHomeTile(getSpeed))) await waitPresentationMs(Math.round(holdMs / getSpeed()));
     } else if (ev.type === 'takeover') {
       const tk = Math.abs(ev.data?.takeoverPrice || ev.data?.amount || 0);
       if (ev.data?.nodeId) {
@@ -1575,7 +1612,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       });
       showTxBanner(`⚡ ${ev.text}`, 'is-special');
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round(720 / getSpeed()));
+      if (!(await returnToHomeTile(getSpeed))) await waitPresentationMs(Math.round(720 / getSpeed()));
     } else if (['liquidate', 'mortgage', 'unmortgage', 'sell_landmark', 'bankrupt'].includes(ev.type)) {
       if (ev.type === 'unmortgage') {
         const cost = Math.abs(ev.data?.cost || ev.data?.amount || 0);
@@ -1648,7 +1685,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
       });
       showTxBanner(`🔨 ${ev.text}`, isWon ? 'is-gain' : 'is-special', 2000);
       appendLogEntry(ev);
-      await waitPresentationMs(Math.round((isWon ? 760 : 420) / getSpeed()));
+      if (!isWon || !(await returnToHomeTile(getSpeed))) await waitPresentationMs(Math.round((isWon ? 760 : 420) / getSpeed()));
     } else {
       if (ev.type === 'journey_card') scene3d.soundFx?.playCardFlip();
       if (ev.data?.overflowBonus) stepCreditMoney(ev.data?.playerId, ev.data.overflowBonus);
@@ -1686,7 +1723,10 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     if (active) {
       state.inspectedNodeId = active.nodeId;
       scene3d?.setInspectedNode(active.nodeId);
-      if (active.id === state.playerId && prevPatch?.currentPlayerId !== active.id) scene3d?.soundFx.playYourTurn();
+      if (prevPatch?.currentPlayerId !== active.id) {
+        scene3d?.focusPlayerSmooth(active.id, { follow: true });
+        if (active.id === state.playerId) scene3d?.soundFx.playYourTurn();
+      }
     }
   }
   renderAll();

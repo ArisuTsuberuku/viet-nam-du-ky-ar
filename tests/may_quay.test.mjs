@@ -104,3 +104,28 @@ describe('Rút thẻ', () => {
     }
   });
 });
+
+describe('Dựng công trình ở ô đất gốc', () => {
+  it('đợi máy quay từ sa bàn về rồi mới dựng, và luôn dựng xong', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync(new URL('../public/app/motion3d.js', import.meta.url), 'utf8');
+    const spring = src.match(/export const spring01 = [\s\S]*?\n\};\n/)[0].replace('export ', '');
+    const knock = src.match(/const KNOCK = .*\nconst TOP_OUT = .*\n/)[0];
+    const fn = src.match(/export function stepBuild\([\s\S]*?\n\}\n/)[0].replace('export ', 'return ');
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const smooth = (x) => { const t = clamp(x, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
+    const stepBuild = new Function('clamp', 'smooth', 'BUILD_SEC', `${spring}${knock}${fn}`)(clamp, smooth, 1.9);
+    const vec = () => ({ x: 0, y: 0, z: 0, set() {}, setScalar(v) { this.x = v; } });
+    const run = (delay) => {
+      let t = 0; let startedAt = null;
+      const a = { obj: { scale: vec(), position: vec(), rotation: vec() }, scaffold: false, t: 0, duration: 1.9, delay, targetScale: 1, onStart: () => { startedAt = t; } };
+      while (t < 10 && !stepBuild(a, 1 / 60)) t += 1 / 60;
+      return { startedAt, end: t, scale: a.obj.scale.x };
+    };
+    const now = run(0);
+    const later = run(1.4);
+    assert.ok(now.startedAt < 0.05 && Math.abs(now.end - 1.9) < 0.1);
+    assert.ok(Math.abs(later.startedAt - 1.4) < 0.05, `bắt đầu lúc ${later.startedAt}`);
+    assert.ok(Math.abs(later.end - 3.3) < 0.1 && later.scale === 1);
+  });
+});

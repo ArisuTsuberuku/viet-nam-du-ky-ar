@@ -17,12 +17,12 @@ import {
   SoundFX,
   dampFactor,
   drawDeckEmblemVector
-} from './animPresets.js?v=84';
+} from './animPresets.js?v=85';
 import { Terrain3D } from './terrain3d.js?v=71';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
-import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=64';
+import { CameraDirector, fitDistance, hopPose, poseToken, stepBuild, BUILD_SEC } from './motion3d.js?v=65';
 import { paintDeckCard } from './deckCard.js?v=60';
 import { Stage3D, applyBoxUV, mergeByMaterial, flattenPlainMaterials, addShadowProxy } from './stage3d.js?v=81';
 import { CoinTable3D, SEATS, FELT_TOP_Y } from './coins3d.js?v=70';
@@ -86,6 +86,11 @@ const TYPE_ACCENT = {
   tax: '#475569'
 };
 
+/**
+ * Thời gian (giây, tốc độ 1x) máy ở sa bàn sau khi mua đất hoặc dựng công trình, rồi mới về ô đất gốc.
+ * Cảnh trên sa bàn dài hơn thì tăng số ở đây, ô đất gốc tự đợi theo.
+ */
+const MAP_LOOK_SEC = { land: 1.15, built: 1.9 };
 const DRUM_CENTER = { x: 12.6, y: 0.62, z: -12.6 };
 const DRUM_SEGMENTS_FALLBACK = [12, 5, 9, 6, 11, 7, 4, 8, 6, 10, 7, 8, 5, 3];
 const FONT_STACK = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
@@ -2830,6 +2835,7 @@ export class MonopolyLivingScene {
         }
       }
 
+      let tileDelay = 0;
       // Đồng bộ mảnh tỉnh nổi cao thẳng đứng trên Sa bàn Việt Nam (không dịch ngang)
       if (d) {
         const hSpec = this._getLayoutHeights();
@@ -2915,9 +2921,12 @@ export class MonopolyLivingScene {
             colorHex
           );
           const followPid = focusPlayerId || players[pIdx]?.id;
-          const isStaticCam = ['overview', 'topdown'].includes(this.cameraMode) || ['overview', 'topdown'].includes(this._userCameraMode);
-          if (!isStaticCam && this.cameraMode !== 'pov' && this._shouldFollowPlayer(followPid)) {
-            this._shot = { kind: 'vung', pos: provWorld, until: performance.now() + (own.s >= 1 ? 2000 : 1150) };
+          if (this.cameraMode !== 'pov' && this.isCameraFollowing(followPid)) {
+            const sec = own.s >= 1 ? MAP_LOOK_SEC.built : MAP_LOOK_SEC.land;
+            this._shot = { kind: 'vung', pos: provWorld, until: performance.now() + (sec * 1000) / (this._speedMultiplier || 1) + 400 };
+            this._mapVisit = { nodeId, playerId: followPid, sec, built: own.s >= 1 };
+            // Máy còn ở sa bàn thì ô đất gốc đợi: máy về tới nơi mới dỡ giàn giáo và chụp lồng kính
+            tileDelay = Math.max(0, sec - 0.5);
           }
         }
       }
@@ -2947,10 +2956,10 @@ export class MonopolyLivingScene {
             const fxPos = new THREE.Vector3(vis.node.socketPos?.x ?? vis.node.coords.x, 2.2, vis.node.socketPos?.z ?? vis.node.coords.z);
             const level = own.s;
             stObj.scale.setScalar(0.02);
-            const liftDome = () => {
-              if (vis.glassDome) vis.domeT = -(BUILD_SEC - 0.3) / 0.75; // nhấc tủ kính ra, dỡ giàn giáo xong mới chụp lại
+            const liftDome = (wait = 0) => {
+              if (vis.glassDome) vis.domeT = -(wait + BUILD_SEC - 0.3) / 0.75; // nhấc tủ kính ra, dỡ giàn giáo xong mới chụp lại
             };
-            liftDome();
+            liftDome(tileDelay);
             this.popAnimations.push({
               obj: stObj,
               // null khi khối thật còn đang tải: giàn giáo đợi để dựng vừa cỡ công trình
@@ -2964,6 +2973,7 @@ export class MonopolyLivingScene {
               },
               targetScale: activeTileScale,
               t: 0,
+              delay: tileDelay,
               duration: BUILD_SEC,
               colorHex,
               onTop: () => {
@@ -3014,8 +3024,13 @@ export class MonopolyLivingScene {
     this.syncPlaymatProps(statePatch);
   }
 
-  focusPlayerSmooth(playerId) {
-    if (!playerId) return;
+  getPlayerWorldPos(playerId) {
+    return this.tokenVisuals.get(playerId)?.mesh.position ?? null;
+  }
+
+  /** follow: chỉ chuyển máy khi đang được phép bám người này (tắt "Theo dõi Bot" thì máy ở yên). */
+  focusPlayerSmooth(playerId, { follow = false } = {}) {
+    if (!playerId || (follow && !this._shouldFollowPlayer(playerId))) return;
     const tv = this.tokenVisuals.get(playerId);
     if (!tv) return;
     if (!this._isStaticCam() && performance.now() > this._userCameraHoldUntil) this._shot = { kind: 'nguoi', pid: playerId };
@@ -3067,17 +3082,14 @@ export class MonopolyLivingScene {
     return new THREE.Vector3(p.x - (p.x / len) * 1.7, top, p.z - (p.z / len) * 1.7);
   }
 
+  /** Máy đang tự bám người chơi này: không phải góc đứng yên, AR, hay lúc người xem đang tự cầm máy. */
+  isCameraFollowing(playerId = null) {
+    return !this.ar?.live && !this._isStaticCam() && performance.now() > this._userCameraHoldUntil && (!playerId || this._shouldFollowPlayer(playerId));
+  }
+
   /** Đưa máy tới nơi sắp có chuyện; Promise xong khi máy đã gần tới để hoạt cảnh bắt đầu đúng lúc. */
   panCameraBeforeAction(worldTarget, { playerId = null, mode = 'tile', speedMult = 1.0, maxWaitMs = 1300 } = {}) {
-    if (
-      !worldTarget ||
-      this.ar?.live ||
-      this._isStaticCam() ||
-      performance.now() <= this._userCameraHoldUntil ||
-      (playerId && !this._shouldFollowPlayer(playerId))
-    ) {
-      return Promise.resolve();
-    }
+    if (!worldTarget || !this.isCameraFollowing(playerId)) return Promise.resolve();
     this._endPreFocus();
     this.setSpeedMultiplier(speedMult);
 
@@ -3085,6 +3097,8 @@ export class MonopolyLivingScene {
     if (mode === 'drum') this._shot = { kind: 'trong' };
     else if (mode === 'deck') this._shot = { kind: 'the', pos: worldTarget.clone() };
     else if (mode === 'province') this._shot = { kind: 'vung', pos: worldTarget.clone(), until };
+    else if (mode === 'player') this._shot = { kind: 'nguoi', pid: playerId };
+    else if (mode === 'case') this._shot = { kind: 'tu', pos: worldTarget.clone(), until };
     else {
       // Quân cờ đang đứng ngay ô đó thì vẫn là cảnh bám người chơi, máy không phải đi đâu
       const p = this.tokenVisuals.get(playerId)?.mesh.position;
@@ -3096,6 +3110,27 @@ export class MonopolyLivingScene {
     return new Promise((resolve) => {
       this._preFocusState = { t: 0, maxSec: Math.max(0.14, maxWaitMs / 1000 / Math.max(0.5, speedMult)), resolve };
     });
+  }
+
+  /** Lần ghé sa bàn vừa bắt đầu trong syncOwnership (đọc một lần), null nếu máy không rời ô đất. */
+  takeMapVisit() {
+    const v = this._mapVisit;
+    this._mapVisit = null;
+    return v || null;
+  }
+
+  /** Chỗ đặt công trình và lồng kính của một ô trên vành bàn. */
+  getCaseWorldPos(nodeId) {
+    const n = this.nodeVisuals.get(nodeId)?.node;
+    if (!n) return null;
+    const p = n.socketPos || n.coords;
+    return new THREE.Vector3(p.x, p.y ?? 2.34, p.z);
+  }
+
+  /** Lồng kính của ô đã chụp xuống hẳn (hoặc ô không có cảnh nào đang diễn). */
+  isCaseSettled(nodeId) {
+    const t = this.nodeVisuals.get(nodeId)?.domeT;
+    return t === undefined || t >= 1;
   }
 
   _endPreFocus() {
@@ -4218,6 +4253,15 @@ export class MonopolyLivingScene {
       cam.set(s.pos.x, Math.max(13.8, s.pos.y + 9.4), s.pos.z + 13.5 * pk);
       return { keepYaw: true };
     }
+    if (s.kind === 'tu') {
+      // Đứng phía ngoài bàn nhìn chếch vào lồng kính, qua đầu quân cờ đang đứng trên ô
+      const side = Math.abs(s.pos.x) > Math.abs(s.pos.z);
+      const ox = side ? Math.sign(s.pos.x) : 0;
+      const oz = side ? 0 : Math.sign(s.pos.z) || 1;
+      look.copy(s.pos).setY(s.pos.y + 0.75);
+      cam.set(look.x + (ox * 6.4 + oz * 2.1) * pk, look.y + 5.3 * pk, look.z + (oz * 6.4 - ox * 2.1) * pk);
+      return { smooth: 0.2 };
+    }
     if (s.kind === 'the') {
       look.copy(s.pos).setY(s.pos.y + 0.6);
       cam.set(s.pos.x, 16.5, s.pos.z + 12.7 * pk);
@@ -4299,12 +4343,13 @@ export class MonopolyLivingScene {
     this._adaptResolution(rawDt);
     const elapsed = this._clock.elapsedTime;
     const now = performance.now();
+    const tdt = dt * (this._speedMultiplier || 1.0); // nhịp diễn theo tốc độ ván và nút Tua nhanh
 
     // 1. Nhô nảy nhà trong khe ô vòng ngoài & độ lún nảy ô
     for (const vis of this.nodeVisuals.values()) {
       if (vis.domeT !== undefined && vis.domeT < 1) {
         // Tủ kính chụp xuống từ trên cao, nảy nhẹ một nhịp khi vừa mua
-        vis.domeT = Math.min(1, vis.domeT + dt / 0.75);
+        vis.domeT = Math.min(1, vis.domeT + tdt / 0.75);
         const u = Math.max(0, vis.domeT);
         vis.glassDome.visible = vis.domeT >= 0;
         const fall = Math.min(1, u / 0.6);
@@ -4325,7 +4370,7 @@ export class MonopolyLivingScene {
     this.faces?.update(dt, elapsed);
 
     for (let i = this.popAnimations.length - 1; i >= 0; i--) {
-      if (stepBuild(this.popAnimations[i], dt, this._buildFx)) this.popAnimations.splice(i, 1);
+      if (stepBuild(this.popAnimations[i], tdt, this._buildFx)) this.popAnimations.splice(i, 1);
     }
 
     // 2. Cập nhật Sa bàn Việt Nam 34 tỉnh nổi lơ lửng + Trống đồng quay bi + Xu Đông Sơn + Máy bay + Bài 3D + Hạt + Xúc xắc fallback
@@ -4366,7 +4411,6 @@ export class MonopolyLivingScene {
     // 3. Quân cờ: đi bộ, đi tàu xe, hoặc nhảy bổng (dừng ô Lỡ Chuyến Phà, bị đưa về Bến Phà Chờ Gió)
     let anyTokenMoving = false;
     let movingPlayerId = null;
-    const tdt = dt * (this._speedMultiplier || 1.0);
     this.travel.light = this.stage ? 1 - 0.45 * this.stage.mix : 1;
     for (const [pid, tv] of this.tokenVisuals.entries()) {
       if (tv.trip) {
