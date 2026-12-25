@@ -4,14 +4,14 @@ import { isFarWalk, planCardTrip } from './cardTravel.js?v=1';
 import { StageCurtain } from './stageReady.js?v=1';
 import { fetchBody, retryImages, withRetry } from './netRetry.js?v=1';
 import { paintDeckCard } from './deckCard.js?v=60';
-import { CharacterPicker, portraitUrl } from './characterPicker.js?v=66';
+import { CharacterPicker, portraitUrl } from './characterPicker.js?v=67';
 import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=2';
 import { ModelViewer3D } from './modelViewer3d.js?v=72';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
 import { passGoGift, signedPct, tollChange, weatherEffect } from '../engine/YearCalendar.mjs';
-import { createQuizUi, describeRoom, getRoomOptions, initQuizLobby } from './quiz.js?v=4';
+import { createQuizUi, describeRoom, getRoomOptions, initQuizLobby } from './quiz.js?v=5';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -191,6 +191,8 @@ const els = {
 const state = {
   roomCode: null,
   playerId: null,
+  sharedSeats: null,
+  seatSince: 0,
   reconnectToken: null,
   boardGraph: null,
   nodeById: new Map(),
@@ -242,11 +244,21 @@ const state = {
   qualityIdx: 1
 };
 
+/** Chơi chung một máy: state.playerId là người đang cầm máy, đổi theo lượt (bộ máy cục bộ báo qua patch.seatId). */
+const isShared = () => Boolean(state.sharedSeats);
+const seatName = () => state.patch?.players?.find((p) => p.id === state.playerId)?.name || 'Người chơi';
+const isMe = (id) => !isShared() && id === state.playerId;
+
+/** Chung một máy: bỏ cú chạm dư khi máy vừa sang người khác, để không ai lỡ bấm thay người kế tiếp. */
+const SEAT_SETTLE_MS = 500;
+const seatBlocked = () => isShared() && state.patch?.phase !== 'WAITING'
+  && (netClient.playerId !== state.playerId || performance.now() - state.seatSince < SEAT_SETTLE_MS);
+
 const isQuizMode = () => Boolean(state.boardGraph?.meta?.quizMode);
 
 const quizUi = createQuizUi({
   getState: () => state,
-  send: (event, payload, opts) => (opts?.quiet ? netClient.emit(event, payload).catch(() => null) : sendAction(event, payload)),
+  send: (event, payload, opts) => (opts?.quiet && !seatBlocked() ? netClient.emit(event, payload).catch(() => null) : sendAction(event, payload)),
   fmtMoney,
   getPlayerColor: (id) => PLAYER_COLORS[(state.patch?.players || []).findIndex((p) => p.id === id) % 4] || '#f5b82e'
 });
@@ -778,7 +790,7 @@ function renderBotCount() {
     btn.setAttribute('aria-pressed', String(Number(btn.dataset.botCount) === botCount));
   });
   if (els.btnQuickPlay && !state.quickPlayBusy) els.btnQuickPlay.textContent = `⚡ Chơi ngay với ${botCount} bot`;
-  if (isLocalMode && els.lobbyModeBadge) els.lobbyModeBadge.textContent = `🎮 Chơi ngay trên máy này với ${botCount} bot`;
+  if (isLocalMode && !isShared() && els.lobbyModeBadge) els.lobbyModeBadge.textContent = `🎮 Chơi ngay trên máy này với ${botCount} bot`;
 }
 
 document.querySelectorAll('[data-bot-count]').forEach((btn) => {
@@ -790,6 +802,34 @@ document.querySelectorAll('[data-bot-count]').forEach((btn) => {
   };
 });
 renderBotCount();
+
+/** Chơi chung một máy: số người thật, tên từng người nhớ trong máy để ván sau khỏi gõ lại. */
+const SHARED_STORE_KEY = 'vndk_shared_seats';
+const toSeatCount = (v) => ([2, 3, 4].includes(Number(v)) ? Number(v) : 4);
+let sharedSaved = {};
+try { sharedSaved = JSON.parse(localStorage.getItem(SHARED_STORE_KEY)) || {}; } catch { /* trình duyệt chặn lưu trữ */ }
+let seatCount = toSeatCount(sharedSaved.count);
+
+function rememberShared(changes) {
+  sharedSaved = { ...sharedSaved, ...changes };
+  try { localStorage.setItem(SHARED_STORE_KEY, JSON.stringify(sharedSaved)); } catch { /* trình duyệt chặn lưu trữ */ }
+}
+
+function renderSeatCount() {
+  document.querySelectorAll('[data-seat-count]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.seatCount) === seatCount));
+  });
+  document.getElementById('btn-shared-play').textContent = `👥 Chơi chung máy này, ${seatCount} người`;
+}
+
+document.querySelectorAll('[data-seat-count]').forEach((btn) => {
+  btn.onclick = () => {
+    seatCount = toSeatCount(btn.dataset.seatCount);
+    rememberShared({ count: seatCount });
+    renderSeatCount();
+  };
+});
+renderSeatCount();
 
 function setConnectionModeUi(modeOrLocal) {
   const mode =
@@ -836,9 +876,12 @@ function maybeNotifyIdle() {
   netClient?.notifyPresentationIdle?.();
 }
 
+/** Phòng chờ chung một máy: ghi rõ đang sửa cho ghế nào. */
+const seatPayload = () => (isShared() ? { seatId: state.playerId } : {});
+
 /** Nhân vật quân cờ: bảng chọn ở sảnh và hình trên bàn đều theo danh sách máy chủ gửi về. */
 const characterPicker = new CharacterPicker(document.getElementById('character-picker'), {
-  onPick: (characterId) => sendAction('player:character', { characterId }),
+  onPick: (characterId) => sendAction('player:character', { characterId, ...seatPayload() }),
   colors: () => PLAYER_COLORS
 });
 characterPicker.load().then(() => state.patch && renderAll()).catch(() => { characterPicker.root.hidden = true; });
@@ -851,7 +894,7 @@ function syncCharacters(patch) {
   const waiting = patch?.phase === 'WAITING' && !state.qaPilotMode;
   const slot = document.getElementById(waiting ? 'character-slot-waiting' : 'character-slot-setup');
   if (slot && characterPicker.root.parentElement !== slot) slot.append(characterPicker.root);
-  characterPicker.setRoom(waiting ? { players: patch.players, myId: state.playerId } : null);
+  characterPicker.setRoom(waiting ? { players: patch.players, myId: state.playerId, shared: isShared() } : null);
 }
 
 /** Chân dung tròn viền màu người chơi; chưa có nhân vật thì chấm màu như cũ. */
@@ -878,6 +921,13 @@ function openRenameForm() {
   els.renameInput.select();
 }
 
+/** Phòng chờ chung một máy: chọn người đang được sửa tên hoặc nhân vật. */
+function selectWaitingSeat(seatId) {
+  if (!isShared() || seatId === state.playerId) return;
+  state.playerId = seatId;
+  renderAll();
+}
+
 function closeRenameForm() {
   els.renameForm.classList.add('hidden');
 }
@@ -885,9 +935,10 @@ function closeRenameForm() {
 async function submitRename() {
   const name = els.renameInput.value.trim();
   if (!name) return showToast('Bạn chưa nhập tên.');
-  const res = await sendAction('player:rename', { name }, { triggerBtn: els.btnRenameSave });
+  const res = await sendAction('player:rename', { name, ...seatPayload() }, { triggerBtn: els.btnRenameSave });
   if (!res?.ok) return;
-  rememberPlayerName(res.name || name);
+  if (isShared() && state.playerId !== 'p1') rememberShared({ names: { ...sharedSaved.names, [state.playerId]: res.name || name } });
+  else rememberPlayerName(res.name || name);
   closeRenameForm();
 }
 
@@ -909,6 +960,8 @@ async function applyFullSync(res) {
   closeRenameForm();
   state.roomCode = res.roomCode;
   state.playerId = res.playerId;
+  state.sharedSeats = res.seatIds?.length > 1 ? res.seatIds : null;
+  document.body.classList.toggle('chung-may', isShared());
   if (res.reconnectToken) state.reconnectToken = res.reconnectToken;
 
   netClient.saveSession({
@@ -1073,6 +1126,17 @@ function findCardDef(cardId, deck = 'chance') {
   return list.find((c) => c.id === cardId) || null;
 }
 
+/** Chung một máy: diễn xong nước đi thì giao máy cho người phải bấm tiếp theo. */
+function passDevice(patch) {
+  if (!isShared() || !patch.seatId || patch.seatId === state.playerId) return;
+  if (state.drawerPlayerId === state.playerId) state.drawerPlayerId = null;
+  state.playerId = patch.seatId;
+  state.seatSince = performance.now();
+  // Hộp đấu giá và hộp câu hỏi đã ghi tên người được mời.
+  if (['AUCTION', 'QUIZ', 'GAME_OVER'].includes(patch.phase)) return;
+  showTxBanner(`👉 ${patch.phase === 'PRE_ROLL' ? 'Đến lượt' : 'Mời đi tiếp:'} ${seatName()}`, 'is-special', 2600);
+}
+
 async function presentPatchTransition(prevPatch, nextPatch) {
   // Hợp nhất đầy đủ mọi sự kiện từ turn_event và latestEvents, bảo toàn thứ tự & chống lặp
   const evMap = new Map();
@@ -1116,7 +1180,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     (nextPatch.players || []).find((p) => p.id === actorId) ||
     (workingPatch.players || []).find((p) => p.id === actorId);
   const actorName = actor?.name || 'Người chơi';
-  const isHumanActor = Boolean(state.playerId && actorId === state.playerId && !actor?.isBot);
+  const isHumanActor = Boolean(state.playerId && (isShared() || actorId === state.playerId) && !actor?.isBot);
   // Tốc độ 1.0x đồng đều cho Người và Bot
   const getSpeed = () => (state.skipRequested ? 4.5 : state.speedMultiplier);
 
@@ -1598,6 +1662,7 @@ async function presentPatchTransition(prevPatch, nextPatch) {
     await waitPresentationMs(Math.round(220 / getSpeed()));
   }
   state.patch = nextPatch;
+  passDevice(nextPatch);
   if (state.patchQueue.length === 0) {
     state.animStage = 'idle';
     state.animStatusText = '';
@@ -1655,7 +1720,7 @@ function showTurnOrder(p) {
     .map(
       (r, idx) => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-soft);border-left:4px solid ${PLAYER_COLORS[idx % 4]}">
-      <span><strong>#${idx + 1}</strong> · ${r.name}${(r.playerId || r.id) === state.playerId ? ' (Bạn)' : ''}</span>
+      <span><strong>#${idx + 1}</strong> · ${r.name}${isMe(r.playerId || r.id) ? ' (Bạn)' : ''}</span>
       <span class="badge-chip" style="border-color:var(--gold);color:var(--gold)">${r.roll != null ? `🎡 ${r.roll} điểm` : 'Theo thứ tự'}</span>
     </div>`
     )
@@ -1702,7 +1767,7 @@ function renderPlayersDock(p) {
         <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1">
           ${playerFaceHtml(pl, PLAYER_COLORS[i % 4])}
           <div class="player-meta">
-            <span class="player-name">${pl.id === state.playerId ? `<span class="ten-day-du">${escapeHtml(pl.name)} (Bạn)</span><span class="ten-gon">Bạn</span>` : escapeHtml(pl.name)}</span>
+            <span class="player-name">${isMe(pl.id) ? `<span class="ten-day-du">${escapeHtml(pl.name)} (Bạn)</span><span class="ten-gon">Bạn</span>` : escapeHtml(pl.name)}</span>
             <span class="player-sub" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
               <span>${owned} ô${heldCount > 0 ? ` · 🎴${heldCount}` : ''}${pl.quiz ? ` · 🧠${pl.quiz.correct}/${pl.quiz.answered}` : ''}</span>
               ${dotHtml ? `<span class="cluster-dots">${dotHtml}</span>` : ''}
@@ -1861,17 +1926,35 @@ function renderAll() {
       .map(
         (pl, i) => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;background:var(--surface-soft)">
-        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} <span class="waiting-name">${escapeHtml(pl.name)}${pl.id === state.playerId ? ' (Bạn)' : ''}</span></span>
-        ${pl.id === state.playerId
-          ? '<button type="button" class="mini-btn btn-rename" data-rename>✏️ Đổi tên</button>'
+        <span style="display:flex;align-items:center;gap:8px;min-width:0">${playerFaceHtml(pl, PLAYER_COLORS[i % 4])} <span class="waiting-name">${escapeHtml(pl.name)}${isMe(pl.id) ? ' (Bạn)' : ''}</span></span>
+        ${state.sharedSeats?.includes(pl.id)
+          ? `<span class="seat-tools"><button type="button" class="mini-btn btn-rename" data-rename="${pl.id}" aria-label="Đổi tên ${escapeHtml(pl.name)}">✏️ Tên</button><button type="button" class="mini-btn btn-rename ${pl.id === state.playerId ? 'is-on' : ''}" data-seat-pick="${pl.id}" aria-pressed="${pl.id === state.playerId}" aria-label="Chọn nhân vật cho ${escapeHtml(pl.name)}">🎭 Nhân vật</button></span>`
+          : pl.id === state.playerId
+          ? `<button type="button" class="mini-btn btn-rename" data-rename="${pl.id}">✏️ Đổi tên</button>`
           : `<span style="font-size:12px;color:var(--muted);flex-shrink:0">${pl.isBot ? '🤖 Bot AI' : '👤 Người chơi'}</span>`}
       </div>`
       )
       .join('');
 
-    els.waitingPlayersList.querySelector('[data-rename]')?.addEventListener('click', openRenameForm);
+    els.waitingPlayersList.querySelectorAll('[data-rename]').forEach((btn) => {
+      btn.onclick = () => {
+        selectWaitingSeat(btn.dataset.rename);
+        openRenameForm();
+      };
+    });
+    els.waitingPlayersList.querySelectorAll('[data-seat-pick]').forEach((btn) => {
+      btn.onclick = () => {
+        closeRenameForm();
+        characterPicker.open = true;
+        selectWaitingSeat(btn.dataset.seatPick);
+        document.getElementById('character-slot-waiting').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+    });
+    document.getElementById('room-code-card').classList.toggle('hidden', isShared());
+    document.getElementById('shared-room-card').classList.toggle('hidden', !isShared());
+    document.getElementById('shared-pick-note').textContent = isShared() ? `🎭 Đang chọn nhân vật cho ${seatName()}` : '';
 
-    const isHost = state.playerId === 'p1';
+    const isHost = isShared() || state.playerId === 'p1';
     els.btnAddBot.disabled = !isHost || p.players.length >= 4;
     els.btnStartGame.disabled = !isHost || p.players.length < 2;
   } else {
@@ -2479,7 +2562,7 @@ function renderLandingDeedModal(p) {
   });
   document.getElementById('btn-deed-bankrupt')?.addEventListener('click', () => {
     scene3d?.soundFx?.playWoodTap?.();
-    els.confirmBankruptModal?.classList.remove('hidden');
+    openBankruptConfirm();
   });
   document.getElementById('btn-deed-buy')?.addEventListener('click', (e) => {
     sendAction('turn:buy', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
@@ -2534,7 +2617,7 @@ function renderAuctionModal(p, allowWhileBusy = false) {
   els.auctionCurrentBid.textContent = fmtMoney(auc.currentBid || 0);
   els.auctionHighestBidder.textContent = highestPl ? highestPl.name : 'Chưa có người trả';
   els.auctionTurnBanner.textContent = isMyBid
-    ? 'Đến lượt BẠN trả giá!'
+    ? `Đến lượt ${isShared() ? me?.name : 'BẠN'} trả giá!`
     : `Đang chờ ${curBidder?.name || '...'} ra quyết định...`;
 
   els.auctionBiddersList.innerHTML = p.players
@@ -2776,7 +2859,7 @@ function renderActionBar() {
     } else if (p.phase === 'PRE_ROLL') {
       els.phaseGuide.textContent = me.inJail
         ? `⛵ Đang ở Bến Phà Chờ Gió (${me.jailTurns}/3): Quay trúng 12⭐ hoặc đóng ${fmtMoney(state.boardGraph?.meta?.economy?.jailBailFee || 50)} vé phà đêm`
-        : '🎡 Lượt của bạn: Bấm Quay Vòng Quay Di Sản';
+        : `🎡 ${isShared() ? 'Đến lượt, bấm' : 'Lượt của bạn: Bấm'} Quay Vòng Quay Di Sản`;
     } else if (p.phase === 'CARD_PICK') {
       els.phaseGuide.textContent = '🃏 Xào bài & chạm lá trên cùng để rút thẻ!';
     } else if (p.phase === 'PAYMENT_DUE') {
@@ -2793,6 +2876,11 @@ function renderActionBar() {
       els.phaseGuide.textContent = `⚠️ Đang âm ${fmtMoney(Math.abs(me.money))} — Bán Địa danh, Thế chấp đất hoặc Tuyên bố Phá Sản!`;
     } else {
       els.phaseGuide.textContent = '✅ Hoàn tất lượt — Bấm Kết Thúc Lượt để chuyển người';
+    }
+    if (isShared() && isMyTurn) {
+      const chip = Object.assign(document.createElement('b'), { className: 'seat-chip', textContent: me.name });
+      chip.style.borderColor = PLAYER_COLORS[p.players.indexOf(me) % 4];
+      els.phaseGuide.prepend(chip);
     }
   }
 
@@ -2911,7 +2999,7 @@ function renderActionBar() {
     const n = state.boardGraph.nodes.find((nd) => p.ownership?.[nd.id]?.o === me.id && (nd.type !== 'province' || p.ownership[nd.id].s === 0) && !p.ownership[nd.id].m);
     if (n) byId('act-mortgage').onclick = (e) => sendAction('property:mortgage', { nodeId: n.id }, { triggerBtn: e.currentTarget });
   }
-  byId('act-bankrupt')?.addEventListener('click', () => els.confirmBankruptModal?.classList.remove('hidden'));
+  byId('act-bankrupt')?.addEventListener('click', openBankruptConfirm);
   byId('act-end')?.addEventListener('click', (e) => sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true }));
 
   els.actionBar.querySelectorAll('[data-branch]').forEach((btn) => {
@@ -2927,7 +3015,7 @@ function renderActionBar() {
 }
 
 async function sendAction(event, payload = {}, opts = {}) {
-  if (state.actionInFlight) return { ok: false, ignored: true };
+  if (state.actionInFlight || seatBlocked()) return { ok: false, ignored: true };
   scene3d?.soundFx?.unlock();
   scene3d?.soundFx?.playWoodTap?.();
   if (opts.closeDeedModal) {
@@ -2972,6 +3060,11 @@ async function sendAction(event, payload = {}, opts = {}) {
   }
 }
 
+function openBankruptConfirm() {
+  document.getElementById('confirm-bankrupt-who').textContent = isShared() ? `${seatName()} phá sản?` : '';
+  els.confirmBankruptModal?.classList.remove('hidden');
+}
+
 function handleChooseBranch(nextNodeId) {
   sendAction('turn:choose_branch', { nextNodeId });
 }
@@ -2988,6 +3081,46 @@ function bindNetClientEvents(client) {
   client.on('action_error', (err) => showToast(err.message || 'Thao tác bị từ chối.'));
 }
 
+/** Chuyển sang bộ máy chạy ngay trong trình duyệt, không cần máy chủ. */
+async function useLocalClient() {
+  if (netClient instanceof LocalMonopolyClient) return;
+  netClient?.clearSession?.();
+  netClient?.close?.();
+  netClient = new LocalMonopolyClient();
+  bindNetClientEvents(netClient);
+  await withRetry(() => netClient.connect());
+  setConnectionModeUi('local');
+}
+
+document.getElementById('btn-shared-play').onclick = async (e) => {
+  if (state.quickPlayBusy) return;
+  const btn = e.currentTarget;
+  state.quickPlayBusy = true;
+  btn.disabled = true;
+  btn.classList.add('is-pending');
+  scene3d?.soundFx?.unlock();
+  scene3d?.soundFx?.playWoodTap?.();
+  try {
+    await useLocalClient();
+    const res = await netClient.emit('room:create', {
+      name: els.playerNameInput.value.trim() || 'Người chơi 1',
+      characterId: characterPicker?.selected,
+      extraSeats: Array.from({ length: seatCount - 1 }, (_, i) => ({ name: sharedSaved.names?.[`p${i + 2}`] || `Người chơi ${i + 2}` })),
+      options: getRoomOptions()
+    });
+    if (!res?.ok) return showToast(res?.error || 'Không thể mở bàn chơi chung.');
+    await applyFullSync(res);
+    if (els.lobbyModeBadge) els.lobbyModeBadge.textContent = '👥 Chơi chung một máy, không cần mạng';
+  } catch (err) {
+    showToast(err?.message || 'Không thể mở bàn chơi chung.');
+  } finally {
+    state.quickPlayBusy = false;
+    btn.disabled = false;
+    btn.classList.remove('is-pending');
+  }
+};
+document.getElementById('btn-shared-back').onclick = () => window.location.reload();
+
 if (els.btnQuickPlay) {
   els.btnQuickPlay.onclick = async () => {
     if (state.quickPlayBusy) return;
@@ -3001,14 +3134,7 @@ if (els.btnQuickPlay) {
     scene3d?.soundFx?.playWoodTap?.();
     try {
       // Chơi Ngay (1 người + 1 đến 3 bot) luôn chạy cục bộ ngay trên trình duyệt để đạt 0ms độ trễ
-      if (!(netClient instanceof LocalMonopolyClient)) {
-        netClient?.clearSession?.();
-        netClient?.close?.();
-        netClient = new LocalMonopolyClient();
-        bindNetClientEvents(netClient);
-        await withRetry(() => netClient.connect());
-        setConnectionModeUi('local');
-      }
+      await useLocalClient();
       const name = els.playerNameInput.value.trim() || 'Thầy Linh';
       const cRes = await netClient.emit('room:create', { name, characterId: characterPicker?.selected, options: getRoomOptions() });
       if (!cRes?.ok) {
@@ -3152,7 +3278,7 @@ els.btnCloseLog?.addEventListener('click', () => {
 els.btnDeclareBankrupt?.addEventListener('click', () => {
   state.settingsOpen = false;
   els.settingsPopover?.classList.add('hidden');
-  els.confirmBankruptModal?.classList.remove('hidden');
+  openBankruptConfirm();
 });
 els.btnConfirmBankruptNo?.addEventListener('click', () => {
   els.confirmBankruptModal?.classList.add('hidden');

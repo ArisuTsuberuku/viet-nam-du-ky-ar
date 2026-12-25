@@ -14,6 +14,26 @@ function makeLocalRoomCode() {
 }
 
 /**
+ * Nhiều người chơi chung một máy: ghế nào phải bấm lúc này.
+ * Đấu giá thì tới người đang được hỏi giá, câu hỏi thì lần lượt từ người vừa dừng ở ô, còn lại là người tới lượt.
+ * Đang chờ bot thì giữ nguyên ghế cũ.
+ */
+export function seatToAct(patch, seatIds, currentSeat) {
+  const pick = (id) => (seatIds.includes(id) ? id : null);
+  if (patch.phase === GAME_PHASES.QUIZ && patch.quiz) {
+    const order = patch.players.map((p) => p.id);
+    const start = Math.max(0, order.indexOf(patch.quiz.playerId));
+    const waiting = new Set(patch.quiz.participants.filter((pt) => !pt.done).map((pt) => pt.id));
+    const next = [...order.slice(start), ...order.slice(0, start)].find((id) => waiting.has(id) && pick(id));
+    return next || currentSeat;
+  }
+  if (patch.phase === GAME_PHASES.AUCTION && patch.auction) {
+    return pick(patch.auction.activeBidders?.[patch.auction.currentBidderIdx]) || currentSeat;
+  }
+  return pick(patch.currentPlayerId) || currentSeat;
+}
+
+/**
  * Client nội bộ chạy trực tiếp GraphGameEngineCore (thuần ES Module, dùng được cả trình duyệt & Node.js),
  * có chế độ waitForPresentation khóa bước Bot cho tới khi hoạt ảnh 3D trình diễn xong hoàn toàn.
  */
@@ -28,6 +48,7 @@ export class LocalMonopolyClient {
     this.engine = null;
     this.roomCode = null;
     this.playerId = 'p1';
+    this.seatIds = ['p1']; // những người thật ngồi ở máy này
     this.nextPlayerNum = 2;
     this.botTimer = null;
     this.explicitBotDelayMs = typeof options.botStepDelayMs === 'number' ? options.botStepDelayMs : null;
@@ -130,6 +151,10 @@ export class LocalMonopolyClient {
       this.presentationBusy = true;
     }
     const patch = structuredClone(this.engine.getStatePatch());
+    if (this.seatIds.length > 1) {
+      this.playerId = seatToAct(patch, this.seatIds, this.playerId);
+      patch.seatId = this.playerId;
+    }
     this._dispatch('state_patch', patch);
     return patch;
   }
@@ -310,6 +335,11 @@ export class LocalMonopolyClient {
     return { ...structuredClone(res), statePatch };
   }
 
+  /** Ở phòng chờ, một máy sửa tên và nhân vật cho mọi ghế của mình. */
+  _seatOf(payload, pid) {
+    return this.seatIds.includes(payload.seatId) ? payload.seatId : pid;
+  }
+
   async emit(event, payload = {}) {
     if (!this.connected) {
       await this.connect();
@@ -321,6 +351,7 @@ export class LocalMonopolyClient {
       this.lastEmittedEventSeq = 0;
       this.roomCode = makeLocalRoomCode();
       this.playerId = 'p1';
+      this.seatIds = ['p1'];
       this.nextPlayerNum = 2;
       if (payload.options?.quizMode && !this.quizBank) {
         const bankRes = await fetch('./data/quiz_bank.json');
@@ -336,11 +367,19 @@ export class LocalMonopolyClient {
       });
       const addRes = this.engine.addPlayer(this.playerId, payload.name || 'Người chơi 1', { characterId: payload.characterId });
       if (!addRes.ok) return addRes;
+      for (const seat of payload.extraSeats || []) {
+        const pid = `p${this.nextPlayerNum}`;
+        const seatRes = this.engine.addPlayer(pid, seat.name || `Người chơi ${this.nextPlayerNum}`, { characterId: seat.characterId });
+        if (!seatRes.ok) return seatRes;
+        this.seatIds.push(pid);
+        this.nextPlayerNum += 1;
+      }
       this.lastEmittedEventSeq = this.engine.eventSeq || 0;
       return {
         ok: true,
         roomCode: this.roomCode,
         playerId: this.playerId,
+        seatIds: [...this.seatIds],
         reconnectToken: 'local-mode',
         fullSync: structuredClone(this.engine.getFullSync())
       };
@@ -349,7 +388,7 @@ export class LocalMonopolyClient {
     if (event === 'room:join' || event === 'room:reconnect') {
       return {
         ok: false,
-        error: 'Chế độ Web độc lập chỉ hỗ trợ chơi 1 người + Bot AI. Để chơi nhiều máy qua mã phòng, hãy mở qua máy chủ WebSocket (?ws=...).'
+        error: 'Đang chơi trên máy này nên không vào phòng bằng mã được. Muốn mỗi người một máy, hãy mở lại trang khi có mạng.'
       };
     }
 
@@ -372,10 +411,10 @@ export class LocalMonopolyClient {
     }
 
     if (event === 'player:character') {
-      return this._runEngineAction((engine, pid) => engine.setPlayerCharacter(pid, payload.characterId));
+      return this._runEngineAction((engine, pid) => engine.setPlayerCharacter(this._seatOf(payload, pid), payload.characterId));
     }
     if (event === 'player:rename') {
-      return this._runEngineAction((engine, pid) => engine.setPlayerName(pid, payload.name));
+      return this._runEngineAction((engine, pid) => engine.setPlayerName(this._seatOf(payload, pid), payload.name));
     }
     if (event === 'game:start') {
       return this._runEngineAction((engine) => engine.startGame());

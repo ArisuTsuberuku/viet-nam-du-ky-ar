@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=77" />
-  <link rel="stylesheet" href="./app/ui.css?v=91" />
-  <link rel="stylesheet" href="./app/quiz.css?v=5" />
+  <link rel="stylesheet" href="./app/ui.css?v=92" />
+  <link rel="stylesheet" href="./app/quiz.css?v=6" />
   <link rel="stylesheet" href="./app/ar.css?v=3" />
   <script type="importmap">
   {
@@ -322,6 +322,13 @@
           <button type="button" class="bot-count-btn" data-bot-count="3" aria-pressed="true" aria-label="3 bot">3</button>
         </div>
         <button id="btn-quick-play" class="btn btn-emerald" style="width:100%">⚡ Chơi ngay với 3 bot</button>
+        <div class="bot-count-row" role="group" aria-labelledby="seat-count-label">
+          <span id="seat-count-label">👥 Người chung máy</span>
+          <button type="button" class="bot-count-btn" data-seat-count="2" aria-pressed="false" aria-label="2 người">2</button>
+          <button type="button" class="bot-count-btn" data-seat-count="3" aria-pressed="false" aria-label="3 người">3</button>
+          <button type="button" class="bot-count-btn" data-seat-count="4" aria-pressed="true" aria-label="4 người">4</button>
+        </div>
+        <button type="button" id="btn-shared-play" class="btn btn-cyan" style="width:100%">👥 Chơi chung máy này, 4 người</button>
         <button id="btn-create-room" class="btn btn-primary" style="width:100%">✨ Tạo phòng mới, nhận mã 4 ký tự</button>
 
         <div id="lobby-join-section" class="lobby-col">
@@ -354,7 +361,14 @@
       </div>
 
       <div id="lobby-waiting-box" class="hidden lobby-col">
-        <div class="room-code-card">
+        <div id="shared-room-card" class="room-code-card hidden">
+          <div>
+            <div style="font-size:15px;font-weight:800">👥 Chơi chung một máy</div>
+            <div style="font-size:12.5px;color:var(--muted)">Đổi tên, chọn nhân vật rồi bắt đầu. Hết lượt ai thì đưa máy cho người kế tiếp.</div>
+          </div>
+          <button type="button" id="btn-shared-back" class="btn btn-ghost" style="min-height:44px">↩️ Về sảnh</button>
+        </div>
+        <div id="room-code-card" class="room-code-card">
           <div>
             <div style="font-size:11.5px;color:#fbbf24;font-weight:700">MÃ PHÒNG CỦA BẠN</div>
             <div id="display-room-code" class="room-badge" style="font-size:26px;font-weight:800">----</div>
@@ -366,7 +380,7 @@
         <div id="waiting-players-list" class="waiting-list"></div>
 
         <form id="rename-form" class="rename-form hidden" autocomplete="off">
-          <label class="field-label" for="input-rename">Tên mới của bạn</label>
+          <label class="field-label" for="input-rename">Tên mới</label>
           <div class="rename-row">
             <input id="input-rename" class="input" type="text" maxlength="20" enterkeyhint="done" />
             <button id="btn-rename-save" type="submit" class="btn btn-primary">Lưu</button>
@@ -379,6 +393,7 @@
           <button id="btn-start-game" class="btn btn-emerald">🚀 Bắt Đầu Ván</button>
         </div>
 
+        <div id="shared-pick-note" class="shared-pick-note"></div>
         <div id="character-slot-waiting"></div>
       </div>
     </div>
@@ -531,6 +546,7 @@
   <div id="confirm-bankrupt-modal" class="modal-backdrop hidden">
     <div class="modal-card" style="max-width:400px;text-align:center">
       <h3 class="modal-title" style="font-size:19px">🏳️ Xác Nhận Phá Sản?</h3>
+      <strong id="confirm-bankrupt-who"></strong>
       <p id="confirm-bankrupt-desc" class="modal-subtitle">
         Bạn sẽ rời ván đấu ngay lập tức. Nếu còn từ 2 đối thủ trở lên, toàn bộ tỉnh/địa danh của bạn sẽ được đưa lên sàn Đấu Giá Thanh Lý.
       </p>
@@ -629,6 +645,7 @@
             <summary>👥 Chơi với bot, với bạn, trên bàn in</summary>
             <ul>
               <li><b>Với bot:</b> chọn 1, 2 hoặc 3 bot rồi bấm Chơi ngay.</li>
+              <li><b>Với bạn, chung một máy:</b> chọn 2, 3 hoặc 4 người rồi bấm Chơi chung máy này. Hết lượt người này đến người kia, không cần mạng. Khi đấu giá hoặc trả lời câu hỏi, màn hình ghi tên người cần cầm máy.</li>
               <li><b>Với bạn, mỗi người một máy:</b> một người bấm Tạo phòng mới rồi gửi mã 4 ký tự, bạn bè nhập mã để vào. Phòng có 2 đến 4 người, thiếu người thì thêm bot.</li>
               <li><b>Trên bàn in (AR):</b> bật Chơi trên bàn in, hướng camera vào tờ bàn cờ giấy. Đất, công trình và nhân vật hiện lên trên giấy, tiền tự tính.</li>
             </ul>
@@ -638,6 +655,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=104"></script>
+  <script type="module" src="./app/main.js?v=105"></script>
 </body>
 </html>

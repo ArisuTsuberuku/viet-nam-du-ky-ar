@@ -395,3 +395,7 @@
   .quiz-card.is-picking > .quiz-facts { order: 1; }
   .quiz-card.is-picking > .quiz-actions { order: 2; }
 }
+
+/* Chơi chung một máy: tên người đang cầm máy */
+.quiz-seat { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; color: var(--text); }
+.quiz-seat i { width: 13px; height: 13px; border-radius: 50%; }

@@ -120,6 +120,9 @@ export function describeRoom(meta) {
 export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
   const modal = document.getElementById('quiz-modal');
   const shell = document.getElementById('quiz-shell');
+  // Chơi chung một máy: playerId là người đang cầm máy, mọi dòng chữ ghi tên thay cho "Bạn".
+  const isShared = () => Boolean(getState().sharedSeats);
+  const isMe = (id) => !isShared() && id === getState().playerId;
   let current = { seq: 0, star: 0, answerIndex: null, submitting: false, shownAt: 0 };
   let countdownTimer = null;
   let tickCountdown = () => {};
@@ -196,7 +199,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
           : 'Trả lời đúng nhận đủ, chưa đúng nhận một nửa.'}`
       };
     }
-    const lander = quiz.playerId === getState().playerId ? 'Bạn' : playerName(patch, quiz.playerId);
+    const lander = isMe(quiz.playerId) ? 'Bạn' : playerName(patch, quiz.playerId);
     if (quiz.tie) {
       const isLast = quiz.tie.round === quiz.tie.maxRounds;
       return {
@@ -272,6 +275,37 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       </div>`;
   }
 
+  const seatChipHtml = (patch, text) => {
+    const id = getState().playerId;
+    return `<p class="quiz-seat"><i style="background:${getPlayerColor(id)}"></i><b>${escapeHtml(playerName(patch, id))}</b> ${text}</p>`;
+  };
+
+  /** Chung một máy, nhiều người cùng trả lời: mời từng người cầm máy, bấm rồi câu hỏi mới hiện và mới tính giờ. */
+  function needsHandover(quiz) {
+    const seats = getState().sharedSeats;
+    return Boolean(seats) && quiz.stage === 'answer' && !current.handedOver
+      && quiz.participants.filter((pt) => pt.star !== 0 && seats.includes(pt.id)).length > 1;
+  }
+
+  function renderHandover(quiz, patch) {
+    const head = headerHtml(quiz, patch);
+    shell.classList.remove('is-picking');
+    shell.innerHTML = `
+      <div class="quiz-head"><span class="quiz-badge">${head.badge}</span></div>
+      <h2 class="quiz-title" id="quiz-title">Mời ${escapeHtml(playerName(patch, getState().playerId))} cầm máy</h2>
+      <p class="quiz-lead">Các bạn khác quay đi, để ${escapeHtml(playerName(patch, getState().playerId))} tự đọc câu hỏi và chọn đáp án.</p>
+      <div class="quiz-actions"><button type="button" id="quiz-handover" class="btn btn-emerald">Mở câu hỏi</button></div>`;
+    document.getElementById('quiz-handover').onclick = () => {
+      if (performance.now() - getState().seatSince < 500) return; // cú chạm dư của người vừa chốt
+      current.handedOver = true;
+      current.shownAt = performance.now();
+      renderedKey = '';
+      render(getState().patch);
+    };
+    shell.scrollTop = 0;
+    modal.classList.remove('hidden');
+  }
+
   /** Vẽ hộp câu hỏi theo trạng thái ván; gọi lại nhiều lần vẫn giữ lựa chọn đang làm dở. */
   function render(patch) {
     const state = getState();
@@ -282,20 +316,26 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       return;
     }
     const isPicking = quiz.stage === 'pick';
-    if (current.seq !== quiz.seq) {
+    if (current.seq !== quiz.seq || current.playerId !== state.playerId) {
       const onlyStar = !isPicking && quiz.questions.length === 1 ? quiz.questions[0].star : 0;
-      current = { seq: quiz.seq, star: mine.star || onlyStar, answerIndex: null, submitting: false, shownAt: performance.now() };
+      current = { seq: quiz.seq, playerId: state.playerId, star: mine.star || onlyStar, answerIndex: null, submitting: false, shownAt: performance.now() };
     }
     const doneKey = quiz.participants.map((pt) => `${Number(pt.done)}${pt.star ?? ''}`).join('.');
-    const key = [quiz.seq, current.star, current.answerIndex, doneKey].join(':');
+    const key = [quiz.seq, state.playerId, current.star, current.answerIndex, doneKey].join(':');
     if (key === renderedKey) return;
-    const isNewQuiz = !renderedKey.startsWith(`${quiz.seq}:`);
+    const isNewQuiz = !renderedKey.startsWith(`${quiz.seq}:${state.playerId}:`);
     renderedKey = key;
+    if (!mine.done && needsHandover(quiz)) {
+      renderHandover(quiz, patch);
+      return;
+    }
 
     const head = headerHtml(quiz, patch);
     const question = isPicking ? null : quiz.questions.find((q) => q.star === current.star);
     const waiting = mine.done;
-    const waitingText = isPicking
+    const waitingText = isShared()
+      ? '✅ Đã chốt xong, đang chờ bot...'
+      : isPicking
       ? `✅ ${mine.star ? `Bạn đã chốt câu ${mine.star} sao` : 'Bạn đã bỏ qua'}. Câu hỏi mở ra khi mọi người chốt xong.`
       : `✅ ${mine.star === 0 ? 'Bạn đã bỏ qua' : 'Đã chốt'}. Đang chờ các bạn khác trả lời...`;
     const scrollTop = shell.scrollTop;
@@ -308,6 +348,7 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       </div>
       <h2 class="quiz-title" id="quiz-title">${escapeHtml(head.title)}</h2>
       <p class="quiz-lead">${escapeHtml(head.lead)}</p>
+      ${isShared() && !waiting ? seatChipHtml(patch, isPicking ? 'chọn mức sao' : 'trả lời') : ''}
       ${isPicking ? participantsHtml(quiz, patch) : ''}
       ${showFacts ? `<div class="quiz-facts"><div class="quiz-section-title">📖 Thẻ tư liệu</div><ul>${quiz.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>` : ''}
       ${waiting ? `<p class="quiz-waiting">${waitingText}</p>` : question ? questionHtml(question) : starPickerHtml(quiz)}
@@ -346,18 +387,18 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
   }
 
   function revealHtml(reveal, entries, patch, isOpen) {
-    const mine = entries.find((e) => e.playerId === getState().playerId && e.star === reveal.star);
+    const mine = entries.find((e) => isMe(e.playerId) && e.star === reveal.star);
     const pickedBy = (i) => entries.filter((e) => e.star === reveal.star && e.answerIndex === i);
     return `
       <details class="quiz-reveal" ${isOpen ? 'open' : ''}>
-        <summary><span class="quiz-stars">${starText(reveal.star)}</span> ${mine ? 'Câu của bạn' : 'Câu của bạn khác'}</summary>
+        <summary><span class="quiz-stars">${starText(reveal.star)}</span> ${isShared() ? `Câu ${reveal.star} sao` : mine ? 'Câu của bạn' : 'Câu của bạn khác'}</summary>
         <p class="quiz-question">${escapeHtml(reveal.question)}</p>
         ${linesHtml(reveal.lines)}
         <div class="quiz-options">
           ${reveal.options.map((opt, i) => {
             const isRight = i === reveal.answerIndex;
-            const isMyWrong = mine?.answerIndex === i && !isRight;
-            const names = pickedBy(i).map((e) => (e.playerId === getState().playerId ? 'Bạn' : playerName(patch, e.playerId)));
+            const isMyWrong = !isRight && (isShared() ? pickedBy(i).length > 0 : mine?.answerIndex === i);
+            const names = pickedBy(i).map((e) => (isMe(e.playerId) ? 'Bạn' : playerName(patch, e.playerId)));
             return `<div class="quiz-option is-static ${isRight ? 'is-correct' : isMyWrong ? 'is-wrong' : ''}">
               <span class="quiz-letter">${isRight ? '✓' : isMyWrong ? '✗' : OPTION_LETTERS[i]}</span>
               <span>${escapeHtml(opt)}${names.length ? `<em class="quiz-picked-by">${escapeHtml(names.join(', '))} chọn</em>` : ''}</span>
@@ -370,7 +411,20 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
 
   /** Người ngồi máy này có cần xem bảng đáp án không (người khác trả lời riêng thì chỉ hiện dòng tin). */
   function shouldShowResult(ev) {
-    return ev.data.entries.some((e) => e.playerId === getState().playerId);
+    const { sharedSeats, playerId } = getState();
+    return ev.data.entries.some((e) => (sharedSeats || [playerId]).includes(e.playerId));
+  }
+
+  /** Chung một máy: cả bàn cùng xem một bảng nên tiêu đề ghi tên người. */
+  function sharedTitle({ entries, winnerId, discount, nextTie, kind, nodeId }, patch) {
+    if (nextTie) return '⚔️ Hoà nhau, vào câu phân định!';
+    if (winnerId) return `🎉 ${playerName(patch, winnerId)} giành được ${nodeName(nodeId)}!`;
+    if (kind === 'land') return `Chưa ai giành được ${nodeName(nodeId)}`;
+    const [entry] = entries;
+    const name = playerName(patch, entry.playerId);
+    if (!entry.star) return `${name} bỏ qua câu này`;
+    if (!entry.correct) return `${name} trả lời chưa đúng`;
+    return `👏 ${name} trả lời đúng!${discount ? ` Giảm ${fmtMoney(discount)}` : ''}`;
   }
 
   function showResult(ev, patch, { autoCloseMs = 0 } = {}) {
@@ -385,7 +439,9 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
     else if (mine?.correct && discount) title = `👏 Đúng rồi! Giảm ${fmtMoney(discount)}`;
     else if (mine?.correct) title = '👏 Đúng rồi!';
     else if (mine?.star) title = 'Chưa đúng, xem lại nhé';
-    const openStar = mine?.star || reveals[0]?.star;
+    if (isShared()) title = sharedTitle(ev.data, patch);
+    const winnerStar = entries.find((e) => e.playerId === winnerId)?.star;
+    const openStar = (isShared() ? winnerStar : mine?.star) || reveals[0]?.star;
     const sorted = reveals.slice().sort((a, b) => Number(b.star === openStar) - Number(a.star === openStar));
 
     clearInterval(countdownTimer);
@@ -397,11 +453,11 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       ${ev.data.kind === 'land' ? `<p class="quiz-lead">${escapeHtml(ev.text)}</p>
       <div class="quiz-others">${entries.map((e) => `
         <span class="quiz-chip ${e.playerId === winnerId ? 'is-winner' : ''}">
-          <i style="background:${getPlayerColor(e.playerId)}"></i>${escapeHtml(e.playerId === state.playerId ? 'Bạn' : playerName(patch, e.playerId))}
+          <i style="background:${getPlayerColor(e.playerId)}"></i>${escapeHtml(isMe(e.playerId) ? 'Bạn' : playerName(patch, e.playerId))}
           ${e.star ? `<span class="quiz-stars">${'★'.repeat(e.star)}</span> ${e.correct ? 'đúng' : 'sai'}` : 'bỏ qua'}
         </span>`).join('')}</div>` : ''}
       ${sorted.map((r) => revealHtml(r, entries, patch, r.star === openStar)).join('')}
-      <div class="quiz-actions"><button type="button" id="quiz-continue" class="btn btn-emerald">${nextTie?.playerIds.includes(state.playerId) ? `Vào câu ${nextTie.star} sao` : 'Tiếp tục'}</button></div>`;
+      <div class="quiz-actions"><button type="button" id="quiz-continue" class="btn btn-emerald">${nextTie && (isShared() || nextTie.playerIds.includes(state.playerId)) ? `Vào câu ${nextTie.star} sao` : 'Tiếp tục'}</button></div>`;
     shell.scrollTop = 0;
     modal.classList.remove('hidden');
 
@@ -430,15 +486,20 @@ export function createQuizUi({ getState, send, fmtMoney, getPlayerColor }) {
       box.classList.add('hidden');
       return;
     }
-    const mine = patch.quizReview[getState().playerId] || [];
+    const { sharedSeats, playerId } = getState();
+    const reviews = (sharedSeats || [playerId]).map((id) => ({ id, list: patch.quizReview[id] || [] })).filter((r) => r.list.length);
     box.innerHTML = `
       <div class="quiz-section-title">🧠 Trả lời đúng</div>
       <div class="quiz-others">${patch.players.map((p) => `<span class="quiz-chip"><i style="background:${getPlayerColor(p.id)}"></i>${escapeHtml(p.name)}: ${p.quiz.correct}/${p.quiz.answered} câu</span>`).join('')}</div>
-      ${mine.length ? `
-        <div class="quiz-section-title">📚 ${mine.length} câu bạn nên xem lại</div>
-        <ol class="quiz-review-list">${mine.map((q) => `
+      ${reviews.map(({ id, list }) => {
+        const title = `📚 ${list.length} câu ${escapeHtml(isMe(id) ? 'bạn' : playerName(patch, id))} nên xem lại`;
+        const items = `<ol class="quiz-review-list">${list.map((q) => `
           <li><strong>${escapeHtml(q.question)}</strong>${linesHtml(q.lines)}
-            <div>✓ ${escapeHtml(q.answer)}</div><div class="quiz-explain">💡 ${escapeHtml(q.explanation)}</div></li>`).join('')}</ol>` : ''}`;
+            <div>✓ ${escapeHtml(q.answer)}</div><div class="quiz-explain">💡 ${escapeHtml(q.explanation)}</div></li>`).join('')}</ol>`;
+        return isShared()
+          ? `<details class="quiz-reveal"><summary>${title}</summary>${items}</details>`
+          : `<div class="quiz-section-title">${title}</div>${items}`;
+      }).join('')}`;
     box.classList.remove('hidden');
   }
 

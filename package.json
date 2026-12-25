@@ -1,13 +1,13 @@
 {
   "name": "viet-nam-du-ky-ar",
-  "version": "4.16.0",
+  "version": "4.17.0",
   "description": "Interactive 3D & AR Vietnamese Geography and History Tabletop Game",
   "main": "src/server/index.mjs",
   "scripts": {
     "start": "node src/server/index.mjs",
     "start:v2": "node src/server/index.mjs",
     "dev": "node src/server/index.mjs",
-    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs tests/vercel_online_api.test.mjs tests/kn_ar_gates.test.mjs tests/wheelSim.test.mjs tests/nen_glb.test.mjs tests/ar_print_board.test.mjs tests/shader_an_toan.test.mjs tests/am_thanh.test.mjs tests/bai_hoc_tinh.test.mjs tests/mat_o.test.mjs tests/nhan_vat.test.mjs tests/the_dat_3d.test.mjs tests/quiz_mode.test.mjs tests/may_quay.test.mjs tests/vao_van.test.mjs tests/phong_bo_quen.test.mjs tests/lich_nam.test.mjs tests/chon_so_bot.test.mjs tests/huong_dan_choi.test.mjs tests/do_dai_van.test.mjs tests/the_di_thang.test.mjs",
+    "test": "node --test tests/gd2_graph_engine.test.mjs tests/gd2_room_socket.test.mjs tests/gd4_ws_multiplayer.test.mjs tests/vercel_online_api.test.mjs tests/kn_ar_gates.test.mjs tests/wheelSim.test.mjs tests/nen_glb.test.mjs tests/ar_print_board.test.mjs tests/shader_an_toan.test.mjs tests/am_thanh.test.mjs tests/bai_hoc_tinh.test.mjs tests/mat_o.test.mjs tests/nhan_vat.test.mjs tests/the_dat_3d.test.mjs tests/quiz_mode.test.mjs tests/may_quay.test.mjs tests/vao_van.test.mjs tests/phong_bo_quen.test.mjs tests/lich_nam.test.mjs tests/chon_so_bot.test.mjs tests/huong_dan_choi.test.mjs tests/do_dai_van.test.mjs tests/the_di_thang.test.mjs tests/choi_chung_may.test.mjs",
     "audit:licenses": "node scripts/audit_licenses.mjs",
     "test:engine": "node --test tests/gd2_graph_engine.test.mjs",
     "build:quiz": "node scripts/build_quiz_bank.mjs",

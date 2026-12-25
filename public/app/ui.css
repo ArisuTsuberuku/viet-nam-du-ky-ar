@@ -691,3 +691,12 @@ input:focus-visible {
   #guide-modal .guide-card { max-height: 100%; }
   .guide-head { padding: 4px 6px 4px 18px; }
 }
+
+/* Chơi chung một máy */
+.seat-tools { display: flex; gap: 6px; flex-shrink: 0; }
+.seat-tools .btn-rename { padding: 6px 10px; }
+.shared-pick-note { font-size: 13.5px; font-weight: 800; color: var(--gold); }
+.shared-pick-note:empty { display: none; }
+.seat-chip { display: inline-block; margin-right: 8px; padding: 1px 10px; border: 2px solid; border-radius: 999px; }
+.seat-tools .is-on { border-color: var(--gold); background: var(--pill-on-bg); color: var(--pill-on-text); }
+.chung-may #auction-turn-banner { font-size: 16px !important; font-weight: 800; color: var(--gold) !important; }

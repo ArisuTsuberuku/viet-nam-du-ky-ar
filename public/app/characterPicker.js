@@ -26,7 +26,7 @@ export class CharacterPicker {
     this.colors = colors;
     this.list = [];
     this.selected = null;
-    this.room = null; // { players, myId } khi ở phòng chờ
+    this.room = null; // { players, myId, shared } khi ở phòng chờ
     this.open = window.matchMedia('(min-width: 700px) and (min-height: 700px)').matches;
   }
 
@@ -104,7 +104,11 @@ export class CharacterPicker {
   setRoom(room) {
     this.room = room;
     const mine = room && this.idOf(room.players.find((p) => p.id === room.myId));
-    if (mine && mine !== this.selected) this._remember(mine);
+    if (mine && mine !== this.selected) {
+      // Chung một máy thì đang chọn hộ nhiều người, không ghi đè nhân vật quen dùng của chủ máy.
+      if (room.shared) this.selected = mine;
+      else this._remember(mine);
+    }
     this._sync();
   }
 
