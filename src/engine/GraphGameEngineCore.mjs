@@ -72,6 +72,8 @@ export class GraphGameEngineCore {
     this.autoPickCards = Boolean(options.autoPickCards);
     this.confirmPaymentBeforeDeduct = Boolean(options.confirmPaymentBeforeDeduct);
     this.auctionBankruptProperties = Boolean(options.auctionBankruptProperties);
+    // maxRounds = 0: ván không giới hạn vòng, chơi đến khi có người thắng (không tính điểm cuối ván)
+    if (options.unlimitedRounds === true) this.eco.maxRounds = 0;
 
     this.resetGame();
   }
@@ -2540,7 +2542,7 @@ export class GraphGameEngineCore {
     this.turnCounter += 1;
 
     if (wrappedAround) {
-      if (this.round >= this.eco.maxRounds) {
+      if (this.eco.maxRounds > 0 && this.round >= this.eco.maxRounds) {
         this._checkWinnerAndSet(true);
         return;
       }
@@ -2769,6 +2771,7 @@ export class GraphGameEngineCore {
       events: this.events,
       eventSeq: this.eventSeq,
       maxPlayers: this.maxPlayers,
+      maxRounds: this.eco.maxRounds,
       shuffleTurnOrder: this.shuffleTurnOrder,
       autoPickCards: this.autoPickCards,
       confirmPaymentBeforeDeduct: this.confirmPaymentBeforeDeduct,
@@ -2830,6 +2833,7 @@ export class GraphGameEngineCore {
     this.events = Array.isArray(s.events) ? s.events : [];
     this.eventSeq = Number(s.eventSeq) || 0;
     if (typeof s.maxPlayers === 'number') this.maxPlayers = s.maxPlayers;
+    if (Number.isInteger(s.maxRounds) && s.maxRounds >= 0) this.eco.maxRounds = s.maxRounds;
     if (typeof s.shuffleTurnOrder === 'boolean') this.shuffleTurnOrder = s.shuffleTurnOrder;
     if (typeof s.autoPickCards === 'boolean') this.autoPickCards = s.autoPickCards;
     if (typeof s.confirmPaymentBeforeDeduct === 'boolean') {

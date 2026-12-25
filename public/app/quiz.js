@@ -1,5 +1,5 @@
 /*
- * quiz.js — Giao diện chế độ "Học mà chơi": lựa chọn ở sảnh, hộp câu hỏi, bảng kết quả và phần ôn lại cuối ván.
+ * quiz.js — Giao diện chế độ "Học mà chơi": lựa chọn ở sảnh (gồm cả độ dài ván thường), hộp câu hỏi, bảng kết quả và phần ôn lại cuối ván.
  * main.js chỉ gọi vào đây; mọi luật tính điểm nằm ở src/engine/QuizMode.mjs.
  */
 
@@ -52,12 +52,19 @@ export function initQuizLobby() {
       btn.setAttribute('aria-pressed', String((btn.dataset.playMode === 'quiz') === isQuiz));
     });
   };
+  const setUnlimited = (isUnlimited) => {
+    box.classList.toggle('is-unlimited', isUnlimited);
+    box.querySelectorAll('[data-game-length]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String((btn.dataset.gameLength === 'unlimited') === isUnlimited));
+    });
+  };
   const save = () => {
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify({
         on: box.classList.contains('is-quiz'),
         grade: gradeSelect.value,
-        rounds: roundsSelect.value
+        rounds: roundsSelect.value,
+        unlimited: box.classList.contains('is-unlimited')
       }));
     } catch {
       // Không lưu được thì lần sau chọn lại.
@@ -69,15 +76,24 @@ export function initQuizLobby() {
       save();
     });
   });
+  box.querySelectorAll('[data-game-length]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setUnlimited(btn.dataset.gameLength === 'unlimited');
+      save();
+    });
+  });
   gradeSelect.addEventListener('change', save);
   roundsSelect.addEventListener('change', save);
   setMode(Boolean(saved.on));
+  setUnlimited(saved.unlimited === true);
 }
 
-/** Tuỳ chọn gửi kèm lệnh tạo phòng; ván thường trả về đối tượng rỗng. */
+/** Tuỳ chọn gửi kèm lệnh tạo phòng; ván thường chỉ gửi khi chọn không giới hạn vòng. */
 export function getRoomOptions({ online = false } = {}) {
   const box = document.getElementById('quiz-lobby');
-  if (!box?.classList.contains('is-quiz')) return {};
+  if (!box?.classList.contains('is-quiz')) {
+    return box?.classList.contains('is-unlimited') ? { unlimitedRounds: true } : {};
+  }
   return {
     quizMode: true,
     quizGrade: Number(document.getElementById('quiz-grade').value) || 0,
@@ -86,10 +102,12 @@ export function getRoomOptions({ online = false } = {}) {
   };
 }
 
-export function describeQuizSettings(quizMode) {
-  if (!quizMode) return '';
+/** Dòng ghi chú ở phòng chờ để người vào sau biết loại ván; ván thường 24 vòng thì để trống. */
+export function describeRoom(meta) {
+  const quizMode = meta?.quizMode;
+  if (!quizMode) return meta?.economy?.maxRounds === 0 ? '♾️ Chơi thường · không giới hạn vòng' : '';
   const grade = quizMode.quizGrade ? `câu hỏi đến lớp ${quizMode.quizGrade}` : 'câu hỏi lớp 6 đến 9';
-  return `Học mà chơi · ${quizMode.quizRounds} vòng · ${grade}`;
+  return `🧠 Học mà chơi · ${quizMode.quizRounds} vòng · ${grade}`;
 }
 
 // ---------------------------------------------------------------------------

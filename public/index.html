@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./app/style.css?v=76" />
   <link rel="stylesheet" href="./app/ui.css?v=91" />
-  <link rel="stylesheet" href="./app/quiz.css?v=4" />
+  <link rel="stylesheet" href="./app/quiz.css?v=5" />
   <link rel="stylesheet" href="./app/ar.css?v=3" />
   <script type="importmap">
   {
@@ -286,6 +286,12 @@
             <button type="button" class="quiz-mode-btn" data-play-mode="normal" aria-pressed="true">🎲 Chơi thường<small>Mua đất bằng Xu, vốn 1.500 Xu</small></button>
             <button type="button" class="quiz-mode-btn" data-play-mode="quiz" aria-pressed="false">🧠 Học mà chơi<small>Trả lời câu hỏi để giành đất, vốn 400 Xu</small></button>
           </div>
+          <div class="game-length-row" role="group" aria-labelledby="game-length-label">
+            <span id="game-length-label">⏳ Độ dài ván</span>
+            <button type="button" class="bot-count-btn" data-game-length="24" aria-pressed="true">24 vòng</button>
+            <button type="button" class="bot-count-btn" data-game-length="unlimited" aria-pressed="false">Không giới hạn</button>
+          </div>
+          <p class="game-length-note">Chơi đến khi có người thắng, không tính điểm cuối ván. Ván có thể dài gấp 2 đến 4 lần ván 24 vòng.</p>
           <div class="quiz-lobby-options">
             <label class="field-label">Mức câu hỏi
               <select id="quiz-grade" class="input">
@@ -569,7 +575,8 @@
             <li>Có đủ 4 điểm cực của Tổ quốc</li>
             <li>Là người duy nhất chưa phá sản</li>
           </ul>
-          <p>Hết 24 vòng mà chưa ai thắng thì ai nhiều điểm nhất sẽ thắng. Điểm gồm tiền, giá trị đất và công trình, cộng 250 cho mỗi kỳ quan và 180 cho mỗi điểm cực.</p>
+          <p>Ván thường dài 24 vòng. Hết 24 vòng mà chưa ai thắng thì ai nhiều điểm nhất sẽ thắng. Điểm gồm tiền, giá trị đất và công trình, cộng 250 cho mỗi kỳ quan và 180 cho mỗi điểm cực.</p>
+          <p>Chọn Không giới hạn ở mục Độ dài ván thì không tính điểm, chơi đến khi có người làm được một trong bốn việc trên.</p>
         </section>
 
         <div class="guide-more">
@@ -628,6 +635,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app/main.js?v=101"></script>
+  <script type="module" src="./app/main.js?v=102"></script>
 </body>
 </html>

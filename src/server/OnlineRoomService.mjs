@@ -224,6 +224,7 @@ function sanitizeRoomOptions(raw) {
   const options = raw && typeof raw === 'object' ? raw : {};
   const clean = {};
   if (typeof options.shuffleTurnOrder === 'boolean') clean.shuffleTurnOrder = options.shuffleTurnOrder;
+  if (options.unlimitedRounds === true && !options.quizMode) clean.unlimitedRounds = true;
   if (options.quizMode) {
     clean.quizMode = true;
     for (const key of ['quizRounds', 'quizGrade', 'quizSeconds']) {

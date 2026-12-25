@@ -10,7 +10,7 @@ import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
 import { passGoGift, signedPct, tollChange, weatherEffect } from '../engine/YearCalendar.mjs';
-import { createQuizUi, describeQuizSettings, getRoomOptions, initQuizLobby } from './quiz.js?v=3';
+import { createQuizUi, describeRoom, getRoomOptions, initQuizLobby } from './quiz.js?v=4';
 
 let PLAYER_COLORS = ['#F5B82E', '#2BB3C0', '#3FAE6A', '#E0533D'];
 let CURRENCY_MULT = 1;
@@ -1815,8 +1815,9 @@ function renderAll() {
   syncCharacters(p);
 
   els.hudRoomCode.textContent = state.roomCode || '----';
-  const maxR = state.boardGraph?.meta?.economy?.maxRounds || 24;
-  els.hudRound.innerHTML = `<span class="lbl">Vòng</span> ${p.round}/${maxR}`;
+  const maxR = state.boardGraph?.meta?.economy?.maxRounds ?? 24; // 0 là ván không giới hạn vòng
+  els.hudRound.innerHTML = `<span class="lbl">Vòng</span> ${p.round}${maxR ? `/${maxR}` : ''}`;
+  els.hudRound.title = maxR ? '' : 'Ván không giới hạn vòng';
   if (state.almanac && !state.almanacNamed && state.nodeById?.size) {
     state.almanacNamed = true;
     renderAlmanac(state.almanac);
@@ -1830,8 +1831,9 @@ function renderAll() {
     els.lobbyWaitingBox.classList.remove('hidden');
     els.displayRoomCode.textContent = state.roomCode;
     const quizNote = document.getElementById('quiz-room-note');
-    quizNote?.classList.toggle('hidden', !isQuizMode());
-    if (quizNote) quizNote.textContent = `🧠 ${describeQuizSettings(state.boardGraph?.meta?.quizMode)}`;
+    const roomNote = describeRoom(state.boardGraph?.meta);
+    quizNote?.classList.toggle('hidden', !roomNote);
+    if (quizNote) quizNote.textContent = roomNote;
 
     els.waitingPlayersList.innerHTML = p.players
       .map(
