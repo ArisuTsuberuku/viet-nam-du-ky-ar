@@ -2076,6 +2076,13 @@ const NODE_TYPE_LABEL = {
   parking: 'Ô góc'
 };
 
+/** Nút Mua Đứt: giá do luật tính sẵn (own.t, gồm cả tiền xây nhà); không đủ tiền thì khoá nút và ghi còn thiếu bao nhiêu. */
+function takeoverButtonHtml(id, me, own) {
+  if (!own?.t) return '';
+  const lack = own.t - me.money;
+  return `<button id="${id}" class="btn btn-danger" ${lack > 0 ? 'disabled' : ''}>⚡ Mua Đứt (${fmtMoney(own.t)}${lack > 0 ? `, còn thiếu ${fmtMoney(lack)}` : ''})</button>`;
+}
+
 function openDeedModalForNode(nodeId, defaultTab = 'postcard', archId = null) {
   if (!nodeId) return;
   state.inspectedNodeId = nodeId;
@@ -2499,7 +2506,7 @@ function renderLandingDeedModal(p) {
   els.deedModalTitle.textContent = node.name;
   els.deedModalCluster.textContent = node.clusterName || NODE_TYPE_LABEL[node.type] || 'Ô chức năng';
   els.deedModalStatus.textContent = owner
-    ? `Chủ: ${owner.name}${own.m ? ' (Cầm cố)' : node.type === 'province' ? ` (S${own.s})` : ''}`
+    ? `Chủ: ${owner.name}${own.m ? ' (Cầm cố)' : node.type === 'province' ? ` (S${own.s})` : ''}${own.t && !own.m && own.o !== state.playerId && !isQuizMode() ? ` · Mua đứt ${fmtMoney(own.t)}` : ''}`
     : node.price
       ? isQuizMode() ? 'Trả lời câu hỏi để giành' : `Giá: ${fmtMoney(node.price)}`
       : node.safeZone
@@ -2595,6 +2602,10 @@ function renderLandingDeedModal(p) {
       actions = `
         <button id="btn-deed-upg" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(myUpgradeCost(me, node, own.s + 1))})</button>
         <button id="btn-deed-pass" class="btn btn-ghost">⏭️ Xong Lượt</button>`;
+    } else if (own && own.o !== me.id && !own.m && own.t && !isQuizMode()) {
+      actions = `
+        ${takeoverButtonHtml('btn-deed-takeover', me, own)}
+        <button id="btn-deed-pass" class="btn btn-ghost">⏭️ Bỏ Qua</button>`;
     }
   }
   els.deedModalActions.innerHTML = actions;
@@ -2623,6 +2634,9 @@ function renderLandingDeedModal(p) {
   });
   document.getElementById('btn-deed-upg')?.addEventListener('click', (e) => {
     sendAction('turn:upgrade', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
+  });
+  document.getElementById('btn-deed-takeover')?.addEventListener('click', (e) => {
+    sendAction('turn:takeover', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
   });
   document.getElementById('btn-deed-pass')?.addEventListener('click', (e) => {
     sendAction('turn:end', {}, { triggerBtn: e.currentTarget, closeDeedModal: true });
@@ -2908,6 +2922,8 @@ function renderActionBar() {
     return;
   }
 
+  const curOwn = p.ownership?.[me.nodeId];
+  const canTakeOver = Boolean(curOwn?.t && !curOwn.m && curOwn.o !== me.id);
   if (els.phaseGuide) {
     els.phaseGuide.classList.remove('hidden');
     if (!isMyTurn) {
@@ -2923,7 +2939,9 @@ function renderActionBar() {
     } else if (p.phase === 'LAND_RESOLVE') {
       els.phaseGuide.textContent = isQuizMode()
         ? `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Xây địa danh hoặc Bỏ qua`
-        : `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Chọn Mua / Nâng cấp / Đấu Giá hoặc Bỏ qua`;
+        : canTakeOver
+          ? `🏛️ Đang dừng tại ${curNode?.name || 'ô'} của ${p.players.find((pl) => pl.id === curOwn.o)?.name || 'người khác'}: Mua đứt hoặc Bỏ qua`
+          : `🏛️ Đang dừng tại ${curNode?.name || 'ô'}: Chọn Mua / Nâng cấp / Đấu Giá hoặc Bỏ qua`;
     } else if (p.phase === 'AIRPORT_CHOICE') {
       els.phaseGuide.textContent = '✈️ Tại Sân Bay: Chọn chuyến bay xuôi chiều hoặc Xong Lượt';
     } else if (p.phase === 'REMOTE_UPGRADE') {
@@ -2987,8 +3005,7 @@ function renderActionBar() {
       const nextSt = curNode.stages[own.s];
       html += `<button id="act-upgrade" class="btn btn-primary">⬆️ Xây ${nextSt.title} (${fmtMoney(myUpgradeCost(me, curNode, own.s + 1))})</button>`;
     } else if (own && own.o !== me.id && !own.m && curNode?.type === 'province' && own.s < 3) {
-      const tkPrice = Math.round(((curNode.price || 100) * (state.boardGraph.meta.economy.takeoverMultiplier || 1.75)) / 5) * 5;
-      html += `<button id="act-takeover" class="btn btn-danger">⚡ Mua Đứt (${fmtMoney(tkPrice)})</button>`;
+      html += takeoverButtonHtml('act-takeover', me, own);
     }
     html += `<button id="act-inspect-cur" class="btn btn-cyan">📋 Chi tiết ô</button>`;
     html += `<button id="act-end" class="btn btn-ghost">⏭️ Bỏ Qua / Xong Lượt</button>`;

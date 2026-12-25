@@ -2089,6 +2089,15 @@ export class GraphGameEngineCore {
     return { ok: true, nodeId: node.id, stage: nextStage, cost };
   }
 
+  /** Giá mua đứt: 1,75 lần tổng tiền chủ đã bỏ ra (đất và nhà), làm tròn 5 Xu. Trả về 0 nếu ô không mua đứt được. */
+  takeoverPriceOf(nodeId) {
+    const node = this.board.getNode(nodeId);
+    const st = this.ownership[nodeId];
+    if (node?.type !== 'province' || !st || st.stage >= 3 || node.stages[st.stage - 1]?.isLockedWonder) return 0;
+    const baseVal = Math.max(node.price || 0, st.invested || 0);
+    return Math.round((baseVal * (this.eco.takeoverMultiplier || 1.75)) / 5) * 5;
+  }
+
   takeoverCurrentNode(playerId) {
     const guard = this._requireActivePlayer(playerId, [GAME_PHASES.LAND_RESOLVE]);
     if (!guard.ok) return guard;
@@ -2106,9 +2115,7 @@ export class GraphGameEngineCore {
       };
     }
 
-    const baseVal = Math.max(node.price || 0, st.invested || 0);
-    const takeoverPrice =
-      Math.round((baseVal * (this.eco.takeoverMultiplier || 1.75)) / 5) * 5;
+    const takeoverPrice = this.takeoverPriceOf(node.id);
     if (player.money < takeoverPrice) {
       return { ok: false, error: `Cần ${formatXu(takeoverPrice)} để mua đứt tỉnh này.` };
     }
@@ -2754,10 +2761,13 @@ export class GraphGameEngineCore {
   getStatePatch() {
     const compactOwnership = {};
     for (const [nid, st] of Object.entries(this.ownership)) {
+      const takeover = this.takeoverPriceOf(nid);
       compactOwnership[nid] = {
         o: st.ownerId,
         s: st.stage,
-        ...(st.mortgaged ? { m: 1 } : {})
+        ...(st.mortgaged ? { m: 1 } : {}),
+        // Giá mua đứt đã tính sẵn, để giao diện không tự tính lệch với luật.
+        ...(takeover ? { t: takeover } : {})
       };
     }
     return {
