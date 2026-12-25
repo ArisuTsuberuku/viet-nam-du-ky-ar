@@ -717,6 +717,32 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.equal(engine.ownership.an_giang.ownerId, 'p1');
   });
 
+  it('40b. [G2-Engine] Giá mua đứt gửi cho giao diện gồm cả tiền xây nhà, khớp đúng số tiền bị trừ', () => {
+    const engine = createTestEngine({});
+    const node = engine.board.getNode('can_tho');
+    const me = engine.players[0];
+    const shown = () => engine.getStatePatch().ownership.can_tho.t;
+    engine.ownership.can_tho = { ownerId: 'p2', stage: 0, mortgaged: false, invested: node.price };
+    assert.equal(shown(), 175);
+
+    const invested = node.price + node.stages[0].upgradeCost + node.stages[1].upgradeCost;
+    engine.ownership.can_tho = { ownerId: 'p2', stage: 2, mortgaged: false, invested };
+    const price = shown();
+    assert.equal(price, Math.round((invested * 1.75) / 5) * 5);
+    assert.ok(price > 175);
+
+    me.nodeId = 'can_tho';
+    me.money = price - 1;
+    engine.phase = GAME_PHASES.LAND_RESOLVE;
+    assert.equal(engine.takeoverCurrentNode('p1').ok, false);
+    me.money = price;
+    assert.equal(engine.takeoverCurrentNode('p1').takeoverPrice, price);
+    assert.equal(me.money, 0);
+
+    engine.ownership.can_tho = { ownerId: 'p2', stage: 3, mortgaged: false, invested };
+    assert.equal(shown(), undefined, 'Kỳ quan bậc 3 không có giá mua đứt');
+  });
+
   it('41. [G2-Engine] Nợ tiền vào pha DEBT_RESOLVE; autoResolveDebt thanh lý tài sản hoặc xử phá sản đúng chủ nợ', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S3]) });
     engine.ownership.an_giang = { ownerId: 'p2', stage: 3, mortgaged: false, invested: 200 };
