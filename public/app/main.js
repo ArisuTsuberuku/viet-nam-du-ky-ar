@@ -7,6 +7,7 @@ import { paintDeckCard } from './deckCard.js?v=60';
 import { CharacterPicker, portraitUrl } from './characterPicker.js?v=67';
 import { loadProvinceLessons, lessonsLoaded, provinceLessonHtml } from './lessonTab.js?v=2';
 import { ModelViewer3D } from './modelViewer3d.js?v=72';
+import { StageTour } from './stageTour.js?v=1';
 import { MonopolyWsClient } from './wsClient.js';
 import { LocalMonopolyClient } from './localClient.js';
 import { OnlineApiMonopolyClient } from './httpRoomClient.js';
@@ -2372,6 +2373,8 @@ function setDeedPhotoSmooth(photoUrl) {
 }
 
 let deedViewer = null;
+let deedTour = null;
+let deedTourNode = null;
 
 /** Hai màu nền của tranh trên thẻ (sát trên và sát dưới), để khung 3D liền màu với hình in sẵn. */
 function samplePhotoBackdrop() {
@@ -2393,14 +2396,33 @@ function samplePhotoBackdrop() {
 
 /** Gắn khung xem 3D vào thẻ của ô `node`. Gọi lại nhiều lần với cùng một ô thì giữ nguyên góc đang xoay. */
 function syncDeedModel(node) {
-  if (!els.deedModel || !scene3d || state.deedModelNodeId === node.id) return;
+  if (!els.deedModel || !scene3d) return;
+  if (state.deedModelNodeId === node.id) {
+    deedTour?.resume();
+    return;
+  }
   state.deedModelNodeId = node.id;
   deedViewer ||= new ModelViewer3D(els.deedModel, (url) => scene3d.loadModelForViewer(url), {
     onMovedChange: (moved) => {
       els.deedModel.classList.toggle('is-moved', moved);
       if (moved) els.deedModel.classList.add('is-learned');
+      if (moved) deedTour?.stop();
     }
   });
+  deedTour ||= new StageTour({
+    show: (stage) => showDeedModel(deedTourNode, stage),
+    preload: (stage) => {
+      const url = scene3d.modelUrlFor(deedTourNode.stages[stage - 1].modelKey);
+      return url ? scene3d.loadModelForViewer(url) : null;
+    },
+    status: () => {
+      if (els.landingDeedModal.classList.contains('hidden')) return 'closed';
+      const covered = document.hidden || state.deedActiveTab === 'learn' || !els.cardLightbox?.classList.contains('hidden');
+      return covered ? 'wait' : 'run';
+    }
+  });
+  // Vừa đặt tay vào khối là dừng, kẻo khối đổi giữa lúc đang định xoay
+  els.deedModel.onpointerdown = () => deedTour.stop();
   deedViewer.clear();
   els.deedModel.classList.remove('is-ready', 'is-failed', 'is-loading');
   els.btnDeedModelHome.onclick = () => deedViewer.resetView();
@@ -2414,11 +2436,18 @@ function syncDeedModel(node) {
   els.deedModelRows.querySelectorAll('[data-model-stage]').forEach((btn) => {
     btn.onclick = () => {
       scene3d?.soundFx?.playWoodTap?.();
+      deedTour.stop();
       showDeedModel(node, Number(btn.dataset.modelStage));
     };
   });
-  // Hình in sẵn trên thẻ là công trình cấp 3 nên mở thẻ ra cũng bắt đầu từ cấp 3
-  showDeedModel(node, stages.length);
+  // Hình in sẵn là cấp 3; phủ nền trời ngay để không thấy cấp 3 thoáng qua trước khi hiện cấp khác
+  if (stages.length) {
+    samplePhotoBackdrop();
+    els.deedModelStill.classList.add('hidden');
+    els.deedModel.classList.add('is-ready');
+  }
+  deedTourNode = node;
+  deedTour.open(stages.length, { auto: !matchMedia('(prefers-reduced-motion: reduce)').matches });
 }
 
 async function showDeedModel(node, stage) {
@@ -2557,6 +2586,7 @@ function renderLandingDeedModal(p) {
     els.deedModalTable.querySelectorAll('[data-model-stage]').forEach((btn) => {
       btn.onclick = () => {
         scene3d?.soundFx?.playWoodTap?.();
+        deedTour?.stop();
         showDeedModel(node, Number(btn.dataset.modelStage));
       };
     });
