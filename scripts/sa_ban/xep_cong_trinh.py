@@ -23,7 +23,7 @@ import geo
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 LAYOUT = os.path.join(REPO, "data", "province_lifted_layout.json")
 EDGE = 0.045            # cách mép mảnh
-GAP = 0.05              # cách nhau
+GAP = 0.40              # khe hở giữa hai công trình, so với cỡ trung bình của chúng
 CAP_K, CAP_EXP = 0.8, 0.35   # mức trần = K * diện tích ^ EXP: tỉnh rộng gấp 9 lần chỉ to hơn khoảng 2 lần
 TALL = 1.25             # chiều cao tối đa so với mức trần
 RATIOS = ((.80, .90, 1.), (.72, .85, 1.), (.62, .79, 1.))   # cỡ bậc 1, 2 so với bậc 3
@@ -78,6 +78,7 @@ def hidden(pa, pb, a, b, ha, hb):
 
 class Province:
     def __init__(self, pid, base):
+        self.size = ()      # cỡ ở bố cục ít công trình hơn: thêm công trình thì cái cũ không được to lên
         self.true = true_spots(pid, base)
         self.pid = pid
         self.poly = outline(pid)
@@ -101,7 +102,8 @@ class Province:
 
     def place(self, n, t, ratio, prev=()):
         """Thử xếp n công trình ở cỡ t; trả về (cỡ, vị trí, điểm) tốt nhất hoặc None nếu không đủ chỗ."""
-        s = [min(t * ratio[i], self.cap * ratio[i], self.cap * TALL / self.box[i]["h"]) for i in range(n)]
+        s = [min(t * ratio[i], self.cap * ratio[i], self.cap * TALL / self.box[i]["h"],
+                 self.size[i] if i < len(self.size) else 9) for i in range(n)]
         cand, base = [], []
         for i in range(n):
             ok = np.flatnonzero(shapely.contains_properly(self.inner, shapely.polygons(self.g[:, None] + self.hull[i][None] * s[i])))
@@ -124,7 +126,7 @@ class Province:
             for j in range(i + 1, n):
                 a, b = self.hull[i] * s[i], self.hull[j] * s[j]
                 pa, pb = cand[i][:, None], cand[j][None]
-                nfp = shapely.convex_hull(shapely.multipoints((a[:, None] - b[None]).reshape(-1, 2))).buffer(GAP)
+                nfp = shapely.convex_hull(shapely.multipoints((a[:, None] - b[None]).reshape(-1, 2))).buffer(max(.05, GAP * (s[i] + s[j]) / 2))
                 d = pb - pa
                 free[i, j] = ~shapely.contains_xy(nfp, d[..., 0], d[..., 1])
                 ha, hb = s[i] * self.box[i]["h"], s[j] * self.box[j]["h"]
@@ -189,7 +191,7 @@ def job(arg):
             alt = min(ok, key=lambda q: 60 * pr.flips(q[2][1]) + pr.worst(q[2][1]) - 40 * q[1] / t)
             if 60 * pr.flips(alt[2][1]) + pr.worst(alt[2][1]) < 60 * pr.flips(p) + pr.worst(p) - 10:
                 _, t, (s, p, _) = alt
-        top, prev = t, p
+        top, prev, pr.size = t, p, s
         layouts[str(n)] = [
             {"stage": i + 1, "x": round(float(q[0]), 3), "z": round(float(q[1]), 3), "footprint": round(float(k) - .0005, 3),
              "maxHeight": round(float(k) * pr.box[i]["h"] * 1.03, 3)} for i, (k, q) in enumerate(zip(s, p))]

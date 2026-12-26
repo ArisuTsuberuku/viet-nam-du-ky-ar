@@ -1423,7 +1423,7 @@ export class MonopolyLivingScene {
   async _loadLiftedProvinceLayout() {
     if (this._liftedLayoutData) return this._liftedLayoutData;
     if (this._liftedLayoutPromise) return this._liftedLayoutPromise;
-    this._liftedLayoutPromise = fetchBody('./data/province_lifted_layout.json?v=62', 'json')
+    this._liftedLayoutPromise = fetchBody('./data/province_lifted_layout.json?v=63', 'json')
       .catch(() => null)
       .then((data) => {
         if (data?.provinces) this._liftedLayoutData = data;
