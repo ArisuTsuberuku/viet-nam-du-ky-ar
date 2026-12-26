@@ -536,7 +536,7 @@ export class GraphGameEngineCore {
       player.money -= cost;
       player.upgradeDiscount = 1;
       st.stage = nextStage;
-      st.invested += cost;
+      this._addBuildCost(st, nextStage, cost);
 
       this._pushEvent(
         `${player.name} dùng "Giấy Phép Kiến Thiết Bậc 2" xây ${node.stages[nextStage - 1].title} tại ${node.name} (-${formatXu(cost)})!`,
@@ -1160,6 +1160,8 @@ export class GraphGameEngineCore {
         if (transferToCreditor) {
           st.ownerId = creditor.id;
           st.stage = this.board.getNode(nid)?.type === 'province' ? 0 : 1;
+          st.invested = this.board.getNode(nid)?.price || 0; // nhà đã mất, giá mua đứt về giá đất
+          delete st.buildCosts;
         } else {
           delete this.ownership[nid];
         }
@@ -2066,7 +2068,7 @@ export class GraphGameEngineCore {
     player.money -= cost;
     player.upgradeDiscount = 1;
     st.stage = nextStage;
-    st.invested += cost;
+    this._addBuildCost(st, nextStage, cost);
 
     const gift = node.trait === 'highland_pass' && nextStage === 3 ? this._grantHeldCard(player) : null;
 
@@ -2089,7 +2091,13 @@ export class GraphGameEngineCore {
     return { ok: true, nodeId: node.id, stage: nextStage, cost };
   }
 
-  /** Giá mua đứt: 1,75 lần tổng tiền chủ đã bỏ ra (đất và nhà), làm tròn 5 Xu. Trả về 0 nếu ô không mua đứt được. */
+  /** Cộng tiền xây vào tiền chủ đã bỏ ra, nhớ giá thật của từng bậc để trừ lại khi bán. */
+  _addBuildCost(st, stage, cost) {
+    st.invested += cost;
+    st.buildCosts = { ...st.buildCosts, [stage]: cost };
+  }
+
+  /** Giá mua đứt: 1,75 lần tổng tiền chủ đã bỏ ra (đất và nhà còn trên ô), làm tròn 5 Xu. Trả về 0 nếu ô không mua đứt được. */
   takeoverPriceOf(nodeId) {
     const node = this.board.getNode(nodeId);
     const st = this.ownership[nodeId];
@@ -2233,6 +2241,10 @@ export class GraphGameEngineCore {
       (stageDef.upgradeCost || 0) * (this.eco.landmarkSellRefundRatio || 0.5)
     );
     st.stage -= 1;
+    // Nhà đã bán thì không còn tính vào tiền chủ đã bỏ ra (giá mua đứt giảm theo).
+    const spent = st.buildCosts?.[removedStage] ?? upgradeCostOf(node, removedStage, this.eco);
+    st.invested = Math.max(node.price || 0, (st.invested || 0) - spent);
+    if (st.buildCosts) delete st.buildCosts[removedStage];
     player.money += refund;
 
     this._pushEvent(
@@ -2565,7 +2577,7 @@ export class GraphGameEngineCore {
     player.upgradeDiscount = 1;
     player.pendingRemoteUpgrades -= 1;
     st.stage = nextStage;
-    st.invested += cost;
+    this._addBuildCost(st, nextStage, cost);
 
     this._pushEvent(
       `${player.name} đầu tư từ xa xây "${node.stages[nextStage - 1].title}" (Bậc ${nextStage}) tại ${node.name} (-${formatXu(cost)})!`,

@@ -743,6 +743,46 @@ describe('VN34 AR Board — Bộ kiểm thử GĐ-1 / M1 (56 ô · Tỉ lệ 1:1
     assert.equal(shown(), undefined, 'Kỳ quan bậc 3 không có giá mua đứt');
   });
 
+  it('40c. [G2-Engine] Chủ bán bớt nhà thì giá mua đứt trừ đúng tiền nhà đã bán, không xuống dưới giá đất', () => {
+    const engine = createTestEngine({});
+    const node = engine.board.getNode('can_tho');
+    const me = engine.players[0];
+    const price = () => engine.getStatePatch().ownership.can_tho.t;
+    const build = () => {
+      me.nodeId = 'can_tho';
+      engine.phase = GAME_PHASES.LAND_RESOLVE;
+      assert.equal(engine.upgradeCurrentNode('p1').ok, true);
+      engine.currentPlayerIdx = engine.players.indexOf(me);
+    };
+    const sell = () => {
+      engine.phase = GAME_PHASES.TURN_END;
+      assert.equal(engine.sellLandmark('p1', 'can_tho').ok, true);
+    };
+    engine.ownership.can_tho = { ownerId: 'p1', stage: 0, mortgaged: false, invested: node.price };
+    build();
+    const oneHouse = price();
+    me.upgradeDiscount = 0.5; // xây bậc 2 bằng phiếu trợ giá: bán đi thì trừ đúng số đã trả
+    build();
+    assert.ok(price() > oneHouse);
+    sell();
+    assert.equal(price(), oneHouse);
+    sell();
+    assert.equal(price(), 175);
+
+    // Ván đang chơi dở từ bản cũ chưa nhớ giá từng bậc: trừ theo giá niêm yết.
+    engine.ownership.can_tho = { ownerId: 'p1', stage: 2, mortgaged: false, invested: 195 };
+    sell();
+    assert.equal(price(), 245);
+
+    // Phá sản, đất về tay chủ nợ và nhà bị xoá: giá về mức đất trống.
+    const duel = createTestEngine({});
+    duel.players = duel.players.slice(0, 2);
+    duel.ownership.can_tho = { ownerId: 'p1', stage: 2, mortgaged: false, invested: 195 };
+    duel._declareBankruptForPlayer(duel.getPlayer('p1'), 'p2');
+    assert.equal(duel.ownership.can_tho.ownerId, 'p2');
+    assert.equal(duel.takeoverPriceOf('can_tho'), 175);
+  });
+
   it('41. [G2-Engine] Nợ tiền vào pha DEBT_RESOLVE; autoResolveDebt thanh lý tài sản hoặc xử phá sản đúng chủ nợ', () => {
     const engine = createTestEngine({ rng: makeSeqRng([SLOT.S3]) });
     engine.ownership.an_giang = { ownerId: 'p2', stage: 3, mortgaged: false, invested: 200 };
