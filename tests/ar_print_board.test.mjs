@@ -105,7 +105,7 @@ describe('Bàn in và trang quét /ar', () => {
       execFileSync(process.execPath, ['tools/build_gh_pages.mjs', '--out', tmp], { cwd: ROOT, stdio: 'pipe' });
       const href = /id="link-ar"[^>]*href="([^"]+)"/.exec(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8'))?.[1];
       assert.ok(href && fs.existsSync(path.join(tmp, href)), 'Trang chủ thiếu lối vào trang quét');
-      for (const f of ['data/ar_board_spec.json', 'data/characters.json', 'art/preset.json', 'app/wheelRig3d.js', 'app/characters3d.js', 'app/modelLoader.js', 'app/deviceTier.js', 'app/netRetry.js', ...fs.readdirSync(path.join(ROOT, 'public/ar'), { recursive: true }).map((x) => path.join('ar', x))]) {
+      for (const f of ['data/ar_board_spec.json', 'data/characters.json', 'art/preset.json', 'app/wheelRig3d.js', 'app/dialColors.js', 'app/characters3d.js', 'app/modelLoader.js', 'app/deviceTier.js', 'app/netRetry.js', ...fs.readdirSync(path.join(ROOT, 'public/ar'), { recursive: true }).map((x) => path.join('ar', x))]) {
         assert.ok(fs.existsSync(path.join(tmp, f)), `Gói web thiếu ${f}`);
       }
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

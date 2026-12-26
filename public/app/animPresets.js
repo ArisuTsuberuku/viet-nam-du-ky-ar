@@ -656,7 +656,7 @@ export class DiceRig3D {
 export { ParticlePool } from './fx3d.js?v=78';
 
 // Bàn quay Trống Đồng: vật lí ở wheelSim.js, trình diễn ở wheelRig3d.js
-export { BronzeDrumRig3D, dialColors } from './wheelRig3d.js?v=61';
+export { BronzeDrumRig3D, dialColors } from './wheelRig3d.js?v=62';
 
 // Máy bay và rút thẻ: xem motion3d.js, biểu tượng xấp bài: xem deckCard.js
 export { AirplaneFlightRig3D, CardDrawRig3D } from './motion3d.js?v=65';

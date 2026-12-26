@@ -8,6 +8,7 @@ import {
   fit, wrap, wrapBalanced, textWidth, mix, darken, readJson, repo, pt, esc
 } from './svg.mjs';
 import { drumFace } from './drum_art.mjs';
+import { dialColors } from '../../public/app/dialColors.js';
 
 const K = 11;
 const HERO = { iw: 1008, ih: 972 };
@@ -241,10 +242,11 @@ function court(issues, sheetName) {
   return s;
 }
 
-/** Vòng quay giấy: cùng 14 múi số bước như trống trong game, quay bằng ghim giấy và đầu bút. */
+/** Vòng quay giấy: cùng 14 múi số bước và cùng màu như trống trong game, quay bằng ghim giấy và đầu bút. */
 export function spinner(cx, cy, R) {
   const { segments: seg, doubleSlots } = board.meta.dice;
   const N = seg.length;
+  const colors = dialColors(seg, doubleSlots);
   const P = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   let s = circle(cx, cy, R, { fill: LACQUER_DEEP, stroke: GOLD, sw: R * 0.03 });
   seg.forEach((v, i) => {
@@ -252,12 +254,12 @@ export function spinner(cx, cy, R) {
     const a1 = ((i + 0.5) * 2 * Math.PI) / N;
     const dbl = doubleSlots.includes(i);
     const [p0, p1] = [P(R * 0.93, a0), P(R * 0.93, a1)];
-    s += `<path d="M${n(cx)} ${n(cy)}L${n(p0[0])} ${n(p0[1])}A${n(R * 0.93)} ${n(R * 0.93)} 0 0 1 ${n(p1[0])} ${n(p1[1])}Z" fill="${dbl ? '#E7B93C' : i % 2 ? '#7E2A1F' : '#A9402B'}" stroke="${GOLD_LIGHT}" stroke-width="0.35"/>`;
+    s += `<path d="M${n(cx)} ${n(cy)}L${n(p0[0])} ${n(p0[1])}A${n(R * 0.93)} ${n(R * 0.93)} 0 0 1 ${n(p1[0])} ${n(p1[1])}Z" fill="${colors[i].hi}" stroke="${GOLD_LIGHT}" stroke-width="0.35"/>`;
     const am = (i * 2 * Math.PI) / N;
     const [tx, ty] = P(R * 0.75, am);
-    s += `<g transform="translate(${n(tx)} ${n(ty)}) rotate(${n((am * 180) / Math.PI)})">${text(String(v), 0, R * 0.075, { size: R * 0.215, weight: 800, fill: dbl ? '#4A1610' : '#FFF6DE', anchor: 'middle' })}${dbl ? star(0, R * 0.155, R * 0.055, '#4A1610') : ''}</g>`;
+    s += `<g transform="translate(${n(tx)} ${n(ty)}) rotate(${n((am * 180) / Math.PI)})">${text(String(v), 0, R * 0.075, { size: R * 0.215, weight: 800, fill: colors[i].ink, anchor: 'middle' })}${dbl ? star(0, R * 0.155, R * 0.055, colors[i].ink) : ''}</g>`;
   });
-  s += drumFace(cx, cy, R * 0.5, { fill: '#5C1B16', line: GOLD_LIGHT, star: 14 });
+  s += drumFace(cx, cy, R * 0.5, { fill: '#4A2C12', line: GOLD_LIGHT, star: 14 });
   return s + circle(cx, cy, R * 0.022, { fill: '#000' });
 }
 const star = (x, y, r, fill) => poly(Array.from({ length: 10 }, (_, i) => { const a = (i * Math.PI) / 5; const q = i % 2 ? r * 0.45 : r; return [x + q * Math.sin(a), y - q * Math.cos(a)]; }), fill);

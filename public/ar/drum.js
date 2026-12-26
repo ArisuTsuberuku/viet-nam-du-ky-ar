@@ -1,7 +1,7 @@
 /** drum.js — Bàn quay trống đồng của trang quét: vật liệu gỗ, đồng, sơn mài như game chính, bi lăn thật và dừng đúng ô. */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { BronzeDrumRig3D, dialColors } from '../app/wheelRig3d.js?v=61';
+import { BronzeDrumRig3D, dialColors } from '../app/wheelRig3d.js?v=62';
 
 const FONT = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
 
