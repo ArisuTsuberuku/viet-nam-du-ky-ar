@@ -19,7 +19,8 @@ import {
   dialColors,
   drawDeckEmblemVector
 } from './animPresets.js?v=87';
-import { Terrain3D } from './terrain3d.js?v=71';
+import { Terrain3D } from './terrain3d.js?v=72';
+import { arrangeLandmarks, birthSlot, stepLandmarks } from './mapLandmarks.js?v=1';
 import { OpeningShot } from './opening3d.js?v=1';
 import { TableProps3D } from './tableProps3d.js?v=1';
 import { guardBloom, guardOutput, ScreenWatch } from './postGuard.js?v=75';
@@ -91,7 +92,7 @@ const TYPE_ACCENT = {
  * Thời gian (giây, tốc độ 1x) máy ở sa bàn sau khi mua đất hoặc dựng công trình, rồi mới về ô đất gốc.
  * Cảnh trên sa bàn dài hơn thì tăng số ở đây, ô đất gốc tự đợi theo.
  */
-const MAP_LOOK_SEC = { land: 1.15, built: 1.9 };
+const MAP_LOOK_SEC = { land: 1.15, built: 1.9, grown: 2.5 };
 const DRUM_CENTER = { x: 12.6, y: 0.62, z: -12.6 };
 const DRUM_SEGMENTS_FALLBACK = [12, 5, 9, 6, 11, 7, 4, 8, 6, 10, 7, 8, 5, 3];
 const FONT_STACK = "'Be Vietnam Pro', 'Noto Sans', Arial, sans-serif";
@@ -1422,7 +1423,7 @@ export class MonopolyLivingScene {
   async _loadLiftedProvinceLayout() {
     if (this._liftedLayoutData) return this._liftedLayoutData;
     if (this._liftedLayoutPromise) return this._liftedLayoutPromise;
-    this._liftedLayoutPromise = fetchBody('./data/province_lifted_layout.json?v=61', 'json')
+    this._liftedLayoutPromise = fetchBody('./data/province_lifted_layout.json?v=62', 'json')
       .catch(() => null)
       .then((data) => {
         if (data?.provinces) this._liftedLayoutData = data;
@@ -1983,10 +1984,6 @@ export class MonopolyLivingScene {
           targetY: restY,
           topY,
           mapUv: Terrain3D.centerUv(obj.geometry),
-          slotY: [0, 1, 2].map((i) => {
-            const sl = liftedEntry?.landmarkSlots?.[i];
-            return sl ? Terrain3D.groundY(obj.geometry, sl.x, sl.z, sl.footprint * 0.42) : topY;
-          }),
           spanW,
           phase: phaseIdx++ * 0.65,
           owned: false,
@@ -1994,6 +1991,7 @@ export class MonopolyLivingScene {
           stage: 0,
           mapLandmarks: [null, null, null],
           landmarkSlots: Array.isArray(liftedEntry?.landmarkSlots) ? liftedEntry.landmarkSlots : null,
+          landmarkLayouts: liftedEntry?.landmarkLayouts || null,
           isHoveredOrSelected: false
         });
       });
@@ -2784,6 +2782,7 @@ export class MonopolyLivingScene {
           d.targetY = d.restY;
           if (d.pillarMesh) d.pillarMesh.visible = false;
           if (d.mapLandmarks) d.mapLandmarks.forEach((ml) => { if (ml) ml.visible = false; });
+          arrangeLandmarks(d, 0);
         }
         continue;
       }
@@ -2864,14 +2863,18 @@ export class MonopolyLivingScene {
           { stage: 2, x: (d.localCenterX || 0) + fallbackSpan, z: (d.localCenterZ || 0) - 0.12, footprint: 0.48, maxHeight: 0.78 },
           { stage: 3, x: d.localCenterX || 0, z: d.localCenterZ || 0, footprint: 0.62, maxHeight: 1.20 },
         ];
-        const slots = (Array.isArray(d.landmarkSlots) && d.landmarkSlots.length === 3) ? d.landmarkSlots : defaultSlots;
+        // Tỉnh có công trình cũ thì công trình cũ trượt sang chỗ mới trước, công trình mới mọc lên sau
+        const popDelay = 0.5 + (d.layoutStage && d.layoutStage < own.s ? 0.4 : 0);
 
         [1, 2, 3].forEach((lv, idx) => {
-          const slot = slots[idx] || defaultSlots[idx];
+          const slot = birthSlot(d, lv, defaultSlots);
           const isUnlocked = lv <= own.s;
           let slotGrp = d.mapLandmarks[idx];
           if (!isUnlocked) {
-            if (slotGrp) slotGrp.visible = false;
+            if (slotGrp) {
+              slotGrp.visible = false;
+              slotGrp.userData.at = null;
+            }
             return;
           }
           const houseKey = `HOUSE_STAGE_${lv}`;
@@ -2884,14 +2887,14 @@ export class MonopolyLivingScene {
             if (slotGrp) d.mesh.remove(slotGrp);
             slotGrp = new THREE.Group();
             slotGrp.add(this._createFittedProceduralLandmark(houseKey, slot.footprint, slot.maxHeight, nodeId));
-            slotGrp.position.set(slot.x, (d.slotY?.[idx] ?? d.topY) + 0.004, slot.z);
             slotGrp.userData.kitKey = desiredKey;
             slotGrp.userData.nodeId = nodeId;
             d.mesh.add(slotGrp);
             d.mapLandmarks[idx] = slotGrp;
+            d.layoutStage = Math.min(d.layoutStage || 0, idx); // khối mới chưa được đặt chỗ
             if (animateNew && this._hasInitialSynced) {
               slotGrp.scale.setScalar(0.02);
-              this.popAnimations.push({ obj: slotGrp, targetScale: 1, t: 0, duration: 1.1, delay: 0.5 + 0.12 * idx, scaffold: false, baseY: (d.slotY?.[idx] ?? d.topY) + 0.004, colorHex });
+              this.popAnimations.push({ obj: slotGrp, targetScale: 1, t: 0, duration: 1.1, delay: popDelay + 0.12 * idx, scaffold: false, colorHex });
             }
             if (targetUrl) {
               this._mountRealModelIntoSlot(slotGrp, targetUrl, 1.0, nodeId, {
@@ -2901,9 +2904,9 @@ export class MonopolyLivingScene {
               });
             }
           }
-          slotGrp.position.set(slot.x, (d.slotY?.[idx] ?? d.topY) + 0.004, slot.z);
           slotGrp.visible = true;
         });
+        arrangeLandmarks(d, own.s, { animate: animateNew && this._hasInitialSynced, fallback: defaultSlots, pops: this.popAnimations });
 
         if (justUnlockedOrUpgraded && animateNew && this._hasInitialSynced) {
           const kScale = d.liftScale || 1.14;
@@ -2923,7 +2926,7 @@ export class MonopolyLivingScene {
           );
           const followPid = focusPlayerId || players[pIdx]?.id;
           if (this.cameraMode !== 'pov' && this.isCameraFollowing(followPid)) {
-            const sec = own.s >= 1 ? MAP_LOOK_SEC.built : MAP_LOOK_SEC.land;
+            const sec = own.s >= 2 ? MAP_LOOK_SEC.grown : own.s >= 1 ? MAP_LOOK_SEC.built : MAP_LOOK_SEC.land;
             this._shot = { kind: 'vung', pos: provWorld, until: performance.now() + (sec * 1000) / (this._speedMultiplier || 1) + 400 };
             this._mapVisit = { nodeId, playerId: followPid, sec, built: own.s >= 1 };
             // Máy còn ở sa bàn thì ô đất gốc đợi: máy về tới nơi mới dỡ giàn giáo và chụp lồng kính
@@ -4113,6 +4116,7 @@ export class MonopolyLivingScene {
     const beamQuat = new THREE.Quaternion();
 
     for (const d of this.provinceDiorama.values()) {
+      stepLandmarks(d, dt * (this._speedMultiplier || 1), this.popAnimations);
       const targetLiftT = d.owned ? 1 : 0;
       d.liftT = THREE.MathUtils.lerp(d.liftT || 0, targetLiftT, lerpf);
       const k = THREE.MathUtils.lerp(1, d.liftScale || 1.14, d.liftT);
